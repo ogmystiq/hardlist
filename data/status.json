@@ -1,16 +1,16 @@
 {
-  "uppdaterad": "2026-11-28T05:14:36.736Z",
+  "uppdaterad": "2026-11-29T05:14:40.428Z",
   "artister": 313,
   "cachade": 331,
-  "releaser": 37,
-  "medOmslag": 37,
-  "anrop": 107,
+  "releaser": 34,
+  "medOmslag": 34,
+  "anrop": 105,
   "albumAnrop": 0,
   "albumIndex": 18,
   "deezer": {
-    "hittade": 3,
-    "bekraftade": 2,
-    "avvisade": 1,
+    "hittade": 0,
+    "bekraftade": 0,
+    "avvisade": 0,
     "vantar": 0,
     "framtida": 0
   },
