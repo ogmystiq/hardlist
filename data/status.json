@@ -1,17 +1,17 @@
 {
-  "uppdaterad": "2026-11-30T05:14:44.033Z",
+  "uppdaterad": "2026-12-01T05:14:37.722Z",
   "artister": 313,
   "cachade": 331,
-  "releaser": 35,
-  "medOmslag": 35,
-  "anrop": 112,
+  "releaser": 36,
+  "medOmslag": 36,
+  "anrop": 110,
   "albumAnrop": 0,
   "albumIndex": 18,
   "deezer": {
-    "hittade": 9,
+    "hittade": 6,
     "bekraftade": 1,
-    "avvisade": 6,
-    "vantar": 2,
+    "avvisade": 4,
+    "vantar": 1,
     "framtida": 0
   },
   "avbrott": "KVOTEN ÄR SLUT för dygnet. Spotify ber oss vänta 24.0 timmar. Kör INTE igen förrän dess — varje försök är bortkastat. Kvoten delas av alla dina Development Mode-appar och nollställs av sig själv."

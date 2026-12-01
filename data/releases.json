@@ -1,5 +1,15 @@
 [
   {
+    "artist": "DROPIXX × Alee",
+    "title": "LIGHTS ON",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-12-01",
+    "url": "https://open.spotify.com/album/4Vw8JHMAASPeupJyLn4Jkd",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0285a4e33cc22a2f18b5b8ffa6"
+  },
+  {
     "artist": "Dr Donk × DIKKE BAAP",
     "title": "GIFTIG (Official Toxicator 2026 Anthem)",
     "genre": "uptempo",
@@ -20,184 +30,14 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e027f584067c5c76ef18ff6575f"
   },
   {
-    "artist": "Brennan Heart",
-    "title": "Brennan Heart 25 Years",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/00mFmcCrM2DbGev4rSeD6e",
-    "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e021cf22a904dffd8c5f5ced982"
-  },
-  {
-    "artist": "Spitnoise × Roekeloos",
-    "title": "Voodoo Dance",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/5lG0asYVoxwLMXIbjXdFcV",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e025d83f092560e5cb9bc372fa5"
-  },
-  {
-    "artist": "LunaKorpz × Brainkick",
-    "title": "ALL YOU NEED",
+    "artist": "Neophyte × Tha Playah × Brennan Heart",
+    "title": "Still nr.1",
     "genre": "hardcore",
     "bpm": 190,
     "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/3pBSkUeWzUUXvxaQZA3gD6",
+    "url": "https://open.spotify.com/album/43tow9Ld1MJTlTFmN2RdCW",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02ce1fd4a250585f84c157d003"
-  },
-  {
-    "artist": "F. Noize × Infected",
-    "title": "Never Gonna Stop",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/6cWsgML4Uq5KTZCFp95O3E",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e028fa55caf9c21252df961a8ad"
-  },
-  {
-    "artist": "Unproven",
-    "title": "Symbiosis EP",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/5Vq0APG2ZvGMe07ACFVDVV",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02605b6233c22f51591b604650"
-  },
-  {
-    "artist": "Vazooka",
-    "title": "Mechanical Warfare, Phase II: The Legacy",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/5zcAiKV2NwXtXuBY3lnONi",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e026769fb0e350b6fe8c15f3711"
-  },
-  {
-    "artist": "Vasto × Faceless × The Smiler",
-    "title": "Expand & Evolve (Spoontech Society 2026 Anthem)",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/5oOOPpthrMv8ZMg6sAtQXc",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02c8c65dc834b6699108958370"
-  },
-  {
-    "artist": "The Vision × DJS RECORDS",
-    "title": "Little Blue Star",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/3wQahpLpGiUXXKecYJkN6M",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e026d285d8d7d957b4c92eb8a54"
-  },
-  {
-    "artist": "Doris",
-    "title": "Alibi",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/4xGYqv0rusGxXR8gBT7gLB",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02da1ab5760600e5677b9a77ed"
-  },
-  {
-    "artist": "Brutalizer",
-    "title": "We Made It",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/0x5Am7bvJkfzeHNgKYBgrI",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02d8cd486e5cbe08046661cf16"
-  },
-  {
-    "artist": "GLDY LX × Dr Rude",
-    "title": "Super Bass",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/7mXzOrWJE2mvs3CyOhzQJK",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e025ac0680c133becf3227a1a45"
-  },
-  {
-    "artist": "Loic D × High Resistance",
-    "title": "Combination (Radio Edit)",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/0oH4RWM4l2iv51iXDl2udU",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0245c16301696f91c4d7fa1ee6"
-  },
-  {
-    "artist": "The Sickest Squad × Andy the Core",
-    "title": "ASHES",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/6r3m2Fvtp4EyrN7OVsgz3n",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0275b5a061c020105a9636a1a0"
-  },
-  {
-    "artist": "Hellsystem",
-    "title": "Hustlers Reborn e.p.",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/4MmXJusol0KZQJuDFkeFS6",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e022b851b6a79aa6ee8aa4a8dc8"
-  },
-  {
-    "artist": "Deltex × Sogma",
-    "title": "Smack My Bitch Up",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/0eC2rW9gjqfutNQBnJpL89",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0242c6516eafa9a8d8a6cb13e7"
-  },
-  {
-    "artist": "Level One × Nightcraft",
-    "title": "Nothing Feels The Same",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/7jf0cK8ljDmG27dDOZ0z6o",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02374a981cc3dda17c8c1bce2a"
-  },
-  {
-    "artist": "Nosferatu",
-    "title": "No Kings Remain",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/0VDDMDNZAsJh5DX6gC5bbW",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0279da9f162f200b6fbadd01db"
-  },
-  {
-    "artist": "Dr. Peacock × Noxiouz × Satirized",
-    "title": "Trip to Valhalla (Noxiouz & Satirized Remix)",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/2YdLZ1lzuBaHcFLexZsGWk",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0244f12b0242959232cf085afd"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02172e4bec10726bbfa9b047b3"
   },
   {
     "artist": "Unresolved",
@@ -210,74 +50,194 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e026be013289de0ebe358b72f6a"
   },
   {
-    "artist": "Neophyte × Tha Playah × Brennan Heart",
-    "title": "Still nr.1",
+    "artist": "Dr. Peacock × Noxiouz × Satirized",
+    "title": "Trip to Valhalla (Noxiouz & Satirized Remix)",
     "genre": "hardcore",
     "bpm": 190,
     "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/43tow9Ld1MJTlTFmN2RdCW",
+    "url": "https://open.spotify.com/album/2YdLZ1lzuBaHcFLexZsGWk",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02172e4bec10726bbfa9b047b3"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0244f12b0242959232cf085afd"
   },
   {
-    "artist": "Regain",
-    "title": "One Word",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-11-26",
-    "url": "https://open.spotify.com/album/0S6Vv5LeqjlCKsovt0iRHx",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0289c9cf2693046462e2243252"
-  },
-  {
-    "artist": "Vieze Asbak × Kruelty",
-    "title": "BLOW IT UP EP",
-    "genre": "techno",
-    "bpm": 150,
-    "date": "2026-11-26",
-    "url": "https://open.spotify.com/album/3uVU7M1qRBMCL8mTbX6b65",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02dacdeb5b53ff8fa93654782e"
-  },
-  {
-    "artist": "Radical Redemption × Nolz",
-    "title": "Resurrexion",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-11-26",
-    "url": "https://open.spotify.com/album/4vElm3OCvX0zRj2HBtG52n",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02518833bf5197a08932b0d311"
-  },
-  {
-    "artist": "The Straikerz × Villain",
-    "title": "Fireman",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-11-26",
-    "url": "https://open.spotify.com/album/60P4iYTlyMW7LllEyi2wMv",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02564b6dcf94d97cfb189299b7"
-  },
-  {
-    "artist": "Unexist",
-    "title": "Time To Say Goodbye",
+    "artist": "Nosferatu",
+    "title": "No Kings Remain",
     "genre": "hardcore",
     "bpm": 190,
-    "date": "2026-11-26",
-    "url": "https://open.spotify.com/album/6kglBjVo3nheeBVRAEhJlw",
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/0VDDMDNZAsJh5DX6gC5bbW",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0261deecafa07e3f1bd982def6"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0279da9f162f200b6fbadd01db"
   },
   {
-    "artist": "Audiofreq",
-    "title": "Lost",
+    "artist": "Level One × Nightcraft",
+    "title": "Nothing Feels The Same",
     "genre": "hardstyle",
     "bpm": 150,
-    "date": "2026-11-26",
-    "url": "https://open.spotify.com/album/0OrKldkjBOT6peYLXOZ6LM",
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/7jf0cK8ljDmG27dDOZ0z6o",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02774bee10164d7797ef715359"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02374a981cc3dda17c8c1bce2a"
+  },
+  {
+    "artist": "Deltex × Sogma",
+    "title": "Smack My Bitch Up",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/0eC2rW9gjqfutNQBnJpL89",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0242c6516eafa9a8d8a6cb13e7"
+  },
+  {
+    "artist": "Hellsystem",
+    "title": "Hustlers Reborn e.p.",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/4MmXJusol0KZQJuDFkeFS6",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e022b851b6a79aa6ee8aa4a8dc8"
+  },
+  {
+    "artist": "The Sickest Squad × Andy the Core",
+    "title": "ASHES",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/6r3m2Fvtp4EyrN7OVsgz3n",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0275b5a061c020105a9636a1a0"
+  },
+  {
+    "artist": "Loic D × High Resistance",
+    "title": "Combination (Radio Edit)",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/0oH4RWM4l2iv51iXDl2udU",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0245c16301696f91c4d7fa1ee6"
+  },
+  {
+    "artist": "GLDY LX × Dr Rude",
+    "title": "Super Bass",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/7mXzOrWJE2mvs3CyOhzQJK",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e025ac0680c133becf3227a1a45"
+  },
+  {
+    "artist": "Brutalizer",
+    "title": "We Made It",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/0x5Am7bvJkfzeHNgKYBgrI",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02d8cd486e5cbe08046661cf16"
+  },
+  {
+    "artist": "Doris",
+    "title": "Alibi",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/4xGYqv0rusGxXR8gBT7gLB",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02da1ab5760600e5677b9a77ed"
+  },
+  {
+    "artist": "The Vision × DJS RECORDS",
+    "title": "Little Blue Star",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/3wQahpLpGiUXXKecYJkN6M",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e026d285d8d7d957b4c92eb8a54"
+  },
+  {
+    "artist": "Vasto × Faceless × The Smiler",
+    "title": "Expand & Evolve (Spoontech Society 2026 Anthem)",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/5oOOPpthrMv8ZMg6sAtQXc",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02c8c65dc834b6699108958370"
+  },
+  {
+    "artist": "Vazooka",
+    "title": "Mechanical Warfare, Phase II: The Legacy",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/5zcAiKV2NwXtXuBY3lnONi",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e026769fb0e350b6fe8c15f3711"
+  },
+  {
+    "artist": "Unproven",
+    "title": "Symbiosis EP",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/5Vq0APG2ZvGMe07ACFVDVV",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02605b6233c22f51591b604650"
+  },
+  {
+    "artist": "F. Noize × Infected",
+    "title": "Never Gonna Stop",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/6cWsgML4Uq5KTZCFp95O3E",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e028fa55caf9c21252df961a8ad"
+  },
+  {
+    "artist": "LunaKorpz × Brainkick",
+    "title": "ALL YOU NEED",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/3pBSkUeWzUUXvxaQZA3gD6",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02ce1fd4a250585f84c157d003"
+  },
+  {
+    "artist": "Spitnoise × Roekeloos",
+    "title": "Voodoo Dance",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/5lG0asYVoxwLMXIbjXdFcV",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e025d83f092560e5cb9bc372fa5"
+  },
+  {
+    "artist": "Brennan Heart",
+    "title": "Brennan Heart 25 Years",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-11-27",
+    "url": "https://open.spotify.com/album/00mFmcCrM2DbGev4rSeD6e",
+    "typ": "album",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e021cf22a904dffd8c5f5ced982"
+  },
+  {
+    "artist": "Krowdexx × Lekkerfaces",
+    "title": "LIAR",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-11-26",
+    "url": "https://open.spotify.com/album/1idVEj4itkerWNBlBD4e28",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02b1b91491ddc3ef4ba94dffd8"
   },
   {
     "artist": "Dual Damage × TOZA",
@@ -290,14 +250,64 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e02b98527591e27f95c694b7fde"
   },
   {
-    "artist": "Krowdexx × Lekkerfaces",
-    "title": "LIAR",
-    "genre": "uptempo",
-    "bpm": 200,
+    "artist": "Audiofreq",
+    "title": "Lost",
+    "genre": "hardstyle",
+    "bpm": 150,
     "date": "2026-11-26",
-    "url": "https://open.spotify.com/album/1idVEj4itkerWNBlBD4e28",
+    "url": "https://open.spotify.com/album/0OrKldkjBOT6peYLXOZ6LM",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02b1b91491ddc3ef4ba94dffd8"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02774bee10164d7797ef715359"
+  },
+  {
+    "artist": "Unexist",
+    "title": "Time To Say Goodbye",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-11-26",
+    "url": "https://open.spotify.com/album/6kglBjVo3nheeBVRAEhJlw",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0261deecafa07e3f1bd982def6"
+  },
+  {
+    "artist": "The Straikerz × Villain",
+    "title": "Fireman",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-11-26",
+    "url": "https://open.spotify.com/album/60P4iYTlyMW7LllEyi2wMv",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02564b6dcf94d97cfb189299b7"
+  },
+  {
+    "artist": "Radical Redemption × Nolz",
+    "title": "Resurrexion",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-11-26",
+    "url": "https://open.spotify.com/album/4vElm3OCvX0zRj2HBtG52n",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02518833bf5197a08932b0d311"
+  },
+  {
+    "artist": "Vieze Asbak × Kruelty",
+    "title": "BLOW IT UP EP",
+    "genre": "techno",
+    "bpm": 150,
+    "date": "2026-11-26",
+    "url": "https://open.spotify.com/album/3uVU7M1qRBMCL8mTbX6b65",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02dacdeb5b53ff8fa93654782e"
+  },
+  {
+    "artist": "Regain",
+    "title": "One Word",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-11-26",
+    "url": "https://open.spotify.com/album/0S6Vv5LeqjlCKsovt0iRHx",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0289c9cf2693046462e2243252"
   },
   {
     "artist": "Thyron",

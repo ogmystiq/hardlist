@@ -647,27 +647,15 @@
       "datum": "2026-11-30",
       "spotify": "https://open.spotify.com/album/25dZ2DfKqg1nW6SLLeVOZW",
       "kollad": "2026-11-30"
+    },
+    "700077850941": {
+      "titel": "LIGHTS ON",
+      "datum": "2026-12-01",
+      "spotify": "https://open.spotify.com/album/4Vw8JHMAASPeupJyLn4Jkd",
+      "kollad": "2026-12-01"
     }
   },
   "avvisade": {
-    "991061614674": {
-      "titel": "DF",
-      "fran": [
-        "Hi-Lo"
-      ],
-      "datum": "2026-10-31",
-      "skal": "UPC-träff med fel artist: Hilo (0PSLUmmIpKaSRbDf8LjBpt)",
-      "kollad": "2026-10-31"
-    },
-    "700173142339": {
-      "titel": "gts",
-      "fran": [
-        "Ghost Stories"
-      ],
-      "datum": "2026-10-31",
-      "skal": "UPC-träff med fel artist: Ghost Stories (0f6IdRPXns48vq9xYvhUW1)",
-      "kollad": "2026-11-01"
-    },
     "8721711082476": {
       "titel": "Där satt den!",
       "fran": [
@@ -1360,6 +1348,42 @@
       "datum": "2026-11-27",
       "skal": "UPC-träff med fel artist: LEVEL ONE (24pY1WS32uD2TlsdTG9IeG)",
       "kollad": "2026-11-30"
+    },
+    "7333613203173": {
+      "titel": "Жалғыз қалғанда",
+      "fran": [
+        "Baq"
+      ],
+      "datum": "2026-11-30",
+      "skal": "UPC-träff med fel artist: baq (3sYhdayJPSnHmbqBCExCeH)",
+      "kollad": "2026-12-01"
+    },
+    "7333613202619": {
+      "titel": "Қолыңды соз",
+      "fran": [
+        "Baq"
+      ],
+      "datum": "2026-11-30",
+      "skal": "UPC-träff med fel artist: baq (3sYhdayJPSnHmbqBCExCeH)",
+      "kollad": "2026-12-01"
+    },
+    "7333613201247": {
+      "titel": "Сен менің",
+      "fran": [
+        "Baq"
+      ],
+      "datum": "2026-11-30",
+      "skal": "UPC-träff med fel artist: baq (3sYhdayJPSnHmbqBCExCeH)",
+      "kollad": "2026-12-01"
+    },
+    "715778587805": {
+      "titel": "parasite",
+      "fran": [
+        "Odium"
+      ],
+      "datum": "2026-11-29",
+      "skal": "UPC-träff med fel artist: ODIUM (3Bs1ZmerIMuujgzjtilHI9)",
+      "kollad": "2026-12-01"
     }
   }
 }
