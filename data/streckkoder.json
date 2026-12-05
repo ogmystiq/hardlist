@@ -797,15 +797,6 @@
       "skal": "UPC-träff med fel artist: Fenix (5cFMiCvy7z5TNR7qIIn5Ga)",
       "kollad": "2026-11-05"
     },
-    "700132455135": {
-      "titel": "i cant trust u",
-      "fran": [
-        "Snowflake"
-      ],
-      "datum": "2026-11-04",
-      "skal": "UPC-träff med fel artist: Snowflake (3NdtGrFfMgj5xkV8hYfiRq)",
-      "kollad": "2026-11-05"
-    },
     "859729183255": {
       "titel": "Patek",
       "fran": [
@@ -1606,6 +1597,15 @@
       "datum": "2026-12-03",
       "skal": "UPC-träff med fel artist: Jean Marie (5LACtJG2AFKdMSMhTkzEbB)",
       "kollad": "2026-12-04"
+    },
+    "5064159519931": {
+      "titel": "Todos Quieren Ser El Principal .I.",
+      "fran": [
+        "Baq"
+      ],
+      "datum": "2026-12-05",
+      "skal": "UPC-träff med fel artist: Kevin Rogue (20BOqtmCMa6cXRMtN8mhte), Baq (4V21eYu2YHKFtQSr7nYsdQ), Black Dollar (2vJ0K7kXEJFw6moE8rxh7S)",
+      "kollad": "2026-12-05"
     }
   }
 }
