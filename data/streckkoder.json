@@ -1,53 +1,5 @@
 {
   "godkanda": {
-    "8721639472021": {
-      "titel": "Nope",
-      "datum": "2026-11-05",
-      "spotify": "https://open.spotify.com/album/4nSxMceFkL3tUr1J1kXjhF",
-      "kollad": "2026-11-05"
-    },
-    "700245262422": {
-      "titel": "Boom Shakalakah",
-      "datum": "2026-11-05",
-      "spotify": "https://open.spotify.com/album/0RaGn34MR2lLFawUALpyGg",
-      "kollad": "2026-11-05"
-    },
-    "8721639507440": {
-      "titel": "Neon Funfair",
-      "datum": "2026-11-05",
-      "spotify": "https://open.spotify.com/album/2XCGEq42bD4eiIagE3mVUN",
-      "kollad": "2026-11-05"
-    },
-    "5404027352732": {
-      "titel": "PRAISE THE BASS",
-      "datum": "2026-11-05",
-      "spotify": "https://open.spotify.com/album/2iATxLkpn020nrz1bKyICI",
-      "kollad": "2026-11-05"
-    },
-    "700235783296": {
-      "titel": "Jungle Law",
-      "datum": "2026-11-05",
-      "spotify": "https://open.spotify.com/album/4EAJvN00uzVFVoVMssjyht",
-      "kollad": "2026-11-05"
-    },
-    "8721244826950": {
-      "titel": "The Light",
-      "datum": "2026-11-05",
-      "spotify": "https://open.spotify.com/album/4kjjzv5HUTEbjZKoVvZP1a",
-      "kollad": "2026-11-05"
-    },
-    "8721639321152": {
-      "titel": "Grand Slam",
-      "datum": "2026-11-05",
-      "spotify": "https://open.spotify.com/album/2CLBPsPBP2VVTb6TGCPaJd",
-      "kollad": "2026-11-05"
-    },
-    "5054290343748": {
-      "titel": "FUEGO",
-      "datum": "2026-11-05",
-      "spotify": "https://open.spotify.com/album/3PFTJfN9mWyKWvP5Fk9ONT",
-      "kollad": "2026-11-05"
-    },
     "8721639507464": {
       "titel": "Lamborghini Urus",
       "datum": "2026-11-06",
@@ -788,15 +740,6 @@
     }
   },
   "avvisade": {
-    "700132920923": {
-      "titel": "Disease",
-      "fran": [
-        "Fenix"
-      ],
-      "datum": "2026-11-05",
-      "skal": "UPC-träff med fel artist: Fenix (5cFMiCvy7z5TNR7qIIn5Ga)",
-      "kollad": "2026-11-05"
-    },
     "859729183255": {
       "titel": "Patek",
       "fran": [
@@ -833,33 +776,6 @@
       "skal": "UPC-träff med fel artist: Beta Voice (6Q1RDHmujlaXYYP0wIy4p9)",
       "kollad": "2026-11-06"
     },
-    "7333596767228": {
-      "titel": "Аспанымсың",
-      "fran": [
-        "Baq"
-      ],
-      "datum": "2026-11-05",
-      "skal": "UPC-träff med fel artist: baq (3sYhdayJPSnHmbqBCExCeH)",
-      "kollad": "2026-11-06"
-    },
-    "7333596765682": {
-      "titel": "Алаң болмашы",
-      "fran": [
-        "Baq"
-      ],
-      "datum": "2026-11-05",
-      "skal": "UPC-träff med fel artist: baq (3sYhdayJPSnHmbqBCExCeH)",
-      "kollad": "2026-11-06"
-    },
-    "700132381755": {
-      "titel": "INSANO INFECTO",
-      "fran": [
-        "Deathmachine"
-      ],
-      "datum": "2026-11-05",
-      "skal": "UPC-träff med fel artist: DEATH MACHINE (5O6H61T0RKrGO50glNiC5q)",
-      "kollad": "2026-11-06"
-    },
     "859749405214": {
       "titel": "Des Illusions",
       "fran": [
@@ -876,15 +792,6 @@
       ],
       "datum": "2026-11-07",
       "skal": "UPC-träff med fel artist: Snowflake (5BrXJ2g9KbeEczqAcfPpho)",
-      "kollad": "2026-11-07"
-    },
-    "700111993573": {
-      "titel": "Hall of Fame",
-      "fran": [
-        "Miss M"
-      ],
-      "datum": "2026-11-05",
-      "skal": "UPC-träff med fel artist: MISS M (6RQVoeLMW9ZdWY2bz9EufN)",
       "kollad": "2026-11-07"
     },
     "7799192100676": {
@@ -1606,6 +1513,42 @@
       "datum": "2026-12-05",
       "skal": "UPC-träff med fel artist: Kevin Rogue (20BOqtmCMa6cXRMtN8mhte), Baq (4V21eYu2YHKFtQSr7nYsdQ), Black Dollar (2vJ0K7kXEJFw6moE8rxh7S)",
       "kollad": "2026-12-05"
+    },
+    "759169073065": {
+      "titel": "Bon Appétit",
+      "fran": [
+        "Drean"
+      ],
+      "datum": "2026-12-06",
+      "skal": "UPC-träff med fel artist: Drean (0CsbdMayO6MU0pNeacFOMl), Nego Iego (38KH24HfFICtFNIJkCvpGo), Vibox (0PfNZmCTYovBPEfY5bZF4x)",
+      "kollad": "2026-12-06"
+    },
+    "7333613322157": {
+      "titel": "Биле менімен",
+      "fran": [
+        "Baq"
+      ],
+      "datum": "2026-12-05",
+      "skal": "UPC-träff med fel artist: baq (3sYhdayJPSnHmbqBCExCeH)",
+      "kollad": "2026-12-06"
+    },
+    "7333613321648": {
+      "titel": "Ақ қардағы естелік",
+      "fran": [
+        "Baq"
+      ],
+      "datum": "2026-12-05",
+      "skal": "UPC-träff med fel artist: baq (3sYhdayJPSnHmbqBCExCeH)",
+      "kollad": "2026-12-06"
+    },
+    "881061939344": {
+      "titel": "Feito À Mão",
+      "fran": [
+        "I:gor"
+      ],
+      "datum": "2026-12-04",
+      "skal": "ingen UPC-träff, och titeln saknas bland I:gors senaste på Spotify",
+      "kollad": "2026-12-06"
     }
   }
 }
