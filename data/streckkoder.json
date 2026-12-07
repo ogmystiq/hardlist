@@ -1,89 +1,5 @@
 {
   "godkanda": {
-    "8721639507464": {
-      "titel": "Lamborghini Urus",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/5Hs0lN5UbsZa1w3InfPHrL",
-      "kollad": "2026-11-06"
-    },
-    "5054290360349": {
-      "titel": "Archangels",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/3JWRb3AotLf0GZnGbKNfB9",
-      "kollad": "2026-11-06"
-    },
-    "8715576226908": {
-      "titel": "Feel The Magic",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/64goqMM5feD7B3citaV1BU",
-      "kollad": "2026-11-06"
-    },
-    "700200897546": {
-      "titel": "PI PI PINOTELLO!",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/1TmgKAeD57bnGaYBASfmH2",
-      "kollad": "2026-11-06"
-    },
-    "8715576226656": {
-      "titel": "a Reason to Live",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/3qoEeugPGOk8279JH5oQzH",
-      "kollad": "2026-11-06"
-    },
-    "8721244826974": {
-      "titel": "Hardcore Rebel",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/1Lii5Ybs750W2zskK8DQBH",
-      "kollad": "2026-11-06"
-    },
-    "8721026085353": {
-      "titel": "Ecuador",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/2B4dcui3cXzutvjBGIv7hT",
-      "kollad": "2026-11-06"
-    },
-    "5054290320886": {
-      "titel": "Like A Bomb",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/6vyB8U0SqsPNjHsAOBmkW5",
-      "kollad": "2026-11-06"
-    },
-    "8721639164674": {
-      "titel": "System Malfunction",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/3VciYZtpbjLc1bOvPYXQOY",
-      "kollad": "2026-11-06"
-    },
-    "711641041979": {
-      "titel": "State Of Mind",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/5HHoEAI8NR2hD7dczrXI4z",
-      "kollad": "2026-11-06"
-    },
-    "5404027352718": {
-      "titel": "Fiction Within",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/4Tbbjo1RmUXDkN12UvXZpE",
-      "kollad": "2026-11-06"
-    },
-    "8719244873821": {
-      "titel": "Lost In Dreams",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/7klVSRQV9qNzMyhtBRj6Z1",
-      "kollad": "2026-11-06"
-    },
-    "742779565723": {
-      "titel": "ZAAGSTEP",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/2kxqoTlptNE2OJ5uk4TDmT",
-      "kollad": "2026-11-06"
-    },
-    "044003526846": {
-      "titel": "RE4SON",
-      "datum": "2026-11-06",
-      "spotify": "https://open.spotify.com/album/6gXoFS4tXwFCRPWHfvqCKL",
-      "kollad": "2026-11-06"
-    },
     "991061696182": {
       "titel": "GO BALLISTIC",
       "datum": "2026-11-10",
@@ -740,42 +656,6 @@
     }
   },
   "avvisade": {
-    "859729183255": {
-      "titel": "Patek",
-      "fran": [
-        "Jean Marie"
-      ],
-      "datum": "2026-11-06",
-      "skal": "UPC-träff med fel artist: Jean Marie (5LACtJG2AFKdMSMhTkzEbB)",
-      "kollad": "2026-11-06"
-    },
-    "700224133507": {
-      "titel": "Feel Alive",
-      "fran": [
-        "Odium"
-      ],
-      "datum": "2026-11-06",
-      "skal": "UPC-träff med fel artist: Odium (6J2T1atTrazMhACALYdA5Q)",
-      "kollad": "2026-11-06"
-    },
-    "3667007271924": {
-      "titel": "L'As de Breizh",
-      "fran": [
-        "Alee"
-      ],
-      "datum": "2026-11-06",
-      "skal": "UPC-träff med fel artist: Alee (43DjNbXuFdL9sGF8apJe1T)",
-      "kollad": "2026-11-06"
-    },
-    "3618118062253": {
-      "titel": "So Rupa Manang Arta",
-      "fran": [
-        "Betavoice"
-      ],
-      "datum": "2026-11-06",
-      "skal": "UPC-träff med fel artist: Beta Voice (6Q1RDHmujlaXYYP0wIy4p9)",
-      "kollad": "2026-11-06"
-    },
     "859749405214": {
       "titel": "Des Illusions",
       "fran": [
@@ -1549,6 +1429,42 @@
       "datum": "2026-12-04",
       "skal": "ingen UPC-träff, och titeln saknas bland I:gors senaste på Spotify",
       "kollad": "2026-12-06"
+    },
+    "721908700976": {
+      "titel": "Not strong enough",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-06",
+      "skal": "UPC-träff med fel artist: Fēnix (5esiMVrZBwLN8iPqJisqV2)",
+      "kollad": "2026-12-07"
+    },
+    "7333613328609": {
+      "titel": "Pa La Northern",
+      "fran": [
+        "AlexSo"
+      ],
+      "datum": "2026-12-05",
+      "skal": "UPC-träff med fel artist: Alexso (5Mh1hehCMEL8GJewmcbjq2)",
+      "kollad": "2026-12-07"
+    },
+    "721908964408": {
+      "titel": "Välisoitto",
+      "fran": [
+        "Vasto"
+      ],
+      "datum": "2026-12-05",
+      "skal": "UPC-träff med fel artist: VA!STO (731xrBpEs0hj39e2ks3fXd)",
+      "kollad": "2026-12-07"
+    },
+    "5064159705587": {
+      "titel": "Любовь дороже золота",
+      "fran": [
+        "Dimitri K"
+      ],
+      "datum": "2026-12-05",
+      "skal": "UPC-träff med fel artist: Dimitri K (5Z0nbjJZNUGWjsw8pXsVsp)",
+      "kollad": "2026-12-07"
     }
   }
 }
