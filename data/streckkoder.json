@@ -656,24 +656,6 @@
     }
   },
   "avvisade": {
-    "859749405214": {
-      "titel": "Des Illusions",
-      "fran": [
-        "Re-Mind"
-      ],
-      "datum": "2026-11-07",
-      "skal": "UPC-träff med fel artist: Remind (19Dkrb9TlsvXEoxh9sL6jg)",
-      "kollad": "2026-11-07"
-    },
-    "4069977631699": {
-      "titel": "The Reason (Tomas Tanz Edit)",
-      "fran": [
-        "Snowflake"
-      ],
-      "datum": "2026-11-07",
-      "skal": "UPC-träff med fel artist: Snowflake (5BrXJ2g9KbeEczqAcfPpho)",
-      "kollad": "2026-11-07"
-    },
     "7799192100676": {
       "titel": "El Cielo de la Copla",
       "fran": [
@@ -1465,6 +1447,24 @@
       "datum": "2026-12-05",
       "skal": "UPC-träff med fel artist: Dimitri K (5Z0nbjJZNUGWjsw8pXsVsp)",
       "kollad": "2026-12-07"
+    },
+    "7333613349017": {
+      "titel": "Сүйем сені шынайы",
+      "fran": [
+        "Baq"
+      ],
+      "datum": "2026-12-07",
+      "skal": "UPC-träff med fel artist: baq (3sYhdayJPSnHmbqBCExCeH)",
+      "kollad": "2026-12-08"
+    },
+    "5064084542646": {
+      "titel": "Price of Deceit",
+      "fran": [
+        "A-RIZE"
+      ],
+      "datum": "2026-12-07",
+      "skal": "UPC-träff med fel artist: ARIZE (1bvPf6anzv5ljcfxrj5Fnr)",
+      "kollad": "2026-12-08"
     }
   }
 }
