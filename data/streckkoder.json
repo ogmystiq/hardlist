@@ -653,18 +653,15 @@
       "datum": "2026-12-03",
       "spotify": "https://open.spotify.com/album/6Fon58sCLAbpaOk8TELlUr",
       "kollad": "2026-12-04"
+    },
+    "059442406635": {
+      "titel": "KICK & ROLL 5.0",
+      "datum": "2026-12-08",
+      "spotify": "https://open.spotify.com/album/1QQRHprZd176TWubPUXNR0",
+      "kollad": "2026-12-09"
     }
   },
   "avvisade": {
-    "7799192100676": {
-      "titel": "El Cielo de la Copla",
-      "fran": [
-        "Max Alexander"
-      ],
-      "datum": "2026-11-08",
-      "skal": "UPC-träff med fel artist: Max Alexander (38U2Vyy9rwKI5WrvLxQDWv)",
-      "kollad": "2026-11-08"
-    },
     "700088532966": {
       "titel": "PERDIENDO",
       "fran": [
@@ -1465,6 +1462,24 @@
       "datum": "2026-12-07",
       "skal": "UPC-träff med fel artist: ARIZE (1bvPf6anzv5ljcfxrj5Fnr)",
       "kollad": "2026-12-08"
+    },
+    "4550796814221": {
+      "titel": "LoOp Narrative",
+      "fran": [
+        "Snowflake"
+      ],
+      "datum": "2026-12-09",
+      "skal": "UPC-träff med fel artist: Snowflake (3MnZ090vsXWurt5WXzhrfn), LoOpMaNia (70WbndbsEgQnW1MuzDPBFP)",
+      "kollad": "2026-12-09"
+    },
+    "8721741091899": {
+      "titel": "Fênix-As do job",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-09",
+      "skal": "UPC-träff med fel artist: Fênix (72B1jyzmuqPJEgRab8RJQ3)",
+      "kollad": "2026-12-09"
     }
   }
 }

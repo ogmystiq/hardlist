@@ -1,5 +1,5 @@
 {
-  "uppdaterad": "2026-12-08T05:14:02.027Z",
+  "uppdaterad": "2026-12-09T05:12:18.471Z",
   "artister": 313,
   "cachade": 331,
   "releaser": 36,
@@ -8,8 +8,8 @@
   "albumAnrop": 0,
   "albumIndex": 18,
   "deezer": {
-    "hittade": 2,
-    "bekraftade": 0,
+    "hittade": 3,
+    "bekraftade": 1,
     "avvisade": 2,
     "vantar": 0,
     "framtida": 0
