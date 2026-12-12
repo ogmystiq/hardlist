@@ -1,23 +1,5 @@
 {
   "godkanda": {
-    "7333596697563": {
-      "titel": "HYPER",
-      "datum": "2026-11-11",
-      "spotify": "https://open.spotify.com/album/7H2WiElNc88xagHx7gzp3B",
-      "kollad": "2026-11-11"
-    },
-    "5054290355710": {
-      "titel": "Down & Dirty",
-      "datum": "2026-11-11",
-      "spotify": "https://open.spotify.com/album/6GmYrc8V2sLFJuuhLX7qBF",
-      "kollad": "2026-11-11"
-    },
-    "8719244873807": {
-      "titel": "The Power Is Ours",
-      "datum": "2026-11-11",
-      "spotify": "https://open.spotify.com/album/7zqze84O0RVph8dzJeIrhL",
-      "kollad": "2026-11-11"
-    },
     "5054290351316": {
       "titel": "Fire In My Veins EP",
       "datum": "2026-11-12",
@@ -797,15 +779,6 @@
       "skal": "UPC-träff med fel artist: Fênix (72B1jyzmuqPJEgRab8RJQ3)",
       "kollad": "2026-11-12"
     },
-    "885000982477": {
-      "titel": "Etérea",
-      "fran": [
-        "GPF"
-      ],
-      "datum": "2026-11-11",
-      "skal": "UPC-träff med fel artist: GPF (26XvgEUTyBwhoWyzkS64UF)",
-      "kollad": "2026-11-12"
-    },
     "700087302065": {
       "titel": "OMIR BIREU",
       "fran": [
@@ -1020,15 +993,6 @@
       ],
       "datum": "2026-11-17",
       "skal": "UPC-träff med fel artist: KRONOS (6qie9392xyG9hwtVWBENCh)",
-      "kollad": "2026-11-18"
-    },
-    "5999524970577": {
-      "titel": "Tizenegy",
-      "fran": [
-        "Titan"
-      ],
-      "datum": "2026-11-11",
-      "skal": "UPC-träff med fel artist: Titan (5uTZlMD7AwJnKuAoZHqXLb)",
       "kollad": "2026-11-18"
     },
     "5054286157762": {
@@ -1660,6 +1624,15 @@
       "datum": "2026-12-04",
       "skal": "UPC-träff med fel artist: Fenix (3RlaLkFpYWuJvq09PWfIWF), PablOG55 (5JWo60rDloGKtZvzTbiKlx)",
       "kollad": "2026-12-11"
+    },
+    "5064097403118": {
+      "titel": "VEM ME AMAR",
+      "fran": [
+        "Snowflake"
+      ],
+      "datum": "2026-12-10",
+      "skal": "ingen UPC-träff, och titeln saknas bland Snowflakes senaste på Spotify",
+      "kollad": "2026-12-12"
     }
   }
 }
