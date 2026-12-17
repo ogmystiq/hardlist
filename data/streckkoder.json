@@ -581,27 +581,39 @@
       "datum": "2026-12-15",
       "spotify": "https://open.spotify.com/album/5Rn8pqdFSwvLt75VSymh6n",
       "kollad": "2026-12-15"
+    },
+    "5404027353753": {
+      "titel": "Believe",
+      "datum": "2026-12-17",
+      "spotify": "https://open.spotify.com/album/6n1namopqxohyaAycbtuta",
+      "kollad": "2026-12-17"
+    },
+    "8721244829012": {
+      "titel": "BURN THIS SHIT DOWN",
+      "datum": "2026-12-17",
+      "spotify": "https://open.spotify.com/album/7gqpMxN8NIuUnlENUsjEnE",
+      "kollad": "2026-12-17"
+    },
+    "8721244828855": {
+      "titel": "REVENGE OF THE NERDS",
+      "datum": "2026-12-17",
+      "spotify": "https://open.spotify.com/album/6TK9SSCcVg1ZpICsz11zWc",
+      "kollad": "2026-12-17"
+    },
+    "7333613260909": {
+      "titel": "Poedersneeuw 9.0",
+      "datum": "2026-12-17",
+      "spotify": "https://open.spotify.com/album/5CkL0BhMYH0K8XgprZoFq6",
+      "kollad": "2026-12-17"
+    },
+    "8721741168485": {
+      "titel": "PRIMETIME",
+      "datum": "2026-12-17",
+      "spotify": "https://open.spotify.com/album/3Q79VVUjY4CLS1BzGsGEvx",
+      "kollad": "2026-12-17"
     }
   },
   "avvisade": {
-    "700087300993": {
-      "titel": "BAQ",
-      "fran": [
-        "Baq"
-      ],
-      "datum": "2026-11-16",
-      "skal": "UPC-träff med fel artist: BAQ (0BzXt7atkdxT5Gf8odjTxE)",
-      "kollad": "2026-11-16"
-    },
-    "885000796616": {
-      "titel": "Vivus",
-      "fran": [
-        "Boray"
-      ],
-      "datum": "2026-11-16",
-      "skal": "UPC-träff med fel artist: Bora Y (0qOryHxmZf6VpfemAmFJ8n)",
-      "kollad": "2026-11-16"
-    },
     "700087071442": {
       "titel": "АЛАҚАНҒА ЖАСЫРЫЛҒАН МҰҢ",
       "fran": [
@@ -1339,6 +1351,24 @@
       "datum": "2026-12-13",
       "skal": "UPC-träff med fel artist: Miss M (2nmD3yiifpOkOBp7FWAzAX)",
       "kollad": "2026-12-14"
+    },
+    "722110622704": {
+      "titel": "mistakes - outtakes",
+      "fran": [
+        "Ghost Stories"
+      ],
+      "datum": "2026-12-17",
+      "skal": "UPC-träff med fel artist: Ghost Stories (0f6IdRPXns48vq9xYvhUW1)",
+      "kollad": "2026-12-17"
+    },
+    "722110876336": {
+      "titel": "Infinite Redemption",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-16",
+      "skal": "UPC-träff med fel artist: Fēnix (5esiMVrZBwLN8iPqJisqV2)",
+      "kollad": "2026-12-17"
     }
   }
 }
