@@ -734,24 +734,6 @@
     }
   },
   "avvisade": {
-    "700087293240": {
-      "titel": "SONGI ZHOLAUSHY",
-      "fran": [
-        "Baq"
-      ],
-      "datum": "2026-11-18",
-      "skal": "UPC-träff med fel artist: BAQ (0BzXt7atkdxT5Gf8odjTxE)",
-      "kollad": "2026-11-18"
-    },
-    "700087298160": {
-      "titel": "КАЙФТФҢ СЫҢАРЫ",
-      "fran": [
-        "Baq"
-      ],
-      "datum": "2026-11-18",
-      "skal": "UPC-träff med fel artist: BAQ (0BzXt7atkdxT5Gf8odjTxE)",
-      "kollad": "2026-11-18"
-    },
     "5054286157762": {
       "titel": "Gates of Paradise",
       "fran": [
@@ -1507,6 +1489,24 @@
       "datum": "2026-12-17",
       "skal": "UPC-träff med fel artist: Chapter V (3DhnrG3fGxbr0au0jprl4p)",
       "kollad": "2026-12-18"
+    },
+    "4550797587957": {
+      "titel": "AYUMI (feat. YAKUMO & DOPE RYUKI) [LANICAFE 12th Anniversary DUB]",
+      "fran": [
+        "JAZZY"
+      ],
+      "datum": "2026-12-19",
+      "skal": "UPC-träff med fel artist: JAZZY (2ajkggp18WOBkrTqRzBBX3)",
+      "kollad": "2026-12-19"
+    },
+    "8721741202424": {
+      "titel": "Amor entregue de coração",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-19",
+      "skal": "UPC-träff med fel artist: Fênix (72B1jyzmuqPJEgRab8RJQ3)",
+      "kollad": "2026-12-19"
     }
   }
 }
