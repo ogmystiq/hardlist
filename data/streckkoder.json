@@ -1,35 +1,5 @@
 {
   "godkanda": {
-    "5054290356076": {
-      "titel": "NIGHTCORE BASSBOOSTED",
-      "datum": "2026-11-19",
-      "spotify": "https://open.spotify.com/album/07G4zHk4ZH1Su0m1dV6ADL",
-      "kollad": "2026-11-19"
-    },
-    "700132283929": {
-      "titel": "ALORS ON 200BPM",
-      "datum": "2026-11-19",
-      "spotify": "https://open.spotify.com/album/5IU9UfHZyJkc5WU1YlSI94",
-      "kollad": "2026-11-19"
-    },
-    "8721244827469": {
-      "titel": "back 2 life",
-      "datum": "2026-11-19",
-      "spotify": "https://open.spotify.com/album/7a2E9mxpLxYfSOss2VH7OZ",
-      "kollad": "2026-11-19"
-    },
-    "5404027353098": {
-      "titel": "Showdown",
-      "datum": "2026-11-19",
-      "spotify": "https://open.spotify.com/album/3ZOBJ3NNV19etS26kTJzcB",
-      "kollad": "2026-11-19"
-    },
-    "8719244874026": {
-      "titel": "Big Dick (Gezellige Uptempo ‘Spuit Me Vol’ Remix)",
-      "datum": "2026-11-19",
-      "spotify": "https://open.spotify.com/album/57n9dZmR2hqVv2ztgMGMHr",
-      "kollad": "2026-11-19"
-    },
     "4068413261117": {
       "titel": "Fear",
       "datum": "2026-11-20",
@@ -759,15 +729,6 @@
       ],
       "datum": "2026-11-20",
       "skal": "UPC-träff med fel artist: Snowflake (5BrXJ2g9KbeEczqAcfPpho)",
-      "kollad": "2026-11-20"
-    },
-    "700077234307": {
-      "titel": "nepenthe",
-      "fran": [
-        "Snowflake"
-      ],
-      "datum": "2026-11-19",
-      "skal": "UPC-träff med fel artist: Snowflake (3NdtGrFfMgj5xkV8hYfiRq)",
       "kollad": "2026-11-20"
     },
     "700111403492": {
@@ -1507,6 +1468,24 @@
       "datum": "2026-12-19",
       "skal": "UPC-träff med fel artist: Fênix (72B1jyzmuqPJEgRab8RJQ3)",
       "kollad": "2026-12-19"
+    },
+    "859751707245": {
+      "titel": "Watch It Burn",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-20",
+      "skal": "UPC-träff med fel artist: fenix (0MzXTkg1WamYD47WlDhRHy)",
+      "kollad": "2026-12-20"
+    },
+    "059442585675": {
+      "titel": "Courage",
+      "fran": [
+        "Kronos"
+      ],
+      "datum": "2026-12-19",
+      "skal": "UPC-träff med fel artist: Maurienne Li (4Zkauy8dJ9yFJkACWooMjE), Kronos (2tTUYt3DIx8g0MQa8L6G7V)",
+      "kollad": "2026-12-20"
     }
   }
 }
