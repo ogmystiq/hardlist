@@ -617,45 +617,15 @@
       "datum": "2026-12-17",
       "spotify": "https://open.spotify.com/album/7J57zX6KNdQAuqiA2s1iwY",
       "kollad": "2026-12-18"
+    },
+    "8721741349198": {
+      "titel": "Massive Bass (Flinke Herrie Remix)",
+      "datum": "2026-12-22",
+      "spotify": "https://open.spotify.com/album/5M3fTE5uXL33iSqqO9hTQ4",
+      "kollad": "2026-12-22"
     }
   },
   "avvisade": {
-    "700111403492": {
-      "titel": "Phaser",
-      "fran": [
-        "Barber"
-      ],
-      "datum": "2026-11-21",
-      "skal": "UPC-träff med fel artist: Barber (2mAP2UBO7iqAiMcLNeH0DO)",
-      "kollad": "2026-11-21"
-    },
-    "859751090439": {
-      "titel": "Des Maux Plein La Tête",
-      "fran": [
-        "Re-Mind"
-      ],
-      "datum": "2026-11-21",
-      "skal": "UPC-träff med fel artist: Remind (19Dkrb9TlsvXEoxh9sL6jg)",
-      "kollad": "2026-11-21"
-    },
-    "700074661298": {
-      "titel": "Stand in Faith 凭信而立",
-      "fran": [
-        "Alee"
-      ],
-      "datum": "2026-11-21",
-      "skal": "UPC-träff med fel artist: A.Lee (1nrHTJTzFKj87eJpmcc3XX), Ng Kong Jun (1kWnCvtsNyN2l1x5EtM6ie), Linseay (1b0R8tEeDad8G0DtFFNJ6S)",
-      "kollad": "2026-11-22"
-    },
-    "700074381950": {
-      "titel": "SOLO CONTRO TUTTI",
-      "fran": [
-        "Villain"
-      ],
-      "datum": "2026-11-21",
-      "skal": "UPC-träff med fel artist: VILLAIN (2ZqTwf8dJ5iiWJJwgkpOcW)",
-      "kollad": "2026-11-22"
-    },
     "700074248192": {
       "titel": "MOONFALL",
       "fran": [
@@ -1312,6 +1282,24 @@
       "datum": "2026-12-19",
       "skal": "ingen UPC-träff, och titeln saknas bland Fenixs senaste på Spotify",
       "kollad": "2026-12-21"
+    },
+    "759169433173": {
+      "titel": "Me Mama Sua Fdp",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-22",
+      "skal": "UPC-träff med fel artist: MC Zudo Boladão (4kEtpjbEnSh4WNeLF1IeG7), DJ FÊNIX (00vNTeG1u4rqCj7trYCQuG)",
+      "kollad": "2026-12-22"
+    },
+    "9362531855810": {
+      "titel": "The Ephemeral Ones",
+      "fran": [
+        "Caelum"
+      ],
+      "datum": "2026-12-21",
+      "skal": "UPC-träff med fel artist: CAELUM (3pmcV50p5PlJI3eVcKIaFj)",
+      "kollad": "2026-12-22"
     }
   }
 }
