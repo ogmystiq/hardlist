@@ -140,7 +140,11 @@ function granskaSidan({ MIN_HOJD, tryck }){
         .find(x => !x.contains(el) && !el.contains(x) && (tolka(getComputedStyle(x).backgroundColor) || { a: 0 }).a >= 1);
       if (under) lager.push(tolka(getComputedStyle(under).backgroundColor));
     }
-    let ut = tolka(getComputedStyle(document.documentElement).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+    /* Sidans egen färg ligger på body. Den på html syns bara när man drar
+       förbi sidans kant. */
+    const kropp = tolka(getComputedStyle(document.body).backgroundColor);
+    let ut = kropp && kropp.a > 0 ? kropp
+      : tolka(getComputedStyle(document.documentElement).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
     if (ut.a < 1) ut = lagg(ut, { r: 255, g: 255, b: 255, a: 1 });
     for (let i = lager.length - 1; i >= 0; i--) ut = lagg(lager[i], ut);
     return ut;

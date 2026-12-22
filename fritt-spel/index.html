@@ -43,6 +43,9 @@
 .fs[data-genre="techno"]{--g:var(--techno)}
 .fs-topp{--bg:var(--g);margin-bottom:6px;transition:background-color 420ms var(--ease-ut)}
 .fs-topp h1{transition:color var(--t-byt)}
+/* Vitt syns inte mot gult och cyan, så loggan blir helt mörk när en genre
+   är vald. */
+body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 .fs:not([data-genre="blandat"]) .fs-topp h1{color:var(--mork)}
 .fs[data-genre]:not([data-genre="blandat"]) .pub-bak{--farg:color-mix(in srgb,var(--g) 62%,var(--mork))}
 
@@ -334,7 +337,7 @@
 }
 </style>
 </head>
-<body>
+<body class="hall-orange">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 

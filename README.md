@@ -27,7 +27,8 @@ Varje sida är en `index.html` i egen mapp, så att adresserna saknar filändels
 | `/quiz/` | Dagens fråga, rättas på servern, topplista med konto |
 | `/latspel/` | Känn igen dagens låt på sex klipp, och dueller |
 | `/scenen/` | Ingång till nybörjarguiden och anthem-arkivet |
-| `/nyborjare/` | Stilarna, artisterna, klassikerna och slangen |
+| `/stilar/` | Vad som skiljer stilarna åt, kickarna att höra och zaag förklarat |
+| `/nyborjare/` | Historien, artisterna, klassikerna och slangen |
 | `/anthems/` | Festivalernas anthems år för år |
 | `/konto/` | Inloggning med Google, visningsnamn, radera kontot |
 | `/integritet/` | Vad som sparas och var |

@@ -108,7 +108,8 @@
 .nasta-man{font-family:var(--rubrik);font-stretch:100%;font-weight:900;font-size:26px;line-height:.9}
 .nasta-namnet{display:flex;flex-direction:column;gap:8px;min-width:0}
 .nasta-kvar{font-family:var(--rubrik);font-stretch:100%;font-size:20px;font-weight:850}
-.nasta-namn{font-stretch:92%;font-weight:900;font-size:clamp(34px,10.6vw,48px);line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
+/* --ord är längsta ordet i tecken, så att det aldrig bryts på mitten. */
+.nasta-namn{font-stretch:92%;font-weight:900;font-size:min(clamp(34px,10.6vw,48px),calc((100vw - 2 * var(--kant)) / var(--ord,9) / .74));line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
 .nasta-plats{font-size:19px;font-weight:700}
 .nasta-text{max-width:60ch;font-size:17px;line-height:1.5;font-weight:550}
 .nasta-genrer{display:flex;flex-wrap:wrap;gap:4px}
@@ -150,7 +151,7 @@
 .snart-dag{font-family:var(--rubrik);font-stretch:112%;font-weight:900;font-size:40px;line-height:.8;letter-spacing:-.03em}
 .snart-man{font-size:14px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:color var(--t-snabb)}
 .snart-mitt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.snart-namn{font-family:var(--rubrik);font-stretch:80%;font-weight:900;font-size:23px;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snart-namn{font-family:var(--rubrik);font-stretch:80%;font-weight:900;font-size:23px;line-height:1.08;text-wrap:balance;overflow-wrap:anywhere}
 .snart-plats{font-size:14px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color var(--t-snabb)}
 /* Genrerna får bara plats på dator. På mobil står de i kalendern. */
 .snart-genrer{display:none}
@@ -176,12 +177,16 @@
 
   .nasta{padding-block:96px 88px;gap:34px}
   .nasta > :not(.nasta-dans){max-width:62%}
-  .nasta-dans{position:absolute;right:0;bottom:0;z-index:-1;width:50%;height:min(74%,680px);margin:0}
+  .nasta-dans{position:absolute;right:0;bottom:0;z-index:-1;width:50%;height:min(74%,680px,46vw);margin:0}
+  /* Texten nedtill håller sig till sin halva, och fler dansare blir mindre,
+     så att ingen dansar över det man ska läsa. */
+  .nasta > :is(.nasta-text,.nasta-genrer,.nasta-plats){max-width:46%}
+  .nasta-dans:is([data-antal="3"],[data-antal="4"],[data-antal="5"]){height:min(74%,31vw)}
   .nasta-topp{gap:56px}
   .nasta-datum{gap:20px}
   .nasta-dag{font-size:min(30vw,440px)}
   .nasta-man{font-size:64px;padding-bottom:2px}
-  .nasta-namn{font-stretch:112%;font-size:clamp(52px,6.6vw,112px);line-height:.98}
+  .nasta-namn{font-stretch:112%;font-size:min(clamp(52px,6.6vw,112px),calc(min(52vw,760px) / var(--ord,9) / .82));line-height:.98}
   .nasta-plats{font-size:26px}
   .nasta-text{font-size:20px}
   .nasta-genrer span:not(.prick){font-size:18px;padding:7px 16px 8px 14px}
@@ -199,9 +204,10 @@
   .snart-datum{width:150px;gap:8px}
   .snart-dag{font-size:82px}
   .snart-man{font-size:17px}
-  .snart-namn{font-stretch:96%;font-size:50px;line-height:1.05}
+  .snart-namn{font-stretch:96%;font-size:clamp(34px,3.2vw,46px);line-height:1.05}
   .snart-plats{font-size:18px}
-  .snart-genrer{flex:none;display:flex;gap:6px}
+  /* Taket är två plattor i bredd, så att fem genrer inte trycker ihop namnet. */
+  .snart-genrer{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:236px}
   .snart-genrer .genre-platta{min-height:34px;padding:4px 14px;font-size:16px}
 }
 </style>
@@ -1839,7 +1845,7 @@ function ritaNasta(e, t){
         '<span class="nasta-datum"><span class="nasta-dag">' + d.getDate() + '</span>' +
           '<span class="nasta-man">' + MANADER_KORT[d.getMonth()] + ar + '</span></span>' +
         '<div class="nasta-namnet">' + (framtid ? '' : '<span class="nasta-kvar">' + kvarText(e, t) + '</span>') +
-          '<h3 class="nasta-namn">' + esc(e.name) + '</h3></div>' +
+          '<h3 class="nasta-namn" style="--ord:' + Math.max(...String(e.name).split(/[\s-]+/).map(o => o.length)) + '">' + esc(e.name) + '</h3></div>' +
       '</div>' +
       (framtid ? '<p class="nedrakning" role="timer" id="nedrakning"></p>' : '') +
       (plats ? '<p class="nasta-plats">' + esc(plats) + '</p>' : '') +
