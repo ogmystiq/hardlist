@@ -62,11 +62,13 @@ ram.js                  →  statusraden i sidfoten, läser data/status.json
 inloggning.js           →  inloggningen, laddas av varje sida
 rader.js                →  releaseraden, delad av startsidan och /releaser/
 rigg.js                 →  genreriggen, veckans släpp per genre, se nedan
+scen.js                 →  hallen: rubrikens bokstäver, publiken, plattornas motiv, konfettin
+bilder/publik-*.svg     →  publiken, ritad av scripts/rita-publik.mjs, aldrig för hand
 rorelse.js              →  animationerna som delas: puls, uppräkning, rangfirandet
 ljud.js                 →  avstängningen av iTunes-ljud och raden om förlyssningen
 badges.js, badges.css   →  badgesens utseende, texter och popuper, ritade i designen
 profilvy.js             →  profilens delar, delade av /konto/ och /profil/
-typsnitt/               →  Archivo, ligger här i stället för hos Google Fonts
+typsnitt/               →  Anybody och Archivo, ligger här i stället för hos Google Fonts
 ```
 
 Alla länkar och alla `fetch()` måste vara **absoluta** (`/events/`,
@@ -92,17 +94,16 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
 - **`rader.js` och sidans eget skript delar namnrymd.** Deklarerar sidan ett
   namn som redan finns i `rader.js` stoppas hela sidans skript. Även det
   larmar kontrollskriptet för.
-- **Huvudknappens färg ligger i `.knapp::before`**, inte på knappen, så att
-  de fasade hörnen inte klipper fokusringen. Ska en knapp ha en annan färg,
-  sätt den på `::before` (och `clip-path:none` om den inte ska fasas). En
-  bakgrund på själva knappen hamnar under det rosa lagret och syns inte.
-- **Genreriggen (`rigg.js`) är sajtens kännetecken.** Den räknar veckans
-  släpp, samma sju dagar som releasesidans "Senaste sju dagarna", och den
+- **Knappens färg ligger i `.knapp::before`** och färgen som sveper in i
+  `::after`. En bakgrund på själva knappen hamnar under dem och syns inte.
+- **Genreriggen (`rigg.js`) är sajtens kännetecken:** en vägg av högtalare,
+  en stapel per genre och en högtalare per släpp, så att veckan går att räkna.
+  Väljer man en genre dränks hallen i genrens färg. Den räknar veckans släpp, samma sju dagar som releasesidans "Senaste sju dagarna", och den
   räkningen finns bara där. Ändra den aldrig på en sida för sig. Går
   hämtningen inte visar riggen felet, aldrig nollor. Test:
   `node scripts/test-rigg.mjs`.
-- **Typsnittet ligger i `/typsnitt/`**, så att ingen sidvisning går till
-  Google. Licensen (SIL Open Font License) ligger bredvid.
+- **Typsnitten ligger i `/typsnitt/`**, så att ingen sidvisning går till
+  Google. Licenserna (SIL Open Font License) ligger bredvid.
 - **Delningsbilderna i `bilder/dela/` och ikonfilerna i roten ritas i
   designen.** Ändra dem aldrig för hand. En ny sida får samma head-taggar som
   de andra (titel, description, robots, og-taggarna, ikonlänkarna) och lånar
@@ -110,48 +111,74 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
   Kontrollskriptet larmar för titel över 60 tecken, description över 160 och
   delningsbild utanför `bilder/dela/`.
 
-Referensen för utseendet är designfilen Jonte har godkänt (`hardlist-design.md`,
-inte i repot). Det viktigaste ur den:
+Utseendet gjordes om från grunden i december 2026, på Jontes uppdrag: ingen
+svart bakgrund, ingen lila och inget som ser ut som en sida gjord av AI. Den
+gamla designfilen (`hardlist-design.md`) gäller inte längre. Idén är en
+**screentryckt affisch för en hall dränkt i orange ljus**: stora platta
+färgfält som ligger på varandra, enorma rubriker och en publik i siluett.
 
-- Färgerna och genrefärgerna står som variabler överst i `stil.css`. Rosa är
-  den enda färgen för huvudknappar, alltid med mörk text.
-- Ett typsnitt, Archivo. Rubriker och stora siffror i det smala snittet.
-  Etiketten ovanför ett val (`.val-etikett`, som Genre och Svårighet) står i
-  det breda snittet, så att den skiljer sig från rubrikerna utan versaler.
-- **Ett enda sätt att visa valt:** ljus yta med mörk text
+- **Färgerna** står som variabler överst i `stil.css`. Orange är hallen, vitt
+  är pappret och `--vin`, `--djup` och `--mork` är samma vinröda i tre styrkor.
+  Det finns ingen svart. Orange används aldrig för text på vitt, kontrasten
+  räcker inte.
+- **Fälten.** `.falt-orange` och `.falt-vin` byter alla färger på en gång, och
+  `.fullt` gör fältet lika brett som fönstret. Skriv därför stil med
+  betydelserna (`--bg`, `--text`, `--yta`, `--fokus`), aldrig med färgerna, så
+  fungerar samma knapp på alla fält. `.pa-mork` ger rankats titlar ljusare
+  färger på en mörk platta.
+- **Två typsnitt.** Anybody i rubriker, siffror och knappar, Archivo i allt
+  man läser. Rubrikerna är breda på dator och smala på mobil. `--tecken` på
+  `h1` är radens längd i tecken och bestämmer storleken, så att rubriken
+  fyller bredden utan att sticka ut. Ny rubrik: räkna tecknen i den längsta
+  raden.
+- **Ett enda sätt att visa valt:** knappen är fylld med textfärgen
   (`.chip[aria-pressed="true"]` och `[aria-selected="true"]`). Ovalda knappar
-  är fyllda med ytan, aldrig en ram. Riggens lampor är undantaget: där visar
-  en vit ring och understruket namn vilken genre som är vald.
+  är fyllda med ytan, aldrig en ram.
+- **Raka hörn, inga skuggor, inga övertoningar, inget sken.** Undantagen är
+  badges, som har sin egen design, och runda saker som är runda: profilbilden
+  och spelknappen.
 - Inga etiketter i VERSALER, inget monospace, inga tunna ramar runt allt,
   inga "A · B · C"-rader med mittpunkter och inga pilar i knapptexter.
 - Högst en nivå yta: en ruta i en ruta blir rader med luft emellan.
-- **Rörelse.** Korta, genomtänkta animationer när sidan laddas är tillåtna
-  där de betyder något, som riggen som tänds på startsidan och loggan som
-  tänds första gången i ett besök. Animationer som svar på det man gör är
-  välkomna. Fyra krav gäller alltid:
+- **Det som avslöjar en AI-gjord sida, och som inte får komma tillbaka:** lila
+  och indigo, övertoningar i blått och lila, nästan svart med en neonfärg,
+  sken runt allt, glaseffekter, Inter, Geist och Space Grotesk, tre likadana
+  rundade kort i rad, piller överallt, små etiketter ovanför varje rubrik och
+  samma tona-in-och-glid-upp på varje sektion.
+- **Rörelse.** Tre rörelser återkommer: *svepet*, en färg som drar in från
+  vänster (menyn, knappar, genreplattor), *kicken*, slag i 150 BPM (publiken,
+  rubrikens bokstäver, spelknappen), och *djupet*, fält som rör sig olika fort
+  eller lägger sig över varandra när man rullar. Fyra krav gäller alltid:
   - Innehållet väntar aldrig på en animation. Allt går att läsa inom 400 ms.
-  - Inget loopar i onödan.
+  - Inget loopar i onödan. Bara publiken i spelaren och spelknappen loopar, och
+    bara medan ett klipp spelar.
   - Inget blinkar mer än tre gånger per sekund.
-  - Allt står still med `prefers-reduced-motion`.
+  - Allt står still med `prefers-reduced-motion`. Då ligger plattorna också
+    efter varandra i stället för ovanpå varandra.
 
-  **Långsamma loopar i bakgrunden** är tillåtna: strålkastaren i toppen,
-  dimman på de tysta sidorna och lasrarna bakom rubriken på `/spel/` och
-  `/topplista/`. De tysta sidorna har `class="tyst"` på `<html>`: guider,
-  nybörjare, integritet, konto, profil och 404. Dimman syns också när
-  riggen inte gick att hämta och när kalendern är tom (`.tom-lage`). De ska vara så svaga att texten har full kontrast, minst
-  8 sekunder per varv, bara `transform` och `opacity`, pausade när fliken
-  inte syns (`visibilitychange` i `ram.js`) och stilla med
-  `prefers-reduced-motion`. Inget rör sig bakom listor, releaserader,
-  spelens svarsfält eller topplistans rader. Spelknappen får pulsa i loop,
-  men bara medan ett klipp spelar.
+  **Det som följer rullningen** ligger i `stil.css` med `animation-timeline`
+  inuti `@supports`, så att webbläsaren kör det utan skript. Webbläsare som
+  inte kan det visar allt på plats från början. Tre saker att veta:
+  - Utgångsläget utan animation ska vara det färdiga läget. Göm aldrig något
+    som bara rullningen tar fram.
+  - `overflow:hidden` på en förälder gör den till det som rullas, och då står
+    `view()` still. Använd `overflow:clip`.
+  - Animationen får vara slut senast när elementet står mitt i fönstret.
 
-  Bara `transform` och `opacity` animeras, så att det går mjukt på mobil.
-  Tider och easing står som variabler överst i `stil.css` (`--t-…`,
-  `--ease-…`), och takten är 150 BPM, alltså 0,4 sekunder per slag (`--takt`).
-  Det gemensamma ligger i `rorelse.js`. Badges har sina egna regler: tagna
-  extremt sällsynta badges rör sig hela tiden, och popupen och firandet för
-  en ny badge får visas när sidan laddas.
-- Synligt fokus: 2 px cyan ring med 2 px avstånd.
+  Bara `transform`, `translate` och `opacity` animeras, så att det går mjukt
+  på mobil. Tider och easing står som variabler överst i `stil.css` (`--t-…`,
+  `--ease-…`), och takten är 0,4 sekunder per slag (`--takt`). Det som behöver
+  skript ligger i `scen.js` och `rorelse.js`. Inget rör sig bakom listor,
+  releaserader, spelens svarsfält eller topplistans rader.
+
+  Badges har sina egna regler: tagna extremt sällsynta badges rör sig hela
+  tiden, och popupen och firandet för en ny badge får visas när sidan laddas.
+- **Publiken** är tre bilder som används som mask, så att färgen kommer från
+  fältet. `--nasta-falt` på `.sidhuvud` är färgen på det som kommer under, så
+  att främsta raden går ihop med nästa fält. Ändra figurerna i
+  `scripts/rita-publik.mjs` och kör det. Fröet är fast, så samma skript ger
+  samma publik.
+- Synligt fokus: 3 px ring i fältets textfärg (`--fokus`).
 
 ---
 
@@ -703,11 +730,12 @@ designen i `badges.js` och `badges.css` — **ändra dem inte för hand.** Ändr
 de: byt datumet i `?v=` i sidorna som laddar dem och i `BADGE_VERSION` i
 `inloggning.js`.
 
-**Det enda undantaget:** bakgrunds- och ytfärgerna i `badges.css` (firandet,
-popupen och knapparna) har bytts till de svarta färgerna i `stil.css`, och
-`theme-color` och `background_color` i `site.webmanifest` likaså. Badgesens
+**Det enda undantaget:** ytorna i `badges.css` (firandet, popupen och
+knapparna) har sajtens vinröda och orange och raka hörn, och `theme-color` och
+`background_color` i `site.webmanifest` är orange. Badgesens
 egna färger, former och animationer, och allt i `badges.js`, är orörda och
-får inte ändras.
+får inte ändras. Därför är hardcore fortfarande lila där, fast den är grön på
+resten av sajten. Badges visas alltid på ett mörkt fält, de är ritade för det.
 
 **Servern delar ut alla badges.** Tabellerna ligger i schemat `profil`, som
 API:t inte exponerar, precis som `quiz`. Sajten når dem bara genom
@@ -833,7 +861,7 @@ sen officiell leverantör, sen startsidan. Är biljetterna inte släppta, sätt
 
 ## Ton och design
 
-Mörkt, hårt, kompromisslöst. Passar ämnet.
+Hårt, högt och kompromisslöst. Passar ämnet.
 
 - **Gör den inte "vänligare".** Mjuka, rundade, generiska drag gör att den ser
   ut som vilken sida som helst och tappar trovärdighet i scenen.
@@ -844,15 +872,16 @@ Mörkt, hårt, kompromisslöst. Passar ämnet.
   känna igen besökare, och det står på integritetssidan.
 - **Inget cringe.** Inga hjärtan, inga "made with love", inga utropstecken.
 - Fem genrefärger: hardstyle (cyan), raw (rosa), uptempo (gul), hardcore
-  (lila) och hard techno (grå). I koden heter de `hardstyle`, `raw`,
+  (grön) och hard techno (grå), alltid som fylld platta med mörk text. I koden heter de `hardstyle`, `raw`,
   `uptempo`, `hardcore` och `techno`. Äldre data kan ha `euphoric`, som
   räknas som hardstyle.
 - **Färg betyder genre, aldrig dekoration.** Undantagen är exakt dessa:
   - Defqon-scenerna heter färger (RED, BLUE, BLACK, INDIGO, UV, MAGENTA,
     GREEN, PINK, GOLD) och får en prick i sin egen färg i Defqon-guidens
-    scenlista. BLACK har en ljus ring så den syns mot bakgrunden.
+    scenlista.
   - Plats 1, 2 och 3 i topplistan: siffran i guld, silver och brons. Aldrig
     som bakgrund på raden, och siffran står alltid med.
+  - Orange, vitt och vinrött är sajtens egna färger och betyder ingen genre.
   - I spelen: rätt svar i cyan, fel svar i rosa och klockans sista tio
     sekunder i rosa.
   - Deezers logga (`bilder/deezer.png`) är lila och visas i sin egen färg,
@@ -867,11 +896,7 @@ Mörkt, hårt, kompromisslöst. Passar ämnet.
     titelns färg i topplistan, på profilen och vid matchen, och ratingen
     står i samma färg. Titeln står alltid som text bredvid, så färgen är
     aldrig det enda som visar rangen. Färgerna är valda så att ingen liknar
-    en genrefärg för mycket, och den högsta har ett svagt, stillastående sken.
-
-  - Lasrarna bakom rubriken på `/spel/` och `/topplista/` bär genrefärgerna,
-    som ljuset på en scen. De står bara bakom rubriken, aldrig vid något som
-    betyder en genre, och säger ingenting om någon genre.
+    en genrefärg för mycket.
 
   Färgen står aldrig ensam — alltid tillsammans med ikon eller text. Inga fler
   undantag.
@@ -901,7 +926,7 @@ plugins. Var de kommer ifrån, vilken commit och vilken licens står i
 
 **Kör kontrollskriptet:** `node scripts/kontrollera.mjs`
 
-Det går igenom alla sidor (15 just nu, nya mappar med `index.html` räknas av sig själva) och larmar för:
+Det går igenom alla sidor (17 just nu, nya mappar med `index.html` räknas av sig själva) och larmar för:
 
 - obalanserade taggar, JavaScript som inte parsar, och mer än ett eget
   `<style>`-block
@@ -923,7 +948,8 @@ utseendet**, med den lokala servern igång i ett annat fönster:
 
 - en sida som går att rulla i sidled
 - knappar och länkar under 44 px höga på mobil (länkar mitt i löptext räknas inte)
-- text med lägre kontrast än WCAG kräver: 4,5:1, och 3:1 för stor text
+- text med lägre kontrast än WCAG kräver: 4,5:1, och 3:1 för stor text. Text
+  på bilder kontrolleras inte, så titta själv på den
 
 Med `--bilder <mapp utanför repot>` sparar det en skärmbild per sida och bredd.
 Kända avvikelser står i `UNDANTAG` i skriptet, var och en med en motivering.
