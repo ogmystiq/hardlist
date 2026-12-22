@@ -1,8 +1,7 @@
 /* Allt som rör sig hela tiden: dansarna, scenbygget och elden.
 
    En dansare är en <canvas class="dans" data-dans="hakken">. Rörelsen är
-   riktig hakken, avläst ur filmer på två dansare och sparad i dans.json, och
-   figuren ritas här i ren 2D. Attributen:
+   riktig hakken, sparad som tal i dans.json, och figuren ritas här i ren 2D. Attributen:
 
    data-dans    hakken eller reverse, flera med komma när data-antal är fler
    data-klader  A, B, C, D, E eller N, en per dansare
@@ -25,7 +24,7 @@
    Pausknappen i toppen stannar allt, och valet sparas i webbläsaren. Med
    prefers-reduced-motion står allt still från början. */
 (function(){
-  const VERSION = '2026-12-22d';
+  const VERSION = '2026-12-22e';
   const NYCKEL = 'hardlist_dans';
   /* Hakken går att följa med ögonen upp till ungefär så här fort. Snabbare
      låtar dansas i samma takt, annars ser det ut som ett fel. */
@@ -476,12 +475,15 @@ void main(){
     visaKnapp();
     starta();
   });
-  /* Ett tryck kan ha valt en genre, och då byter hallen ljus. */
-  document.addEventListener('click', () => setTimeout(() => alla.forEach(t => {
+  /* Ett tryck kan ha valt en genre, och då byter hallen ljus. Fritt spel
+     väljer också genre av sig självt när rankat öppnas, utan något tryck. */
+  const lasOm = () => setTimeout(() => alla.forEach(t => {
     if (!t.ljus || !t.syns) return;
     t.las();
     if (!gar()) stillbild(t);
-  }), 60));
+  }), 60);
+  document.addEventListener('click', lasOm);
+  new MutationObserver(lasOm).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-genre'] });
   document.addEventListener('visibilitychange', () => { sist = 0; starta(); });
 
   window.hardlistDans = { satt, byt, get still(){ return !gar(); } };

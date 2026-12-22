@@ -28,8 +28,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
-<script src="/scen.js?v=2026-12-22d"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22e">
+<script src="/scen.js?v=2026-12-22e"></script>
 <style>
 /* Genren är spelets färg. Hallen byter färg när man väljer genre, och under
    en låt växer hallen ihop med scenen: spelknappen, klippet som ljudvåg och
@@ -41,6 +41,9 @@
 .fs[data-genre="uptempo"]{--g:var(--uptempo)}
 .fs[data-genre="hardcore"]{--g:var(--hardcore)}
 .fs[data-genre="techno"]{--g:var(--techno)}
+/* Stora ytor får genren dov, så att de är sköna för ögonen. Den rena färgen
+   står bara i det lilla: pricken, spelknappen och ljudvågen. */
+.fs,.fs-genre{--g-dov:color-mix(in srgb,var(--g) 40%,var(--mork))}
 .fs-topp{margin-bottom:6px}
 /* Vald genre ger hallen genrens ljus, se dans.js. */
 .fs:not([data-genre="blandat"]) .fs-topp{--vald:var(--g)}
@@ -72,23 +75,22 @@
 .fs-lagen button:focus-visible{outline-offset:-3px}
 .fs.spelar .fs-lagen{display:none}
 
-/* Genrerna: hela plattor i genrens färg med namnet i. Vald genre blir mörk,
-   som alla val på sajten, och hallen ovanför tar över färgen. */
+/* Genrerna: dova plattor i genrens färg med namnet i. Vald genre fylls med
+   textfärgen, som alla val på sajten, och hallen ovanför tar över färgen. */
 .fs-genrer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .fs-genre{
   position:relative;isolation:isolate;overflow:hidden;overflow:clip;
   display:flex;align-items:flex-end;min-height:92px;padding:12px 14px;border:0;border-radius:0;
-  background:var(--g);color:var(--pa-farg);
+  background:var(--g-dov);color:var(--ljus);
   font-family:var(--rubrik);font-stretch:92%;font-size:21px;font-weight:900;line-height:1.05;text-align:left;
 }
-.fs-genre[data-val="blandat"]{background:var(--yta-2);color:var(--text)}
+.fs-genre[data-val="blandat"]{background:var(--yta-2)}
 /* Valet fyller plattan nerifrån, som ljudväggen på startsidan. */
-.fs-genre::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--mork);transform:scaleY(0);transform-origin:50% 100%;transition:transform 260ms var(--ease-ut)}
-@media (hover:hover){.fs-genre:hover::after{transform:scaleY(.12)}}
-.fs-genre[aria-checked="true"]{color:var(--ljus)}
+.fs-genre::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--ljus);transform:scaleY(0);transform-origin:50% 100%;transition:transform 260ms var(--ease-ut)}
+@media (hover:hover){.fs-genre:hover::after{transform:scaleY(.06)}}
+.fs-genre[aria-checked="true"]{color:var(--mork)}
 .fs-genre[aria-checked="true"]::after{transform:none}
-.fs-genre .prick{position:absolute;right:14px;top:14px;width:22px;height:22px;opacity:0}
-.fs-genre[aria-checked="true"] .prick{opacity:1}
+.fs-genre .prick{position:absolute;right:14px;top:14px;width:22px;height:22px}
 .fs-genre[data-val="blandat"] .prick{background:var(--eld)}
 
 /* Svårigheten: fyra steg i rad, med staplar som visar nivån så att valet
@@ -135,14 +137,14 @@
 .fs-runda,.rk-match{display:flex;flex-direction:column;gap:16px}
 .rk-match[hidden],.fs-runda[hidden]{display:none}
 .fs-scen{
-  --bg:var(--g);--yta-2:color-mix(in srgb,var(--g) 78%,var(--mork));--text:var(--mork);--text-2:var(--mork);--fokus:var(--mork);
-  --vag-spar:color-mix(in srgb,var(--g) 76%,var(--mork));--vag-upplast:var(--ljus);--vag-spelat:var(--mork);
+  --bg:var(--g-dov);--yta-2:color-mix(in srgb,var(--g) 58%,var(--mork));--text:var(--ljus);--text-2:var(--ljus);--fokus:var(--ljus);
+  --vag-spar:color-mix(in srgb,var(--g) 62%,var(--mork));--vag-upplast:color-mix(in srgb,var(--g) 60%,var(--ljus));--vag-spelat:var(--ljus);
   position:relative;isolation:isolate;overflow:hidden;overflow:clip;
   margin-inline:calc(50% - 50vw);padding:16px var(--kant) 74px;
   display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 20px;
   background:var(--bg);color:var(--text);
 }
-.fs-scen::after{background:var(--ljus)}
+.fs-scen::after{background:color-mix(in srgb,var(--g) 14%,var(--mork))}
 .fs-scen > *{grid-column:1 / -1}
 .fs-scen-rad{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fs-val-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--mork);color:var(--ljus);font-size:15px;font-weight:700}
@@ -150,7 +152,7 @@
 .fs[data-genre="blandat"] .fs-val-chip .prick{display:none}
 .fs-summa{font-size:16px;font-weight:650}
 .fs-scen > .fs-play{grid-column:1}
-.fs-play{display:flex;width:112px;height:112px;border:0;border-radius:50%;background:var(--mork);color:var(--ljus);align-items:center;justify-content:center;transition:background-color var(--t-snabb),color var(--t-snabb),transform .12s}
+.fs-play{display:flex;width:112px;height:112px;border:0;border-radius:50%;background:var(--g);color:var(--mork);align-items:center;justify-content:center;transition:background-color var(--t-snabb),color var(--t-snabb),transform .12s}
 .fs-play:hover:not(:disabled){background:var(--ljus);color:var(--mork)}
 .fs-play:active{transform:scale(.95)}
 .fs-play:disabled{opacity:.6;cursor:default}
@@ -241,8 +243,8 @@
 .rk-tavla{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px}
 .rk-tavla div{display:flex;flex-direction:column;gap:8px;min-width:0}
 .rk-tavla div:last-child{align-items:flex-end;text-align:right}
-.rk-tavla span{font-size:17px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.rk-tavla b{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:clamp(58px,18vw,84px);line-height:.86;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rk-tavla span{font-size:16px;font-weight:650;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.rk-tavla b{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:clamp(42px,12.6vw,84px);line-height:.86;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .rk-tavla em{font-style:normal;padding-bottom:8px;font-size:16px;color:var(--text-2)}
 .rk-rating{display:flex;flex-direction:column;gap:10px}
 .rk-rating-rad{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
@@ -263,7 +265,7 @@
    kön varar, som svar på trycket på Hitta motståndare. */
 .rk-ko,.rk-vantar{padding-block:36px 44px;display:flex;flex-direction:column;gap:20px}
 .rk-ko[hidden],.rk-vantar[hidden]{display:none}
-:is(.rk-ko,.rk-vantar) h2{font-stretch:104%;font-size:clamp(38px,11vw,64px)}
+:is(.rk-ko,.rk-vantar) h2{font-stretch:104%;font-size:clamp(32px,10vw,64px)}
 :is(.rk-ko,.rk-vantar) .knapp{align-self:flex-start}
 .rk-ko-spar{height:36px;background:var(--yta-2)}
 .rk-ko-spar i{display:block;height:100%;width:0;background:var(--g)}
@@ -571,7 +573,7 @@
 </footer>
 
 <script src="/rorelse.js?v=2026-10-26c"></script>
-<script src="/dans.js?v=2026-12-22d" defer></script>
+<script src="/dans.js?v=2026-12-22e" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/ljud.js"></script>
 <script src="/inloggning.js"></script>

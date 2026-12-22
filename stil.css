@@ -671,7 +671,7 @@ h1 em{font-style:normal}
 .q-ruta > span{font-size:14px;color:var(--text-2)}
 /* Nivån är ett ord och får den bredaste rutan. */
 .q-siffror:has(.q-niva){grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr)}
-.q-ruta b{font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:26px;line-height:1;overflow-wrap:anywhere}
+.q-ruta b{margin-top:auto;font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:26px;line-height:1;overflow-wrap:anywhere}
 .q-ruta b.q-niva{font-stretch:70%;font-size:21px;line-height:1.24}
 .q-datumrad{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .q-datum{font-size:15px;color:var(--text-2)}
@@ -747,7 +747,7 @@ h1 em{font-style:normal}
 .q-spelare .info > *{grid-column:1 / -1}
 .q-spelare .info > .q-spelare-rubrik{grid-column:2;font-family:var(--rubrik);font-stretch:78%;font-weight:900;font-size:23px;line-height:1.1}
 .q-spelare::after,.fs-scen::after{
-  content:"";position:absolute;left:0;right:0;bottom:-62px;height:150px;z-index:-1;pointer-events:none;background:#2A4338;
+  content:"";position:absolute;left:0;right:0;bottom:-56px;height:122px;z-index:-1;pointer-events:none;background:#2A4338;
   -webkit-mask:url('/bilder/publik-fram.svg') 50% 100% / auto 100% repeat-x;mask:url('/bilder/publik-fram.svg') 50% 100% / auto 100% repeat-x;
 }
 .ljud-spelar .q-spelare::after,.ljud-spelar .fs-scen::after{animation:hopp var(--takt) var(--ease-mjuk) infinite}
@@ -814,6 +814,7 @@ h1 em{font-style:normal}
 /* Raden: plats, bild, namn med rang under, poäng. Allt på en rad. */
 .q-rader{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .q-rad{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 10px;margin:0 -10px;color:inherit}
+@media (max-width:859px){.q-rad{gap:9px}}
 .q-rad::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--eld);transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease-ut)}
 .q-rad:is(:focus-visible,:active)::after{transform:none}
 .q-rad:is(:focus-visible,:active),.q-rad:is(:focus-visible,:active) :is(.plats,.namn,.rang,.rt-titel){color:var(--mork)}
@@ -823,7 +824,8 @@ h1 em{font-style:normal}
 }
 .q-rad:focus-visible{outline-offset:-3px}
 .q-rader .plats{flex:none;width:44px;font-family:var(--rubrik);font-stretch:84%;font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
-.q-rader .bild{flex:none;display:flex;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--eld);color:var(--mork);align-items:center;justify-content:center;font-family:var(--rubrik);font-weight:900;font-size:19px}
+.q-rader .bild{flex:none;display:flex;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--yta-2);color:var(--text);align-items:center;justify-content:center;font-family:var(--rubrik);font-weight:900;font-size:19px}
+.q-rader li.jag .bild{background:var(--mork);color:var(--ljus)}
 .q-rad:hover .bild{background:var(--mork);color:var(--ljus)}
 .q-rader .bild img{display:block;width:100%;height:100%;object-fit:cover}
 .q-rader .namn-del{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -838,8 +840,8 @@ h1 em{font-style:normal}
 /* Plats 1 till 3: större rader, och siffran i guld, silver och brons på
    mörk platta. Siffran står alltid med, så färgen är aldrig ensam. */
 .q-rader :is(.p1,.p2,.p3) .q-rad{min-height:92px}
-.q-rader :is(.p1,.p2,.p3) .plats{align-self:stretch;display:flex;align-items:center;justify-content:center;width:56px;margin:-8px 0 -8px -10px;background:var(--topp3,var(--mork));font-stretch:112%;font-size:42px}
-.q-rader :is(.p1,.p2,.p3) .namn{font-size:24px}
+.q-rader :is(.p1,.p2,.p3) .plats{align-self:stretch;display:flex;align-items:center;justify-content:center;width:48px;margin:-8px 0 -8px -10px;background:var(--topp3,var(--mork));font-stretch:112%;font-size:42px}
+.q-rader :is(.p1,.p2,.p3) .namn{font-size:22px}
 .q-rader .p1 .plats,.q-rader .p1 .q-rad:hover .plats{color:#E3BC62}
 .q-rader .p2 .plats,.q-rader .p2 .q-rad:hover .plats{color:#C6CFD0}
 .q-rader .p3 .plats,.q-rader .p3 .q-rad:hover .plats{color:#CB8F60}
@@ -1072,7 +1074,7 @@ h1 em{font-style:normal}
 .pf-ikonknapp:hover{background:var(--ljus);color:var(--mork)}
 .pf-ikonknapp svg{width:22px;height:22px}
 
-/* Huvudet står i det orange fältet: bilden stor, namnet bredvid. */
+/* Huvudet står i hallen: bilden stor, namnet bredvid. */
 .pf-huvud{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 18px}
 .pf-huvud:empty{display:none}
 .pf-huvud > *{grid-column:1 / -1}
@@ -1088,8 +1090,8 @@ h1 em{font-style:normal}
 }
 .pf-kamera svg{width:18px;height:18px}
 .pf-namnrad{grid-row:2;display:flex;margin-top:8px;align-items:center;gap:8px;max-width:100%}
-/* Namnet är vitt i fältet. Titelns färg från rankat står i titeln under, på
-   en ljus platta, för på orange går färgerna inte att läsa. */
+/* Namnet är ljust i fältet. Titelns färg från rankat står i plattan under, som
+   är mörk: titlarnas färger är ljusa och går inte att läsa på något ljust. */
 .pf-namn{margin:0;font-family:var(--rubrik);font-stretch:84%;font-weight:900;font-size:clamp(24px,calc((100vw - 2 * var(--kant) - 52px) / (var(--tecken,12) * .6)),68px);line-height:1;letter-spacing:-.005em;color:var(--ljus);overflow-wrap:anywhere}
 .pf-badgeknapp{
   flex:none;display:flex;width:44px;height:44px;padding:0;border:0;border-radius:50%;
@@ -1099,13 +1101,13 @@ h1 em{font-style:normal}
 .pf-rang{font-size:19px;line-height:1.3;font-weight:650;color:var(--text)}
 .pf-huvud > :is(.pf-chips,.pf-knappar){grid-column:1 / -1}
 .pf-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
-.pf-chip{padding:7px 12px;background:var(--ljus);color:var(--mork);font-size:14px;font-weight:650}
+.pf-chip{padding:7px 12px;background:var(--mork);color:var(--ljus);font-size:14px;font-weight:650}
 .pf-knappar{display:flex;gap:4px;flex-wrap:wrap}
 .pf-pill{
-  min-height:44px;padding:0 18px;border:0;background:var(--mork);color:var(--ljus);
+  min-height:44px;padding:0 18px;border:0;background:var(--ljus);color:var(--mork);
   font-weight:750;font-size:15px;transition:background-color var(--t-snabb),color var(--t-snabb);
 }
-.pf-pill:hover{background:var(--ljus);color:var(--mork)}
+.pf-pill:hover{background:var(--mint)}
 /* Raden som bara ägaren ser när bilden är rapporterad. */
 .pf-notis{max-width:40ch;font-size:14px;line-height:1.5;color:var(--text-2)}
 
@@ -1328,15 +1330,15 @@ html.ark-last{overflow:hidden}
   .q-rader .p2 .q-rad{min-height:130px}
   .q-rader .p3 .q-rad{min-height:116px}
   .q-rader .p1 .plats{font-size:112px}
-  .q-rader .p1 .namn{font-size:52px}
-  .q-rader .p2 .namn{font-size:42px}
-  .q-rader .p3 .namn{font-size:36px}
+  .q-rader .p1 .namn{font-size:42px}
+  .q-rader .p2 .namn{font-size:37px}
+  .q-rader .p3 .namn{font-size:33px}
   .q-jag.fast{bottom:0;margin:0}
   .alt{min-height:104px;padding:14px 26px 14px 20px;gap:22px;font-family:var(--rubrik);font-stretch:88%;font-weight:850;font-size:25px;line-height:1.14}
   .alt .bricka{width:52px;height:52px;font-size:20px}
   .alt .bricka svg{width:26px;height:26px}
   .q-spelare{grid-template-columns:auto minmax(0,1fr);gap:16px 40px;padding:44px 48px 120px}
-  .q-spelare::after,.fs-scen::after{height:210px;bottom:-86px}
+  .q-spelare::after,.fs-scen::after{height:190px;bottom:-84px}
   .q-play{width:150px;height:150px;grid-row:1 / 3}
   .q-play svg{width:50px;height:50px}
   .q-spelare .info > *{grid-column:2}
@@ -1482,7 +1484,7 @@ html.ark-last{overflow:hidden}
 /* Ny rang: ett kort firande över hela skärmen. Ritas av rorelse.js. */
 html.rang-last{overflow:hidden}
 .rang-fira{
-  --bg:var(--eld);--text:var(--mork);--text-2:var(--mork);--svep:var(--ljus);
+  --bg:var(--glod);--text:#F6E9DA;--text-2:#EBD2BC;--svep:var(--eld-ljus);--fokus:var(--eld-ljus);
   position:fixed;z-index:1001;inset:0;overflow:hidden;background:var(--bg);color:var(--text);animation:ark-in 420ms var(--ease-ut) both;
 }
 .rang-fira-inne{position:relative;height:100%;max-width:520px;margin:0 auto;padding:clamp(40px,14vh,120px) 28px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -1490,7 +1492,7 @@ html.rang-last{overflow:hidden}
 .rang-fira-scen{position:relative;width:100%;height:150px;margin-top:10px}
 .rang-fira-stral{position:absolute;left:50%;top:0;width:26px;height:520px;margin-left:-13px;transform-origin:50% 0;background:#8C563A;transform:rotate(var(--v));animation:rang-stral calc(var(--takt) * 3) var(--ease-ut) both}
 @keyframes rang-stral{from{transform:rotate(calc(var(--v) * 2.4)) scaleY(0)}}
-.rang-fira-blixt{position:absolute;left:50%;top:10px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--ljus);opacity:0;animation:rang-blixt calc(var(--takt) * 2) var(--ease-ut) both}
+.rang-fira-blixt{position:absolute;left:50%;top:10px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#8C563A;opacity:0;animation:rang-blixt calc(var(--takt) * 2) var(--ease-ut) both}
 @keyframes rang-blixt{0%{transform:scale(.2);opacity:.9}100%{transform:scale(18);opacity:0}}
 .rang-fira-namn{position:relative;margin:0;font-stretch:104%;font-weight:900;font-size:clamp(46px,14vw,76px);line-height:.9;color:var(--ljus);animation:rang-namn var(--t-in) var(--ease-studs) 120ms both}
 @keyframes rang-namn{from{opacity:0;transform:translateY(16px) scale(.9)}}

@@ -153,6 +153,9 @@ längre. Det Jonte sagt, och som gäller:
 - **Ett enda sätt att visa valt:** knappen är fylld med textfärgen
   (`.chip[aria-pressed="true"]` och `[aria-selected="true"]`). Ovalda knappar
   är fyllda med ytan, aldrig en ram.
+- **Stora ytor får genren dov** (40 procent av genrens färg på `--mork`), som
+  genrevalet och spelaren i fritt spel och fälten på `/stilar/`. Den rena
+  genrefärgen står i det lilla: pricken, spelknappen och etiketten.
 - **Raka hörn, inga skuggor, inga övertoningar, inget sken.** Undantagen är
   badges, som har sin egen design, och runda saker som är runda: profilbilden
   och spelknappen.
@@ -194,14 +197,14 @@ längre. Det Jonte sagt, och som gäller:
 
   Badges har sina egna regler: tagna extremt sällsynta badges rör sig hela
   tiden, och popupen och firandet för en ny badge får visas när sidan laddas.
-- **Dansarna** dansar riktig hakken. Rörelserna är avlästa ur filmer på två
-  dansare på TikTok, @nickoly.x (vanlig hakken) och @backflipquinn (reverse), och
-  `dans.js` ritar figuren i ren 2D. En dansare är
+- **Dansarna** dansar riktig hakken. Den finns i två varianter,
+  vanlig och reverse, och `dans.js` ritar figuren i ren 2D. En dansare är
   `<canvas class="dans" aria-hidden="true" data-dans="hakken" …>`, och vad varje
   `data-` gör står överst i `dans.js`. Att veta:
-  - Filmerna får aldrig läggas i repot. Bara talen i `dans.json` finns här.
-  - Båda dansarna står bland källorna på `/stilar/`. Säger någon av dem nej tas
-    den dansen bort ur `dans.json`, och då dansar alla den andra.
+  - Filmer som använts som förlaga får aldrig läggas i repot. Bara talen i
+    `dans.json` finns här.
+  - På sidan står ingen källa för dansen. Hakken är en allmän dans (Jontes
+    beslut, december 2026).
   - Takten är 150 BPM och aldrig över 155 (`TAK`), också för snabbare stilar.
     Fortare ser onaturligt ut.
   - Dansarens kläder har genrens färg när den står för en genre (`data-genre`),

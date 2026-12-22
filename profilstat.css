@@ -92,8 +92,8 @@
 .ps-rk-genrer b{text-align:right;font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
 
 /* Dagens fråga är spelet alla börjar med och får sajtens färg. */
-.ps-fraga:not(.ps-tomt){--yta:var(--eld);--yta-2:#B26A38;--text-2:var(--mork)}
-.ps-fraga:not(.ps-tomt) .ps-ring-fyll{stroke:var(--mork)}
+.ps-fraga:not(.ps-tomt){--yta:var(--glod);--yta-2:#8C563A;--text:#F6E9DA;--text-2:#EBD2BC;color:var(--text)}
+.ps-fraga:not(.ps-tomt) .ps-ring-fyll{stroke:var(--eld-ljus)}
 .ps-fraga .ps-svit-nu.het{background:var(--mork);color:var(--ljus)}
 
 /* Ett spel som inte spelats: bara rubriken och en rad. */
