@@ -132,19 +132,25 @@
 
   /* ---------- Motiven på spelens plattor ---------- */
 
+  /* Samma saker som man sedan trycker på inne i spelet, så att man känner
+     igen sig: klockan, högtalaren med sina klipp, och en högtalare per genre
+     (den sista är blandat, som i fritt spel). */
+  const SPELA = '<path class="mo-ikon" d="M90 82v36l30-18z"/>';
+  const bage = (r, a, b) => { const p = v => (100 + r * Math.sin(v)).toFixed(2) + ' ' + (100 - r * Math.cos(v)).toFixed(2); return 'M' + p(a) + 'A' + r + ' ' + r + ' 0 0 1 ' + p(b); };
   const MOTIV = {
     /* En sekund per streck, trettio stycken. */
-    klocka: () => [...Array(30)].map((_, i) =>
-      '<g transform="rotate(' + i * 12 + ' 100 100)"><rect style="--i:' + i + '" x="93" y="0" width="14" height="30"/></g>').join('') +
-      '<text x="100" y="124" font-size="66" text-anchor="middle">30</text>',
-    /* En hardstylekick: ett hårt anslag och en lång svans. */
-    kick: () => [...Array(15)].map((_, i) => {
-      const h = i < 2 ? [96, 200][i] : 20 + 160 * Math.exp(-i / 6) * (.6 + .4 * Math.abs(Math.cos(i * 1.25)));
-      return '<rect style="--i:' + i + '" x="' + (i * 13.6).toFixed(1) + '" y="' + (100 - h / 2).toFixed(1) + '" width="9.6" height="' + h.toFixed(1) + '"/>';
-    }).join(''),
-    /* De sex klippen, vart och ett längre än det förra. */
-    trappa: () => [14, 26, 48, 80, 128, 200].map((b, i) =>
-      '<rect style="--i:' + i + '" x="0" y="' + (2 + i * 34) + '" width="' + b + '" height="26"/>').join('')
+    klocka: () => '<circle class="mo-lada" cx="100" cy="100" r="100"/>' + [...Array(30)].map((_, i) =>
+      '<g transform="rotate(' + (i * 12 + 6) + ' 100 100)"><rect class="mo-ljus" style="--i:' + i + '" x="95.5" y="6" width="9" height="19"/></g>').join('') +
+      '<circle class="mo-knapp" cx="100" cy="100" r="66"/><text class="mo-tal" x="100" y="121" font-size="60" text-anchor="middle">30</text>',
+    /* De fem klippen i dagens låt. */
+    hogtalare: () => '<circle class="mo-lada" cx="100" cy="100" r="100"/>' + [...Array(5)].map((_, i) => {
+      const d = 2 * Math.PI / 5;
+      return '<path class="mo-klipp" style="--i:' + i + '" d="' + bage(86, i * d + .05, (i + 1) * d - .05) + '"/>';
+    }).join('') + '<circle class="mo-kon" cx="100" cy="100" r="68"/><circle class="mo-ring" cx="100" cy="100" r="50"/><circle class="mo-knapp" cx="100" cy="100" r="37"/>' + SPELA,
+    genrer: () => ['hardstyle', 'raw', 'uptempo', 'hardcore', 'frenchcore', ''].map((g, i) => {
+      const x = 33 + i % 3 * 67, y = 66 + (i > 2) * 67;
+      return '<g class="mo-gen" style="--i:' + i + (g ? ';--g:var(--' + g + ')' : '') + '"><circle class="mo-lada" cx="' + x + '" cy="' + y + '" r="31"/><circle class="mo-genkon" cx="' + x + '" cy="' + y + '" r="23"/><circle class="mo-lada" cx="' + x + '" cy="' + y + '" r="8"/></g>';
+    }).join('')
   };
   function motiv(){
     const alla = [...document.querySelectorAll('[data-motiv]')];
@@ -234,7 +240,7 @@
     setTimeout(() => lager.remove(), sist + 60);
   }
 
-  window.hardlistScen = { publik, hoppa, gnistor };
+  window.hardlistScen = { publik, hoppa, gnistor, dela };
 
   /* Rubriken delas och publiken ställs upp så fort sidhuvudet är läst,
      innan sidan ritas. */

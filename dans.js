@@ -24,7 +24,7 @@
    Pausknappen i toppen stannar allt, och valet sparas i webbläsaren. Med
    prefers-reduced-motion står allt still från början. */
 (function(){
-  const VERSION = '2026-12-22f';
+  const VERSION = '2026-12-22g';
   const NYCKEL = 'hardlist_dans';
   /* Hakken går att följa med ögonen upp till ungefär så här fort. Snabbare
      låtar dansas i samma takt, annars ser det ut som ett fel. */
@@ -288,6 +288,10 @@ void main(){
   vec2 m=vec2(h1(i+fk*31.),h1(i+fk*17.+5.))*.7+.15;float d=length((fr-m)*S),z=1.+1.4*h1(i+9.);c=mix(c,e2,(1.-smoothstep(z-.6,z+.6,d))*(.35+.35*sin(t*3.+n*40.))*smoothstep(0.,.5,p.y/R.y));}}
  gl_FragColor=vec4(c+(h1(gl_FragCoord.xy)-.5)/220.,1.);}`;
 
+  /* Lågan över sju slag: tänds på ett halvt, håller och brinner ut. */
+  const brinn = x => x >= 0 && x < 7 ? Math.min(1, x / .55) * Math.pow(Math.max(0, 1 - Math.max(0, x - 1.2) / 5.6), 1.4) : 0;
+  let eldslag = -99, eldstyrka = 1;
+
   function Scenljus(el){
     const g = el.getContext('webgl', { antialias: false, alpha: true, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!g) return null;
@@ -320,7 +324,8 @@ void main(){
         g.uniform2f(u('R'), b, h);
         g.uniform2f(u('M'), b * v('--ljus-x', 50) / 100, h * v('--ljus-y', 60) / 100);
         g.uniform1f(u('rad'), h * v('--ljus-r', 45) / 100);
-        g.uniform1f(u('styrka'), v('--ljus-styrka', 1));
+        this.styrka = v('--ljus-styrka', 1);
+        if (this.styrkaNu === undefined || !gar()) this.styrkaNu = this.styrka;
         g.uniform1f(u('sida'), v('--ljus-sida', 1));
         g.uniform1f(u('px'), 1);
         /* Är en genre vald lyser hallen i genrens färg, dovt nog att läsa på. */
@@ -332,6 +337,9 @@ void main(){
            halvt varv senare. "12 300, 88 300, 40 180" */
         this.lagor = cs.getPropertyValue('--lagor').split(',').map(x => x.trim().split(/\s+/).map(Number)).filter(x => x.length > 1 && x[1]);
         this.golv = v('--lagor-golv', 0);
+        /* I spelen är lågorna släckta tills någon svarar rätt (eld nedan). */
+        this.vila = v('--lagor-vila', .42);
+        this.sjalva = v('--lagor-sjalva', 1);
         this.farger = true;
       },
       rita(slag, sek){
@@ -340,13 +348,17 @@ void main(){
         this.nu = this.nu.map((v, i) => v + (this.mal[i] - v) * .1);
         g.uniform3f(u('hall'), this.nu[0] / 255, this.nu[1] / 255, this.nu[2] / 255);
         g.uniform3f(u('ljus'), this.nu[3] / 255, this.nu[4] / 255, this.nu[5] / 255);
+        this.styrkaNu += (this.styrka - this.styrkaNu) * .12;
+        g.uniform1f(u('styrka'), this.styrkaNu);
         g.uniform1f(u('b'), slag % 1680); g.uniform1f(u('t'), sek % 1000);
         const j = new Float32Array(16);
         this.lagor.slice(0, 4).forEach((l, i) => {
           /* Eldkastarna tänds på första slaget av åtta och brinner ut. De blir
              aldrig helt släckta, så att de inte blinkar. */
-          const x = (slag + (l[2] || 0)) % 16, w = x < 7 ? Math.min(1, x / .55) * Math.pow(Math.max(0, 1 - Math.max(0, x - 1.2) / 5.6), 1.4) : 0;
-          j.set([el.width * l[0] / 100, el.height - this.golv * this.s, l[1] * this.s, .42 + .58 * w], i * 4);
+          const x = (slag + (l[2] || 0)) % 16, y = slag - eldslag;
+          const w = Math.max(this.sjalva * brinn(x), brinn(y)), styrka = this.vila + (1 - this.vila) * w;
+          const hojd = l[1] * (y < 7 ? eldstyrka : 1);
+          if (styrka > .01) j.set([el.width * l[0] / 100, el.height - this.golv * this.s, hojd * this.s, styrka], i * 4);
         });
         g.uniform4fv(u('J'), j);
         g.drawArrays(g.TRIANGLES, 0, 3);
@@ -486,6 +498,11 @@ void main(){
   new MutationObserver(lasOm).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-genre'] });
   document.addEventListener('visibilitychange', () => { sist = 0; starta(); });
 
-  window.hardlistDans = { satt, byt, get still(){ return !gar(); } };
+  /* Tänder eldkastarna nu, när någon svarat rätt i ett spel. */
+  function eld(styrka){ if (gar()){ eldslag = slagNu(); eldstyrka = styrka || 1; } }
+  /* Läser om hallens ljus när sidan ändrat det. */
+  function las(){ alla.forEach(t => { if (t.ljus){ t.las(); if (!gar()) stillbild(t); } }); }
+
+  window.hardlistDans = { satt, byt, eld, las, get still(){ return !gar(); } };
   document.addEventListener('DOMContentLoaded', () => satt());
 })();

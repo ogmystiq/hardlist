@@ -12,9 +12,13 @@
      node scripts/lokal-server.mjs
      node scripts/kontrollera-utseende.mjs
      node scripts/kontrollera-utseende.mjs --port 3000 --bilder C:\Users\jonte\hardlist-bilder
+     node scripts/kontrollera-utseende.mjs --bredd mobil
 
    Med --bilder sparas en skärmbild per sida och bredd i den mappen. Mappen
    måste ligga utanför repot, så att bilderna aldrig committas av misstag.
+
+   Med --bredd granskas bara mobil eller dator, så att man kan köra dem var
+   för sig samtidigt.
 
    Avslutar med kod 1 om något är fel. Skriptet skriver aldrig i repot. */
 
@@ -32,7 +36,9 @@ const PORT = Number(arg('--port')) || 8080;
 const BAS = 'http://localhost:' + PORT;
 const BILDER = arg('--bilder') ? resolve(arg('--bilder')) : null;
 
-const BREDDER = [{ namn: 'mobil', bredd: 360, hojd: 780, tryck: true }, { namn: 'dator', bredd: 1440, hojd: 900, tryck: false }];
+if (arg('--bredd') && !['mobil', 'dator'].includes(arg('--bredd'))) throw new Error('--bredd är mobil eller dator');
+const BREDDER = [{ namn: 'mobil', bredd: 360, hojd: 780, tryck: true }, { namn: 'dator', bredd: 1440, hojd: 900, tryck: false }]
+  .filter(b => !arg('--bredd') || b.namn === arg('--bredd'));
 const MIN_HOJD = 44;
 
 /* Samma regel som i kontrollera.mjs: varje mapp på toppnivå med en
