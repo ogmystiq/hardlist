@@ -70,6 +70,8 @@ kick.js                 →  kicklabbet: räknar fram kickljuden i webbläsaren,
 bilder/publik-*.svg     →  publiken i tre lager, aldrig för hand
 bilder/hogtalare.svg    →  högtalaren som scenen under dansarna är byggd av
 rorelse.js              →  animationerna som delas: puls, uppräkning, rangfirandet
+spel.js                 →  högtalaren och klockan i spelens hallar, se nedan
+dagens.js               →  hur det gått idag, på plattorna på startsidan och /spel/
 ljud.js                 →  avstängningen av iTunes-ljud och raden om förlyssningen
 badges.js, badges.css   →  badgesens utseende, texter och popuper, ritade i designen
 profilvy.js             →  profilens delar, delade av /konto/ och /profil/
@@ -172,8 +174,8 @@ längre. Det Jonte sagt, och som gäller:
   rubrikens bokstäver, spelknappen), och *djupet*, fält som rör sig olika fort
   eller lägger sig över varandra när man rullar. Fyra krav gäller alltid:
   - Innehållet väntar aldrig på en animation. Allt går att läsa inom 400 ms.
-  - Inget loopar i onödan. Publiken i spelaren och spelknappen loopar bara
-    medan ett klipp spelar. Dansarna rör sig så länge de syns på skärmen, och
+  - Inget loopar i onödan. Högtalaren i spelen pumpar bara medan ett klipp
+    spelar. Dansarna rör sig så länge de syns på skärmen, och
     det gör scenljuset också. Därför finns pausknappen i toppen. Den stannar
     båda, och valet sparas i webbläsaren.
   - Inget blinkar mer än tre gånger per sekund.
@@ -218,6 +220,21 @@ längre. Det Jonte sagt, och som gäller:
   `--lagor` i `stil.css`. Kan webbläsaren inte WebGL är hallen en platt färg, och
   allt annat fungerar. Där texten står är plattorna dämpade, så att den går
   att läsa. Behåll det.
+- **Spelen har en enda stor rund knapp**, mitt i hallen, i alla fyra
+  (`spel.js`). Där man lyssnar är den en högtalare: ringen är klippen, ett
+  streck per klipp, sekunderna står till vänster och poängen till höger, och
+  ett tryck spelar. I dagens fråga är den en klocka med trettio streck. Att
+  veta:
+  - Rätt svar ger dansare, konfetti och eld i hallen, och elden växer med
+    antalet rätt i rad. Fel svar ger bara en kort skakning. Vid en omladdning
+    står dansarna där utan att något smäller.
+  - Efter start, fel svar och Nästa låt spelas nästa klipp av sig självt.
+  - Facit står alltid överst under hallen, med Nästa låt direkt efter, och
+    sidan rullas upp till hallen.
+  - Reglerna är högst två korta meningar före start. Resten ligger längst ner.
+  - Plattorna på startsidan och `/spel/` visar samma klocka och högtalare
+    (`MOTIV` i `scen.js`), så att man känner igen sig. Ändras det ena ändras
+    det andra.
 - **Kicklabbet** (`kick.js`) räknar fram sju kickljud i webbläsaren. De är våra
   egna, inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
@@ -607,7 +624,7 @@ gissa som Dagens låt: sökruta med förslag, sex försök, klipp på 0,5, 1, 2,
   har egna funktioner (`dag_*`) och rankat sina (`rankat_*`). Bara
   `latspel_min`, kontots siffror under valet i fritt spel, används fortfarande.
 
-På iPhone måste ljudet startas av ett tryck. Trycket på Börja spela spelar en
+På iPhone måste ljudet startas av ett tryck. Trycket på högtalaren eller Börja spela spelar en
 tyst ljudsnutt i samma spelare, och då får den spela klippen sedan. Klippet
 stoppas efter ljudets egen position, så att laddtiden inte äter av klippet.
 
@@ -1006,7 +1023,8 @@ utseendet**, med den lokala servern igång i ett annat fönster:
 - text med lägre kontrast än WCAG kräver: 4,5:1, och 3:1 för stor text. Text
   på bilder kontrolleras inte, så titta själv på den
 
-Med `--bilder <mapp utanför repot>` sparar det en skärmbild per sida och bredd.
+Med `--bredd mobil` eller `--bredd dator` går det att köra dem var för sig
+samtidigt, och med `--bilder <mapp utanför repot>` sparar det en skärmbild per sida och bredd.
 Kända avvikelser står i `UNDANTAG` i skriptet, var och en med en motivering.
 Listan ska krympa, inte växa.
 
