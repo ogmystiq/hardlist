@@ -28,81 +28,74 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22f">
-<script src="/scen.js?v=2026-12-22f"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22g">
+<script src="/scen.js?v=2026-12-22g"></script>
 <style>
-/* Genren är spelets färg. Hallen byter färg när man väljer genre, och under
-   en låt växer hallen ihop med scenen: spelknappen, klippet som ljudvåg och
-   publiken, allt i samma fält. Namnet på genren står alltid med, och Blandat
-   har ingen genre och därför sajtens egen orange. */
-.fs{--g:var(--eld);display:flex;flex-direction:column;gap:22px}
+/* Högtalaren i hallen är spelet: ett tryck på den startar en låt med det man
+   valt under den. Därför ligger valen direkt efter hallen, och allt ryms på
+   en telefon utan att rulla. Genren är spelets färg. Hallen, högtalaren och
+   publiken byter färg när man väljer, och namnet på genren står alltid med.
+   Blandat har ingen genre och därför hallens egen färg. */
+.fs{--g:var(--eld);display:flex;flex-direction:column}
 .fs[data-genre="hardstyle"]{--g:var(--hardstyle)}
 .fs[data-genre="raw"]{--g:var(--raw)}
 .fs[data-genre="uptempo"]{--g:var(--uptempo)}
 .fs[data-genre="hardcore"]{--g:var(--hardcore)}
 .fs[data-genre="frenchcore"]{--g:var(--frenchcore)}
-/* Stora ytor får genren dov, så att de är sköna för ögonen. Den rena färgen
-   står bara i det lilla: pricken, spelknappen och ljudvågen. */
-.fs,.fs-genre{--g-dov:color-mix(in srgb,var(--g) 40%,var(--mork))}
-.fs-topp{margin-bottom:6px}
-/* Vald genre ger hallen genrens ljus, se dans.js. */
+/* Stora ytor får genren dov, så att de är sköna för ögonen. */
+.fs-genre{--g-dov:color-mix(in srgb,var(--g) 40%,var(--mork))}
 .fs:not([data-genre="blandat"]) .fs-topp{--vald:var(--g)}
-.fs-topp h1{transition:color var(--t-byt)}
 .fs[data-genre]:not([data-genre="blandat"]) .pub-bak{--farg:color-mix(in srgb,var(--g) 34%,var(--gran))}
 .fs[data-genre]:not([data-genre="blandat"]) .pub-mitt{--farg:color-mix(in srgb,var(--g) 16%,var(--gran))}
+.fs-lage-rankat .fs-topp{--hog:min(50vw,196px)}
+.fs-rubrikrad{display:flex;flex-direction:column;gap:9px;min-width:0}
 
-/* Under en låt behövs bara rubriken, så att scenen får plats på skärmen. */
-.fs.spelar .fs-topp{--publik:0px;margin-bottom:0;padding-bottom:0;gap:0}
-.fs.spelar .fs-topp .ingress,.fs.spelar .fs-topp .pub{display:none}
-.fs.spelar .fs-topp h1{font-size:30px}
-.fs.spelar{gap:0}
-.fs.spelar:has(:is(.rk-ko,.rk-vantar):not([hidden])) .fs-topp{padding-bottom:22px}
-.fs.spelar .fs-dagens{margin-top:28px}
-.fs-dold{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fs-paus{background:var(--yta);padding:22px;font-size:18px;line-height:1.5;color:var(--text-2)}
+.fs-paus{margin-top:22px;background:var(--yta);padding:22px;font-size:18px;line-height:1.5;color:var(--text-2)}
 .fs-paus b{color:var(--text)}
-.fs-val{display:flex;flex-direction:column;gap:30px}
-.fs-grupp{display:flex;flex-direction:column;gap:12px}
 .fs-etikett{font-family:var(--rubrik);font-stretch:112%;font-size:13px;font-weight:800;color:var(--text)}
-.fs-liten{font-size:15px;line-height:1.5;color:var(--text-2)}
+.fs-liten{max-width:66ch;font-size:16px;line-height:1.45;color:var(--text-2)}
+.fs-liten:empty{display:none}
+.fs-liten b{font-weight:650;color:var(--text)}
 .fs-liten a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* Valet mellan fritt spel och rankat. Döljs under en låt eller en match. */
-.fs-lagen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--yta)}
-.fs-lagen button{min-height:64px;border:0;border-radius:0;background:none;color:var(--text);font-family:var(--rubrik);font-stretch:96%;font-size:20px;font-weight:900;transition:background-color var(--t-snabb),color var(--t-snabb)}
+.fs-lagen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;background:var(--yta)}
+.fs-lagen button{min-height:52px;border:0;border-radius:0;background:none;color:var(--text);font-family:var(--rubrik);font-stretch:96%;font-size:19px;font-weight:900;transition:background-color var(--t-snabb),color var(--t-snabb)}
 .fs-lagen button:hover{background:var(--yta-2)}
 .fs-lagen button[aria-selected="true"]{background:var(--text);color:var(--bg)}
 .fs-lagen button:focus-visible{outline-offset:-3px}
-.fs.spelar .fs-lagen{display:none}
+:is(.fs.spelar,.fs.slut) .fs-lagen{display:none}
 
+.fs-val{display:flex;flex-direction:column;gap:16px;padding-top:14px}
 /* Genrerna: dova plattor i genrens färg med namnet i. Vald genre fylls med
    textfärgen, som alla val på sajten, och hallen ovanför tar över färgen. */
-.fs-genrer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.fs-genrer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .fs-genre{
   position:relative;isolation:isolate;overflow:hidden;overflow:clip;
-  display:flex;align-items:flex-end;min-height:92px;padding:12px 14px;border:0;border-radius:0;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:3px;min-height:64px;padding:8px 10px 9px;border:0;border-radius:0;
   background:var(--g-dov);color:var(--ljus);
-  font-family:var(--rubrik);font-stretch:92%;font-size:21px;font-weight:900;line-height:1.05;text-align:left;
+  font-family:var(--rubrik);font-stretch:74%;font-size:clamp(16px,4.6vw,19px);font-weight:900;line-height:1.05;text-align:left;
 }
+.fs-genre small{font-family:'Archivo',system-ui,sans-serif;font-stretch:92%;font-size:14px;font-weight:600;line-height:1.15}
+.fs-genre small:empty{display:none}
 .fs-genre[data-val="blandat"]{background:var(--yta-2)}
 /* Valet fyller plattan nerifrån, som ljudväggen på startsidan. */
 .fs-genre::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--ljus);transform:scaleY(0);transform-origin:50% 100%;transition:transform 260ms var(--ease-ut)}
-@media (hover:hover){.fs-genre:hover::after{transform:scaleY(.06)}}
+@media (hover:hover){.fs-genre:hover::after{transform:scaleY(.08)}}
 .fs-genre[aria-checked="true"]{color:var(--mork)}
 .fs-genre[aria-checked="true"]::after{transform:none}
-.fs-genre .prick{position:absolute;right:14px;top:14px;width:22px;height:22px}
+.fs-genre .prick{position:absolute;right:9px;top:9px}
 .fs-genre[data-val="blandat"] .prick{background:var(--eld)}
 
 /* Svårigheten: fyra steg i rad, med staplar som visar nivån så att valet
-   syns även utan att läsa. */
+   syns även utan att läsa. Vad nivån betyder står i en rad under. */
 .fs-nivaer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.fs-niva{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;min-height:104px;padding:12px 8px 10px 10px;border:0;border-radius:0;background:var(--yta);color:var(--text);font-family:var(--rubrik);font-stretch:80%;font-size:18px;font-weight:900;line-height:1.05;text-align:left;transition:background-color var(--t-snabb),color var(--t-snabb)}
+.fs-niva{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.8vw,9px);min-height:56px;padding:6px 4px;border:0;border-radius:0;background:var(--yta);color:var(--text);font-family:var(--rubrik);font-stretch:76%;font-size:clamp(15px,4.3vw,18px);font-weight:900;line-height:1;transition:background-color var(--t-snabb),color var(--t-snabb)}
+@media (max-width:480px){.fs-niva{flex-direction:column;gap:6px}}
 .fs-niva:hover{background:var(--yta-2)}
-.fs-niva small{font-family:'Archivo',system-ui,sans-serif;font-stretch:100%;font-size:14px;font-weight:550;color:var(--text-2)}
 .fs-niva[aria-checked="true"]{background:var(--text);color:var(--bg)}
-.fs-niva[aria-checked="true"] small{color:var(--bg)}
-.fs-staplar{flex:1;display:flex;align-items:flex-end;gap:3px;max-height:34px}
-.fs-staplar i{width:9px;background:currentColor;opacity:.22}
+.fs-staplar{flex:none;display:flex;align-items:flex-end;gap:2px;height:18px}
+.fs-staplar i{width:4px;background:currentColor;opacity:.26}
 .fs-staplar i:nth-child(1){height:25%}
 .fs-staplar i:nth-child(2){height:50%}
 .fs-staplar i:nth-child(3){height:75%}
@@ -111,147 +104,107 @@
 .fs-niva[data-niva="medel"] i:nth-child(-n+2),
 .fs-niva[data-niva="svar"] i:nth-child(-n+3),
 .fs-niva[data-niva="expert"] i{opacity:1}
+.fs-borja{width:100%;min-height:68px;font-size:22px}
 
-.fs-borja{width:100%;min-height:76px;font-size:23px}
-/* Poängtrappan: stapelns höjd är poängen för försöket, och klippets längd
-   står under. */
-.fs-trappa{display:flex;flex-direction:column;gap:16px}
-.fs-poangtabell{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:end;margin:0}
-.fs-poangtabell div{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:7px}
-.fs-poangtabell div:nth-child(1){--p:100;--k:"0,5 s"}
-.fs-poangtabell div:nth-child(2){--p:70;--k:"1 s"}
-.fs-poangtabell div:nth-child(3){--p:50;--k:"2 s"}
-.fs-poangtabell div:nth-child(4){--p:30;--k:"4 s"}
-.fs-poangtabell div:nth-child(5){--p:20;--k:"8 s"}
-.fs-poangtabell div:nth-child(6){--p:10;--k:"16 s"}
-.fs-poangtabell dd{order:1;margin:0;font-family:var(--rubrik);font-stretch:84%;font-weight:900;font-size:25px;line-height:1;font-variant-numeric:tabular-nums}
-.fs-poangtabell div::before{content:"";order:2;height:calc(var(--p) * 1.3px);background:var(--eld);transform-origin:50% 100%}
-.fs-poangtabell dt{order:3;font-size:14px;font-weight:650;color:var(--text);line-height:1.25}
-.fs-poangtabell dt::after{content:var(--k);display:block;font-weight:500;color:var(--text-2)}
-@supports (animation-timeline:view()){
-  .fs-poangtabell div::before{animation:vax-upp linear both;animation-timeline:view();animation-range:entry 0% entry 240px}
-}
-@keyframes vax-upp{from{transform:scaleY(0)}}
-
-/* Scenen. */
-.fs-runda,.rk-match{display:flex;flex-direction:column;gap:16px}
-.rk-match[hidden],.fs-runda[hidden]{display:none}
-.fs-scen{
-  --bg:var(--g-dov);--yta-2:color-mix(in srgb,var(--g) 58%,var(--mork));--text:var(--ljus);--text-2:var(--ljus);--fokus:var(--ljus);
-  --vag-spar:color-mix(in srgb,var(--g) 62%,var(--mork));--vag-upplast:color-mix(in srgb,var(--g) 60%,var(--ljus));--vag-spelat:var(--ljus);
-  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
-  margin-inline:calc(50% - 50vw);padding:16px var(--kant) 74px;
-  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 20px;
-  background:var(--bg);color:var(--text);
-}
-.fs-scen::after{background:color-mix(in srgb,var(--g) 14%,var(--mork))}
-.fs-scen > *{grid-column:1 / -1}
-.fs-scen-rad{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.fs-val-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--mork);color:var(--ljus);font-size:15px;font-weight:700}
-.fs-val-chip .prick{background:var(--g)}
-.fs[data-genre="blandat"] .fs-val-chip .prick{display:none}
-.fs-summa{font-size:16px;font-weight:650}
-.fs-scen > .fs-play{grid-column:1}
-.fs-play{display:flex;width:112px;height:112px;border:0;border-radius:50%;background:var(--g);color:var(--mork);align-items:center;justify-content:center;transition:background-color var(--t-snabb),color var(--t-snabb),transform .12s}
-.fs-play:hover:not(:disabled){background:var(--ljus);color:var(--mork)}
-.fs-play:active{transform:scale(.95)}
-.fs-play:disabled{opacity:.6;cursor:default}
-.fs-play svg{width:38px;height:38px;fill:currentColor}
-.fs-play:focus-visible{outline:3px solid var(--fokus);outline-offset:4px}
-.fs-scen > .fs-klipp{grid-column:2}
-.fs-klipp{display:flex;flex-direction:column;gap:5px}
-.fs-klipp-rubrik{font-family:var(--rubrik);font-stretch:80%;font-weight:900;font-size:clamp(24px,7vw,34px);line-height:1.02}
-.fs-klipp-under{font-size:16px;font-weight:600}
-.q-spelare-ruta > .q-volym-not{padding-top:6px}
-
-.fs-hoppa{align-self:flex-start;min-height:54px}
-
-.fs-facit{padding:22px 20px;gap:16px}
-.fs-facit-topp{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* Under en låt. */
+.fs-lage{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+.fs-summa{font-size:16px;font-weight:600}
+.fs-lage .knapp{margin-left:auto;min-height:48px;padding:0 18px;font-size:16px}
+.fs-facit-topp{display:flex;align-items:center;gap:18px}
 /* Vad låten gav till rangen, på en egen rad med stor siffra. */
-.fs-rang{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4;color:var(--text-2)}
+.fs-rang{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.4;color:var(--text-2)}
 .fs-rang:empty{display:none}
-.fs-rang-ikon{flex:none;display:flex;width:44px;height:44px;border-radius:50%;background:var(--mork);color:var(--ljus);align-items:center;justify-content:center}
-.fs-rang-ikon svg{width:21px;height:21px}
-.fs-rang-tal{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:36px;line-height:1;color:var(--text)}
+.fs-rang-ikon{flex:none;display:flex;width:34px;height:34px;border-radius:50%;background:var(--mork);color:var(--ljus);align-items:center;justify-content:center}
+.fs-rang-ikon svg{width:18px;height:18px}
+.fs-rang-tal{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:28px;line-height:1;color:var(--text)}
 .fs-rang a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.fs-dagens{margin-top:16px}
+.fs-dagens{margin-top:34px}
 
 /* ---------- rankat ---------- */
-.rk,.rk-val{display:flex;flex-direction:column;gap:26px}
+.rk-val{display:flex;flex-direction:column;gap:16px;padding-top:14px}
 .rk-val[hidden]{display:none}
 .rk-text{max-width:60ch;font-size:17px;line-height:1.5;color:var(--text-2)}
 .rk-text b{color:var(--text)}
-.rk-las{gap:16px}
-.rk-las h2{font-size:30px}
+.rk-las{gap:14px;margin-top:14px}
+.rk-las h2{font-size:28px}
 .rk-las .knapp{align-self:flex-start}
-/* Den egna ratingen överst: jättestor siffra på mörkt, titeln bredvid. */
-.rk-jag{margin-top:-28px;padding-block:28px 30px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
-.fs-lagen + .fs-val + .fs-runda + .rk .rk-jag{margin-top:0}
-.rk-jag-tal{display:flex;flex-direction:column;gap:8px}
-.rk-jag-tal b{font-family:var(--rubrik);font-stretch:120%;font-weight:900;font-size:clamp(72px,24vw,104px);line-height:.84;letter-spacing:-.03em}
+/* Den egna ratingen: stor siffra, titeln bredvid. */
+.rk-jag{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.rk-jag-tal{display:flex;align-items:baseline;gap:10px}
+.rk-jag-tal b{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:46px;line-height:.9;letter-spacing:-.02em}
 .rk-jag-tal span{font-size:16px;color:var(--text-2)}
-.rk-jag .rt-titel{font-size:20px}
-.rk-jag-under{flex-basis:100%;font-size:16px;color:var(--text-2)}
-/* Fem genrer: den sista tar hela raden i stället för att lämna ett hål. */
-.rk-genre:last-child{grid-column:1 / -1}
-.rk-genre small{display:block;margin-top:4px;font-family:'Archivo',system-ui,sans-serif;font-stretch:100%;font-size:14px;font-weight:600}
-.rk-genre .rk-genre-text{display:flex;flex-direction:column;align-items:flex-start}
-.rk-oppen{display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--yta)}
+.rk-jag .rt-titel{font-size:18px}
+.rk-jag-under{flex-basis:100%;font-size:16px;line-height:1.4;color:var(--text-2)}
+/* Fem genrer: tre och två i stället för ett hål. */
+#rkGenrer{grid-template-columns:repeat(6,minmax(0,1fr))}
+.rk-genre{grid-column:span 2;min-height:74px}
+.rk-genre:nth-child(n+4){grid-column:span 3}
+.rk-oppen{display:flex;flex-direction:column;gap:14px;padding:18px;background:var(--yta)}
 .rk-oppen[hidden]{display:none}
 .rk-oppen .knapp{align-self:flex-start}
-.rk-regler{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:66ch;font-size:16px;line-height:1.5;color:var(--text-2)}
+.rk-sa{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.rk-sa h2{font-size:26px}
+.rk-sa summary{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:650;color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;list-style:none}
+.rk-sa summary::-webkit-details-marker{display:none}
+.rk-regler{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:66ch;font-size:16px;line-height:1.5;color:var(--text-2)}
 .rk-regler li::marker{color:var(--eld)}
-.rk-senaste{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column}
+.rk-senaste{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
 .rk-senaste li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;font-size:16px}
 .rk-senaste b{font-weight:750}
 .rk-senaste span{color:var(--text-2)}
 .rk-senaste .rk-andring{flex:none;font-family:var(--rubrik);font-stretch:92%;font-size:22px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums}
 .rk-lank{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:650;color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
-/* Motståndaren på en mörk platta, så att titelns färg går att läsa oavsett
-   vilken genre scenen har. */
-.rk-mot{padding:10px 14px;background:var(--mork);color:var(--ljus);font-size:17px;font-weight:600;line-height:1.45}
-.rk-mot .rt-titel{margin-left:8px;vertical-align:1px}
-.rk-mot b{font-weight:800}
-.rk-mot .rk-live{margin-right:6px}
-.rk-motlive{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+/* Tio rutor i hallen, en per låt: rätt, fel och den som gäller nu. */
+.rk-prickar{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.rk-prickar li{display:flex;align-items:center;justify-content:center;width:15px;height:15px;background:color-mix(in srgb,var(--mork) 72%,transparent);color:var(--mork)}
+.rk-prickar svg{width:11px;height:11px;stroke-width:4}
+.rk-prickar .nu{background:var(--ljus)}
+.rk-prickar .ratt{background:var(--ratt)}
+.rk-prickar .fel{background:var(--fel)}
+.rk-prickar .spelad{background:var(--text-3)}
 
-/* Klockan per klipp. Rosa de sista tio sekunderna, som klockan i quizet. */
-.rk-klocka{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 14px;background:var(--mork);color:var(--ljus)}
-.rk-klocka[hidden]{display:none}
-.rk-klocka-spar{height:16px;background:#4A2A30}
-.rk-klocka-spar i{display:block;height:100%;width:100%;background:var(--ljus)}
-.rk-klocka-text{font-family:var(--rubrik);font-size:17px;font-weight:850;font-variant-numeric:tabular-nums}
-.rk-klocka.snart .rk-klocka-spar i{background:var(--fel)}
-.rk-klocka.snart .rk-klocka-text{color:#E8A0B0}
-
+.rk-match{display:flex;flex-direction:column;gap:6px;padding-top:12px}
 .rk-alt{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .rk-alt:empty{display:none}
-.rk-alt-tom{grid-column:1 / -1;padding:26px 18px;background:var(--yta);font-size:17px;color:var(--text-2)}
-.alt-text > span:not(.fs-dold){display:block;font-family:'Archivo',system-ui,sans-serif;font-stretch:100%;font-size:16px;font-weight:550;color:var(--text-2)}
+.alt.tom{opacity:.55}
+.alt.tom .alt-text::before{content:"";display:block;width:58%;height:12px;background:var(--yta-2)}
+.alt.tom:nth-child(even) .alt-text::before{width:42%}
+.alt-text > span:not(.dold){display:block;font-family:'Archivo',system-ui,sans-serif;font-stretch:100%;font-size:16px;font-weight:550;color:var(--text-2)}
 :is(.alt-ratt,.alt-fel) .alt-text > span,.alt:hover:not(:disabled) .alt-text > span{color:var(--mork)}
-.rk-langre{align-self:stretch;min-height:58px}
+/* Du mot motståndaren. */
+.rk-duell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:14px}
+.rk-duell > div{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:92px;padding:12px 14px;background:var(--yta);font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.rk-duell b{font-weight:800}
+.rk-duell .tal{font-family:var(--rubrik);font-stretch:96%;font-weight:900;font-size:36px;line-height:.9;font-variant-numeric:tabular-nums}
+.rk-duell .vantar{font-weight:500;color:var(--text-2)}
 .rk-ge-upp{align-self:center;min-height:48px;padding:0 18px;border:0;background:none;color:var(--text-2);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .rk-ge-upp:hover{color:var(--text)}
 .rk-ge-upp.bekrafta{color:var(--bg);background:var(--text);text-decoration:none}
+.rk-live{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:3px 9px;background:var(--eld);color:var(--mork);font-size:14px;font-weight:750}
+.rk-live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 
-/* Resultatet står på mörkt i full bredd. */
-.rk-res{padding-block:34px 44px;display:flex;flex-direction:column;gap:28px}
-.rk-res-utfall{display:flex;align-items:center;gap:14px;font-stretch:112%;font-weight:900;font-size:clamp(50px,15vw,72px);line-height:1}
-.rk-res-utfall svg{flex:none;width:.75em;height:.75em}
-.rk-tavla{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px}
-.rk-tavla div{display:flex;flex-direction:column;gap:8px;min-width:0}
+/* Kön och väntan på en live-motståndare. Ringen i hallen räknar ner. */
+.rk-ko,.rk-vantar{display:flex;flex-direction:column;gap:12px;padding-top:18px}
+.rk-ko[hidden],.rk-vantar[hidden]{display:none}
+:is(.rk-ko,.rk-vantar) .knapp{align-self:flex-start;margin-top:8px}
+.rk-vantar-tal{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:52px;line-height:.9}
+
+/* Resultatet står i hallen, där högtalaren stod. Vinner man brinner det. */
+.rk-tavla{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px;padding-bottom:118px}
+.rk-tavla div{display:flex;flex-direction:column;gap:6px;min-width:0}
 .rk-tavla div:last-child{align-items:flex-end;text-align:right}
 .rk-tavla span{font-size:16px;font-weight:650;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
-.rk-tavla b{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:clamp(42px,12.6vw,84px);line-height:.86;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.rk-tavla em{font-style:normal;padding-bottom:8px;font-size:16px;color:var(--text-2)}
-.rk-rating{display:flex;flex-direction:column;gap:10px}
+.rk-tavla b{font-family:var(--rubrik);font-stretch:96%;font-weight:900;font-size:clamp(46px,14vw,84px);line-height:.86;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rk-tavla em{font-style:normal;padding-bottom:6px;font-size:17px;font-weight:650}
+.fs.slut .fs-topp h1{--rubrik-max:78px;--rad:100vw}
+.fs.slut .fs-topp > .hog-dans{height:150px}
+.rk-res{display:flex;flex-direction:column;gap:22px;padding-top:20px}
+.rk-rating{display:flex;flex-direction:column;gap:9px}
 .rk-rating-rad{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
-.rk-rating-rad b{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:48px;line-height:1}
-.rk-rating-rad strong{font-family:var(--rubrik);font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+.rk-rating-rad b{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:52px;line-height:1}
+.rk-rating-rad strong{font-family:var(--rubrik);font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
 .rk-rating p{font-size:16px;line-height:1.5;color:var(--text-2)}
-.rk-res .fs-rang-ikon{background:var(--yta-2)}
 .rk-latar{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .rk-latar li{display:grid;grid-template-columns:26px minmax(0,1fr) 44px 44px;align-items:center;gap:10px;min-height:46px;font-size:16px}
 .rk-latar li:nth-child(even){background:var(--yta);box-shadow:-10px 0 0 var(--yta),10px 0 0 var(--yta)}
@@ -261,80 +214,52 @@
 .rk-latar .m{text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums}
 .rk-latar .huvud{min-height:32px;font-size:14px;color:var(--text-2)}
 
-/* Kön och väntan på en live-motståndare. Stapeln fylls under de 30 sekunder
-   kön varar, som svar på trycket på Hitta motståndare. */
-.rk-ko,.rk-vantar{padding-block:36px 44px;display:flex;flex-direction:column;gap:20px}
-.rk-ko[hidden],.rk-vantar[hidden]{display:none}
-:is(.rk-ko,.rk-vantar) h2{font-stretch:104%;font-size:clamp(32px,10vw,64px)}
-:is(.rk-ko,.rk-vantar) .knapp{align-self:flex-start}
-.rk-ko-spar{height:36px;background:var(--yta-2)}
-.rk-ko-spar i{display:block;height:100%;width:0;background:var(--g)}
-.rk-live{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;background:var(--eld);color:var(--mork);font-size:15px;font-weight:750}
-.rk-live::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.rk-vantar-tal{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:60px;line-height:.9}
-
 @media (min-width:860px){
-  .fs{gap:40px}
-  .fs-topp{margin-bottom:24px}
-  .fs.spelar .fs-topp h1{font-size:56px}
-  .fs-lagen button{min-height:92px;font-stretch:108%;font-size:30px}
-  .fs-val{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:72px;row-gap:40px;align-items:start}
-  .fs-val > *{grid-column:1}
-  .fs-val > .fs-trappa{grid-column:2;grid-row:1 / span 4;position:sticky;top:36px}
-  .fs-genrer{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .fs-genre{min-height:150px;padding:18px 20px;font-stretch:96%;font-size:30px}
-  .fs-genre .prick{right:20px;top:20px;width:34px;height:34px}
-  .fs-niva{min-height:140px;padding:18px;font-stretch:96%;font-size:26px}
-  .fs-niva small{font-size:16px}
-  .fs-staplar{max-height:52px;gap:5px}
-  .fs-staplar i{width:15px}
-  .fs-borja{width:auto;justify-self:start;align-self:flex-start;min-height:92px;padding:0 56px;font-size:30px}
-  .fs-poangtabell{gap:6px}
-  .fs-poangtabell dd{font-size:30px}
-  .fs-poangtabell div::before{height:calc(var(--p) * 2.9px)}
-  .fs-poangtabell dt{font-size:16px}
-  .fs-liten{font-size:16px}
-
-  .fs-scen{padding-top:26px;padding-bottom:116px;gap:20px 44px}
-  .fs-play{width:180px;height:180px}
-  .fs-play svg{width:60px;height:60px}
-  .fs-klipp{gap:10px}
-  .fs-klipp-rubrik{font-stretch:120%;font-size:clamp(56px,6.4vw,104px);line-height:.95}
-  .fs-klipp-under{font-size:21px}
-  .fs-runda{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 72px;align-items:start}
-  .fs-runda > .q-spelare-ruta{grid-column:1 / -1}
-  .fs-runda > :is(.fs-gissa,.q-felrad,.fs-facit){grid-column:1}
-  .fs-runda > .fs-forsok{grid-column:2;grid-row:2 / 6}
-  .fs-facit{padding:32px 36px;gap:22px}
-  .rk-alt{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .alt-text > span:not(.fs-dold){font-size:18px}
-  .rk-langre{align-self:flex-start;min-height:68px;padding:0 36px;font-size:20px}
-  .rk-mot{justify-self:start;font-size:20px;padding:12px 20px}
-
-  .rk{gap:40px}
-  .rk-val{gap:40px}
-  .rk-jag{padding-block:64px 68px}
-  .rk-jag-tal b{font-size:clamp(150px,17vw,260px)}
+  .fs-lagen{margin-top:28px}
+  .fs-lagen button{min-height:76px;font-stretch:108%;font-size:27px}
+  .fs-val,.rk-val{gap:26px;padding-top:26px}
+  .fs-lage-rankat .fs-topp{--hog:clamp(280px,38svh,360px)}
+  .fs-genrer{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .fs-genre{min-height:118px;padding:14px 16px;font-stretch:90%;font-size:clamp(20px,1.9vw,27px)}
+  .fs-genre small{font-size:16px;font-stretch:100%}
+  .fs-genre .prick{right:14px;top:14px;width:20px;height:20px}
+  .fs-niva{min-height:78px;gap:14px;font-stretch:100%;font-size:24px}
+  .fs-staplar{height:28px;gap:3px}
+  .fs-staplar i{width:7px}
+  .fs-borja{width:auto;align-self:flex-start;min-height:88px;padding:0 56px;font-size:29px}
+  .fs-liten{font-size:18px}
+  .fs-etikett{font-size:16px}
+  .fs-lage{margin-top:24px}
+  .fs-summa{font-size:20px}
+  .fs-lage .knapp{min-height:60px;padding:0 28px;font-size:19px}
+  .fs-rang{font-size:19px}
+  .fs-rang-ikon{width:44px;height:44px}
+  .fs-rang-tal{font-size:40px}
+  .rk-jag-tal b{font-size:96px}
   .rk-jag-tal span,.rk-jag-under{font-size:20px}
-  .rk-jag .rt-titel{font-size:40px}
-  .rk .fs-genrer{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .rk-genre:last-child{grid-column:auto}
-  .rk-genre{min-height:190px;font-stretch:84%;font-size:clamp(20px,2vw,29px)}
-  .rk-genre small{font-size:16px}
-  .rk-res .rt-titel{font-size:22px}
-  .rk-res .fs-rang{font-size:20px}
-  .rk-res .fs-etikett,.fs-etikett{font-size:16px}
+  .rk-jag .rt-titel{font-size:30px}
+  #rkGenrer{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rk-genre,.rk-genre:nth-child(n+4){grid-column:auto;min-height:130px}
+  .rk-sa h2{font-size:44px}
   .rk-regler{font-size:18px}
-  .rk-res{padding-block:80px 100px;gap:48px}
-  .rk-res-utfall{font-size:clamp(90px,11vw,170px)}
+  .rk-prickar{gap:7px}
+  .rk-prickar li{width:26px;height:26px}
+  .rk-prickar svg{width:18px;height:18px}
+  .rk-match{gap:10px;padding-top:24px}
+  .rk-alt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .alt-text > span:not(.dold){font-size:18px}
+  .rk-duell > div{min-height:130px;padding:20px 24px;font-size:19px}
+  .rk-duell .tal{font-size:62px}
+  .fs.slut .fs-topp h1{--rubrik-max:170px;--rad:var(--bredd)}
+  .fs.slut .fs-topp > .hog-dans{height:330px}
+  .rk-tavla{padding-bottom:230px}
   .rk-tavla span{font-size:24px}
-  .rk-tavla b{font-size:150px}
-  .rk-rating-rad b{font-size:76px}
+  .rk-tavla b{font-size:140px}
+  .rk-rating-rad b{font-size:84px}
+  .rk-res .rt-titel{font-size:24px}
+  .rk-res{gap:36px;padding-top:36px}
   .rk-latar li{min-height:60px;grid-template-columns:44px minmax(0,1fr) 80px 80px;font-size:19px}
-  .rk-res .q-knappar .knapp{flex:0 1 auto;min-height:72px;padding:0 44px;font-size:21px}
-  .rk-ko,.rk-vantar{padding-block:90px 110px;gap:30px}
-  :is(.rk-ko,.rk-vantar) h2{font-stretch:120%;font-size:clamp(64px,8vw,128px)}
-  .rk-ko-spar{height:72px}
+  .rk-res .q-knappar .knapp{flex:0 1 auto;min-height:76px;padding:0 44px;font-size:23px}
 }
 </style>
 </head>
@@ -355,11 +280,19 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="fs" id="fs">
+  <div class="fs" id="fs" data-genre="blandat">
 
-    <div class="sidhuvud spelhall fs-topp">
-      <h1 style="--tecken:10">Fritt spel</h1>
-      <p class="ingress">Känn igen låten. Sex försök, och klippet blir längre för varje miss: 0,5, 1, 2, 4, 8 och 16 sekunder.</p>
+    <div class="sidhuvud med-hog fs-topp" id="fsHall">
+      <div class="med-hog-rad">
+        <div class="fs-rubrikrad">
+          <h1 id="fsRubrik" style="--tecken:10">Fritt spel</h1>
+          <ol class="rk-prickar" id="rkPrickar" hidden></ol>
+        </div>
+        <div class="hog-kalla" id="fsKalla"></div>
+      </div>
+      <div id="fsHog"></div>
+      <div id="rkHog" hidden></div>
+      <div class="rk-tavla" id="rkTavla" hidden></div>
     </div>
 
     <noscript><p class="fs-paus">Låtspelet kräver JavaScript. Resten av sajten fungerar utan.</p></noscript>
@@ -375,85 +308,54 @@
 
     <!-- Val av genre och svårighet -->
     <section class="fs-val" id="fsVal" hidden aria-labelledby="fsValRubrik">
-      <h2 class="fs-dold" id="fsValRubrik">Välj vad du vill spela</h2>
-      <div class="fs-grupp">
-        <span class="fs-etikett" id="fsGenreEtikett">Genre</span>
-        <div class="fs-genrer" role="radiogroup" aria-labelledby="fsGenreEtikett" id="fsGenrer">
-          <button class="fs-genre g-hardstyle" type="button" role="radio" data-val="hardstyle" aria-checked="false"><span class="prick"></span>Hardstyle</button>
-          <button class="fs-genre g-raw" type="button" role="radio" data-val="raw" aria-checked="false"><span class="prick"></span>Raw</button>
-          <button class="fs-genre g-uptempo" type="button" role="radio" data-val="uptempo" aria-checked="false"><span class="prick"></span>Uptempo</button>
-          <button class="fs-genre g-hardcore" type="button" role="radio" data-val="hardcore" aria-checked="false"><span class="prick"></span>Hardcore</button>
-          <button class="fs-genre g-frenchcore" type="button" role="radio" data-val="frenchcore" aria-checked="false"><span class="prick"></span>Frenchcore</button>
-          <button class="fs-genre" type="button" role="radio" data-val="blandat" aria-checked="true"><span class="prick"></span>Blandat</button>
-        </div>
+      <h2 class="dold" id="fsValRubrik">Välj vad du vill spela</h2>
+      <div class="fs-genrer" role="radiogroup" aria-label="Genre" id="fsGenrer">
+        <button class="fs-genre g-hardstyle" type="button" role="radio" data-val="hardstyle" aria-checked="false"><span class="prick"></span>Hardstyle<small></small></button>
+        <button class="fs-genre g-raw" type="button" role="radio" data-val="raw" aria-checked="false"><span class="prick"></span>Raw<small></small></button>
+        <button class="fs-genre g-uptempo" type="button" role="radio" data-val="uptempo" aria-checked="false"><span class="prick"></span>Uptempo<small></small></button>
+        <button class="fs-genre g-hardcore" type="button" role="radio" data-val="hardcore" aria-checked="false"><span class="prick"></span>Hardcore<small></small></button>
+        <button class="fs-genre g-frenchcore" type="button" role="radio" data-val="frenchcore" aria-checked="false"><span class="prick"></span>Frenchcore<small></small></button>
+        <button class="fs-genre" type="button" role="radio" data-val="blandat" aria-checked="true"><span class="prick"></span>Blandat</button>
       </div>
-      <div class="fs-grupp">
-        <span class="fs-etikett" id="fsNivaEtikett">Svårighet</span>
-        <div class="fs-nivaer" role="radiogroup" aria-labelledby="fsNivaEtikett" id="fsNivaer">
-          <button class="fs-niva" type="button" role="radio" data-niva="latt" aria-checked="true"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Lätt<small>15 %</small></button>
-          <button class="fs-niva" type="button" role="radio" data-niva="medel" aria-checked="false"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Medel<small>40 %</small></button>
-          <button class="fs-niva" type="button" role="radio" data-niva="svar" aria-checked="false"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Svår<small>75 %</small></button>
-          <button class="fs-niva" type="button" role="radio" data-niva="expert" aria-checked="false"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Expert<small>Alla</small></button>
-        </div>
-        <p class="fs-liten" id="fsNivaText"></p>
+      <div class="fs-nivaer" role="radiogroup" aria-label="Svårighet" id="fsNivaer">
+        <button class="fs-niva" type="button" role="radio" data-niva="latt" aria-checked="true"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Lätt</button>
+        <button class="fs-niva" type="button" role="radio" data-niva="medel" aria-checked="false"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Medel</button>
+        <button class="fs-niva" type="button" role="radio" data-niva="svar" aria-checked="false"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Svår</button>
+        <button class="fs-niva" type="button" role="radio" data-niva="expert" aria-checked="false"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Expert</button>
       </div>
+      <p class="fs-liten"><b id="fsNivaText" aria-live="polite"></b> Du hör först en halv sekund. Vet du inte får du höra mer, men då är låten värd mindre.</p>
       <button class="knapp fs-borja" id="fsBorja" type="button">Börja spela</button>
+      <p class="q-volym-not" id="fsVolym" hidden>Volymen styr du med knapparna på sidan av telefonen.</p>
       <p class="fs-liten" id="fsKonto"></p>
-      <div class="fs-trappa">
-      <span class="fs-etikett" id="fsPoangEtikett">Poäng per låt, efter försöket du klarar den på</span>
-      <dl class="fs-poangtabell" aria-labelledby="fsPoangEtikett">
-        <div><dt>1:a</dt><dd>100</dd></div>
-        <div><dt>2:a</dt><dd>70</dd></div>
-        <div><dt>3:e</dt><dd>50</dd></div>
-        <div><dt>4:e</dt><dd>30</dd></div>
-        <div><dt>5:e</dt><dd>20</dd></div>
-        <div><dt>6:e</dt><dd>10</dd></div>
-      </dl>
-      </div>
     </section>
 
     <!-- En låt -->
-    <section class="fs-runda" id="fsRunda" hidden aria-label="Låt">
-      <div class="q-spelare-ruta">
-        <div class="fs-scen">
-          <div class="fs-scen-rad">
-            <span class="fs-val-chip"><span class="prick" aria-hidden="true"></span><span id="fsRundaVal"></span></span>
-            <span class="fs-summa" id="fsSumma"></span>
-          </div>
-          <button class="fs-play" id="fsPlay" type="button" aria-label="Spela klippet">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>
-          </button>
-          <p class="fs-klipp"><span class="fs-klipp-rubrik" id="fsKlippRubrik"></span><span class="fs-klipp-under" id="fsKlippUnder"></span></p>
-          <div class="fs-bar" aria-hidden="true" id="fsBar"></div>
-          <p class="q-tid" id="fsTid">Tryck för att lyssna, så många gånger du vill.</p>
-        </div>
-        <p class="q-volym-not" id="fsVolym" hidden>Volymen styr du med knapparna på sidan av telefonen.</p>
-        <div id="fsKalla"></div>
-      </div>
-
+    <section class="fs-runda spelplan" id="fsRunda" hidden aria-label="Låt">
       <div class="fs-gissa" id="fsGissa">
-        <label class="fs-etikett" for="fsSok">Din gissning</label>
+        <label class="dold" for="fsSok">Din gissning</label>
         <input class="fs-sok" id="fsSok" type="text" autocomplete="off" autocapitalize="off"
                autocorrect="off" spellcheck="false" enterkeyhint="search"
-               placeholder="Sök artist eller titel" role="combobox" aria-expanded="false"
+               placeholder="Sök låt eller artist" role="combobox" aria-expanded="false"
                aria-controls="fsForslag" aria-autocomplete="list">
         <ul class="fs-forslag" id="fsForslag" role="listbox" aria-label="Förslag"></ul>
-        <button class="knapp knapp-sek fs-hoppa" id="fsHoppa" type="button">Hoppa över</button>
+        <button class="langre" id="fsHoppa" type="button"></button>
       </div>
       <p class="q-felrad" id="fsFel" role="alert"></p>
 
-      <div class="ruta fs-facit" id="fsFacit" hidden>
+      <div class="spelfacit" id="fsFacit" hidden>
         <div class="fs-facit-topp"><span class="q-utfall" id="fsUtfall"></span><span class="q-plus" id="fsPlus"></span></div>
         <p class="fs-facit-lat" id="fsFacitLat"></p>
-        <p class="fs-liten" id="fsFacitInfo"></p>
+        <button class="knapp spel-nasta" id="fsNasta" type="button">Nästa låt</button>
         <p class="fs-rang" id="fsRang"></p>
-        <div class="q-knappar">
-          <button class="knapp" id="fsNasta" type="button">Nästa låt</button>
-          <button class="knapp knapp-sek" id="fsByt" type="button">Byt genre</button>
-        </div>
+        <p class="fs-liten" id="fsFacitInfo"></p>
       </div>
 
       <ol class="fs-forsok" id="fsForsok" aria-label="Dina försök"></ol>
+      <div class="fs-lage">
+        <span class="q-chip" id="fsRundaVal"></span>
+        <span class="fs-summa" id="fsSumma"></span>
+        <button class="knapp knapp-sek" id="fsByt" type="button">Byt genre</button>
+      </div>
     </section>
 
     <!-- Rankat: matcher mot andra spelare, se CLAUDE.md -->
@@ -461,67 +363,58 @@
       <div class="ruta rk-las" id="rkLas" hidden></div>
 
       <div class="rk-val" id="rkVal" hidden>
-        <div class="rk-jag falt-djup fullt" id="rkJag"></div>
+        <div class="rk-jag" id="rkJag"></div>
         <div class="rk-oppen" id="rkOppen" hidden></div>
-        <div class="fs-grupp">
-          <span class="fs-etikett" id="rkGenreEtikett">Genre</span>
-          <div class="fs-genrer" role="radiogroup" aria-labelledby="rkGenreEtikett" id="rkGenrer"></div>
-        </div>
+        <div class="fs-genrer" role="radiogroup" aria-label="Genre" id="rkGenrer"></div>
         <button class="knapp fs-borja" id="rkStarta" type="button">Hitta motståndare</button>
         <p class="fs-liten" id="rkIKon"></p>
         <p class="fs-liten" id="rkRangIdag"></p>
-        <ul class="rk-regler">
-          <li>Först letar vi i upp till 30 sekunder efter någon som spelar just nu. Då möts ni live, med samma tio låtar samtidigt. Annars möter du en annan spelares sparade match, eller en skuggmotståndare på din nivå.</li>
-          <li>Fyra alternativ och ett svar per låt. Rätt ger 100, 70, 40, 20 eller 10 poäng efter klippet. Fel eller att tiden går ut ger 0.</li>
-          <li>Varje klipp har klippets längd och tolv sekunder till på sig.</li>
-          <li>Vinst ger 8 poäng till rangen, oavgjort 4 och förlust 2, högst 20 per dygn. Ger du upp är det förlust utan poäng.</li>
-        </ul>
+        <div class="rk-sa">
+          <h2>Så funkar en match</h2>
+          <p class="rk-text">Tio låtar, samma för er båda, och fyra alternativ på varje. Klockan går medan du lyssnar. Ju kortare klipp du klarar dig på, desto fler poäng. Flest poäng vinner.</p>
+          <details>
+            <summary>Alla regler</summary>
+            <ul class="rk-regler">
+              <li>Först letar vi i upp till 30 sekunder efter någon som spelar just nu. Då möts ni live, med samma tio låtar samtidigt. Annars möter du en annan spelares sparade match, eller en skuggmotståndare på din nivå.</li>
+              <li>Ett svar per låt. Rätt ger 100, 70, 40, 20 eller 10 poäng efter klippet. Fel eller att tiden går ut ger 0.</li>
+              <li>Varje klipp har klippets längd och tolv sekunder till på sig.</li>
+              <li>Vinst ger 8 poäng till rangen, oavgjort 4 och förlust 2, högst 20 per dygn. Ger du upp är det förlust utan poäng.</li>
+            </ul>
+          </details>
+        </div>
         <div id="rkSenaste"></div>
         <a class="rk-lank" href="/topplista/?lista=rankat">Rankat-topplistan</a>
       </div>
 
-      <div class="rk-ko falt-djup fullt" id="rkKo" hidden aria-live="polite">
-        <h2>Letar motståndare</h2>
+      <div class="rk-ko" id="rkKo" hidden aria-live="polite">
         <p class="rk-text" id="rkKoText"></p>
-        <div class="rk-ko-spar" aria-hidden="true"><i id="rkKoBar"></i></div>
         <p class="fs-liten" id="rkKoUnder"></p>
         <button class="knapp knapp-sek" id="rkKoAvbryt" type="button">Avbryt</button>
       </div>
 
-      <div class="rk-match" id="rkMatch" hidden>
-        <div class="q-spelare-ruta">
-          <div class="fs-scen">
-            <div class="fs-scen-rad">
-              <span class="fs-val-chip"><span class="prick" aria-hidden="true"></span><span id="rkNummer"></span></span>
-              <span class="fs-summa" id="rkSumma"></span>
-            </div>
-            <p class="rk-mot pa-mork" id="rkMot"></p>
-            <p class="rk-motlive" id="rkMotLive" hidden aria-live="polite"></p>
-            <button class="fs-play" id="rkPlay" type="button" aria-label="Spela klippet">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>
-            </button>
-            <p class="fs-klipp"><span class="fs-klipp-rubrik" id="rkKlipp"></span><span class="fs-klipp-under" id="rkKlippUnder"></span></p>
-            <div class="fs-bar" aria-hidden="true" id="rkBar"></div>
-            <div class="rk-klocka" id="rkKlocka" hidden>
-              <div class="rk-klocka-spar" aria-hidden="true"><i id="rkKlockaBar"></i></div>
-              <p class="rk-klocka-text" id="rkKlockaText"></p>
-            </div>
-            <p class="q-tid" id="rkTid"></p>
-          </div>
-          <p class="q-volym-not" id="rkVolym" hidden>Volymen styr du med knapparna på sidan av telefonen.</p>
-          <div id="rkKalla"></div>
+      <div class="rk-match spelplan" id="rkMatch" hidden>
+        <div class="tidrad vilar" id="rkKlocka">
+          <div class="tidrad-spar" aria-hidden="true"><i id="rkKlockaBar"></i></div>
+          <p class="tidrad-tal" id="rkKlockaText" aria-label="Sekunder kvar"></p>
         </div>
-        <button class="knapp knapp-sek rk-langre" id="rkLangre" type="button" disabled></button>
         <div class="rk-alt" id="rkAlt"></div>
+        <button class="langre" id="rkLangre" type="button" disabled></button>
         <p class="q-felrad" id="rkFel" role="alert"></p>
-        <div class="ruta fs-facit" id="rkFacit" hidden>
+        <div class="spelfacit" id="rkFacit" hidden>
           <div class="fs-facit-topp"><span class="q-utfall" id="rkUtfall"></span><span class="q-plus" id="rkPlus"></span></div>
           <p class="fs-facit-lat" id="rkFacitLat"></p>
-          <div class="q-knappar"><button class="knapp" id="rkNasta" type="button">Nästa låt</button></div>
+          <button class="knapp spel-nasta" id="rkNasta" type="button">Nästa låt</button>
+          <div class="rk-alt" id="rkDitt"></div>
         </div>
-        <div class="rk-vantar falt-djup fullt" id="rkVantar" hidden aria-live="polite"></div>
+        <p class="q-volym-not" id="rkVolym" hidden>Volymen styr du med knapparna på sidan av telefonen.</p>
+        <div class="rk-duell" id="rkDuell">
+          <div><span>Du</span><span class="tal" id="rkSumma">0</span></div>
+          <div id="rkMot"></div>
+        </div>
         <button class="rk-ge-upp" id="rkGeUpp" type="button">Ge upp matchen</button>
       </div>
+
+      <div class="rk-vantar" id="rkVantar" hidden aria-live="polite"></div>
 
       <div id="rkResultat" hidden></div>
     </section>
@@ -573,33 +466,33 @@
 </footer>
 
 <script src="/rorelse.js?v=2026-10-26c"></script>
-<script src="/dans.js?v=2026-12-22f" defer></script>
+<script src="/dans.js?v=2026-12-22g" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/ljud.js"></script>
+<script src="/spel.js?v=2026-12-22g"></script>
 <script src="/inloggning.js"></script>
 <script>
 /* Fritt spel med sökning. Servern väljer låten, rättar gissningarna och tar
    tiden. Sidan vet aldrig svaret förrän låten är klar, och förslagen i
-   sökrutan kommer från hela biblioteket. */
+   sökrutan kommer från hela biblioteket. Det man ser i hallen ritas av
+   spel.js. */
 (function(){
   const K = window.hardlistKonto;
   const $ = function(id){ return document.getElementById(id); };
   const esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  const sek = function(s){ return String(s).replace('.', ','); };
+  const sek = function(s){ return String(s).replace('.', ',') + (s === 1 ? ' sekund' : ' sekunder'); };
 
   const KLIPP = [0.5, 1, 2, 4, 8, 16];
   const POANG = [100, 70, 50, 30, 20, 10];
   const NAMN = { hardstyle: 'Hardstyle', raw: 'Raw', uptempo: 'Uptempo', hardcore: 'Hardcore', frenchcore: 'Frenchcore', blandat: 'Blandat' };
   const NIVA = { latt: 'Lätt', medel: 'Medel', svar: 'Svår', expert: 'Expert' };
   const NIVATEXT = {
-    latt: 'Lätt: de 15 procent mest kända låtarna i genren.',
-    medel: 'Medel: de 40 procent mest kända.',
-    svar: 'Svår: de 75 procent mest kända.',
-    expert: 'Expert: hela biblioteket.'
+    latt: 'Lätt: bara de mest kända låtarna.',
+    medel: 'Medel: fler låtar, men de flesta är kända.',
+    svar: 'Svår: nästan allt, också låtar som få har hört.',
+    expert: 'Expert: alla låtar vi har.'
   };
   const ORAT = { hardstyle: 'Hardstyleörat', raw: 'Rawörat', uptempo: 'Uptempoörat', hardcore: 'Hardcoreörat', frenchcore: 'Frenchcoreörat' };
-  const IKON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
-  const IKON_PAUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h4v13H3zM9 1.5h4v13H9z"/></svg>';
   const IKON_JA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const IKON_NEJ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const IKON_HOPP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -610,7 +503,9 @@
   let val = 'blandat';
   let niva = 'latt';
   let runda = null;          // { omgang, steg, forsok, ljud, klar }
+  let hamtar = false;
   let summa = 0, antal = 0, ratta = 0;
+  let svit = 0;              // rätt i rad i det här besöket, elden växer med den
   // Utan konto sparas ingenting. Låtarna minns bara medan sidan är öppen.
   const horda = [];
   const spelare = new Audio();
@@ -618,6 +513,9 @@
   let vakt = 0;
   let upplast = false;
   let skickar = false;
+
+  const hog = hardlistSpel.hogtalare($('fsHog'), { id: 'fsPlay', klipp: KLIPP, poang: POANG });
+  const kalla = function(lank){ $('fsKalla').innerHTML = hardlistLjud.kalla(lank); };
 
   /* ---------- val av genre och svårighet ---------- */
 
@@ -628,6 +526,7 @@
     const b = e.target.closest('[data-val]'); if (!b) return;
     val = b.getAttribute('data-val'); valjEn(this, b);
     $('fs').dataset.genre = val;
+    hog.puls();
   });
   $('fsNivaer').addEventListener('click', function(e){
     const b = e.target.closest('[data-niva]'); if (!b) return;
@@ -635,7 +534,6 @@
     $('fsNivaText').textContent = NIVATEXT[niva];
   });
   $('fsNivaText').textContent = NIVATEXT[niva];
-  $('fs').dataset.genre = val;
 
   function kontoRad(min){
     const el = $('fsKonto');
@@ -644,23 +542,22 @@
       return;
     }
     if (!min){ el.textContent = ''; return; }
+    // Vägen till genrens badge står på genrens platta.
     const r = min.genrer || {};
-    const delar = Object.keys(ORAT).map(function(g){ return NAMN[g] + ' ' + ((r[g] && r[g].ratt) || 0); });
-    el.textContent = 'Rätt hittills: ' + delar.join(', ') + '. Låtar i dag: ' + (min.rundor_idag || 0) + '.';
+    Object.keys(ORAT).forEach(function(g){
+      const n = (r[g] && r[g].ratt) || 0;
+      $('fsGenrer').querySelector('[data-val="' + g + '"] small').textContent = n ? (n < 50 ? n + ' av 50 rätt' : n + ' rätt') : '';
+    });
+    el.textContent = min.rundor_idag ? 'Låtar i dag: ' + min.rundor_idag + '. Femtio rätt i en genre ger en badge.' : 'Femtio rätt i en genre ger en badge.';
   }
 
   /* ---------- ljudet ---------- */
 
-  function ikon(spelar){
-    // Strålarna på scenen rör sig bara medan ett klipp hörs.
-    $('fs').classList.toggle('ljud', spelar);
-    $('fsPlay').innerHTML = spelar ? IKON_PAUS : IKON_PLAY;
-    $('fsPlay').setAttribute('aria-label', spelar ? 'Pausa' : 'Spela klippet');
-  }
+  const riktigt = function(){ return spelare.src && spelare.src.indexOf('data:') !== 0; };
   function stoppa(){
     cancelAnimationFrame(vakt);
     try { spelare.pause(); } catch(e){}
-    ikon(false);
+    hog.spelar(false);
   }
   function grans(){ return runda && !runda.klar ? KLIPP[runda.steg] : null; }
 
@@ -669,30 +566,21 @@
   function bevaka(){
     const g = grans();
     const t = spelare.currentTime;
-    if (g !== null && t >= g){ spelare.pause(); visa(g); return; }
-    visa(t);
+    if (g !== null && t >= g){ spelare.pause(); hog.tid(g); hog.text('Vilken låt är det?'); return; }
+    hog.tid(t, spelare.duration);
     if (!spelare.paused) vakt = requestAnimationFrame(bevaka);
-  }
-  function visa(t){
-    const skala = grans() !== null ? 16 : (spelare.duration || 30);
-    const el = $('fsSpelat');
-    if (el) el.style.width = Math.min(100, t / skala * 100) + '%';
-    if (grans() === null && spelare.duration) $('fsTid').textContent = Math.floor(t) + ' av ' + Math.floor(spelare.duration) + ' sekunder';
   }
   // Texten om volymknapparna behövs bara tills man har hört ett klipp.
   $('fsVolym').hidden = !hardlistLjud.telefonVolym;
   spelare.addEventListener('playing', function(){
-    if (spelare.src.indexOf('data:') === 0) return;
+    if (!riktigt()) return;
     $('fsVolym').hidden = true;
-    ikon(true);
+    hog.spelar(true);
     cancelAnimationFrame(vakt);
     vakt = requestAnimationFrame(bevaka);
   });
-  spelare.addEventListener('pause', function(){ cancelAnimationFrame(vakt); ikon(false); });
-  spelare.addEventListener('ended', function(){ cancelAnimationFrame(vakt); ikon(false); });
-  spelare.addEventListener('error', function(){
-    if (spelare.src && spelare.src.indexOf('data:') !== 0) $('fsTid').textContent = 'Ljudfilen kunde inte laddas.';
-  });
+  ['pause', 'ended'].forEach(function(h){ spelare.addEventListener(h, function(){ cancelAnimationFrame(vakt); hog.spelar(false); }); });
+  spelare.addEventListener('error', function(){ if (riktigt()) hog.text('Ljudfilen gick inte att ladda'); });
   // Byter man flik slutar requestAnimationFrame gå, och då skulle klippet
   // spela vidare.
   document.addEventListener('visibilitychange', function(){ if (document.hidden) stoppa(); });
@@ -701,7 +589,8 @@
     stoppa();
     try { spelare.currentTime = 0; } catch(e){}
     const p = spelare.play();
-    if (p && p.catch) p.catch(function(){ $('fsTid').textContent = 'Kunde inte spela upp ljudet. Tryck igen.'; });
+    // Vissa webbläsare vill ha ett eget tryck för varje nytt ljud.
+    if (p && p.catch) p.catch(function(){ if (spelare.paused) hog.text('Tryck på högtalaren'); });
   }
 
   async function hamtaLjud(){
@@ -712,60 +601,38 @@
     spelare.src = svar.ljud;
     return true;
   }
-
-  $('fsPlay').addEventListener('click', async function(){
-    if (!runda) return;
-    if (!spelare.paused && spelare.src.indexOf('data:') !== 0){ stoppa(); return; }
-    if (!runda.ljud){
-      this.disabled = true;
-      $('fsTid').textContent = 'Laddar klippet…';
-      try { await hamtaLjud(); }
-      catch(e){
-        this.disabled = false;
-        $('fsTid').textContent = 'Kunde inte hämta klippet. Tryck igen.';
-        return;
-      }
-      this.disabled = false;
-      $('fsTid').textContent = 'Tryck för att lyssna, så många gånger du vill.';
-    }
+  async function laddaOchSpela(){
+    hog.vantar(true);
+    try { await hamtaLjud(); }
+    catch(e){ hog.vantar(false); hog.text('Klippet gick inte att hämta. Tryck igen'); return; }
     spelaFranBorjan();
+  }
+
+  hog.knapp.addEventListener('click', function(){
+    if (hamtar) return;
+    if (!runda){ borja(); return; }
+    if (!spelare.paused && riktigt()){ stoppa(); return; }
+    if (runda.ljud) spelaFranBorjan(); else laddaOchSpela();
   });
 
   /* ---------- utritning ---------- */
 
-  /* Hela 16 sekunder, det upplåsta klippet ljusare, streck där nästa klipp slutar. */
-  function ritaStapel(){
-    const g = grans();
-    $('fsBar').innerHTML = '<i class="upplast" style="width:' + (g === null ? 100 : g / 16 * 100) + '%"></i><i class="spelat" id="fsSpelat"></i>' +
-      (g === null ? '' : KLIPP.slice(0, -1).map(function(k){ return '<i class="streck" style="left:' + (k / 16 * 100) + '%"></i>'; }).join(''));
-  }
-
   function ritaKlipp(){
-    if (runda.klar){
-      $('fsKlippRubrik').textContent = 'Hela förlyssningen';
-      $('fsKlippUnder').textContent = '';
-    } else {
-      const s = KLIPP[runda.steg];
-      $('fsKlippRubrik').textContent = 'Klipp ' + (runda.steg + 1) + ' av 6';
-      $('fsKlippUnder').textContent = sek(s) + (s === 1 ? ' sekund, ' : ' sekunder, ') + POANG[runda.steg] + ' poäng';
-      const nasta = runda.steg < 5 ? KLIPP[runda.steg + 1] - s : 0;
-      $('fsHoppa').textContent = nasta ? 'Hoppa över, +' + sek(nasta) + ' s' : 'Ge upp';
-    }
-    ritaStapel();
+    // Tid som runnit ut visas som ett överhoppat klipp i ringen.
+    hog.nytt({ steg: runda.steg, spar: (runda.forsok || []).map(function(x){ return x.t === 'tid' ? 'hopp' : x.t; }) });
+    if (runda.klar){ hog.hel(); return; }
+    const n = runda.steg + 1;
+    $('fsHoppa').innerHTML = n < KLIPP.length
+      ? '<span>Vet inte, hör ' + sek(KLIPP[n]) + '</span><small>' + POANG[n] + ' p</small>'
+      : '<span>Ge upp låten</span>';
   }
 
   function ritaForsok(){
-    const f = runda.forsok || [];
-    let html = '';
-    for (let k = 0; k < 6; k++){
-      const x = f[k];
-      if (!x){ html += '<li class="tom"><span class="bricka" aria-hidden="true">' + (k + 1) + '</span><span class="fs-dold">Inte gissat än</span></li>'; continue; }
-      if (x.t === 'hopp') html += '<li class="hopp"><span class="bricka" aria-hidden="true">' + IKON_HOPP + '</span>Överhoppat</li>';
-      else if (x.t === 'tid') html += '<li class="hopp"><span class="bricka" aria-hidden="true">' + IKON_HOPP + '</span>Tiden räckte till ett längre klipp</li>';
-      else html += '<li class="' + x.t + '"><span class="bricka" aria-hidden="true">' + (x.t === 'ratt' ? IKON_JA : IKON_NEJ) + '</span>' +
-        '<span><span class="fs-dold">' + (x.t === 'ratt' ? 'Rätt: ' : 'Fel: ') + '</span>' + esc(x.namn) + '</span></li>';
-    }
-    $('fsForsok').innerHTML = html;
+    $('fsForsok').innerHTML = (runda && runda.forsok || []).filter(function(x){ return x.t !== 'ratt'; }).map(function(x){
+      if (x.t === 'hopp') return '<li class="hopp"><span class="bricka" aria-hidden="true">' + IKON_HOPP + '</span>Överhoppat</li>';
+      if (x.t === 'tid') return '<li class="hopp"><span class="bricka" aria-hidden="true">' + IKON_HOPP + '</span>Tiden räckte till ett längre klipp</li>';
+      return '<li class="fel"><span class="bricka" aria-hidden="true">' + IKON_NEJ + '</span><span><span class="dold">Fel: </span>' + esc(x.namn) + '</span></li>';
+    }).join('');
   }
 
   function ritaSumma(){
@@ -782,6 +649,7 @@
     }).join('');
     $('fsSok').setAttribute('aria-expanded', traffar.length ? 'true' : 'false');
   }
+  function tomSok(){ clearTimeout(sokTid); sokNr++; $('fsSok').value = ''; traffar = []; valt = -1; visaForslag(); }
   $('fsSok').addEventListener('input', function(){
     const text = this.value;
     clearTimeout(sokTid);
@@ -828,13 +696,16 @@
       if (!svar || svar.fel) throw new Error(svar && svar.fel);
       stoppa();
       runda.forsok = svar.forsok || [];
-      $('fsSok').value = ''; traffar = []; valt = -1; visaForslag();
+      tomSok();
+      $('fsSok').blur();
       if (svar.klar) return avsluta(svar);
       runda.steg = svar.steg;
       ritaKlipp();
       ritaForsok();
-      $('fsTid').textContent = 'Fel. Lyssna på det längre klippet.';
-      if (id === null) $('fsTid').textContent = 'Överhoppat. Lyssna på det längre klippet.';
+      if (id !== null) hog.fel(true);
+      hog.text(id === null ? 'Lite längre nu' : 'Fel. Lite längre nu');
+      // Nästa klipp spelas direkt, så att en miss för en vidare.
+      spelaFranBorjan();
     } catch(e){
       $('fsFel').textContent = 'Gissningen kom inte fram. Försök igen.';
     } finally {
@@ -856,30 +727,28 @@
   function avsluta(svar){
     runda.klar = true;
     antal++; summa += svar.poang; if (svar.ratt) ratta++;
+    svit = svar.ratt ? svit + 1 : 0;
     if (svar.lat && svar.lat.id) horda.push(svar.lat.id);
+    const k = Math.max(0, (runda.forsok || []).length - 1);
+    runda.steg = Math.min(KLIPP.length - 1, k);
     $('fsGissa').hidden = true;
     ritaKlipp();
     ritaForsok();
     $('fsUtfall').className = 'q-utfall ' + (svar.ratt ? 'ja' : 'nej');
-    $('fsUtfall').innerHTML = svar.ratt ? IKON_JA + 'Rätt' : IKON_NEJ + 'Inte den här gången';
+    $('fsUtfall').innerHTML = svar.ratt ? IKON_JA + 'Rätt på ' + sek(KLIPP[runda.steg]) : IKON_NEJ + 'Inte den här gången';
     $('fsPlus').textContent = svar.ratt ? '+' + svar.poang : '';
     $('fsFacitLat').innerHTML = '<b>' + esc(svar.lat.titel) + '</b><span>' + esc(svar.lat.artist) + '</span>';
-    let info = '';
-    if (svar.ratt){
-      const k = (runda.forsok || []).length - 1;
-      info = 'Rätt efter ' + sek(KLIPP[Math.max(0, k)]) + (KLIPP[k] === 1 ? ' sekund.' : ' sekunder.');
-    }
-    if (svar.konto && ORAT[svar.konto.genre] && svar.konto.ratt_genre < 50){
-      info += (info ? ' ' : '') + ORAT[svar.konto.genre] + ': ' + svar.konto.ratt_genre + ' av 50 rätt.';
-    }
-    $('fsFacitInfo').textContent = info;
+    const o = svar.konto;
+    $('fsFacitInfo').textContent = o && ORAT[o.genre] && o.ratt_genre < 50 ? ORAT[o.genre] + ': ' + o.ratt_genre + ' av 50 rätt.' : '';
     $('fsRang').innerHTML = rangHtml(svar);
-    $('fsKalla').innerHTML = hardlistLjud.kalla(svar.lat.apple);
-    $('fsTid').textContent = 'Lyssna på hela förlyssningen om du vill.';
+    kalla(svar.lat.apple);
     ritaSumma();
     $('fsFacit').hidden = false;
+    if (svar.ratt) hog.ratt(svar.lat.genre || val, svit); else hog.fel();
+    hardlistSpel.titel($('fsFacitLat').querySelector('b'));
+    hog.text(svit > 1 ? svit + ' rätt i rad' : 'Hela klippet');
     $('fsNasta').focus({ preventScroll: true });
-    $('fsRunda').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    spelaFranBorjan();
     if (svar.nya_badges && svar.nya_badges.length){
       K.badges().then(function(B){ B.visaNya(svar.nya_badges); }).catch(function(){});
     }
@@ -887,65 +756,87 @@
 
   async function nyRunda(){
     stoppa();
+    runda = null; hamtar = true;
     $('fsFel').textContent = '';
     $('fsFacit').hidden = true;
     $('fsGissa').hidden = false;
-    $('fsTid').textContent = 'Hämtar en låt…';
-    $('fsKalla').innerHTML = hardlistLjud.kalla(null);
+    $('fsHoppa').innerHTML = '<span>Vet inte, hör ' + sek(KLIPP[1]) + '</span><small>' + POANG[1] + ' p</small>';
+    ritaForsok();
+    tomSok();
+    hog.lugn(); hog.nytt({ steg: 0 }); hog.vantar(true);
+    hog.text('Hämtar en låt');
+    kalla(null);
     try {
       const svar = await K.rpc('fritt_ny', { p_val: val, p_niva: niva, p_horda: horda.slice(-500) });
       if (!svar || svar.fel) throw new Error(svar && svar.fel);
       runda = { omgang: svar.omgang, steg: 0, forsok: [], ljud: null, klar: false };
       spelare.removeAttribute('src');
       ritaKlipp();
-      ritaForsok();
-      $('fsTid').textContent = 'Tryck för att lyssna, så många gånger du vill.';
-      $('fsPlay').focus({ preventScroll: true });
+      hog.text('Lyssna');
+      hog.knapp.focus({ preventScroll: true });
+      hamtar = false;
+      await laddaOchSpela();
     } catch(e){
-      $('fsTid').textContent = '';
+      hog.vantar(false);
+      hog.text('Tryck för att försöka igen');
       // Servern får nya genrer efter sidan, och en ny genre kan sakna låtar.
       $('fsFel').textContent = /^(ogiltig_genre|inga_latar)$/.test(e && e.message)
         ? NAMN[val] + ' öppnar i spelet snart. Välj en annan genre så länge.'
         : 'Kunde inte hämta en låt just nu. Försök igen om en stund.';
+    } finally {
+      hamtar = false;
     }
   }
 
-  $('fsNasta').addEventListener('click', nyRunda);
-  $('fsByt').addEventListener('click', function(){
+  function visaVal(){
     stoppa(); runda = null;
     $('fsRunda').hidden = true; $('fsVal').hidden = false;
     $('fs').classList.remove('spelar');
+    hog.lugn(); hog.nytt({ steg: 0 });
+    hog.text('Tryck för att börja');
+    kalla(null);
     hamtaMin();
-  });
+  }
 
-  $('fsBorja').addEventListener('click', function(){
+  function borja(){
     // Låser upp ljudet i det här trycket, se TYST ovan.
     if (!upplast){
       spelare.src = TYST;
       const p = spelare.play();
-      if (p && p.then) p.then(function(){ spelare.pause(); }).catch(function(){});
+      if (p && p.then) p.then(function(){ if (!riktigt()) spelare.pause(); }).catch(function(){});
       upplast = true;
     }
     $('fsRundaVal').textContent = NAMN[val] + ', ' + NIVA[niva].toLowerCase();
     $('fsVal').hidden = true; $('fsRunda').hidden = false;
     $('fs').classList.add('spelar');
+    if (scrollY > 30) scrollTo({ top: 0 });
     ritaSumma();
     nyRunda();
-  });
+  }
+
+  $('fsNasta').addEventListener('click', nyRunda);
+  $('fsByt').addEventListener('click', function(){ visaVal(); scrollTo({ top: 0 }); });
+  $('fsBorja').addEventListener('click', borja);
 
   function hamtaMin(){
     if (!K || !K.inloggad()){ kontoRad(null); return; }
     K.rpc('latspel_min').then(kontoRad).catch(function(){ kontoRad(null); });
   }
 
+  hog.nytt({ steg: 0 });
+  window.hardlistFritt = { visa: visaVal, genre: function(){ return val; } };
+
   /* Allt annat än ett uttryckligt ja från installningar.json räknas som av. */
   hardlistLjud.tillatet.then(function(ok){
-    if (!ok){ $('fsPaus').hidden = false; return; }
+    if (!ok){
+      $('fsPaus').hidden = false;
+      hog.knapp.disabled = true;
+      return;
+    }
     $('fsLagen').hidden = false;
     // Rankat öppnas direkt från en länk till /fritt-spel/#rankat.
     if (location.hash === '#rankat' && window.hardlistRankat) window.hardlistRankat.visa();
-    else $('fsVal').hidden = false;
-    hamtaMin();
+    else visaVal();
   });
 })();
 </script>
@@ -953,7 +844,8 @@
 /* Rankat. Servern väljer motståndaren och låtarna, lämnar ut alternativen
    först när klockan går, rättar och tar tiden. Sidan vet aldrig vilket
    alternativ som är rätt förrän den har svarat, och aldrig motståndarens
-   poäng förrän matchen är klar. Koden för vanligt fritt spel ovan är orörd. */
+   poäng förrän matchen är klar. Hallen delas med fritt spel ovan, men
+   högtalaren, ljudet och klockan är egna. */
 (function(){
   const K = window.hardlistKonto;
   const $ = function(id){ return document.getElementById(id); };
@@ -969,8 +861,6 @@
   const NAMN = { hardstyle: 'Hardstyle', raw: 'Raw', uptempo: 'Uptempo', hardcore: 'Hardcore', frenchcore: 'Frenchcore',
     techno: 'Hard techno' };   // borttagen, men finns i matcher som redan är spelade
   const UTFALL = { vinst: 'Vinst', forlust: 'Förlust', oavgjort: 'Oavgjort' };
-  const IKON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
-  const IKON_PAUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h4v13H3zM9 1.5h4v13H9z"/></svg>';
   const IKON_JA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const IKON_NEJ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const IKON_LIKA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9h12M6 15h12"/></svg>';
@@ -989,9 +879,16 @@
   let koStart = 0, koVakt = 0, koBar = 0, koAktiv = false;
   let liveVakt = 0, vantaVakt = 0;
   let upplast = false, vakt = 0;
+  let resultat = [];      // hur varje låt gick, för rutorna i hallen
+  let svit = 0;           // rätt i rad i matchen
+  let tryck = null;       // vad högtalaren gör när ingen låt är igång
+  let introTid = 0;
   let volymText = !!hardlistLjud.telefonVolym;
   const spelare = new Audio();
   spelare.preload = 'auto';
+  const hall = $('fsHall');
+  const hog = hardlistSpel.hogtalare($('rkHog'), { id: 'rkPlay', klipp: KLIPP, poang: POANG });
+  const kalla = function(lank){ $('fsKalla').innerHTML = hardlistLjud.kalla(lank); };
 
   /* Titeln står alltid som text, färgen ligger bara på namnet och titeln. */
   function titel(t){ return t && t.titel ? '<span class="rt-titel rt-' + t.niva + '">' + esc(t.titel) + '</span>' : ''; }
@@ -999,6 +896,15 @@
   /* ---------- läget: fritt spel eller rankat ---------- */
 
   function visaLage(rankat){
+    stoppa();
+    hardlistSpel.lugn(hall);
+    $('fs').classList.toggle('fs-lage-rankat', rankat);
+    $('fsHog').hidden = rankat;
+    $('rkHog').hidden = !rankat;
+    $('rkTavla').hidden = true;
+    $('rkPrickar').hidden = true;
+    $('fs').classList.remove('slut');
+    $('fsRubrik').textContent = rankat ? 'Rankat' : 'Fritt spel';
     $('fsLageFritt').setAttribute('aria-selected', String(!rankat));
     $('fsLageRankat').setAttribute('aria-selected', String(rankat));
     $('fsVal').hidden = rankat;
@@ -1010,8 +916,8 @@
     } else {
       history.replaceState(null, '', location.pathname + location.search);
       // Fritt spels genreval styr färgen igen.
-      const vald = document.querySelector('#fsGenrer [aria-checked="true"]');
-      $('fs').dataset.genre = vald ? vald.getAttribute('data-val') : 'blandat';
+      $('fs').dataset.genre = hardlistFritt.genre();
+      hardlistFritt.visa();
     }
   }
   $('fsLageFritt').addEventListener('click', function(){ visaLage(false); });
@@ -1020,20 +926,43 @@
   /* ---------- valet ---------- */
 
   function visaBara(id){
-    ['rkLas', 'rkVal', 'rkKo', 'rkMatch', 'rkResultat'].forEach(function(x){ $(x).hidden = x !== id; });
+    ['rkLas', 'rkVal', 'rkKo', 'rkMatch', 'rkVantar', 'rkResultat'].forEach(function(x){ $(x).hidden = x !== id; });
+    // Tavlan hör till resultatet. På alla andra ställen står högtalaren där.
+    const slut = id === 'rkResultat';
+    $('rkTavla').hidden = !slut;
+    $('rkHog').hidden = slut;
+    if (!slut) $('fsRubrik').style.setProperty('--tecken', 10);
+    $('fs').classList.toggle('slut', slut);
+    $('rkPrickar').hidden = id !== 'rkMatch' && id !== 'rkVantar';
   }
 
-  function las(html){
+  /* Högtalaren när ingen låt är igång. Den gör alltid det som är nästa steg. */
+  function hallVila(rubrik, text, gor){
+    stoppa();
+    clearTimeout(introTid);
+    lat = null;
+    tryck = gor;
+    $('fsRubrik').textContent = rubrik;
+    hog.lugn(); hog.soker(false); hog.mitt(null); hog.nytt({ steg: 0 });
+    hog.knapp.disabled = !gor;
+    hog.text(text);
+    kalla(null);
+  }
+
+  function las(html, text, gor){
     visaBara('rkLas');
+    hallVila('Rankat', text || '', gor || null);
     $('rkLas').innerHTML = html;
   }
+
+  function loggaIn(){ K.loggaIn().catch(function(){ location.href = '/konto/'; }); }
 
   async function laddaMin(){
     if (!K || !K.inloggad()){
       las('<h2>Rankat kräver ett konto</h2>' +
         '<p class="rk-text">Ratingen, matcherna och poängen till rangen sparas på kontot, och motståndarna är andra inloggade spelare. Utan konto kan du spela fritt som vanligt.</p>' +
-        '<button class="knapp" type="button" id="rkLoggaIn">Logga in</button>');
-      $('rkLoggaIn').addEventListener('click', function(){ K.loggaIn().catch(function(){ location.href = '/konto/'; }); });
+        '<button class="knapp" type="button" id="rkLoggaIn">Logga in</button>', 'Logga in för att spela', loggaIn);
+      $('rkLoggaIn').addEventListener('click', loggaIn);
       return;
     }
     las('<p class="rk-text">Hämtar din rating.</p>');
@@ -1052,7 +981,7 @@
     if (!min.har_namn){
       las('<h2>Välj ett visningsnamn först</h2>' +
         '<p class="rk-text">Motståndaren ser ditt namn, och rankat-topplistan visar det bredvid din rating. Du kommer tillbaka hit när namnet är valt.</p>' +
-        '<button class="knapp" type="button" id="rkValjNamn">Välj visningsnamn</button>');
+        '<button class="knapp" type="button" id="rkValjNamn">Välj visningsnamn</button>', 'Välj ett namn för att spela', function(){ K.valjNamn(); });
       $('rkValjNamn').addEventListener('click', function(){ K.valjNamn(); });
       return;
     }
@@ -1064,7 +993,7 @@
     $('fs').classList.remove('spelar');
     const a = min.alla;
     $('rkJag').innerHTML =
-      '<div class="rk-jag-tal"><span>Din rating totalt</span><b' + (a.placering ? '' : ' class="rt-namn rt-' + a.niva + '"') + '>' + tal(a.rating) + '</b></div>' +
+      '<div class="rk-jag-tal"><b' + (a.placering ? '' : ' class="rt-namn rt-' + a.niva + '"') + '>' + tal(a.rating) + '</b><span>i rating</span></div>' +
       (a.placering ? '<span class="rt-titel">Placering</span>' : titel(a)) +
       '<p class="rk-jag-under">' + (a.placering
         ? 'Placeringsmatcher: ' + a.matcher + ' av 5 spelade. Du syns i rankat-topplistan efter fem matcher.'
@@ -1077,8 +1006,8 @@
     $('rkGenrer').innerHTML = genrer.map(function(g){
       const r = min.genrer[g] || {};
       return '<button class="fs-genre rk-genre g-' + g + '" type="button" role="radio" data-genre="' + g + '" aria-checked="' + (g === genre) + '">' +
-        '<span class="prick"></span><span class="rk-genre-text">' + NAMN[g] +
-        '<small>' + (r.placering ? 'Placering ' + (r.matcher || 0) + ' av 5' : tal(r.rating) + ', ' + esc(r.titel)) + '</small></span></button>';
+        '<span class="prick"></span>' + NAMN[g] +
+        '<small>' + (r.placering ? 'Placering ' + (r.matcher || 0) + ' av 5' : tal(r.rating) + ', ' + esc(r.titel)) + '</small></button>';
     }).join('');
     $('fs').dataset.genre = genre;
 
@@ -1090,6 +1019,7 @@
       $('rkFortsatt').addEventListener('click', function(){ fortsatt(o); });
     }
     ritaIKon();
+    hallVila('Rankat', o ? 'Tryck för att fortsätta' : 'Tryck för att hitta motståndare', o ? function(){ fortsatt(o); } : starta);
     $('rkStarta').textContent = o ? 'Starta en ny match' : 'Hitta motståndare';
     $('rkStarta').className = 'knapp fs-borja' + (o ? ' knapp-sek' : '');
     $('rkRangIdag').textContent = 'Poäng till rangen från rankat i dag: ' + tal(min.rang_idag) + ' av ' + tal(min.rang_tak) + '.';
@@ -1108,6 +1038,7 @@
     genre = b.getAttribute('data-genre');
     this.querySelectorAll('[role="radio"]').forEach(function(x){ x.setAttribute('aria-checked', String(x === b)); });
     $('fs').dataset.genre = genre;
+    hog.puls();
     ritaIKon();
   });
 
@@ -1124,38 +1055,42 @@
     upplast = true;
     spelare.src = TYST;
     const p = spelare.play();
-    if (p && p.then) p.then(function(){ spelare.pause(); }).catch(function(){});
+    if (p && p.then) p.then(function(){ if (!riktigt()) spelare.pause(); }).catch(function(){});
   }
-  function ikon(spelar){
-    $('fs').classList.toggle('ljud', spelar);
-    $('rkPlay').innerHTML = spelar ? IKON_PAUS : IKON_PLAY;
-    $('rkPlay').setAttribute('aria-label', spelar ? 'Pausa' : 'Spela klippet');
-  }
-  function stoppa(){ cancelAnimationFrame(vakt); try { spelare.pause(); } catch(e){} ikon(false); }
+  const riktigt = function(){ return spelare.src && spelare.src.indexOf('data:') !== 0; };
+  function stoppa(){ cancelAnimationFrame(vakt); try { spelare.pause(); } catch(e){} hog.spelar(false); }
   function grans(){ return lat && !lat.klar ? KLIPP[lat.steg] : null; }
   // Klippet stoppas efter ljudets egen position, så att laddtiden inte äter
   // av klippet.
   function bevaka(){
     const g = grans(), t = spelare.currentTime;
-    const st = $('rkSpelat');
-    if (g !== null && t >= g){ spelare.pause(); if (st) st.style.width = (g / 15 * 100) + '%'; return; }
-    if (st) st.style.width = Math.min(100, t / (g !== null ? 15 : (spelare.duration || 30)) * 100) + '%';
+    if (g !== null && t >= g){ spelare.pause(); hog.tid(g); hallText(); return; }
+    hog.tid(t, spelare.duration);
     if (!spelare.paused) vakt = requestAnimationFrame(bevaka);
   }
   spelare.addEventListener('playing', function(){
-    if (spelare.src.indexOf('data:') === 0) return;
+    if (!riktigt()) return;
     volymText = false; $('rkVolym').hidden = true;
-    ikon(true); cancelAnimationFrame(vakt); vakt = requestAnimationFrame(bevaka);
+    hog.spelar(true); cancelAnimationFrame(vakt); vakt = requestAnimationFrame(bevaka);
   });
-  spelare.addEventListener('pause', function(){ cancelAnimationFrame(vakt); ikon(false); });
-  spelare.addEventListener('ended', function(){ cancelAnimationFrame(vakt); ikon(false); });
+  ['pause', 'ended'].forEach(function(h){ spelare.addEventListener(h, function(){ cancelAnimationFrame(vakt); hog.spelar(false); }); });
   document.addEventListener('visibilitychange', function(){ if (document.hidden) stoppa(); });
 
   function spelaFranBorjan(){
     stoppa();
     try { spelare.currentTime = 0; } catch(e){}
     const p = spelare.play();
-    if (p && p.catch) p.catch(function(){ $('rkTid').textContent = 'Kunde inte spela upp ljudet. Tryck igen.'; });
+    if (p && p.catch) p.catch(function(){ if (spelare.paused) hog.text('Tryck på högtalaren'); });
+  }
+
+  /* Raden under högtalaren. I en live-match står det där hur det går för
+     motståndaren, så att man ser det utan att släppa svaren med blicken. */
+  function hallText(){
+    if (!lat || lat.klar) return;
+    const m = match.mot || {}, l = match.mot_live;
+    hog.text(!lat.startad ? 'Tryck så startar klockan'
+      : m.live && l && !l.avbruten ? m.namn + (l.klar ? ' är klar, ' : ' är på låt ' + Math.min(10, l.spelade + 1) + ', ') + tal(l.poang) + ' p'
+      : 'Vilken låt är det?');
   }
 
   /* ---------- klockan ---------- */
@@ -1166,15 +1101,15 @@
     stoppaKlocka();
     frist = Date.now() + kvar * 1000;
     fristTotal = Math.max(kvar, 1);
-    $('rkKlocka').hidden = false;
+    $('rkKlocka').classList.remove('vilar');
     ritaKlocka();
     klocka = setInterval(ritaKlocka, 100);
   }
   function stoppaKlocka(){ clearInterval(klocka); clearTimeout(fraga); klocka = 0; }
   function ritaKlocka(){
     const kvar = Math.max(0, (frist - Date.now()) / 1000);
-    $('rkKlockaBar').style.width = Math.min(100, kvar / fristTotal * 100) + '%';
-    $('rkKlockaText').textContent = Math.ceil(kvar) + ' s kvar';
+    $('rkKlockaBar').style.transform = 'scaleX(' + Math.min(1, kvar / fristTotal).toFixed(4) + ')';
+    $('rkKlockaText').textContent = Math.ceil(kvar);
     $('rkKlocka').classList.toggle('snart', kvar <= 10);
     if (kvar <= 0){
       stoppaKlocka();
@@ -1203,7 +1138,10 @@
     koStart = Date.now();
     koAktiv = true;
     visaBara('rkKo');
+    hallVila('Rankat', 'Letar motståndare', null);
+    hog.klar(); hog.hel(); hog.soker(true);
     $('fs').classList.add('spelar');
+    if (scrollY > 30) scrollTo({ top: 0 });
     $('fs').dataset.genre = genre;
     $('rkKoText').textContent = 'Vi letar efter någon i ' + NAMN[genre] + ' som spelar just nu, med en rating nära din.';
     $('rkKoUnder').textContent = '';
@@ -1213,7 +1151,8 @@
   }
   function ritaKoBar(){
     const gatt = Date.now() - koStart;
-    $('rkKoBar').style.width = Math.min(100, gatt / KO_TID * 100) + '%';
+    hog.tid(Math.min(KO_TID, gatt), KO_TID);
+    hog.mitt(Math.max(0, Math.ceil((KO_TID - gatt) / 1000)));
   }
   function stoppaKo(){ koAktiv = false; clearTimeout(koVakt); clearInterval(koBar); }
   async function fragaKo(){
@@ -1266,28 +1205,30 @@
   function borja(){
     $('fs').classList.add('spelar');
     $('fs').dataset.genre = match.genre || genre;
+    resultat = []; svit = 0;
     visaBara('rkMatch');
-    $('rkVantar').hidden = true;
-    nasta();
+    hallVila('Rankat', 'Hämtar första låten', null);
+    if (scrollY > 30) scrollTo({ top: 0 });
+    nasta(false);
   }
 
-  /* Motståndarens framsteg i en live-match: vilken låt och hur många poäng,
-     aldrig vilka svar. */
-  function ritaMotLive(l){
-    const m = match && match.mot;
-    const el = $('rkMotLive');
-    if (!m || !m.live || !l){ el.hidden = true; return; }
-    el.hidden = false;
-    el.innerHTML = l.avbruten ? '<b>' + esc(m.namn) + '</b> gav upp.'
-      : l.klar ? '<b>' + esc(m.namn) + '</b> är klar med ' + tal(l.poang) + ' poäng.'
-      : '<b>' + esc(m.namn) + '</b> är på låt ' + Math.min(10, l.spelade + 1) + ' av 10, ' + tal(l.poang) + ' poäng.';
+  /* Du mot motståndaren. I en live-match syns motståndarens låt och poäng,
+     aldrig svaren. Annars är poängen hemlig tills matchen är klar. */
+  function ritaMot(){
+    const m = match.mot || {}, l = m.live ? match.mot_live : null;
+    $('rkSumma').textContent = tal(match.poang);
+    $('rkMot').innerHTML =
+      '<span>' + (m.live ? '<span class="rk-live">Live</span> ' : '') +
+        (m.skugga ? '<b>Skuggmotståndare</b>' : '<b class="rt-namn rt-' + m.niva + '">' + esc(m.namn) + '</b>') + '<br>' + tal(m.rating) + ' i rating</span>' +
+      (l ? '<span class="tal">' + tal(l.poang) + '</span><span class="vantar">' + (l.avbruten ? 'Gav upp' : l.klar ? 'Klar' : 'Låt ' + Math.min(10, l.spelade + 1) + ' av 10') + '</span>'
+         : '<span class="vantar">Poängen visas när du är klar</span>');
   }
   function startaLive(){
     clearTimeout(liveVakt);
     if (!match || !match.mot || !match.mot.live) return;
     liveVakt = setTimeout(async function fraga(){
       if (!match || !match.mot || !match.mot.live || $('rkMatch').hidden) return;
-      try { const l = await K.rpc('rankat_motstandare', { p_match: match.match }); if (l) { match.mot_live = l; ritaMotLive(l); } } catch(e){}
+      try { const l = await K.rpc('rankat_motstandare', { p_match: match.match }); if (l) { match.mot_live = l; ritaMot(); if (spelare.paused) hallText(); } } catch(e){}
       liveVakt = setTimeout(fraga, 3000);
     }, 3000);
   }
@@ -1297,22 +1238,26 @@
   function vanta(v){
     clearTimeout(vantaVakt);
     stoppa(); stoppaKlocka();
-    document.querySelector('#rkMatch .q-spelare-ruta').hidden = true;
-    $('rkLangre').hidden = true;
-    $('rkAlt').innerHTML = '';
-    $('rkFacit').hidden = true;
-    $('rkGeUpp').hidden = true;
-    const m = v.mot || {}, l = v.mot_live || {};
-    $('rkVantar').hidden = false;
-    $('rkVantar').innerHTML = '<span class="rk-live">Live</span><h2>Du är klar</h2>' +
-      '<p class="rk-vantar-tal">' + tal(v.poang) + ' poäng</p>' +
-      '<p class="rk-text">Väntar på <b class="rt-namn rt-' + m.niva + '">' + esc(m.namn) + '</b>, som är på låt ' +
-        Math.min(10, (l.spelade || 0) + 1) + ' av 10 med ' + tal(l.poang) + ' poäng. Resultatet kommer när hen är klar. ' +
+    const m = v.mot || {}, l = v.mot_live || {}, pa = Math.min(10, (l.spelade || 0) + 1);
+    if ($('rkVantar').hidden){
+      visaBara('rkVantar');
+      hallVila('Du är klar', '', null);
+      hog.klar(); hog.hel(); hog.soker(true);
+      $('rkPrickar').hidden = false;
+    }
+    // Ringen fylls av motståndarens låtar.
+    hog.tid(l.spelade || 0, 10);
+    hog.mitt(pa);
+    hog.text(m.namn + ' är på låt ' + pa + ' av 10');
+    $('rkVantar').innerHTML = '<p class="rk-vantar-tal">' + tal(v.poang) + ' poäng</p>' +
+      '<p class="rk-text"><b class="rt-namn rt-' + m.niva + '">' + esc(m.namn) + '</b> har ' + tal(l.poang) + ' poäng. Resultatet kommer när hen är klar. ' +
         'Gör hen ingenting på två minuter vinner du.</p>';
-    vantaVakt = setTimeout(nasta, 3000);
+    vantaVakt = setTimeout(function(){ nasta(false); }, 3000);
   }
 
-  async function nasta(){
+  /* direkt: trycket på Nästa låt startar också klockan och ljudet, så att
+     man slipper trycka två gånger per låt. */
+  async function nasta(direkt){
     stoppa(); stoppaKlocka();
     $('rkFel').textContent = '';
     $('rkFacit').hidden = true;
@@ -1323,7 +1268,7 @@
       if (!v || v.fel) throw new Error(v && v.fel);
     } catch(e){
       $('rkFel').innerHTML = 'Nästa låt gick inte att hämta. <button class="rk-ge-upp" type="button" id="rkForsokIgen">Försök igen</button>';
-      $('rkForsokIgen').addEventListener('click', nasta);
+      $('rkForsokIgen').addEventListener('click', function(){ nasta(direkt); });
       return;
     } finally {
       $('rkNasta').disabled = false;
@@ -1331,97 +1276,106 @@
     match = v;
     if (v.klar) return visaResultat(v);
     if (v.vantar) return vanta(v);
-    ritaMotLive(v.mot_live);
+    if ($('rkMatch').hidden) visaBara('rkMatch');
     startaLive();
     lat = { omgang: v.omgang, steg: v.steg || 0, startad: !!v.startad, alternativ: v.alternativ || null, ljud: null, klar: false };
     spelare.removeAttribute('src');
     ritaLat();
     // Omladdad mitt i en låt: klockan går redan på servern.
     if (lat.startad && v.kvar != null) startaKlocka(v.kvar);
+    else if (direkt) spela();
   }
 
-  function ritaMot(){
-    const m = match.mot || {};
-    $('rkMot').innerHTML = m.skugga
-      ? 'Mot <b>skuggmotståndare</b>, ' + tal(m.rating) + titel(m)
-      : (m.live ? '<span class="rk-live">Live</span> ' : '') + 'Mot <b class="rt-namn rt-' + m.niva + '">' + esc(m.namn) + '</b>, ' + tal(m.rating) + titel(m);
+  function ritaPrickar(){
+    const nr = match.nummer || 1;
+    let html = '';
+    for (let k = 0; k < (match.antal || 10); k++){
+      const r = resultat[k] || (k < nr - 1 ? 'spelad' : '');
+      const ord = r === 'ratt' ? 'rätt' : r === 'fel' ? 'fel' : r ? 'spelad' : k === nr - 1 ? 'nu' : 'inte spelad';
+      html += '<li class="' + (r || (k === nr - 1 ? 'nu' : '')) + '"><span class="dold">Låt ' + (k + 1) + ': ' + ord + '</span>' +
+        (r === 'ratt' ? IKON_JA : r === 'fel' ? IKON_NEJ : '') + '</li>';
+    }
+    $('rkPrickar').innerHTML = html;
   }
 
   function ritaLat(){
-    document.querySelector('#rkMatch .q-spelare-ruta').hidden = false;
-    $('rkGeUpp').hidden = false;
-    $('rkVantar').hidden = true;
-    $('rkNummer').textContent = 'Låt ' + match.nummer + ' av ' + match.antal;
-    $('rkSumma').textContent = tal(match.poang) + ' poäng' + (match.jag && match.jag.placering ? ', placeringsmatch' : '');
+    clearTimeout(introTid);
+    $('fsRubrik').textContent = 'Låt ' + match.nummer + ' av ' + match.antal;
+    ritaPrickar();
     ritaMot();
+    hog.lugn(); hog.soker(false); hog.mitt(null);
+    hog.knapp.disabled = false;
     ritaKlipp();
     $('rkVolym').hidden = !volymText;
-    $('rkKalla').innerHTML = hardlistLjud.kalla(null);
-    $('rkTid').textContent = lat.startad ? 'Klockan går. Tryck för att höra klippet igen.' : 'Klockan startar när du trycker.';
-    $('rkKlocka').hidden = true;
-    ritaAlt(null);
+    kalla(null);
+    $('rkKlocka').hidden = false;
+    $('rkKlocka').classList.add('vilar');
+    ritaAlt();
+    $('rkDitt').innerHTML = '';
     $('rkGeUpp').classList.remove('bekrafta');
     $('rkGeUpp').textContent = 'Ge upp matchen';
-    $('rkPlay').focus({ preventScroll: true });
+    // Första låten: visa vem man möter innan klockan startas.
+    if (match.nummer === 1 && !lat.startad){
+      const m = match.mot || {};
+      hog.text('Mot ' + (m.skugga ? 'en skuggmotståndare' : m.namn) + ', ' + tal(m.rating));
+      hog.small();
+      introTid = setTimeout(hallText, 2600);
+    } else hallText();
+    hog.knapp.focus({ preventScroll: true });
   }
 
   function ritaKlipp(){
-    const s = KLIPP[lat.steg];
-    $('rkKlipp').textContent = lat.klar ? 'Hela förlyssningen' : 'Klipp ' + (lat.steg + 1) + ' av 5';
-    $('rkKlippUnder').textContent = lat.klar ? '' : sekText(s) + ', ' + POANG[lat.steg] + ' poäng';
-    $('rkBar').innerHTML = '<i class="upplast" style="width:' + (lat.klar ? 100 : s / 15 * 100) + '%"></i><i class="spelat" id="rkSpelat"></i>' +
-      (lat.klar ? '' : KLIPP.slice(0, -1).map(function(k){ return '<i class="streck" style="left:' + (k / 15 * 100) + '%"></i>'; }).join(''));
-    const l = $('rkLangre');
-    l.hidden = lat.klar || lat.steg >= 4;
-    if (lat.steg < 4) l.textContent = 'Längre: ' + sekText(KLIPP[lat.steg + 1]) + ', ' + POANG[lat.steg + 1] + ' poäng';
+    hog.nytt({ steg: lat.steg });
+    if (lat.klar) hog.hel();
+    const l = $('rkLangre'), n = lat.steg + 1;
+    l.hidden = lat.klar || n >= KLIPP.length;
+    if (n < KLIPP.length) l.innerHTML = '<span>Hör ' + sekText(KLIPP[n]) + '</span><small>' + POANG[n] + ' poäng</small>';
     l.disabled = !lat.startad;
   }
 
-  function ritaAlt(facit){
-    if (!lat.alternativ){
-      $('rkAlt').innerHTML = '<p class="rk-alt-tom">Alternativen visas när du spelar klippet.</p>';
-      return;
-    }
-    $('rkAlt').innerHTML = lat.alternativ.map(function(a, i){
-      let klass = 'alt', bricka = 'ABCD'.charAt(i), las = '';
-      if (facit){
-        if (i === facit.ratt_plats){ klass += ' alt-ratt'; bricka = IKON_JA; las = '<span class="fs-dold">, rätt svar</span>'; }
-        else if (i === facit.valde){ klass += ' alt-fel'; bricka = IKON_NEJ; las = '<span class="fs-dold">, ditt svar, fel</span>'; }
-        else klass += ' alt-dov';
-      }
-      return '<button class="' + klass + '" type="button" data-plats="' + i + '"' + (facit ? ' disabled' : '') + '>' +
-        '<span class="bricka" aria-hidden="true">' + bricka + '</span>' +
-        '<span class="alt-text">' + esc(a.titel) + '<span>' + esc(a.artist) + las + '</span></span></button>';
-    }).join('');
+  function altHtml(a, i, fel){
+    return '<button class="alt' + (fel ? ' alt-fel' : '') + '" type="button" data-plats="' + i + '"' + (fel ? ' disabled' : '') + '>' +
+      '<span class="bricka" aria-hidden="true">' + (fel ? IKON_NEJ : 'ABCD'.charAt(i)) + '</span>' +
+      '<span class="alt-text">' + esc(a.titel) + '<span>' + esc(a.artist) + (fel ? '. Det svarade du.' : '') + '</span></span></button>';
   }
-  function lasAlt(last){ $('rkAlt').querySelectorAll('.alt').forEach(function(x){ x.disabled = last; }); }
+  /* Alternativen kommer först när klockan går. Tomma rader håller platsen,
+     så att inget hoppar när de kommer. */
+  function ritaAlt(){
+    $('rkAlt').innerHTML = lat.alternativ
+      ? lat.alternativ.map(function(a, i){ return altHtml(a, i, false); }).join('')
+      : [0, 1, 2, 3].map(function(i){ return '<div class="alt tom" aria-hidden="true"><span class="bricka">' + 'ABCD'.charAt(i) + '</span><span class="alt-text"></span></div>'; }).join('');
+  }
+  function lasAlt(last){ $('rkAlt').querySelectorAll('button.alt').forEach(function(x){ x.disabled = last; }); }
 
-  $('rkPlay').addEventListener('click', async function(){
-    if (!lat) return;
-    if (!spelare.paused && spelare.src.indexOf('data:') !== 0){ stoppa(); return; }
-    if (lat.klar){ spelaFranBorjan(); return; }
+  async function spela(){
     if (!lat.ljud){
-      this.disabled = true;
-      $('rkTid').textContent = 'Laddar klippet…';
+      hog.knapp.disabled = true;
+      hog.vantar(true);
       let v;
       try {
         v = await K.rpc('rankat_spela', { p_omgang: lat.omgang });
         if (!v || (v.fel && !v.klar)) throw new Error(v && v.fel);
       } catch(e){
-        this.disabled = false;
-        $('rkTid').textContent = 'Kunde inte hämta klippet. Tryck igen.';
+        hog.vantar(false);
+        hog.text('Klippet gick inte att hämta. Tryck igen');
         return;
+      } finally {
+        hog.knapp.disabled = false;
       }
-      this.disabled = false;
       if (v.klar) return visaFacit(v);
+      clearTimeout(introTid);
       lat.ljud = v.ljud; lat.startad = true; lat.steg = v.steg;
       lat.alternativ = v.alternativ;
       spelare.src = v.ljud;
-      ritaKlipp(); ritaAlt(null);
+      ritaKlipp(); ritaAlt(); hallText();
       startaKlocka(v.kvar);
-      $('rkTid').textContent = 'Klockan går. Tryck för att höra klippet igen.';
     }
     spelaFranBorjan();
+  }
+  hog.knapp.addEventListener('click', function(){
+    if (!lat){ if (tryck) tryck(); return; }
+    if (!spelare.paused && riktigt()){ stoppa(); return; }
+    if (lat.klar) spelaFranBorjan(); else spela();
   });
 
   $('rkLangre').addEventListener('click', async function(){
@@ -1467,27 +1421,34 @@
 
   function visaFacit(v){
     stoppa(); stoppaKlocka();
+    clearTimeout(introTid);
     lat.klar = true;
+    svit = v.ratt ? svit + 1 : 0;
+    resultat[(match.nummer || 1) - 1] = v.ratt ? 'ratt' : 'fel';
     $('rkKlocka').hidden = true;
-    if (!lat.alternativ) lat.alternativ = null;
-    if (lat.alternativ) ritaAlt(v); else $('rkAlt').innerHTML = '';
+    $('rkAlt').innerHTML = '';
+    const ditt = !v.ratt && lat.alternativ && v.valde != null ? lat.alternativ[v.valde] : null;
+    $('rkDitt').innerHTML = ditt ? altHtml(ditt, v.valde, true) : '';
     ritaKlipp();
-    if (v.lat && v.lat.ljud) spelare.src = v.lat.ljud;
+    ritaPrickar();
+    if (v.lat && v.lat.ljud && v.lat.ljud !== spelare.src) spelare.src = v.lat.ljud;
     $('rkUtfall').className = 'q-utfall ' + (v.ratt ? 'ja' : 'nej');
     $('rkUtfall').innerHTML = v.ratt ? IKON_JA + 'Rätt på ' + sekText(v.sekunder) : IKON_NEJ + (v.tid_ute ? 'Tiden gick ut' : 'Fel');
     $('rkPlus').textContent = v.ratt ? '+' + v.poang : '';
     $('rkFacitLat').innerHTML = '<b>' + esc(v.lat.titel) + '</b><span>' + esc(v.lat.artist) + '</span>';
-    $('rkKalla').innerHTML = hardlistLjud.kalla(v.lat.apple);
-    $('rkTid').textContent = '';
+    kalla(v.lat.apple);
     match.poang = v.poang_match;
-    $('rkSumma').textContent = tal(match.poang) + ' poäng' + (match.jag && match.jag.placering ? ', placeringsmatch' : '');
+    ritaMot();
     $('rkNasta').textContent = v.sista ? 'Se resultatet' : 'Nästa låt';
     $('rkFacit').hidden = false;
+    if (v.ratt) hog.ratt(match.genre || genre, svit); else hog.fel();
+    hardlistSpel.titel($('rkFacitLat').querySelector('b'));
+    hog.text(svit > 1 ? svit + ' rätt i rad' : 'Hela klippet');
     $('rkNasta').focus({ preventScroll: true });
-    $('rkFacit').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    spelaFranBorjan();
   }
 
-  $('rkNasta').addEventListener('click', nasta);
+  $('rkNasta').addEventListener('click', function(){ nasta(true); });
 
   /* Två tryck, så att ingen ger upp av misstag. */
   $('rkGeUpp').addEventListener('click', async function(){
@@ -1517,11 +1478,12 @@
     stoppa(); stoppaKlocka();
     clearTimeout(liveVakt); clearTimeout(vantaVakt);
     lat = null;
+    clearTimeout(introTid);
     $('fs').classList.remove('spelar');
     visaBara('rkResultat');
+    const vann = v.resultat === 'vinst' && !v.avbruten;
     const m = v.mot || {};
     const motNamn = m.skugga ? 'Skuggmotståndare' : esc(m.namn);
-    const ikonUt = v.resultat === 'vinst' ? IKON_JA : v.resultat === 'oavgjort' ? IKON_LIKA : IKON_NEJ;
     const nyTitel = v.titel_fore && v.titel_efter && v.titel_fore.niva !== v.titel_efter.niva;
     const jag = v.jag || {};
 
@@ -1530,14 +1492,21 @@
     else if (v.rang_plus > 0) rang = '<span class="fs-rang-ikon">' + IKON_RANG + '</span><span class="fs-rang-tal">+' + tal(v.rang_plus) + '</span><span>till rangen</span>';
     else rang = '<span class="fs-rang-ikon">' + IKON_RANG + '</span><span>Inget till rangen, dagens tak på 20 poäng från rankat är nått.</span>';
 
+    hog.lugn();
+    // Inget ljud spelas här, och utan märket får ordet hela bredden.
+    $('fsKalla').innerHTML = '';
+    $('fsRubrik').style.setProperty('--tecken', 9);
+    $('fsRubrik').textContent = v.avbruten ? 'Uppgiven' : UTFALL[v.resultat];
+    $('rkTavla').innerHTML =
+      '<div><span>Du</span><b>' + tal(v.poang) + '</b></div><em>mot</em>' +
+      '<div><span class="' + (m.skugga ? '' : 'rt-namn rt-' + m.niva) + '">' + motNamn + '</span><b>' + tal(v.mot_poang) + '</b></div>';
+    // Utan högtalare framför blir ljusets mitt en stor platt skiva.
+    hall.style.setProperty('--ljus-r', 38);
+    // Vinsten firas i hallen, med lika stor eld som en lång svit.
+    if (vann) hardlistSpel.ratt(hall, null, match.genre || genre, 5);
+    else hardlistSpel.fel(hall, null);
     $('rkResultat').innerHTML =
-      '<section class="rk-res falt-djup fullt" aria-labelledby="rkResRubrik">' +
-        (m.live ? '<span class="rk-live">Live-match</span>' : '') +
-        '<h2 class="rk-res-utfall" id="rkResRubrik">' + ikonUt + (v.avbruten ? 'Uppgiven' : UTFALL[v.resultat]) + '</h2>' +
-        '<div class="rk-tavla">' +
-          '<div><span>Du</span><b>' + tal(v.poang) + '</b></div><em>mot</em>' +
-          '<div><span class="' + (m.skugga ? '' : 'rt-namn rt-' + m.niva) + '">' + motNamn + '</span><b>' + tal(v.mot_poang) + '</b></div>' +
-        '</div>' +
+      '<section class="rk-res" aria-label="Resultat">' +
         '<div class="rk-rating">' +
           '<span class="fs-etikett">Rating i ' + NAMN[match.genre || genre] + '</span>' +
           '<div class="rk-rating-rad"><b class="rt-namn rt-' + v.titel_efter.niva + '">' + tal(v.rating_efter) + '</b>' +
@@ -1547,6 +1516,10 @@
             (jag.placering ? ' Placeringsmatch ' + jag.matcher + ' av 5.' : (jag.matcher === 5 ? ' Placeringen är klar, och du syns nu i rankat-topplistan.' : '')) + '</p>' +
         '</div>' +
         '<p class="fs-rang">' + rang + '</p>' +
+        '<div class="q-knappar">' +
+          '<button class="knapp" type="button" id="rkIgen">Ny match</button>' +
+          '<button class="knapp knapp-sek" type="button" id="rkByt">Byt genre</button>' +
+        '</div>' +
         '<ol class="rk-latar" aria-label="Poäng per låt">' +
           '<li class="huvud" aria-hidden="true"><span></span><span>Låt</span><span class="p">Du</span><span class="m">Mot</span></li>' +
           (v.latar || []).map(function(l){
@@ -1554,16 +1527,12 @@
               '<span class="p">' + l.poang + '</span><span class="m">' + l.mot_poang + '</span></li>';
           }).join('') +
         '</ol>' +
-        '<div class="q-knappar">' +
-          '<button class="knapp" type="button" id="rkIgen">Ny match</button>' +
-          '<button class="knapp knapp-sek" type="button" id="rkByt">Byt genre</button>' +
-        '</div>' +
         '<a class="rk-lank" href="/topplista/?lista=rankat">Rankat-topplistan</a>' +
       '</section>';
     $('rkIgen').addEventListener('click', function(){ starta(); });
     $('rkByt').addEventListener('click', laddaMin);
     $('rkIgen').focus({ preventScroll: true });
-    $('rkResultat').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    scrollTo({ top: 0 });
     if (v.nya_badges && v.nya_badges.length){
       K.badges().then(function(B){ B.visaNya(v.nya_badges); }).catch(function(){});
     }
@@ -1571,6 +1540,7 @@
 
   $('rkStarta').addEventListener('click', starta);
 
+  hog.nytt({ steg: 0 });
   window.hardlistRankat = { visa: function(){ visaLage(true); } };
 })();
 </script>
