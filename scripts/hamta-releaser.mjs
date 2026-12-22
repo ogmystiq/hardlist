@@ -52,7 +52,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* 1. SCENEN — inte en smaklista. Målet är att täcka alla stora namn   */
 /*    så att sajten funkar för alla som kollar efter nya releaser.     */
 /*    Genren styr färg och uppskattad BPM.                             */
-/*    Giltiga: euphoric | raw | uptempo | hardcore | techno            */
+/*    Giltiga: hardstyle | raw | uptempo | hardcore | frenchcore       */
 /* ------------------------------------------------------------------ */
 const ARTISTS = [
   /* --- euphoric / melodic hardstyle --- */
@@ -113,13 +113,11 @@ const ARTISTS = [
   { name: 'Bloodlust',              genre: 'uptempo' },
   { name: 'Deadly Guns',            genre: 'uptempo' },
   { name: 'Tha Watcher',            genre: 'uptempo' },
-  { name: 'Hyrule War',             genre: 'uptempo' },
   { name: 'Dr. Donk',               genre: 'uptempo' },
   { name: 'Fraw',                   genre: 'uptempo' },
 
-  /* --- hardcore / frenchcore --- */
+  /* --- hardcore --- */
   { name: 'Angerfist',              genre: 'hardcore' },
-  { name: 'Dr. Peacock',            genre: 'hardcore' },
   { name: 'Partyraiser',            genre: 'hardcore' },
   { name: 'N-Vitral',               genre: 'hardcore' },
   { name: 'Miss K8',                genre: 'hardcore' },
@@ -129,15 +127,25 @@ const ARTISTS = [
   { name: 'Tha Playah',             genre: 'hardcore' },
   { name: 'Furyan',                 genre: 'hardcore' },
   { name: 'Destructive Tendencies', genre: 'hardcore' },
-  { name: 'Sefa',                   genre: 'hardcore' },
-  { name: 'Billx',                  genre: 'hardcore' },
   { name: 'Evil Activities',        genre: 'hardcore' },
   { name: 'Paul Elstak',            genre: 'hardcore' },
 
-  /* --- hard techno / industrial ---
-     Egen värld, inte en gren av hardstyle. Ligger med för att artisterna
-     spelar samma festivaler och publiken överlappar. */
-  { name: 'Vieze Asbak',            genre: 'techno' },
+  /* --- frenchcore ---
+     Stod förut under hardcore och uptempo. Hard techno togs bort ur listan i
+     december 2026: det är en egen värld, inte en gren av det här. */
+  { name: 'Dr. Peacock',            genre: 'frenchcore' },
+  { name: 'Sefa',                   genre: 'frenchcore' },
+  { name: 'Billx',                  genre: 'frenchcore' },
+  { name: 'Radium',                 genre: 'frenchcore', id: '5YG7cC1VX7Nh7AjUOf6PcG' }, // pinnat — automatisk sökning hittade fel artist
+  { name: 'The Sickest Squad',      genre: 'frenchcore' },
+  { name: 'Hyrule War',             genre: 'frenchcore' },
+  { name: "D'Ort",                  genre: 'frenchcore' },
+  { name: 'Tieum',                  genre: 'frenchcore' },
+  { name: 'Maissouille',            genre: 'frenchcore' },
+  { name: 'Le Bask',                genre: 'frenchcore' },
+  { name: 'D-Frek',                 genre: 'frenchcore' },
+  { name: 'Remzcore',               genre: 'frenchcore' },
+  { name: 'Sickdellic',             genre: 'frenchcore' },
 
   /* --- saknades tidigare --- */
   { name: 'KELTEK',                 genre: 'hardstyle' },
@@ -212,18 +220,12 @@ const ARTISTS = [
   { name: 'Catscan',                    genre: 'hardcore' },
   { name: 'D-Fence',                    genre: 'hardcore' },
   { name: 'Andy The Core',              genre: 'hardcore' },
-  { name: 'Radium',                     genre: 'hardcore', id: '5YG7cC1VX7Nh7AjUOf6PcG' }, // pinnat — automatisk sökning hittade fel artist
   { name: 'The Melodyst',               genre: 'hardcore' },
-  { name: 'The Sickest Squad',          genre: 'hardcore' },
   { name: 'Drokz',                      genre: 'hardcore' },
   { name: 'Deathmachine',               genre: 'hardcore' },
 
-  /* --- fler techno --- */
+  /* --- fler uptempo --- */
   { name: 'Lil Texas',                  genre: 'uptempo' },
-  { name: 'Rebekah',                    genre: 'techno' },
-  { name: 'Nico Moreno',                genre: 'techno' },
-  { name: 'Sara Landry',                genre: 'techno' },
-  { name: 'Hi-Lo',                      genre: 'techno' },
 
   /* --- euphoric, omgång 2 --- */
   { name: 'Scope DJ',                    genre: 'hardstyle' },
@@ -260,7 +262,6 @@ const ARTISTS = [
   { name: 'Brutalizer',                  genre: 'raw', id: '6416cEVN24ELoGBIrpTsUe' }, // pinnat — automatisk sökning hittade fel artist
   { name: 'Flux Overload',               genre: 'raw' },
   { name: 'Miss M',                      genre: 'raw' },
-  { name: "D'Ort",                       genre: 'hardcore' },
   { name: 'Doris',                       genre: 'hardcore' },
 
   /* --- uptempo, omgång 2 --- */
@@ -270,18 +271,6 @@ const ARTISTS = [
   { name: 'Pinotello',                   genre: 'hardcore' },
   { name: 'Da Mouth Of Madness',         genre: 'hardcore' },
   { name: 'Endymion',                    genre: 'hardcore' },
-
-  /* --- techno, omgång 2 --- */
-  { name: 'Fantasm',                     genre: 'techno' },
-  { name: 'Holy Priest',                 genre: 'techno' },
-  { name: 'Kruelty',                     genre: 'techno', id: '30sKm4Zacgq8mC0l7vNmuD' }, // pinnat — automatisk sökning hittade fel artist
-  { name: 'Winson',                      genre: 'techno' },
-  { name: 'Novah',                       genre: 'techno' },
-  { name: 'Nicolas Julian',              genre: 'techno' },
-  { name: 'ZAPRAVKA',                    genre: 'techno' },
-  { name: 'Samuel Moriero',              genre: 'techno' },
-  { name: 'Jowi',                        genre: 'techno' },
-  { name: 'JAZZY',                       genre: 'techno', id: '0xGI8ZVWgiCWicV1lD1Hrk' }, // pinnat — automatisk sökning hittade fel artist
 
   /* --- euphoric, omgång 3 --- */
   { name: 'TAC Team',                      genre: 'hardstyle' },
@@ -403,7 +392,6 @@ const ARTISTS = [
   { name: 'The Dark Horror',               genre: 'hardcore' },
   { name: 'The Destroyer',                 genre: 'hardcore' },
   { name: 'The Viper',                     genre: 'hardcore' },
-  { name: 'Tieum',                         genre: 'hardcore' },
   { name: 'Cryogenic',                     genre: 'hardcore' },
   { name: 'Jean Marie',                    genre: 'hardcore' },
   { name: 'GridKiller',                    genre: 'hardcore' },
@@ -428,7 +416,7 @@ const DAGAR_BAKAT_ALBUM = 30;
 /* Uppskattad BPM per genre. Spotify slutade ge ut BPM till nya appar
    i november 2024, så den här siffran är en gissning per genre.
    Vill du ha exakt BPM: skriv in den i OVERRIDE nedan. */
-const BPM_PER_GENRE = { hardstyle: 150, raw: 155, uptempo: 200, hardcore: 190, techno: 150 };
+const BPM_PER_GENRE = { hardstyle: 150, raw: 155, uptempo: 200, hardcore: 190, frenchcore: 200 };
 
 /* --- Kvotskydd ---------------------------------------------------------
    Development Mode har en daglig kvot per utvecklarkonto. Går den sönder är
@@ -736,6 +724,18 @@ function omslagUrl(a) {
    som de redan hade. */
 const fonster = r => r.typ === 'album' ? DAGAR_BAKAT_ALBUM : DAGAR_BAKAT;
 
+/* Ett sparat släpp har genren artisten hade när det hittades. Byter artisten
+   genre i listan ska släppet följa med samma morgon, inte ligga kvar under
+   fel filter tills det åldras ut. Ett släpp i en genre som inte finns längre
+   försvinner, om ingen annan på skivan står i listan. */
+const GENRE_FOR = new Map(ARTISTS.map(a => [normNamn(a.name), a.genre]));
+function medGenreUrListan(r) {
+  const kanda = String(r.artist).split(' × ').map(n => GENRE_FOR.get(normNamn(n))).filter(Boolean);
+  if (kanda.includes(r.genre)) return r;
+  if (!kanda.length) return r.genre in BPM_PER_GENRE ? r : null;
+  return { ...r, genre: kanda[0], bpm: OVERRIDE[`${r.artist} – ${r.title}`] ?? BPM_PER_GENRE[kanda[0]] };
+}
+
 /* Delad av bägge rotationerna: bygger releaseposter ur ett /albums-svar och
    lägger de relevanta i alla-kartan. typ ('single'/'album') avgör både
    vilket fönster som gäller nu och vilket fönster posten ska bedömas mot
@@ -872,6 +872,8 @@ async function run() {
   const alla = new Map(
     (Array.isArray(tidigare) ? tidigare : [])
       .filter(r => relevant(r.date, fonster(r)))
+      .map(medGenreUrListan)
+      .filter(Boolean)
       .map(r => [nyckel(r), r])
   );
 

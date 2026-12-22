@@ -90,8 +90,11 @@
     return m;
   }
 
-  /* En unik badge, som Grundaren, finns bara på den profil som har den och
-     står då först. Sedan tagna i den ordning de togs, påbörjade, inte
+  /* En unik badge, som Grundaren, och en utgången, som Technoörat, syns bara på
+     den profil som har dem och räknas aldrig in i "X av Y". */
+  function dold(b){ return b.unik || b.utgatt; }
+
+  /* En unik badge står först. Sedan tagna i den ordning de togs, påbörjade, inte
      påbörjade, hemliga och sist de som kommer senare. */
   function ordning(p){
     const tagna = tagenMap(p);
@@ -103,7 +106,7 @@
       if (b.hemlig) return 3;
       return b.mal && fr[b.id] > 0 ? 1 : 2;
     };
-    return B.BADGES.filter(function(b){ return !b.unik || tagna[b.id]; })
+    return B.BADGES.filter(function(b){ return !dold(b) || tagna[b.id]; })
       .map(function(b, i){ return { b: b, g: grupp(b), i: i }; })
       .sort(function(x, y){
         if (x.g !== y.g) return x.g - y.g;
@@ -120,7 +123,7 @@
 
   /* "4 % av spelarna har den." bara på riktiga siffror från servern. */
   function andelText(p, b, tagen){
-    if (b.kommer || b.unik || (b.hemlig && !tagen)) return '';
+    if (b.kommer || dold(b) || (b.hemlig && !tagen)) return '';
     const a = (p.andelar || {})[b.id];
     if (!a) return '';
     if (!a.antal) return 'Ingen har tagit den än.';
@@ -174,10 +177,10 @@
     });
   }
 
-  /* Unika räknas inte, varken bland de tagna eller i totalen. */
+  /* Unika och utgångna räknas inte, varken bland de tagna eller i totalen. */
   function antalTagna(p){
-    const giltiga = (p.badges || []).filter(function(x){ const b = B.hitta(x.id); return b && !b.unik; });
-    return giltiga.length + ' av ' + B.BADGES.filter(function(b){ return !b.unik; }).length;
+    const giltiga = (p.badges || []).filter(function(x){ const b = B.hitta(x.id); return b && !dold(b); });
+    return giltiga.length + ' av ' + B.BADGES.filter(function(b){ return !dold(b); }).length;
   }
 
   /* ---------- huvudet, rangen och siffrorna ---------- */
@@ -273,7 +276,8 @@
     rankat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
   };
   const KLIPPTEXT = ['0,5 s', '1 s', '3 s', '7 s', '15 s'];
-  const GENRENAMN = { hardstyle: 'Hardstyle', raw: 'Raw', uptempo: 'Uptempo', hardcore: 'Hardcore', techno: 'Hard techno' };
+  /* techno finns bara kvar i det som redan är spelat. */
+  const GENRENAMN = { hardstyle: 'Hardstyle', raw: 'Raw', uptempo: 'Uptempo', hardcore: 'Hardcore', frenchcore: 'Frenchcore', techno: 'Hard techno' };
 
   function proc(ratt, spelade){ return spelade ? Math.round(100 * ratt / spelade) : 0; }
 

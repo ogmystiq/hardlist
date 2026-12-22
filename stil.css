@@ -102,7 +102,7 @@
   --raw:#C9788C;
   --uptempo:#D6B163;
   --hardcore:#7DBB4C;
-  --techno:#A3A9B0;
+  --frenchcore:#5688E4;
 
   /* I spelen: rätt och fel som fyllda ytor med mörk text, och samma två
      färger i ljusare ton när de är text på hallens mörker. */
@@ -546,7 +546,7 @@ a.kort:is(:focus-visible,:active)::after{transform:none}
 .g-raw{--g:var(--raw)}
 .g-uptempo{--g:var(--uptempo)}
 .g-hardcore{--g:var(--hardcore)}
-.g-techno{--g:var(--techno)}
+.g-frenchcore{--g:var(--frenchcore)}
 
 /* Genrens namn på en platta i genrens färg. Används i raderna, kalendern och
    på affischen, så att en genre alltid ser likadan ut. */

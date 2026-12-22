@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fritt spel: känn igen låten – HARDLIST</title>
-<meta name="description" content="Känn igen hardstyle, raw, uptempo, hardcore och hard techno på en halv sekund. Sex försök, längre klipp för varje miss och tusentals låtar.">
+<meta name="description" content="Känn igen hardstyle, raw, uptempo, hardcore och frenchcore på en halv sekund. Sex försök, längre klipp för varje miss och tusentals låtar.">
 <link rel="canonical" href="https://hardlist.se/fritt-spel/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1C2C26">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="sv_SE">
 <meta property="og:url" content="https://hardlist.se/fritt-spel/">
 <meta property="og:title" content="Fritt spel: känn igen låten">
-<meta property="og:description" content="Känn igen hardstyle, raw, uptempo, hardcore och hard techno på en halv sekund. Sex försök, längre klipp för varje miss och tusentals låtar.">
+<meta property="og:description" content="Känn igen hardstyle, raw, uptempo, hardcore och frenchcore på en halv sekund. Sex försök, längre klipp för varje miss och tusentals låtar.">
 <meta property="og:image" content="https://hardlist.se/bilder/dela/latspel.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,8 +28,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22e">
-<script src="/scen.js?v=2026-12-22e"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22f">
+<script src="/scen.js?v=2026-12-22f"></script>
 <style>
 /* Genren är spelets färg. Hallen byter färg när man väljer genre, och under
    en låt växer hallen ihop med scenen: spelknappen, klippet som ljudvåg och
@@ -40,7 +40,7 @@
 .fs[data-genre="raw"]{--g:var(--raw)}
 .fs[data-genre="uptempo"]{--g:var(--uptempo)}
 .fs[data-genre="hardcore"]{--g:var(--hardcore)}
-.fs[data-genre="techno"]{--g:var(--techno)}
+.fs[data-genre="frenchcore"]{--g:var(--frenchcore)}
 /* Stora ytor får genren dov, så att de är sköna för ögonen. Den rena färgen
    står bara i det lilla: pricken, spelknappen och ljudvågen. */
 .fs,.fs-genre{--g-dov:color-mix(in srgb,var(--g) 40%,var(--mork))}
@@ -383,7 +383,7 @@
           <button class="fs-genre g-raw" type="button" role="radio" data-val="raw" aria-checked="false"><span class="prick"></span>Raw</button>
           <button class="fs-genre g-uptempo" type="button" role="radio" data-val="uptempo" aria-checked="false"><span class="prick"></span>Uptempo</button>
           <button class="fs-genre g-hardcore" type="button" role="radio" data-val="hardcore" aria-checked="false"><span class="prick"></span>Hardcore</button>
-          <button class="fs-genre g-techno" type="button" role="radio" data-val="techno" aria-checked="false"><span class="prick"></span>Hard techno</button>
+          <button class="fs-genre g-frenchcore" type="button" role="radio" data-val="frenchcore" aria-checked="false"><span class="prick"></span>Frenchcore</button>
           <button class="fs-genre" type="button" role="radio" data-val="blandat" aria-checked="true"><span class="prick"></span>Blandat</button>
         </div>
       </div>
@@ -573,7 +573,7 @@
 </footer>
 
 <script src="/rorelse.js?v=2026-10-26c"></script>
-<script src="/dans.js?v=2026-12-22e" defer></script>
+<script src="/dans.js?v=2026-12-22f" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/ljud.js"></script>
 <script src="/inloggning.js"></script>
@@ -589,7 +589,7 @@
 
   const KLIPP = [0.5, 1, 2, 4, 8, 16];
   const POANG = [100, 70, 50, 30, 20, 10];
-  const NAMN = { hardstyle: 'Hardstyle', raw: 'Raw', uptempo: 'Uptempo', hardcore: 'Hardcore', techno: 'Hard techno', blandat: 'Blandat' };
+  const NAMN = { hardstyle: 'Hardstyle', raw: 'Raw', uptempo: 'Uptempo', hardcore: 'Hardcore', frenchcore: 'Frenchcore', blandat: 'Blandat' };
   const NIVA = { latt: 'Lätt', medel: 'Medel', svar: 'Svår', expert: 'Expert' };
   const NIVATEXT = {
     latt: 'Lätt: de 15 procent mest kända låtarna i genren.',
@@ -597,7 +597,7 @@
     svar: 'Svår: de 75 procent mest kända.',
     expert: 'Expert: hela biblioteket.'
   };
-  const ORAT = { hardstyle: 'Hardstyleörat', raw: 'Rawörat', uptempo: 'Uptempoörat', hardcore: 'Hardcoreörat', techno: 'Technoörat' };
+  const ORAT = { hardstyle: 'Hardstyleörat', raw: 'Rawörat', uptempo: 'Uptempoörat', hardcore: 'Hardcoreörat', frenchcore: 'Frenchcoreörat' };
   const IKON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
   const IKON_PAUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h4v13H3zM9 1.5h4v13H9z"/></svg>';
   const IKON_JA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -903,7 +903,10 @@
       $('fsPlay').focus({ preventScroll: true });
     } catch(e){
       $('fsTid').textContent = '';
-      $('fsFel').textContent = 'Kunde inte hämta en låt just nu. Försök igen om en stund.';
+      // Servern får nya genrer efter sidan, och en ny genre kan sakna låtar.
+      $('fsFel').textContent = /^(ogiltig_genre|inga_latar)$/.test(e && e.message)
+        ? NAMN[val] + ' öppnar i spelet snart. Välj en annan genre så länge.'
+        : 'Kunde inte hämta en låt just nu. Försök igen om en stund.';
     }
   }
 
@@ -962,8 +965,9 @@
 
   const KLIPP = [0.5, 1, 3, 7, 15];
   const POANG = [100, 70, 40, 20, 10];
-  const GENRER = ['hardstyle', 'raw', 'uptempo', 'hardcore', 'techno'];
-  const NAMN = { hardstyle: 'Hardstyle', raw: 'Raw', uptempo: 'Uptempo', hardcore: 'Hardcore', techno: 'Hard techno' };
+  const GENRER = ['hardstyle', 'raw', 'uptempo', 'hardcore', 'frenchcore'];
+  const NAMN = { hardstyle: 'Hardstyle', raw: 'Raw', uptempo: 'Uptempo', hardcore: 'Hardcore', frenchcore: 'Frenchcore',
+    techno: 'Hard techno' };   // borttagen, men finns i matcher som redan är spelade
   const UTFALL = { vinst: 'Vinst', forlust: 'Förlust', oavgjort: 'Oavgjort' };
   const IKON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
   const IKON_PAUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h4v13H3zM9 1.5h4v13H9z"/></svg>';
@@ -1067,8 +1071,10 @@
         : a.vinster + (a.vinster === 1 ? ' vinst, ' : ' vinster, ') + a.forluster + (a.forluster === 1 ? ' förlust och ' : ' förluster och ') +
           a.oavgjorda + ' oavgjorda på ' + a.matcher + ' matcher.' + (a.svit >= 2 ? ' ' + a.svit + ' vinster i rad.' : '')) + '</p>';
 
-    if (!genre) genre = (min.oppen && min.oppen.genre) || 'hardstyle';
-    $('rkGenrer').innerHTML = GENRER.map(function(g){
+    // Bara genrer som servern känner till, den kan ligga efter sidan.
+    const genrer = GENRER.filter(function(g){ return min.genrer[g]; });
+    if (!genrer.includes(genre)) genre = min.oppen && genrer.includes(min.oppen.genre) ? min.oppen.genre : 'hardstyle';
+    $('rkGenrer').innerHTML = genrer.map(function(g){
       const r = min.genrer[g] || {};
       return '<button class="fs-genre rk-genre g-' + g + '" type="button" role="radio" data-genre="' + g + '" aria-checked="' + (g === genre) + '">' +
         '<span class="prick"></span><span class="rk-genre-text">' + NAMN[g] +

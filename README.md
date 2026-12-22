@@ -70,7 +70,7 @@ inte, se `CLAUDE.md`.
 
 - `region` är `norden` eller `europa` och styr filtret. Norden är förvalt.
 - `genrer` är en lista med `hardstyle`, `raw`, `uptempo`, `hardcore` och
-  `techno`. Tom lista hellre än gissad — ett event utan genre syns bara när
+  `frenchcore`. Tom lista hellre än gissad — ett event utan genre syns bara när
   ingen genre är vald.
 - `dateEnd` för event med flera dagar. Eventet står kvar i kalendern tills
   sista dagen passerat.

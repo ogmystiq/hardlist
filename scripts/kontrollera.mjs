@@ -287,7 +287,8 @@ async function kollaBadges(){
     const s = server.get(id);
     if (!s){ fel.push(`badges.js: ${id} finns inte i profil.katalog på servern`); continue; }
     if (s.hemlig !== !!b.hemlig) fel.push(`badges.js: ${id} är hemlig på ena stället men inte på andra`);
-    if (s.kommer !== !!b.kommer) fel.push(`badges.js: ${id} har kommer på ena stället men inte på andra`);
+    /* En utgången badge delas inte ut, och det heter kommer på servern. */
+    if (s.kommer !== !!(b.kommer || b.utgatt)) fel.push(`badges.js: ${id} har kommer på ena stället men inte på andra`);
   }
   for (const id of server.keys()){
     if (!js.has(id)) fel.push(`profil.katalog: ${id} finns inte i badges.js`);

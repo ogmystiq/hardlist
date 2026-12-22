@@ -1,4 +1,4 @@
-/* Kicklabbet: åtta kickar som går att trycka på, höra och se.
+/* Kicklabbet: sju kickar som går att trycka på, höra och se.
 
    Ljuden räknas fram här, rad för rad, ur sinusvågor, sågtandsvågor och
    distorsion. De är förenklade skolexempel på hur varje stil låter, inte
@@ -31,10 +31,8 @@
       text: 'Knappt något klick alls. En sågtandsvåg, hårt distad, som maler från slag till slag.' },
     hardcore: { namn: 'Hardcore', genre: 'hardcore', bpm: 175, dans: 'hakken', delar: [[0, .14, 'Klicket'], [.16, .9, 'Svansen, en spräckt trumma']],
       text: 'Gabberns kick: en trummaskin som körts så hårt att den spricker.' },
-    frenchcore: { namn: 'Frenchcore', genre: 'hardcore', bpm: 200, dans: 'reverse', delar: [[0, .46, 'Första kicken'], [.5, .96, 'Andra kicken']],
-      text: 'Två kickar på varje slag, den andra ljusare. Det rullar i stället för att stampa.' },
-    techno: { namn: 'Hard techno', genre: 'techno', bpm: 150, dans: 'hakken', delar: [[0, .22, 'Kicken'], [.25, 1, 'Mullret']],
-      text: 'Dov kick och ett muller emellan. Inget bryter av, det bara fortsätter.' }
+    frenchcore: { namn: 'Frenchcore', genre: 'frenchcore', bpm: 200, dans: 'reverse', delar: [[0, .46, 'Kicken'], [.5, .96, 'Basen, som en kick till']],
+      text: 'Kick på slaget och en distad bas mitt emellan, lika hård som kicken. Det rullar i stället för att stampa.' }
   };
   const SLAG = 8;
 
@@ -149,20 +147,6 @@
         const ton = (andra ? 124 : 62) * Math.pow(2, [0, 0, 3, 3, -2, -2, 0, 5][n % 8] / 12);
         fas += (ton + 1600 * exp(-u / .004) + 160 * exp(-u / .016)) / SR;
         return hp(lp(tanh((andra ? 6 : 9) * Math.sin(TAU * fas) + .4))) * (andra ? .82 : 1) * (1 - mjuk(h * .8, h * .97, u));
-      };
-    },
-    techno(){
-      const lp = filter('lp', 2600, .7), mull = filter('lp', 150, 1.1);
-      let fas = 0, m = 0, fro = 7;
-      return (t, b) => {
-        if (t === 0) fas = 0;
-        fas += (46 + 900 * exp(-t / .004) + 110 * exp(-t / .026)) / SR;
-        const kick = lp(tanh(6 * Math.sin(TAU * fas) * exp(-t / .1))) * (1 - mjuk(b * .24, b * .34, t));
-        m += 46 / SR;
-        fro = (fro * 16807) % 2147483647;
-        /* Mullret går i sextondelar mellan slagen. */
-        const del = (t / b * 4) % 1, port = t < b * .25 ? 0 : Math.pow(Math.sin(Math.PI * Math.min(1, del * 1.15)), 1.2);
-        return kick + .62 * port * tanh(3.4 * mull(Math.sin(TAU * m) * .8 + (fro / 1073741824 - 1) * .9));
       };
     }
   };

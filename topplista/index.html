@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22e">
-<script src="/scen.js?v=2026-12-22e"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22f">
+<script src="/scen.js?v=2026-12-22f"></script>
 <style>
 /* Topplistan är ett mörkt fält och rankat ett ljust. Valen står till
    vänster och följer med medan man rullar, namnen är stora som i en lineup. */
@@ -126,7 +126,7 @@
         <button class="chip" type="button" data-genre="raw" aria-pressed="false"><span class="prick g-raw" aria-hidden="true"></span>Raw</button>
         <button class="chip" type="button" data-genre="uptempo" aria-pressed="false"><span class="prick g-uptempo" aria-hidden="true"></span>Uptempo</button>
         <button class="chip" type="button" data-genre="hardcore" aria-pressed="false"><span class="prick g-hardcore" aria-hidden="true"></span>Hardcore</button>
-        <button class="chip" type="button" data-genre="techno" aria-pressed="false"><span class="prick g-techno" aria-hidden="true"></span>Hard techno</button>
+        <button class="chip" type="button" data-genre="frenchcore" aria-pressed="false"><span class="prick g-frenchcore" aria-hidden="true"></span>Frenchcore</button>
       </div>
       </div>
       </div>
@@ -370,7 +370,7 @@ document.getElementById('qRader').addEventListener('click', async function(e){
 
 /* ---------- rankat ---------- */
 
-const RK_GENRER = ['alla', 'hardstyle', 'raw', 'uptempo', 'hardcore', 'techno'];
+const RK_GENRER = ['alla', 'hardstyle', 'raw', 'uptempo', 'hardcore', 'frenchcore'];
 let rkGenre = RK_GENRER.includes(fraga.get('rgenre')) ? fraga.get('rgenre') : 'alla';
 const rkListor = {};
 
@@ -415,7 +415,8 @@ async function laddaRankat(){
   ritaRankat();
   try {
     const svar = await hardlistKonto.rpc('rankat_topplista', { p_genre: detta });
-    rkListor[detta] = svar && !svar.fel ? svar : null;
+    /* En genre servern inte känner till än har ingen spelat i. */
+    rkListor[detta] = svar && svar.fel === 'ogiltig_genre' ? { lista: [], jag: null } : svar && !svar.fel ? svar : null;
   } catch(e){
     rkListor[detta] = null;
   }
@@ -456,7 +457,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else start();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
-<script src="/dans.js?v=2026-12-22e" defer></script>
+<script src="/dans.js?v=2026-12-22f" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

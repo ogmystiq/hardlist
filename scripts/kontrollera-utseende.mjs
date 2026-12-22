@@ -249,7 +249,7 @@ try {
     await sida.locator('.rigg-alla').focus();
     await sida.keyboard.press('Enter');
     f = await fokus();
-    if (!['hardstyle', 'raw', 'uptempo', 'hardcore', 'techno'].includes(f)) fel.push(adress + ': fokus hamnade på ' + f + ' efter Visa alla');
+    if (!['hardstyle', 'raw', 'uptempo', 'hardcore', 'frenchcore'].includes(f)) fel.push(adress + ': fokus hamnade på ' + f + ' efter Visa alla');
     granskade++;
   }
   await ctx.close();

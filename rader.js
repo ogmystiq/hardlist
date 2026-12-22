@@ -5,8 +5,8 @@
    då globalt för sidans skript — sidan får därför inte deklarera samma namn
    en gång till, det stoppar hela skriptet. */
 
-const GENRER = ['hardstyle','raw','uptempo','hardcore','techno'];
-const GENRE_NAMN = { hardstyle:'Hardstyle', raw:'Raw', uptempo:'Uptempo', hardcore:'Hardcore', techno:'Hard techno' };
+const GENRER = ['hardstyle','raw','uptempo','hardcore','frenchcore'];
+const GENRE_NAMN = { hardstyle:'Hardstyle', raw:'Raw', uptempo:'Uptempo', hardcore:'Hardcore', frenchcore:'Frenchcore' };
 /* Hur många dagar bakåt som visas. Måste matcha DAGAR_BAKAT (singlar) och
    DAGAR_BAKAT_ALBUM (album) i hamta-releaser.mjs, annars faller ett album
    ur listan efter en vecka trots att skriptet behåller det i 30 dagar. */

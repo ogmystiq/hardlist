@@ -100,7 +100,7 @@ async function run() {
       /* name gör att Google visar HARDLIST ovanför länken i stället för domänen. */
       { '@type': 'WebSite', '@id': DOMAN + '/#site', url: DOMAN + '/', name: 'HARDLIST',
         alternateName: 'hardlist.se', inLanguage: 'sv-SE',
-        description: 'Nya hardstyle-, raw-, uptempo-, hardcore- och hard techno-releaser i datumordning, plus varje rave i Norden.',
+        description: 'Nya hardstyle-, raw-, uptempo-, hardcore- och frenchcorereleaser i datumordning, plus varje rave i Norden.',
         publisher: { '@id': DOMAN + '/#person' } },
       { '@type': 'Person', '@id': DOMAN + '/#person', name: 'Jonathan H' },
       /* Talar om för Google vad sajten heter och vilken logga som hör till. */
@@ -226,7 +226,7 @@ async function run() {
     '<rss version="2.0"><channel>\n' +
     '  <title>HARDLIST — nya releaser</title>\n' +
     '  <link>' + DOMAN + '/</link>\n' +
-    '  <description>Nya släpp inom hardstyle, raw, uptempo, hardcore och hard techno.</description>\n' +
+    '  <description>Nya släpp inom hardstyle, raw, uptempo, hardcore och frenchcore.</description>\n' +
     '  <language>sv-SE</language>\n' +
     items + '\n</channel></rss>\n', 'utf8');
 

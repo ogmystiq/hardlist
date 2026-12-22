@@ -218,7 +218,7 @@ längre. Det Jonte sagt, och som gäller:
   `--lagor` i `stil.css`. Kan webbläsaren inte WebGL är hallen en platt färg, och
   allt annat fungerar. Där texten står är plattorna dämpade, så att den går
   att läsa. Behåll det.
-- **Kicklabbet** (`kick.js`) räknar fram åtta kickljud i webbläsaren. De är våra
+- **Kicklabbet** (`kick.js`) räknar fram sju kickljud i webbläsaren. De är våra
   egna, inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
   ensam knapp `<button data-spela-kick="raw">`.
@@ -273,7 +273,7 @@ avslöjat svaret. Apples officiella märke ska in bredvid när filen finns.
 Quizfrågorna ligger i databasen, inte i repot. Se **Quizet** nedan.
 
 Varje event i `data/events.json` har fältet `genrer`, en lista med något av
-`hardstyle`, `raw`, `uptempo`, `hardcore` och `techno` (visas som Hard techno).
+`hardstyle`, `raw`, `uptempo`, `hardcore` och `frenchcore`.
 Kalendern visar dem som färgprickar och filtrerar på dem. Ett event med tom
 lista syns bara när ingen genre är vald, så hellre tom än gissad.
 
@@ -314,7 +314,7 @@ inte morgonens releaser:
 |---|---|
 | Dagskvot i Development Mode | tar slut runt **200 anrop**. Kör högst en gång per dygn. |
 | `MAX_ANROP` | 170 per körning |
-| Artistlista | 313 namn. Ett helt rotationsvarv tar tre dygn med full cache, längre de dagar bekräftelserna tar många anrop. |
+| Artistlista | 303 namn. Ett helt rotationsvarv tar tre dygn med full cache, längre de dagar bekräftelserna tar många anrop. |
 | `preview_url` | död sedan nov 2024, returnerar alltid null |
 | `popularity` | borttaget feb 2026 |
 | `followers` | **borttaget ur söksvaret**. Se nedan. |
@@ -815,6 +815,10 @@ API:t inte exponerar, precis som `quiz`. Sajten når dem bara genom
     var rätt. Samma sak syns för alla som ser profilen.
 - **Badges med `kommer: true`** delas inte ut än. Just nu bara Anthemkännaren.
   Duellanten och Obesegrad delas ut i rankat, se **Rankat**.
+- **Technoörat är utgången** (`utgatt: true` i `badges.js`, `kommer` i
+  `profil.katalog`): den delas inte ut och räknas inte, men den som har den
+  behåller den. Hela scenen kräver i stället Frenchcoreörat. Bytet ligger i
+  `supabase/migrations/20261222210000_frenchcore.sql`.
 - **Grundaren delas bara ut till Jonte** (kontot mystiq). Den har en egen nivå,
   Unik (nivå 5 i `profil.katalog`, `unik: true` i `badges.js`), och ett unikt
   index i databasen gör att den aldrig kan finnas på mer än ett konto. Den
@@ -892,8 +896,10 @@ Han kan scenen. **Hans korrigeringar väger tyngre än research.**
 
 - **Nedlagda av Q-dance, får aldrig listas som aktiva:** Qlimax (sista nov 2024),
   Qapital, The Qontinent, Q-BASE, Impaqt, EPIQ, alla X-Qlusive.
-- **Vieze Asbak** är industrial och hard techno, inte uptempo. Kallas memetechno.
-- **Fantasm** är hard techno.
+- **Hard techno finns inte på sajten** sedan december 2026 (Jontes beslut): det
+  är en egen värld, inte en gren av hardstyle. Lägg aldrig till artister, event
+  eller låtar för det, till exempel Vieze Asbak och Fantasm. Frenchcore tog
+  platsen som femte genre.
 - **REBiRTH** ligger i Helvoirt, inte Haaksbergen.
 - **Defqon.1 2026** ställdes in efter första dagen, Nederländernas första kod röd
   för värme. Nästa: 24–27 juni 2027. Många behöll sina biljetter.
@@ -919,8 +925,8 @@ Hårt, högt och kompromisslöst. Passar ämnet.
   känna igen besökare, och det står på integritetssidan.
 - **Inget cringe.** Inga hjärtan, inga "made with love", inga utropstecken.
 - Fem genrefärger: hardstyle (cyan), raw (rosa), uptempo (gul), hardcore
-  (grön) och hard techno (grå), alltid som fylld platta med mörk text. I koden heter de `hardstyle`, `raw`,
-  `uptempo`, `hardcore` och `techno`. Äldre data kan ha `euphoric`, som
+  (grön) och frenchcore (blå), alltid som fylld platta med mörk text. I koden heter de `hardstyle`, `raw`,
+  `uptempo`, `hardcore` och `frenchcore`. Äldre data kan ha `euphoric`, som
   räknas som hardstyle.
 - **Färg betyder genre, aldrig dekoration.** Undantagen är exakt dessa:
   - Defqon-scenerna heter färger (RED, BLUE, BLACK, INDIGO, UV, MAGENTA,

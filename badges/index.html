@@ -28,9 +28,9 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22e">
-<script src="/scen.js?v=2026-12-22e"></script>
-<link rel="stylesheet" href="/badges.css?v=2026-12-22e">
+<link rel="stylesheet" href="/stil.css?v=2026-12-22f">
+<script src="/scen.js?v=2026-12-22f"></script>
+<link rel="stylesheet" href="/badges.css?v=2026-12-22f">
 <style>
 /* Badgesen är ritade för mörk botten, så hela samlingen ligger mörkt.
    Inga rutor runt dem, bara luft. Gruppens namn står kvar till vänster medan
@@ -62,15 +62,15 @@
   .ab-namn{font-size:24px}
   .ab-liten{font-size:15px}
   .ab-grupper{gap:150px}
-  .ab-grupp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 64px;align-items:start}
+  .ab-grupp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 clamp(24px,4.4vw,64px);align-items:start}
   .ab-grupp-topp{position:sticky;top:36px;gap:16px}
   .ab-grupp-topp h2{font-stretch:88%;font-size:clamp(48px,4.7vw,76px)}
   .ab-grupp-topp .ab-liten{font-size:19px;max-width:26ch}
-  .ab-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 40px}
-  .ab-badge{gap:24px}
-  .ab-badge .bm{width:112px !important;height:112px !important}
+  .ab-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px clamp(20px,2.7vw,40px)}
+  .ab-badge{gap:clamp(12px,1.6vw,24px)}
+  .ab-badge .bm{width:clamp(64px,7.7vw,112px) !important;height:clamp(64px,7.7vw,112px) !important}
   .ab-badge-text{gap:7px;padding-top:8px}
-  .ab-badge .ab-namn{font-size:27px}
+  .ab-badge .ab-namn{font-size:clamp(17px,1.72vw,27px)}
   .ab-text{font-size:17px}
 }
 </style>
@@ -149,10 +149,10 @@
   </div>
 </footer>
 
-<script src="/dans.js?v=2026-12-22e" defer></script>
+<script src="/dans.js?v=2026-12-22f" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js"></script>
-<script src="/badges.js?v=2026-10-26"></script>
+<script src="/badges.js?v=2026-12-22f"></script>
 <script>
 (function(){
   const B = window.hardlistBadges;
@@ -166,10 +166,11 @@
   }).join('');
 
   /* Hemliga visas som ett frågetecken för alla som inte har tagit dem.
-     Inloggade som har tagit en ser den öppet. */
+     Inloggade som har tagit en ser den öppet. Utgångna syns bara för den som
+     har dem. */
   function rita(egna){
     $('ab-grupper').innerHTML = B.GRUPPER.map(function(g){
-      const lista = B.BADGES.filter(function(b){ return b.grupp === g.id; });
+      const lista = B.BADGES.filter(function(b){ return b.grupp === g.id && (!b.utgatt || egna[b.id]); });
       return '<section class="ab-grupp" aria-labelledby="ab-' + g.id + '">' +
         '<div class="ab-grupp-topp"><h2 id="ab-' + g.id + '">' + esc(g.namn) + '</h2><span class="ab-liten">' + esc(g.under) + '</span></div>' +
         '<div class="ab-lista">' + lista.map(function(b){
@@ -190,7 +191,7 @@
       if (!p || !p.badges) return;
       const egna = {};
       p.badges.forEach(function(x){ egna[x.id] = true; });
-      if (B.BADGES.some(function(b){ return b.hemlig && egna[b.id]; })) rita(egna);
+      if (B.BADGES.some(function(b){ return (b.hemlig || b.utgatt) && egna[b.id]; })) rita(egna);
     }).catch(function(){});
   }
 })();

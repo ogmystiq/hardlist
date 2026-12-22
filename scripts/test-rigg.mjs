@@ -49,7 +49,7 @@ const R = await ladda();
 
 /* En påhittad vecka till och med IDAG. Testet läste förut data/releases.json,
    men den byts varje morgon, så testet slutade stämma dagen efter. */
-const VECKANS = { hardstyle: 4, raw: 11, uptempo: 1, hardcore: 3, techno: 2 };
+const VECKANS = { hardstyle: 4, raw: 11, uptempo: 1, hardcore: 3, frenchcore: 2 };
 const releaser = [{ title: 'Quiet Children', artist: 'Radical Redemption × Bössels', genre: 'raw', date: '2026-10-25' }];
 for (const [genre, antal] of Object.entries(VECKANS)){
   for (let i = genre === 'raw' ? 1 : 0; i < antal; i++) releaser.push({ title: genre + ' ' + i, artist: 'Test', genre, date: '2026-10-' + (19 + i % 6) });
@@ -65,21 +65,21 @@ lika('ett släpp för sex dagar sedan räknas', R.rakna([{ genre: 'raw', date: '
 lika('ett album räknas som en singel', R.rakna([{ genre: 'raw', date: '2026-10-25', typ: 'album' }]).summa, 1);
 lika('euphoric räknas som hardstyle', R.rakna([{ genre: 'euphoric', date: '2026-10-24' }]).antal.hardstyle, 1);
 lika('ett släpp utan datum räknas inte', R.rakna([{ genre: 'raw' }, { genre: 'raw', date: 'okänt' }]).summa, 0);
-lika('tom lista', R.rakna([]), { summa: 0, antal: { hardstyle: 0, raw: 0, uptempo: 0, hardcore: 0, techno: 0 } });
+lika('tom lista', R.rakna([]), { summa: 0, antal: { hardstyle: 0, raw: 0, uptempo: 0, hardcore: 0, frenchcore: 0 } });
 
 /* Väggens rader: så stora högtalare som möjligt på ytan. */
-const VECKA_27 = { hardstyle: 5, raw: 12, uptempo: 2, hardcore: 7, techno: 1 };
+const VECKA_27 = { hardstyle: 5, raw: 12, uptempo: 2, hardcore: 7, frenchcore: 1 };
 lika('kolumner med tre rader', R.kolumner(VECKA_27, 3), 11);
 lika('kolumner när inget släppts', R.kolumner({}, 3), 0);
 lika('rader på dator', R.rader(VECKA_27, 690, 205), 3);
 lika('en lugn vecka får en rad', R.rader({ raw: 2 }, 690, 205), 1);
-lika('en stor vecka får fler rader', R.rader({ hardstyle: 20, raw: 40, uptempo: 10, hardcore: 20, techno: 10 }, 690, 205) > 3, true);
+lika('en stor vecka får fler rader', R.rader({ hardstyle: 20, raw: 40, uptempo: 10, hardcore: 20, frenchcore: 10 }, 690, 205) > 3, true);
 
 /* Ritningen. */
 const vanlig = R.markup({ releaser, status: { uppdaterad: '2026-10-25T05:14:13.682Z' } });
 lika('fem genreknappar', (vanlig.match(/class="rigg-lampa/g) || []).length, 5);
 lika('en högtalare per släpp', (vanlig.match(/<b><\/b>/g) || []).length, 21);
-sant('genrerna står i fast ordning', /hardstyle[\s\S]*raw[\s\S]*uptempo[\s\S]*hardcore[\s\S]*techno/.test(vanlig.replace(/--g:var\(--[a-z]+\)/g, '')));
+sant('genrerna står i fast ordning', /hardstyle[\s\S]*raw[\s\S]*uptempo[\s\S]*hardcore[\s\S]*frenchcore/.test(vanlig.replace(/--g:var\(--[a-z]+\)/g, '')));
 sant('summan står stort', vanlig.includes('<span class="rigg-antal" data-tal="21">21</span>'));
 sant('ingen show utan intro', !/class="rigg[^"]*intro/.test(vanlig));
 sant('showen med intro', /class="rigg[^"]*intro/.test(R.markup({ releaser, intro: true })));

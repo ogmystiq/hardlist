@@ -620,7 +620,7 @@ async function valjUrval(artister, antal) {
   }
   return { urval: urval.slice(0, antal), stoppade };
 }
-const GENRER_ORDNING = ['hardstyle', 'raw', 'uptempo', 'hardcore', 'techno'];
+const GENRER_ORDNING = ['hardstyle', 'raw', 'uptempo', 'hardcore', 'frenchcore'];
 
 /* Hela listan: varje artist som klarar samma prov som urvalet, i listans
    ordning. Stoppade artister hoppas över och listas, som i urvalet. */

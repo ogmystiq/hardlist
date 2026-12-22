@@ -24,7 +24,7 @@
    Pausknappen i toppen stannar allt, och valet sparas i webbläsaren. Med
    prefers-reduced-motion står allt still från början. */
 (function(){
-  const VERSION = '2026-12-22e';
+  const VERSION = '2026-12-22f';
   const NYCKEL = 'hardlist_dans';
   /* Hakken går att följa med ögonen upp till ungefär så här fort. Snabbare
      låtar dansas i samma takt, annars ser det ut som ett fel. */
@@ -179,8 +179,8 @@
    D:{byx:'#C9743F',troja:'#D3D1B6',falt:'#2C4A3E',accent:'#8E4C2A',rand:'#E3E4CC',huva:'#D3D1B6',hatt:1,hud:HUD[3],glas:'#7FA892'},
    N:{byx:'#2F4A3E',troja:'#22372F',falt:'#4F6F5F',accent:'#5E8671',rand:'#7FA58C',huva:'#22372F',hatt:1,kort:1,hud:'#5A4536',sko:'#8DA18F',kant:'#BFE3C4',kanthud:'#C9D9BE',kantx:-1,vid:1.06},
    E:{byx:'#A9B69C',troja:'#345A4B',falt:'#C9743F',accent:'#E3E1C9',rand:'#2C4A3E',rand2:null,huva:'#E3E1C9',hud:HUD[4],kort:1,peka:1,glas:'#C9743F'}};
-  /* genrernas färger i dova toner, för de åtta kickarna */
-  const G={hardstyle:'#5FA3BE',raw:'#C96F86',uptempo:'#CFA64C',hardcore:'#79B84A',techno:'#A3ADA8'};
+  /* genrernas färger i dova toner, för kickarna */
+  const G={hardstyle:'#5FA3BE',raw:'#C96F86',uptempo:'#CFA64C',hardcore:'#79B84A',frenchcore:'#5283D8'};
   function genre(g,bas,ljusare){const f=G[g],d=bl(f,'#0E1512',.80);return Object.assign({},PLAGG[bas],{byx:ljusare?bl(f,'#F2F1E0',.62):bl(f,'#1B2A25',.12),troja:ljusare?bl(f,'#1B2A25',.45):bl(f,'#16221E',.66),falt:ljusare?bl(f,'#F2F1E0',.15):bl(f,'#F2F1E0',.70),accent:bl(f,'#FFFFFF',.10),rand:ljusare?bl(f,'#16221E',.6):bl(f,'#F2F1E0',.80),rand2:null,huva:ljusare?bl(f,'#1B2A25',.45):bl(f,'#F2F1E0',.70),sko:'#E3E1C9',glas:f,djup:d})}
 
   /* ---------- Tavlorna ---------- */

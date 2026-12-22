@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22e">
-<script src="/scen.js?v=2026-12-22e"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22f">
+<script src="/scen.js?v=2026-12-22f"></script>
 <style>
 .sektion{margin-top:52px;scroll-margin-top:16px}
 .sidhuvud + .sektion{margin-top:0}
@@ -54,7 +54,7 @@
 .sida:has(.chip[data-g="raw"][aria-pressed="true"]) .sidhuvud{--vald:var(--raw)}
 .sida:has(.chip[data-g="uptempo"][aria-pressed="true"]) .sidhuvud{--vald:var(--uptempo)}
 .sida:has(.chip[data-g="hardcore"][aria-pressed="true"]) .sidhuvud{--vald:var(--hardcore)}
-.sida:has(.chip[data-g="techno"][aria-pressed="true"]) .sidhuvud{--vald:var(--techno)}
+.sida:has(.chip[data-g="frenchcore"][aria-pressed="true"]) .sidhuvud{--vald:var(--frenchcore)}
 
 /* Region och genre är två olika val och står som två grupper, var och en
    med sin etikett. Raderna bryts i stället för att rulla i sidled. */
@@ -286,7 +286,7 @@ a.event .event-genrer{margin-right:-24px}
         <button class="chip g-raw" type="button" data-g="raw" aria-pressed="false"><span class="prick"></span>Raw</button>
         <button class="chip g-uptempo" type="button" data-g="uptempo" aria-pressed="false"><span class="prick"></span>Uptempo</button>
         <button class="chip g-hardcore" type="button" data-g="hardcore" aria-pressed="false"><span class="prick"></span>Hardcore</button>
-        <button class="chip g-techno" type="button" data-g="techno" aria-pressed="false"><span class="prick"></span>Hard techno</button>
+        <button class="chip g-frenchcore" type="button" data-g="frenchcore" aria-pressed="false"><span class="prick"></span>Frenchcore</button>
       </div>
       </div>
     </div>
@@ -406,7 +406,7 @@ a.event .event-genrer{margin-right:-24px}
           <ul class="panel-fakta"><li>Beekse Bergen, Hilvarenbeek, NL</li><li>27–29 augusti 2027</li></ul>
         </header>
         <dl class="facts">
-          <div><dt>Bredd</dt><dd>Störst spännvidd av alla, och 25 år 2027. Över 30 scener med hardstyle, raw, hardcore, uptempo, frenchcore och hard techno. Varje gren får sin egen scen.</dd></div>
+          <div><dt>Bredd</dt><dd>Störst spännvidd av alla, och 25 år 2027. Över 30 scener med hardstyle, raw, hardcore, uptempo och frenchcore. Varje gren får sin egen scen.</dd></div>
           <div><dt>Camping</dt><dd>Ja, på ett semesterområde. Riktiga faciliteter, duschar och matvagnar.</dd></div>
           <div><dt>Alkohol</dt><dd>1,5 liter per person på campingen, under 15 procent. Alkoholfritt obegränsat.</dd></div>
           <div><dt>Viktigt</dt><dd>Ingen dryck alls får bäras in på festivalområdet, inte ens alkoholfri.</dd></div>
@@ -608,7 +608,7 @@ a.event .event-genrer{margin-right:-24px}
     </div>
     <p class="sektionstext">Schematisk bild, inte en karta över en specifik festival. Men proportionerna stämmer: de stora nederländska festivalerna är byggda ungefär så här, och avstånden är verkliga.</p>
     <div class="karta">
-      <svg viewBox="0 0 900 620" role="img" aria-label="Schematisk karta över ett typiskt festivalområde: camping och parkering till vänster, entrén i mitten, inomhushallar och mainstage till höger, där Hall B har hardcore och uptempo och en hall har hard techno, och en genväg bakom mainstage.">
+      <svg viewBox="0 0 900 620" role="img" aria-label="Schematisk karta över ett typiskt festivalområde: camping och parkering till vänster, entrén i mitten, inomhushallar och mainstage till höger, där Hall B har hardcore och uptempo och en hall har frenchcore, och en genväg bakom mainstage.">
         <defs>
           <pattern id="trad" width="16" height="16" patternUnits="userSpaceOnUse">
             <circle cx="8" cy="8" r="1.6" fill="#93A994"/>
@@ -653,9 +653,8 @@ a.event .event-genrer{margin-right:-24px}
         <text x="695" y="377" class="k-mellan" text-anchor="middle">UV</text>
 
         <rect x="770" y="330" width="100" height="80" fill="#22382F"/>
-        <rect x="784" y="340" width="72" height="6" fill="#A3A9B0"/>
-        <text x="820" y="366" class="k-text k-ljus" text-anchor="middle">Hard</text>
-        <text x="820" y="388" class="k-text k-ljus" text-anchor="middle">techno</text>
+        <rect x="784" y="340" width="72" height="6" fill="#5688E4"/>
+        <text x="820" y="377" class="k-text k-ljus" text-anchor="middle">Frenchcore</text>
 
         <rect x="450" y="360" width="150" height="46" fill="#22382F"/>
         <text x="525" y="389" class="k-text k-ljus" text-anchor="middle">Mat och marknad</text>
@@ -752,14 +751,13 @@ function lasDatum(s){
   return new Date(y, (m || 1) - 1, d || 1);
 }
 
-const GENRER = ['hardstyle','raw','uptempo','hardcore','techno'];
-const GENRE_NAMN = { hardstyle:'Hardstyle', raw:'Raw', uptempo:'Uptempo', hardcore:'Hardcore', techno:'Hard techno' };
+const GENRER = ['hardstyle','raw','uptempo','hardcore','frenchcore'];
+const GENRE_NAMN = { hardstyle:'Hardstyle', raw:'Raw', uptempo:'Uptempo', hardcore:'Hardcore', frenchcore:'Frenchcore' };
 /* events.json skrivs för hand, så samma genre kan stavas på flera sätt. */
 function genrerFor(e){
   const ut = [];
   (Array.isArray(e.genrer) ? e.genrer : []).forEach(g => {
     let k = String(g).toLowerCase().replace(/[\s-]+/g, '');
-    if (k === 'hardtechno') k = 'techno';
     if (k === 'euphoric') k = 'hardstyle';
     if (GENRER.includes(k) && !ut.includes(k)) ut.push(k);
   });
@@ -908,7 +906,7 @@ document.getElementById('kopieraKal').addEventListener('click', async function()
 ladda();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
-<script src="/dans.js?v=2026-12-22e" defer></script>
+<script src="/dans.js?v=2026-12-22f" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

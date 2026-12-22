@@ -7,7 +7,7 @@
       "raw",
       "hardcore",
       "uptempo",
-      "techno"
+      "frenchcore"
     ],
     "city": "Hilvarenbeek, NL",
     "venue": "Beekse Bergen",
@@ -80,8 +80,7 @@
     "region": "norden",
     "genrer": [
       "hardstyle",
-      "raw",
-      "techno"
+      "raw"
     ],
     "city": "Helsingfors, FI",
     "date": "2027-05-21",
@@ -105,8 +104,7 @@
       "hardstyle",
       "raw",
       "uptempo",
-      "hardcore",
-      "techno"
+      "hardcore"
     ],
     "city": "Örebro, SE",
     "venue": "Skybar Svampen",
@@ -131,8 +129,7 @@
       "hardstyle",
       "raw",
       "uptempo",
-      "hardcore",
-      "techno"
+      "hardcore"
     ],
     "city": "Kristianstad, SE",
     "date": "2027-07-29",
@@ -185,7 +182,8 @@
     "name": "Harmony of Hardcore",
     "region": "europa",
     "genrer": [
-      "hardcore"
+      "hardcore",
+      "frenchcore"
     ],
     "city": "Erp, NL",
     "date": "2027-05-15",
@@ -218,7 +216,8 @@
       "hardstyle",
       "raw",
       "hardcore",
-      "uptempo"
+      "uptempo",
+      "frenchcore"
     ],
     "city": "Biddinghuizen, NL",
     "venue": "Walibi Holland",
@@ -232,7 +231,8 @@
     "name": "Dominator",
     "region": "europa",
     "genrer": [
-      "hardcore"
+      "hardcore",
+      "frenchcore"
     ],
     "city": "Eersel, NL",
     "date": "2027-07-15",
@@ -406,25 +406,10 @@
     "arrangor": "DAP Event"
   },
   {
-    "name": "Harderpeople",
-    "date": "2026-12-25",
-    "region": "norden",
-    "genrer": [
-      "techno"
-    ],
-    "city": "Göteborg, SE",
-    "venue": "Monument",
-    "lineup": "F*ck Xmas, I want hard techno. Juldagen från 21.30.",
-    "url": "https://www.tickster.com/se/sv/events/7kkdkarf0u6h7w6/2026-12-25/harderpeople-f-ck-xmas-i-want-hard-techno-25-12",
-    "urlText": "Biljetter",
-    "arrangor": "Harderpeople"
-  },
-  {
     "name": "Restricted – Moments Tour",
     "date": "2027-04-09",
     "region": "norden",
     "genrer": [
-      "techno",
       "hardstyle",
       "raw"
     ],
@@ -472,7 +457,6 @@
     "region": "norden",
     "genrer": [
       "hardcore",
-      "techno",
       "hardstyle",
       "raw",
       "uptempo"
@@ -490,12 +474,11 @@
     "dateEnd": "2027-05-22",
     "region": "norden",
     "genrer": [
-      "hardstyle",
-      "techno"
+      "hardstyle"
     ],
     "city": "Kristiansand, NO",
     "venue": "Odderøya",
-    "lineup": "Två scener, en för hardstyle och en för hard techno. 18 år.",
+    "lineup": "Två scener, en av dem för hardstyle. 18 år.",
     "url": "https://tikkio.com/events/65823-solbrent-2027",
     "urlText": "Biljetter",
     "arrangor": "Bass Rave"
