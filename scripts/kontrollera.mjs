@@ -78,7 +78,7 @@ function kollaStil(html, fil){
   if (!gemensam) fel.push(`${rel(fil)}: länkar inte /stil.css`);
   for (const css of html.match(/<style\b[^>]*>([\s\S]*?)<\/style>/gi) || []) kollaCss(css.replace(/^<style[^>]*>|<\/style>$/gi, ''), rel(fil));
   if (gemensam && /monospace|JetBrains|Space Grotesk|Big Shoulders/.test(html))
-    fel.push(`${rel(fil)}: gamla typsnitt eller monospace kvar, den nya designen har bara Archivo`);
+    fel.push(`${rel(fil)}: gamla typsnitt eller monospace kvar, sajten har bara Anybody och Archivo`);
   /* Typsnittet ligger på hardlist.se. Ett anrop till Google Fonts skickar
      besökarens IP-adress till Google, och det står inte på integritetssidan. */
   if (gemensam && /fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html))

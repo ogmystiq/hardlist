@@ -40,10 +40,6 @@ function lika(namn, fick, vantat){
   if (a === b){ ok++; return; }
   fel++; console.log('FEL  ' + namn + '\n     fick   ' + a + '\n     väntat ' + b);
 }
-function nara(namn, fick, vantat){
-  if (Math.abs(fick - vantat) < 0.001){ ok++; return; }
-  fel++; console.log('FEL  ' + namn + ': fick ' + fick + ', väntat ' + vantat);
-}
 function sant(namn, varde){
   if (varde){ ok++; return; }
   fel++; console.log('FEL  ' + namn);
@@ -71,43 +67,41 @@ lika('euphoric räknas som hardstyle', R.rakna([{ genre: 'euphoric', date: '2026
 lika('ett släpp utan datum räknas inte', R.rakna([{ genre: 'raw' }, { genre: 'raw', date: 'okänt' }]).summa, 0);
 lika('tom lista', R.rakna([]), { summa: 0, antal: { hardstyle: 0, raw: 0, uptempo: 0, hardcore: 0, techno: 0 } });
 
-/* Ljusets längd: delat med veckans största antal, men aldrig med mindre än 6. */
-const vecka = r.antal;
-nara('langd för veckans största genre', R.langd(11, vecka), 1);
-nara('langd för en genre med ett släpp', R.langd(1, vecka), 0.12);
-nara('langd för en genre utan släpp', R.langd(0, vecka), 0);
-nara('langd en lugn vecka', R.langd(2, { raw: 2, hardstyle: 1 }), 1 / 3);
-nara('langd en vecka med ett enda släpp', R.langd(1, { raw: 1 }), 1 / 6);
+/* Högtalarna i bredd: så stora högtalare som möjligt i staplarnas mått. */
+lika('kolumner för elva släpp på mobil', R.kolumner(11, 60, 250), 2);
+lika('kolumner för sex släpp i en smal och hög stapel', R.kolumner(6, 60, 600), 1);
+lika('kolumner för fyrtio släpp på dator', R.kolumner(40, 235, 380), 5);
 
 /* Ritningen. */
 const vanlig = R.markup({ releaser, status: { uppdaterad: '2026-10-25T05:14:13.682Z' } });
-lika('fem lampor', (vanlig.match(/class="rigg-lampa/g) || []).length, 5);
-sant('lamporna står i fast ordning', /hardstyle[\s\S]*raw[\s\S]*uptempo[\s\S]*hardcore[\s\S]*techno/.test(vanlig.replace(/--g:var\(--[a-z]+\)/g, '')));
+lika('fem staplar', (vanlig.match(/class="rigg-lampa/g) || []).length, 5);
+lika('en högtalare per släpp', (vanlig.match(/<b><\/b>/g) || []).length, 21);
+sant('staplarna står i fast ordning', /hardstyle[\s\S]*raw[\s\S]*uptempo[\s\S]*hardcore[\s\S]*techno/.test(vanlig.replace(/--g:var\(--[a-z]+\)/g, '')));
 sant('summan står stort', vanlig.includes('<span class="rigg-antal" data-tal="21">21</span>'));
 sant('ingen show utan intro', !/class="rigg[^"]*intro/.test(vanlig));
 sant('showen med intro', /class="rigg[^"]*intro/.test(R.markup({ releaser, intro: true })));
 sant('uppdaterad idag med svensk tid', vanlig.includes('Uppdaterad idag 06:14'));
 sant('senast in är det nyaste släppet', /Senast in: Quiet Children, Radical Redemption, Bössels/.test(vanlig));
-sant('ingen lampa vald från början', !vanlig.includes('aria-pressed="true"'));
+sant('ingen stapel vald från början', !vanlig.includes('aria-pressed="true"'));
 sant('Visa alla syns inte utan val', /rigg-alla"[^>]*hidden/.test(vanlig));
 
 const vald = R.markup({ releaser, vald: 'raw' });
-sant('vald lampa är tryckt', /data-genre="raw"[^>]*aria-pressed="true"/.test(vald));
+sant('vald stapel är tryckt', /data-genre="raw"[^>]*aria-pressed="true"/.test(vald));
 sant('Visa alla syns med val', !/rigg-alla"[^>]*hidden/.test(vald));
 
 const tom = R.markup({ releaser: [] });
-lika('en tom vecka har fem släckta lampor', (tom.match(/data-av/g) || []).length, 5);
+lika('en tom vecka har fem tomma staplar', (tom.match(/data-av/g) || []).length, 5);
 sant('en tom vecka säger det', tom.includes('Inga släpp de senaste sju dagarna.'));
 
 const trasig = R.markup({ fel: true });
-sant('fel: ingen lampa', !trasig.includes('rigg-lampa'));
+sant('fel: ingen stapel', !trasig.includes('rigg-lampa'));
 sant('fel: ingen siffra', !trasig.includes('rigg-antal'));
 sant('fel: säger vad som hänt', trasig.includes('Releaserna gick inte att hämta.'));
 sant('fel: knappen Försök igen', /<button[^>]*data-genre="forsok"[^>]*>Försök igen<\/button>/.test(trasig));
 
 const laddar = R.markup({ laddar: true });
 sant('laddar: säger att den hämtar', laddar.includes('Hämtar releaserna.'));
-sant('laddar: ingen lampa och ingen siffra', !laddar.includes('rigg-lampa') && !laddar.includes('rigg-antal'));
+sant('laddar: ingen stapel och ingen siffra', !laddar.includes('rigg-lampa') && !laddar.includes('rigg-antal'));
 
 lika('igår', R.uppdateradText({ uppdaterad: '2026-10-24T05:14:00Z' }), 'Uppdaterad igår 07:14');
 lika('äldre', R.uppdateradText({ uppdaterad: '2026-10-20T05:14:00Z' }), 'Uppdaterad den 20 oktober 07:14');

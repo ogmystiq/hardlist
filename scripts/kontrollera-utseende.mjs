@@ -1,5 +1,5 @@
 /* Kontrollerar det som kontrollera.mjs inte kan se: hur sidorna faktiskt
-   ritas i en webbläsare. Tre saker, på mobil (360 px) och dator (1440 px):
+   ritas i en webbläsare. Fyra saker, på mobil (360 px) och dator (1440 px):
 
    - att ingen sida går att rulla i sidled
    - att knappar och länkar går att träffa med tummen, minst 44 px höga.
@@ -86,7 +86,9 @@ function granskaSidan({ MIN_HOJD, tryck }){
     const s = getComputedStyle(el);
     if (el.tagName === 'A' && s.display === 'inline' && iLoptext(el)) continue;
     if (el.closest('.dold')) continue;
-    const h = el.getBoundingClientRect().height;
+    /* offsetHeight är storleken i vila. Affischen för nästa event växer medan
+       man rullar, och är mindre så länge den ligger utanför fönstret. */
+    const h = Math.max(el.getBoundingClientRect().height, el.offsetHeight || 0);
     if (h < MIN_HOJD - 0.5) problem.push('tryckyta ' + Math.round(h) + ' px hög: "' + kort(el) + '"');
   }
 
@@ -110,20 +112,33 @@ function granskaSidan({ MIN_HOJD, tryck }){
   };
   const bakgrund = el => {
     const lager = [];
-    for (let e = el; e; e = e.parentElement){
+    let tackt = false;
+    for (let e = el; e && e !== document.body; e = e.parentElement){
       const s = getComputedStyle(e);
       if (s.backgroundImage !== 'none' && s.backgroundImage.includes('url(')) return null;
-      /* Huvudknappens färg ligger i ett ::before-lager bakom texten, för att
-         fasningen inte ska klippa fokusringen. Täcker lagret hela elementet
-         räknas det som elementets bakgrund. */
-      const fore = getComputedStyle(e, '::before');
-      const foreFarg = tolka(fore.backgroundColor);
-      const tacker = fore.content !== 'none' && fore.position === 'absolute' &&
-        ['top', 'right', 'bottom', 'left'].every(k => fore[k] === '0px');
+      /* Knappar, menyval och genreplattor har sin färg i lager bakom texten,
+         som sveper in när de väljs. Täcker lagret hela elementet räknas det
+         som elementets bakgrund. Ett lager som är hopdraget (scale 0) syns
+         inte och räknas inte. ::after ligger ovanpå ::before. */
       let c = tolka(s.backgroundColor);
-      if (tacker && foreFarg && foreFarg.a > 0 && (!c || c.a === 0)) c = foreFarg;
+      for (const lagret of ['::before', '::after']){
+        const l = getComputedStyle(e, lagret), lf = tolka(l.backgroundColor);
+        const m = l.transform.match(/^matrix\(([^)]+)\)/), skala = m ? m[1].split(',').map(Number) : [1, 0, 0, 1];
+        const tacker = l.content !== 'none' && l.position === 'absolute' && skala[0] >= 1 && skala[3] >= 1 &&
+          ['top', 'right', 'bottom', 'left'].every(k => l[k] === '0px');
+        if (tacker && lf && lf.a > 0) c = lf.a >= 1 ? lf : (c && c.a > 0 ? lagg(lf, c) : lf);
+      }
       if (c && c.a > 0) lager.push(c);
-      if (c && c.a >= 1) break;
+      if (c && c.a >= 1){ tackt = true; break; }
+    }
+    /* Menyn ligger genomskinlig ovanpå hallen, som inte är dess förälder. Då
+       är bakgrunden det som ligger närmast under på skärmen. */
+    if (!tackt){
+      const r = el.getBoundingClientRect();
+      const stapel = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const under = stapel.slice(stapel.indexOf(el) + 1 || stapel.length)
+        .find(x => !x.contains(el) && !el.contains(x) && (tolka(getComputedStyle(x).backgroundColor) || { a: 0 }).a >= 1);
+      if (under) lager.push(tolka(getComputedStyle(under).backgroundColor));
     }
     let ut = tolka(getComputedStyle(document.documentElement).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
     if (ut.a < 1) ut = lagg(ut, { r: 255, g: 255, b: 255, a: 1 });
@@ -177,7 +192,8 @@ try {
     console.error('Ingen server på ' + BAS + '. Starta node scripts/lokal-server.mjs först.');
     process.exit(1);
   }
-  for (const b of BREDDER){
+  /* Mobil och dator granskas samtidigt, var sin flik. */
+  await Promise.all(BREDDER.map(async b => {
     const ctx = await webblasare.newContext({ viewport: { width: b.bredd, height: b.hojd } });
     const sida = await ctx.newPage();
     for (const adress of sidor){
@@ -208,7 +224,7 @@ try {
       }
     }
     await ctx.close();
-  }
+  }));
 
   /* Riggen ritas om vid varje tryck. Fokus ska stå kvar i den, annars kastas
      den som använder tangentbord eller skärmläsare upp till sidans början. */
