@@ -60,12 +60,13 @@
   .sc .bana{min-height:min(92svh,860px);justify-content:center;padding-top:60px}
   .sc .bana h2{max-width:58%;font-stretch:118%;font-size:clamp(60px,6vw,104px)}
   .sc .bana-inre{margin:auto 0 0;position:relative;z-index:1}
-  .sc-ord{margin-bottom:auto}
+  /* Orden går bakom dansaren, annars täcker de längsta ansiktet. */
+  .sc-ord{position:relative;z-index:-2;margin-bottom:auto}
   .sc-dans{position:absolute;right:0;bottom:0;z-index:-1;width:50%;height:min(88%,760px)}
   .sc .bana{gap:34px}
   .sc .bana-text{max-width:34ch}
   .sc-ord span{padding-block:8px 12px;padding-right:32px;font-stretch:124%;font-size:clamp(42px,8.6svh,84px);line-height:1}
-  .sc-ord span:not([class]){font-stretch:124%;font-size:clamp(60px,7.6vw,124px);line-height:1}
+  .sc-ord span:not([class]){font-stretch:112%;font-size:clamp(52px,6.5vw,112px);line-height:1}
 }
 </style>
 </head>
