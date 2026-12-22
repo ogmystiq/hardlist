@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/topplista/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4D12">
+<meta name="theme-color" content="#0B4350">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
-<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
 <style>
 /* Topplistan är ett mörkt fält och rankat ett ljust. Valen står till
    vänster och följer med medan man rullar, namnen är stora som i en lineup. */
@@ -79,14 +79,15 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="sidhuvud" style="--nasta-falt:var(--djup)">
+  <div class="sidhuvud med-dans utan-publik" style="--nasta-falt:var(--djup)">
     <h1 style="--tecken:10">Topplistan</h1>
     <p class="ingress">Poängen från Dagens fråga, Dagens låt, fritt spel och rankat räknas ihop till rangen. Här kan du se dem ihop eller ett spel i taget.</p>
+    <canvas class="dans" aria-hidden="true" data-dans="vagg" data-bpm="150" data-vinkel="30" data-farg="--orange" data-eko="5" data-steg=".06" data-glid=".46" data-at=".34" data-hojd="1.85" data-huvud="hatt" data-ton="2"></canvas>
   </div>
 
   <div class="q">
 
-    <section class="q-lista falt-vin fullt" aria-labelledby="qListaRubrik">
+    <section class="q-lista falt-petrol fullt" aria-labelledby="qListaRubrik">
       <div class="q-styr">
         <h2 id="qListaRubrik">Alla spel</h2>
         <div class="q-val">
@@ -455,6 +456,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else start();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/dans.js?v=2026-12-22c" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

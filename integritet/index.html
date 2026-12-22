@@ -7,7 +7,7 @@
 <meta name="description" content="Vad hardlist.se sparar när du loggar in med Google, varför och hur länge, och hur du raderar ditt konto. Inga annonser och inga cookies.">
 <link rel="canonical" href="https://hardlist.se/integritet/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4D12">
+<meta name="theme-color" content="#C9D6D7">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -28,10 +28,10 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
-<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
 </head>
-<body>
+<body class="hall-stal">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -68,7 +68,7 @@
       </ul>
 
       <h2>Med konto</h2>
-      <p>Inloggning sker bara med Google. Ditt lösenord ser jag aldrig — det stannar hos Google.</p>
+      <p>Inloggning sker bara med Google. Ditt lösenord ser jag aldrig, det stannar hos Google.</p>
       <p>Koden för inloggningen hämtas från <strong>jsDelivr</strong>, en tjänst som delar ut programkod, när du loggar in, redan är inloggad eller öppnar kontosidan. jsDelivr ser då din IP-adress. Sajten kontrollerar att filen är exakt den förväntade innan den körs. På resten av sajten hämtas den inte om du inte är inloggad.</p>
 
       <h3>Det här sparas</h3>
@@ -86,7 +86,7 @@
         <li><strong>När du öppnade dagens fråga.</strong> De 30 sekunderna räknas därifrån.</li>
         <li><strong>Ditt svar för varje dag.</strong> Datum, vilken fråga, vilket alternativ du valde eller att tiden gick ut, om det var rätt, hur många poäng det gav och när du svarade.</li>
         <li><strong>Dina siffror.</strong> Totalpoäng, svit, längsta svit, antal svar och antal rätt.</li>
-        <li><strong>Topplistan</strong> räknas fram ur poängen. Den visar visningsnamn, profilbild, badge vid namnet, poäng och rang för konton som tagit poäng — aldrig mejladress eller något annat.</li>
+        <li><strong>Topplistan</strong> räknas fram ur poängen. Den visar visningsnamn, profilbild, badge vid namnet, poäng och rang för konton som tagit poäng, aldrig mejladress eller något annat.</li>
         <li><strong>Din plats när en månad är slut</strong> sparas, så att badges för flera månader i rad kan räknas.</li>
       </ul>
 
@@ -113,10 +113,10 @@
 
       <h3>Var</h3>
       <p>Kontona och profilbilderna ligger hos <strong>Supabase</strong>, en databastjänst. Databasen och bilderna står i Amazons datacenter i <strong>Irland</strong> (AWS eu-west-1), alltså inom EU. Supabase är ett amerikanskt företag.</p>
-      <p>Inloggningen sparas i din webbläsares lokala lagring (localStorage) på hardlist.se, inte i cookies. Google sätter egna cookies på google.com när du loggar in där — de styrs av Google, inte av mig.</p>
+      <p>Inloggningen sparas i din webbläsares lokala lagring (localStorage) på hardlist.se, inte i cookies. Google sätter egna cookies på google.com när du loggar in där. De styrs av Google, inte av mig.</p>
 
       <h3>Hur länge</h3>
-      <p>Så länge kontot finns. Raderar du kontot tas allt bort direkt — inloggningen, visningsnamnet, profilbilden, dina badges, dina quizsvar och poäng, rapporter du har gjort och rapporter om din bild, och allt annat som hör till kontot. Du försvinner ur topplistan och profilen försvinner samtidigt.</p>
+      <p>Så länge kontot finns. Raderar du kontot tas allt bort direkt: inloggningen, visningsnamnet, profilbilden, dina badges, dina quizsvar och poäng, rapporter du har gjort och rapporter om din bild, och allt annat som hör till kontot. Du försvinner ur topplistan och profilen försvinner samtidigt.</p>
 
       <h2>Radera ditt konto</h2>
       <p>Två sätt:</p>
