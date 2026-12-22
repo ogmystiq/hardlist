@@ -11,16 +11,15 @@
     ],
     "city": "Hilvarenbeek, NL",
     "venue": "Beekse Bergen",
-    "lineup": "30+ scener över hela hard dance-spektrumet.",
-    "url": "https://www.decibeloutdoor.com/",
-    "urlText": "Mer info",
+    "lineup": "Festivalen fyller 25 år. Över 30 scener med alla hårda stilar.",
+    "url": "https://www.decibeloutdoor.com/tickets",
+    "urlText": "Biljetter",
     "arrangor": "B2S",
     "date": "2027-08-27",
     "dateEnd": "2027-08-29"
   },
   {
     "name": "Monday Bar Halloween Cruise",
-    "date": "2026-11-06",
     "region": "norden",
     "genrer": [
       "hardstyle"
@@ -29,8 +28,8 @@
     "venue": "Birka Gotland",
     "lineup": "6–7 november. Egen black floor för de hårdare stilarna.",
     "url": "https://www.mondaybar.com/",
-    "dateEnd": "2026-11-07",
-    "arrangor": "Monday Bar"
+    "arrangor": "Monday Bar",
+    "season": "normalt i början av november"
   },
   {
     "name": "Reverze",
@@ -44,9 +43,9 @@
     ],
     "city": "Antwerpen, BE",
     "venue": "AFAS Dome + Lotto Arena",
-    "lineup": "26–27 februari, AFAS Dome + Lotto Arena. Säsongsöppnaren. Biljetterna är inte släppta än — förhandsanmälan ger första tillgång.",
-    "url": "https://www.reverze.be/pre-registration",
-    "urlText": "Förhandsanmälan",
+    "lineup": "Temat är Disruption. Två arenor, två kvällar.",
+    "url": "https://www.reverze.be/tickets",
+    "urlText": "Biljetter",
     "dateEnd": "2027-02-27",
     "arrangor": "Bass Events"
   },
@@ -123,7 +122,7 @@
       "hardcore"
     ],
     "city": "Stockholm–Tallinn",
-    "season": "normalt i juni"
+    "season": "normalt i maj eller juni"
   },
   {
     "name": "One Vision Festival",
@@ -136,7 +135,11 @@
       "techno"
     ],
     "city": "Kristianstad, SE",
-    "season": "normalt i augusti"
+    "date": "2027-07-29",
+    "dateEnd": "2027-08-01",
+    "lineup": "Tre festivaldagar, 29 till 31 juli, och camping till söndagen. Lineup är inte annonserad ännu.",
+    "url": "https://secure.tickster.com/yznlwvhdn6d56gm",
+    "urlText": "Biljetter"
   },
   {
     "name": "Ascend",
@@ -159,20 +162,24 @@
     "city": "'s-Hertogenbosch, NL",
     "venue": "Brabanthallen",
     "url": "https://www.mastersofhardcore.com/",
-    "urlText": "Mer info"
+    "urlText": "Biljetter",
+    "lineup": "Temat är The Masterplan."
   },
   {
     "name": "REBiRTH Festival",
     "date": "2027-04-09",
     "region": "europa",
     "genrer": [
+      "hardstyle",
       "raw",
-      "hardstyle"
+      "uptempo",
+      "hardcore"
     ],
     "city": "Helvoirt, NL",
     "url": "https://www.rebirth-festival.nl/",
-    "urlText": "Mer info",
-    "dateEnd": "2027-04-11"
+    "urlText": "Biljetter",
+    "dateEnd": "2027-04-11",
+    "lineup": "Över 300 artister och 20 scener, bland dem en egen yta för zaag och krach. Temat är A Neverending Story."
   },
   {
     "name": "Harmony of Hardcore",
@@ -181,7 +188,11 @@
       "hardcore"
     ],
     "city": "Erp, NL",
-    "date": "2027-05-15"
+    "date": "2027-05-15",
+    "url": "https://www.harmonyofhardcore.nl/",
+    "urlText": "Biljetter 27 januari",
+    "lineup": "Festivalen fyller 20 år. Lineup och biljetter släpps 27 januari.",
+    "venue": "De Roost"
   },
   {
     "name": "Intents Festival",
@@ -195,7 +206,9 @@
     "city": "Oisterwijk, NL",
     "venue": "Sportpark d'n Donk",
     "url": "https://www.intentsfestival.nl/",
-    "dateEnd": "2027-06-06"
+    "dateEnd": "2027-06-06",
+    "urlText": "Biljetter",
+    "lineup": "Tre dagar med camping. Temat är Gate 27."
   },
   {
     "name": "Defqon.1",
@@ -209,9 +222,9 @@
     ],
     "city": "Biddinghuizen, NL",
     "venue": "Walibi Holland",
-    "lineup": "24–27 juni, fyra dagar på Holy Grounds. Temat för 2027 är The Deepening. Efter att 2026 ställdes in fick alla biljettinnehavare välja mellan återbetalning och att behålla biljetten till 2027 — valet stängde i juli. Många behöll, så en stor del av platserna är redan tagna innan försäljningen öppnar. Biljettsläpp 27 oktober för medlemmar, 31 oktober för alla.",
+    "lineup": "Fyra dagar, temat The Deepening. Slutsålt. Q-dance har en väntelista. Många behöll sina biljetter när 2026 avbröts efter första dagen.",
     "url": "https://www.defqon1.com/",
-    "urlText": "Biljettsläpp 27–31 oktober",
+    "urlText": "Väntelista",
     "dateEnd": "2027-06-27",
     "arrangor": "Q-dance"
   },
@@ -222,7 +235,12 @@
       "hardcore"
     ],
     "city": "Eersel, NL",
-    "season": "normalt i juli"
+    "date": "2027-07-15",
+    "dateEnd": "2027-07-17",
+    "venue": "E3 Strand",
+    "lineup": "Över 200 artister. Campingen öppnar på torsdagen. Biljetterna släpps 25 januari klockan 19.",
+    "url": "https://www.dominatorfestival.com/",
+    "urlText": "Biljetter 25 januari"
   },
   {
     "name": "Supremacy",
@@ -232,7 +250,7 @@
     ],
     "city": "'s-Hertogenbosch, NL",
     "venue": "Brabanthallen",
-    "lineup": "Arrangeras av Art of Dance. Rawstyle-flaggskeppet. Nästan hela programmet består av liveshows på en enda scen, vilket skiljer det från de flesta festivaler i genren.",
+    "lineup": "Raw i en enda hall, nästan bara liveset.",
     "url": "https://www.supremacy.nl/",
     "urlText": "Mer info",
     "arrangor": "Art of Dance",
@@ -242,13 +260,16 @@
     "name": "Syndicate",
     "region": "europa",
     "genrer": [
-      "hardcore"
+      "hardcore",
+      "uptempo",
+      "hardstyle"
     ],
     "city": "Dortmund, DE",
     "venue": "Westfalenhallen",
-    "lineup": "Tysklands största inomhusevent för de hårdare stilarna sedan 2006. Fyra floors — mainstage, hardstyle, uptempo och early hardcore — med 40+ artister och upp till 20 000 besökare. Åldersgräns 16 år, till skillnad från nästan allt annat i genren.",
-    "url": "https://www.syndicate-festival.de/en",
-    "date": "2027-10-02"
+    "lineup": "Festivalen fyller 20 år. Fyra scener: mainstage, hardstyle, uptempo och early hardcore. Åldersgränsen är 16 år.",
+    "url": "https://www.syndicate-festival.de/en/tickets",
+    "date": "2027-10-02",
+    "urlText": "Biljetter"
   },
   {
     "name": "REBELLiON Indoor — Break The System",
@@ -265,17 +286,15 @@
   },
   {
     "name": "Thunderdome",
-    "date": "2026-12-11",
     "region": "europa",
     "genrer": [
       "hardcore"
     ],
     "city": "Antwerpen, BE",
     "venue": "AFAS Dome",
-    "lineup": "11–12 december. Hardcore-varumärket som startade 1992 och byggde hela gabberkulturen. Hela scenen samlas, från early till terror.",
     "url": "https://www.thunderdome.com/",
-    "dateEnd": "2026-12-12",
-    "arrangor": "ID&T"
+    "arrangor": "ID&T",
+    "season": "normalt i december"
   },
   {
     "name": "Supremacy – Return to the Classics",
@@ -286,9 +305,10 @@
     ],
     "city": "Utrecht, NL",
     "venue": "Jaarbeurs",
-    "url": "https://www.mastersofhardcore.com/events/supremacy-2027-return-to-the-classics/",
-    "urlText": "Mer info",
-    "arrangor": "Masters of Hardcore"
+    "url": "https://www.supremacyclassics.nl/",
+    "urlText": "Biljetter",
+    "arrangor": "Art of Dance",
+    "lineup": "Raw från åren då stilen tog form, som liveset."
   },
   {
     "name": "Deztination",
@@ -317,7 +337,10 @@
     ],
     "city": "Karlstad, SE",
     "venue": "Nöjesfabriken",
-    "url": "https://www.tickster.com/se/sv/events/pw1tgn4jx6b8byn/2027-02-13/nektra-february-13-2027"
+    "url": "https://www.tickster.com/se/sv/events/pw1tgn4jx6b8byn/2027-02-13/nektra-february-13-2027",
+    "lineup": "Lekkerfaces, Satirized, Adjuzt, So Juice, Testarossa, Miia Solar och Markz. 18 år.",
+    "arrangor": "DAP Event",
+    "urlText": "Biljetter"
   },
   {
     "name": "Timetwister",
@@ -336,7 +359,7 @@
     "arrangor": "Midnight Collective"
   },
   {
-    "name": "Zaandam",
+    "name": "Zaandam – The Fortress of Faith",
     "date": "2027-02-06",
     "region": "norden",
     "genrer": [
@@ -346,24 +369,165 @@
     ],
     "city": "Gävle, SE",
     "venue": "Gasklockorna, Stora Retorten",
-    "lineup": "Hardstyle, rawstyle och uptempo i Gävle. Uppkallad efter den nederländska orten där den första hardstylefesten hölls år 2000.",
+    "lineup": "Radera, Wiqtory, Freddz, MC LilaLW och fler. 19.00 till runt 01.00. 18 år.",
     "urlText": "Biljetter",
-    "url": "https://www.tickster.com/se/sv/events/cekbbrwuphb01c7/2027-02-06/zaandam-the-fortress-of-faith"
+    "url": "https://www.tickster.com/se/sv/events/cekbbrwuphb01c7/2027-02-06/zaandam-the-fortress-of-faith",
+    "arrangor": "Dansklubb Zaandam"
   },
   {
-    "name": "Sana Duri",
+    "name": "Sana Duri – The Great Alignment",
     "date": "2027-01-30",
     "region": "norden",
     "genrer": [
       "hardstyle",
       "raw",
+      "hardcore",
       "uptempo"
     ],
     "city": "Mölndal, SE",
     "venue": "Åby Arena",
-    "lineup": "Lineup är inte annonserad ännu.",
-    "url": "https://sanaduri.se/",
+    "lineup": "Headhunterz, Da Tweekaz, Audiotricz, Sound Rush, D-Block & S-te-Fan, Ran-D, Act of Rage vs D-Sturb, Regain vs Rejecta vs Unresolved, Evil Activities vs Korsakoff, Max Enforcer, Kemal, Mish och MC Villain. Fyra scener, 12.00 till 01.00. 18 år.",
+    "url": "https://secure.tickster.com/sv/47kznw2g1bzjdv6",
     "urlText": "Biljetter",
     "arrangor": "Shuffle Group"
+  },
+  {
+    "name": "Nektra pres. Overkill",
+    "date": "2027-04-03",
+    "region": "norden",
+    "genrer": [
+      "uptempo"
+    ],
+    "city": "Stockholm, SE",
+    "venue": "A75 Event, Johanneshov",
+    "lineup": "Kili, Akimbo, Missy, Double Trouble och Fade. Värd är Nolz. Bara uptempo, 22.00 till 03.00. 18 år.",
+    "url": "https://nektra.tickivo.app/890370/nektra-pres-overkill-april-3-2027",
+    "urlText": "Biljetter",
+    "arrangor": "DAP Event"
+  },
+  {
+    "name": "Harderpeople",
+    "date": "2026-12-25",
+    "region": "norden",
+    "genrer": [
+      "techno"
+    ],
+    "city": "Göteborg, SE",
+    "venue": "Monument",
+    "lineup": "F*ck Xmas, I want hard techno. Juldagen från 21.30.",
+    "url": "https://www.tickster.com/se/sv/events/7kkdkarf0u6h7w6/2026-12-25/harderpeople-f-ck-xmas-i-want-hard-techno-25-12",
+    "urlText": "Biljetter",
+    "arrangor": "Harderpeople"
+  },
+  {
+    "name": "Restricted – Moments Tour",
+    "date": "2027-04-09",
+    "region": "norden",
+    "genrer": [
+      "techno",
+      "hardstyle",
+      "raw"
+    ],
+    "city": "Göteborg, SE",
+    "venue": "Trädgår'n",
+    "lineup": "Restricted. Kvällen håller på till 04.00. 18 år.",
+    "url": "https://www.noje.se/goteborg/evenemang/restricted-gothenburg-april-9-40645",
+    "urlText": "Mer info"
+  },
+  {
+    "name": "Gearbox – The Grand Tour Finland",
+    "date": "2027-01-01",
+    "region": "norden",
+    "genrer": [
+      "raw",
+      "hardcore"
+    ],
+    "city": "Helsingfors, FI",
+    "venue": "Vanha Ylioppilastalo",
+    "lineup": "Lil Texas, So Juice, Anderex, Deezl, BMBERJCK, Miia Solar, Hardravers, Yugimas, Sasha F, Bionator Project, Arkestra och Emtity. 20.00 till 04.00. 18 år.",
+    "url": "https://biletti.fi/e/ravespace-presents-gearbox-the-grand-tour-finland-helsinki",
+    "urlText": "Biljetter",
+    "arrangor": "Ravespace"
+  },
+  {
+    "name": "Hard Paradise",
+    "date": "2027-03-12",
+    "region": "norden",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "city": "Esbo, FI",
+    "venue": "Serena Waterpark",
+    "lineup": "Rave i ett äventyrsbad. Dual Damage, Darren Styles, Da Tweekaz, Lekkerfaces, OKO, 99PRBLMZ, Devin Wild, Ikkhi, Hyperverb, BOBB, MC Robs, Miia Solar, MXY vs Zhaipaa och No Hero. 18.00 till 01.30.",
+    "url": "https://hardparadise.fi/",
+    "urlText": "Biljetter",
+    "arrangor": "Hard Voltage Events"
+  },
+  {
+    "name": "Hard Musikk: Bass Cave",
+    "date": "2027-01-09",
+    "region": "norden",
+    "genrer": [
+      "hardcore",
+      "techno",
+      "hardstyle",
+      "raw",
+      "uptempo"
+    ],
+    "city": "Oslo, NO",
+    "venue": "Labyrinth",
+    "lineup": "Killswitch, Hyprdrve, Refelct b2b Svane, Markz, Fade och MC Ruud. 21.00 till 03.00. 20 år.",
+    "url": "https://billet.to/2104289-clubbingno",
+    "urlText": "Biljetter",
+    "arrangor": "Clubbing.no"
+  },
+  {
+    "name": "Solbrent Festival",
+    "date": "2027-05-21",
+    "dateEnd": "2027-05-22",
+    "region": "norden",
+    "genrer": [
+      "hardstyle",
+      "techno"
+    ],
+    "city": "Kristiansand, NO",
+    "venue": "Odderøya",
+    "lineup": "Två scener, en för hardstyle och en för hard techno. 18 år.",
+    "url": "https://tikkio.com/events/65823-solbrent-2027",
+    "urlText": "Biljetter",
+    "arrangor": "Bass Rave"
+  },
+  {
+    "name": "Trønderdome",
+    "date": "2027-11-13",
+    "region": "norden",
+    "genrer": [],
+    "city": "Trondheim, NO",
+    "venue": "Lager11",
+    "lineup": "Lineup är inte annonserad ännu. 18 år.",
+    "url": "https://tikkio.com/club-wonderland",
+    "urlText": "Biljetter",
+    "arrangor": "Club-Wonderland"
+  },
+  {
+    "name": "Elusion Festival – Whispers of Valhalla",
+    "date": "2027-01-08",
+    "dateEnd": "2027-01-09",
+    "region": "norden",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "hardcore",
+      "uptempo"
+    ],
+    "city": "Odense, DK",
+    "venue": "SJF Bank Arena",
+    "lineup": "Två kvällar med bland andra D-Sturb på fredagen och Angerfist, Gunz For Hire, Dimitri K och MC Robs.",
+    "url": "https://elusionevents.com/tickets",
+    "urlText": "Biljetter",
+    "arrangor": "Elusion Events"
   }
 ]
