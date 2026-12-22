@@ -4,8 +4,8 @@
   "description": "Releaser, event och spel för den hårda scenen i Norden.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FF4D12",
-  "theme_color": "#FF4D12",
+  "background_color": "#0B4350",
+  "theme_color": "#0B4350",
   "lang": "sv-SE",
   "icons": [
     {

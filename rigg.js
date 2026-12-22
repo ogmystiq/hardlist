@@ -7,8 +7,9 @@
    skript delar namnrymd.
 
    Fem staplar, en per genre, och varje högtalare är ett släpp, så att
-   veckan går att räkna och inte bara att ana. Väljer man en genre dränks
-   hallen i genrens färg.
+   veckan går att räkna och inte bara att ana. På varje stapel står en
+   dansare i genrens färg (dans.js). Väljer man en genre dränks hallen i
+   genrens färg.
 
    Siffrorna ska alltid vara sanna. Räkningen finns bara här, så att
    startsidan och releasesidans "Senaste sju dagarna" aldrig kan visa olika,
@@ -55,6 +56,18 @@
   /* En stapels mått på en vanlig mobil och en vanlig dator. Bara till för
      att välja antalet i bredd, den exakta storleken räknar stil.css ut. */
   const MOBIL = [60, 250], DATOR = [235, 380], KOMPAKT_MOBIL = [60, 120], KOMPAKT_DATOR = [235, 190];
+
+  /* Vem som står på vilken stapel. Rörelsen är vald efter hur stilen känns:
+     marsch till hardstyle, hopp till raw, snabba fötter till uptempo, sparkar
+     till hardcore och ett vridande gung till hard techno. Takterna är vanliga
+     för stilen, aldrig en viss låts. */
+  const DANSARE = {
+    hardstyle: 'data-dans="marsch" data-bpm="150" data-vinkel="42" data-huvud="keps"',
+    raw: 'data-dans="hopp" data-bpm="155" data-vinkel="-18" data-huvud="svans" data-ton="1"',
+    uptempo: 'data-dans="hakk" data-bpm="200" data-vinkel="52" data-huvud="keps" data-ton="1"',
+    hardcore: 'data-dans="spark" data-bpm="175" data-vinkel="-48" data-huvud="kal" data-ton="2"',
+    techno: 'data-dans="twist" data-bpm="145" data-vinkel="24" data-huvud="hatt"'
+  };
 
   const publik = hoppar => window.hardlistScen ? window.hardlistScen.publik(null, hoppar) : '';
 
@@ -110,12 +123,14 @@
       return '<button class="rigg-lampa' + (o.tands === g ? ' tands' : '') + '" type="button" data-genre="' + g + '"' + (n ? '' : ' data-av') +
         ' style="--g:var(--' + g + ');--i:' + i + '"' +
         ' aria-pressed="' + (vald === g) + '" aria-label="' + GENRE_NAMN[g] + ', ' + n + ' släpp">' +
+        /* Ingen släpp, ingen som dansar. */
+        (n ? '<canvas class="dans rigg-dansare" aria-hidden="true" data-farg="--dansfarg" data-hojd="1.9" ' + DANSARE[g] + '></canvas>' : '') +
+        '<span class="rigg-stapel" aria-hidden="true">' +
+          [...Array(n)].map((_, j) => '<i style="--rad:' + Math.floor(j / kd) + '"><b></b></i>').join('') +
+        '</span>' +
         '<span class="rigg-skylt" aria-hidden="true">' +
           '<b data-tal="' + n + '">' + n + '</b>' +
           '<span class="rigg-namn">' + GENRE_NAMN[g] + '</span>' +
-        '</span>' +
-        '<span class="rigg-stapel" aria-hidden="true">' +
-          [...Array(n)].map((_, j) => '<i style="--rad:' + Math.floor(j / kd) + '"><b></b></i>').join('') +
         '</span>' +
         '</button>';
     }).join('');
@@ -129,7 +144,7 @@
       : '<p class="rigg-lever"><span>Inga släpp de senaste sju dagarna.</span></p>';
     const stil = '--km:' + km + ';--rm:' + Math.ceil(hogst / km) + ';--kd:' + kd + ';--rd:' + Math.ceil(hogst / kd) +
       (vald ? ';--vald:var(--' + vald + ')' : '') +
-      (byte ? ';--forra:var(--' + (forra || 'orange') + ');--fran:' + GENRER.indexOf(vald || forra) : '');
+      (byte ? ';--forra:var(--' + (forra || 'hall') + ');--fran:' + GENRER.indexOf(vald || forra) : '');
     return '<div class="' + klass + (vald ? ' har-val' : '') + (o.intro ? ' intro' : '') + (byte ? ' slag' : '') + '" style="' + stil + '">' +
       fond + publik(o.intro || byte) +
       '<div class="rigg-fot">' +
@@ -176,6 +191,7 @@
     const tands = o.vald && !forsta && o.vald !== forra ? o.vald : null;
     el.innerHTML = markup(Object.assign({}, o, { intro: o.intro && forsta && !o.fel && !o.laddar, tands, forra: o.vald === forra ? '' : forra }));
     if (!o.fel && !o.laddar){ el.dataset.ritad = '1'; el.dataset.vald = o.vald || ''; }
+    if (window.hardlistDans) window.hardlistDans.satt(el);
     if (o.intro && forsta && !o.fel && !o.laddar) raknaUpp(el);
     if (nyckel){
       const mal = el.querySelector('[data-genre="' + nyckel + '"]:not([hidden])') ||

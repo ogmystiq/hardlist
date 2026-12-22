@@ -92,6 +92,9 @@
   const publik = (lager, hoppar) => (lager || LAGER).map(l =>
     '<span class="pub pub-' + l + (hoppar && !RO ? ' hoppar' : '') + '" aria-hidden="true"></span>').join('');
 
+  /* Där det finns dansare i hallen räcker främsta raden, annars skyms de. */
+  const lagerFor = s => s.classList.contains('med-dans') ? ['fram'] : LAGER;
+
   function stall(rot, lager, hoppar){
     if (!rot || rot.querySelector(':scope > .pub')) return;
     /* Först i fältet: sidan läses fortfarande in och resten av innehållet
@@ -235,7 +238,7 @@
     const h = document.querySelector('main h1');
     if (!h || !(h.nextElementSibling || document.readyState !== 'loading')) return false;
     const s = h.closest('.sidhuvud');
-    if (s && !s.classList.contains('utan-publik')) stall(s, LAGER, true);
+    if (s && !s.classList.contains('utan-publik')) stall(s, lagerFor(s), true);
     dela(h);
     equalizer(h);
     return true;
@@ -246,7 +249,7 @@
     forsok();
     vakt.disconnect();
     /* Sidor där sidhuvudet ritas senare av skriptet. */
-    document.querySelectorAll('.sidhuvud:not(.utan-publik)').forEach(s => stall(s, LAGER));
+    document.querySelectorAll('.sidhuvud:not(.utan-publik)').forEach(s => stall(s, lagerFor(s)));
     tryck();
     motiv();
     plattor();
