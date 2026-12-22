@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hardstyle, raw, uptempo och zaag: hör skillnaden – HARDLIST</title>
+<meta name="description" content="Vad skiljer hardstyle, raw, uptempo, hardcore och hard techno? Hör kickarna, se vågen och läs vad en zaagkick är och varför folk älskar den.">
+<meta name="keywords" content="vad är zaag, zaag kick, skillnad hardstyle raw uptempo hardcore, reverse bass, hard techno, hakken, jumpstyle">
+<link rel="canonical" href="https://hardlist.se/stilar/">
+<link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B4350">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HARDLIST">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:url" content="https://hardlist.se/stilar/">
+<meta property="og:title" content="Hardstyle, raw, uptempo och zaag: hör skillnaden">
+<meta property="og:description" content="Vad skiljer hardstyle, raw, uptempo, hardcore och hard techno? Hör kickarna, se vågen och läs vad en zaagkick är och varför folk älskar den.">
+<meta property="og:image" content="https://hardlist.se/bilder/dela/nyborjare.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ny i hardstyle? Euphoric, raw, uptempo, hardcore och hard techno förklarade.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hardstyle, raw, uptempo och zaag: hör skillnaden">
+<meta name="twitter:description" content="Vad skiljer hardstyle, raw, uptempo, hardcore och hard techno? Hör kickarna, se vågen och läs vad en zaagkick är och varför folk älskar den.">
+<meta name="twitter:image" content="https://hardlist.se/bilder/dela/nyborjare.png">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
+<style>
+/* Fem dansare, en per stil, och var och en dansar i sin stils tempo. Raden
+   är också sidans innehållsförteckning: tryck på en så hamnar du hos den. */
+.st-rad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px calc(var(--kant) * -1) 0;padding:0 10px}
+.st-dansare{display:flex;flex-direction:column;align-items:center;min-width:0}
+.st-dansare .dans{width:190%;height:clamp(170px,30svh,240px)}
+.st-namn{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;
+  background:var(--mork);font-family:var(--rubrik);font-stretch:66%;font-weight:900;font-size:clamp(14px,4vw,16px);line-height:1;text-align:center;
+}
+.st-namn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--g);transform:scaleY(.09);transform-origin:50% 0;transition:transform 260ms var(--ease-ut)}
+.st-dansare:is(:hover,:focus-visible) .st-namn{color:var(--mork)}
+.st-dansare:is(:hover,:focus-visible) .st-namn::before{transform:none}
+
+.st-labb{padding-block:64px 72px;display:flex;flex-direction:column;gap:26px}
+.st-stor{font-stretch:92%;font-size:clamp(38px,11.4vw,132px);line-height:.98;letter-spacing:-.015em}
+.st-under{max-width:46ch;font-size:17px;line-height:1.45;font-weight:550;color:var(--text)}
+.st-not{max-width:60ch;font-size:15px;line-height:1.5;color:var(--text-2)}
+
+/* Tempokartan: varje stil är ett band från sitt långsammaste till sitt
+   snabbaste. Bandet dras ut från vänster när man rullar. */
+.st-karta{padding-block:64px 72px;display:flex;flex-direction:column;gap:26px}
+.st-band-lista{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
+.st-band{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:6px;align-items:baseline}
+.st-band b{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:20px;line-height:1.1}
+.st-band span{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.st-band i{grid-column:1 / -1;height:26px;background:var(--yta);position:relative}
+.st-band i::before{content:"";position:absolute;inset:0 auto 0 calc((var(--fran) - 120) / 1.5 * 1%);width:calc((var(--till) - var(--fran)) / 1.5 * 1%);background:var(--g);transform-origin:0 50%}
+@supports (animation-timeline:view()){
+  .st-band i::before{animation:st-dra linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+}
+@keyframes st-dra{from{transform:scaleX(.1)}}
+
+/* Ett uppslag per stil: figuren på stilens färg, texten på papper. På dator
+   ligger bilden kvar medan texten rullar förbi. */
+.st-kap{display:flex;flex-direction:column;scroll-margin-top:0}
+.st-bild{
+  --text:var(--mork);--bg:var(--g);--fokus:var(--mork);--dans-eko:var(--g-eko);
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+  min-height:500px;padding:30px var(--kant) 0;background:var(--g);color:var(--mork);
+}
+.st-bild h2{font-stretch:112%;font-size:clamp(40px,13.3vw,60px);line-height:.96;letter-spacing:-.02em}
+.st-bild .dans{position:absolute;left:0;right:0;bottom:0;width:100%;height:340px;z-index:-1}
+.st-bild .knapp{color:var(--vitt)}
+.g-hardstyle{--g-eko:#1FA9D2}.g-raw{--g-eko:#DB3A73}.g-uptempo{--g-eko:#DDB204}.g-hardcore{--g-eko:#24AE55}.g-techno{--g-eko:#9CA7AD}
+.st-text{padding:34px var(--kant) 64px;display:flex;flex-direction:column;gap:20px;font-size:17px;line-height:1.6;color:var(--text-2)}
+.st-text p{margin:0;max-width:62ch}
+.st-text strong{color:var(--text)}
+.st-led{font-family:var(--rubrik);font-stretch:92%;font-weight:850;font-size:clamp(23px,6.4vw,38px);line-height:1.16;color:var(--text);text-wrap:balance}
+.st-fakta{margin:0;display:grid;gap:14px}
+.st-fakta div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px}
+.st-fakta dt{font-weight:750;color:var(--text)}
+.st-fakta dd{margin:0}
+.st-lyssna{display:flex;flex-direction:column;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.st-lyssna li{line-height:1.35;font-size:16px}
+.st-lyssna b{display:block;font-family:var(--rubrik);font-stretch:88%;font-weight:850;font-size:19px;color:var(--text)}
+.st-text h3,.zaag-text h3{margin-top:8px;font-size:24px;color:var(--text)}
+
+/* Zaag. Fältet börjar med ett sågblad, och bladet går åt sidan när man
+   rullar. */
+.zaag{position:relative;padding-block:92px 80px;display:flex;flex-direction:column;gap:30px;scroll-margin-top:-20px}
+.zaag-blad{position:absolute;left:0;right:0;top:-1px;height:46px;overflow:hidden;overflow:clip}
+.zaag-blad::before{
+  content:"";position:absolute;inset:0 -184px 0 -184px;background:var(--vitt);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M0 0h46v6L4 46 0 6z'/%3E%3C/svg%3E") 0 0 / 46px 46px repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M0 0h46v6L4 46 0 6z'/%3E%3C/svg%3E") 0 0 / 46px 46px repeat-x;
+}
+@supports (animation-timeline:view()){
+  .zaag-blad::before{animation:saga linear both;animation-timeline:view();animation-range:cover}
+}
+@keyframes saga{from{transform:translateX(-184px)}to{transform:translateX(184px)}}
+.zaag-rubrik{font-stretch:150%;font-weight:900;font-size:min(25vw,calc(var(--bredd) * .262));line-height:.8;letter-spacing:-.05em;margin-left:-.03em;color:var(--vitt)}
+.zaag-led{max-width:22ch;font-family:var(--rubrik);font-stretch:96%;font-weight:900;font-size:clamp(28px,8vw,58px);line-height:1.06;text-wrap:balance}
+.zaag-text{display:grid;gap:18px;font-size:17px;line-height:1.55;font-weight:550}
+.zaag-text p{margin:0;max-width:60ch}
+.zaag .labb{--bg:var(--djup);--yta:#0F4C5A;--yta-2:#186070;--text:var(--vitt);--text-2:#CFE3E5;--svep:var(--orange);--fokus:var(--vitt);background:var(--djup);color:var(--vitt);margin-inline:calc(var(--kant) * -1);padding:34px var(--kant) 38px}
+/* För och emot, sida vid sida på dator. */
+.zaag-sidor{display:grid;gap:36px}
+.zaag-sidor h3{font-stretch:112%;font-weight:900;font-size:clamp(27px,7.6vw,46px);line-height:1.04}
+.zaag-sidor ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.zaag-sidor li{font-size:17px;line-height:1.5;font-weight:550}
+.zaag-sidor li b{display:block;font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:21px;line-height:1.2}
+.zaag-citat{margin:0;display:flex;flex-direction:column;gap:12px}
+.zaag-citat q{max-width:24ch;font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:clamp(27px,7.4vw,60px);line-height:1.06;color:var(--vitt);quotes:"”" "”"}
+.zaag-citat figcaption{font-size:16px;font-weight:650}
+/* Historien är en ordning i tid, därför årtal till vänster. */
+.zaag-tid{margin:0;padding:0;list-style:none;display:grid;gap:20px}
+.zaag-tid li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;font-size:17px;line-height:1.5;font-weight:550}
+.zaag-tid b{font-family:var(--rubrik);font-stretch:80%;font-weight:900;font-size:29px;line-height:.9;font-variant-numeric:tabular-nums}
+
+.st-dans-falt{position:relative;padding-block:64px 0;display:flex;flex-direction:column;gap:28px}
+.st-danser{display:grid;gap:26px;margin:0}
+.st-danser dt{font-family:var(--rubrik);font-stretch:112%;font-weight:900;font-size:30px;line-height:1}
+.st-danser dd{margin:8px 0 0;max-width:46ch;font-size:17px;line-height:1.5;color:var(--text-2)}
+.st-ledrad{width:calc(100% + var(--kant) * 2);margin-inline:calc(var(--kant) * -1);height:min(62vw,280px)}
+
+.st-kallor{padding-block:56px 64px;display:flex;flex-direction:column;gap:14px}
+.st-kallor ul{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:16px;line-height:1.4}
+.st-kallor a{display:inline-block;padding:11px 0;font-weight:650;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+@media (min-width:860px){
+  .st-rad{margin-top:-20px;padding:0 var(--kant)}
+  .st-dansare .dans{height:clamp(300px,52svh,540px)}
+  .st-namn{min-height:76px;font-stretch:100%;font-size:clamp(17px,1.7vw,26px)}
+  .st-labb{padding-block:110px 120px;gap:40px}
+  .st-under{font-size:20px}
+  .st-not{font-size:16px}
+  .st-karta{padding-block:120px 130px;gap:44px}
+  .st-band{grid-template-columns:200px minmax(0,1fr) 150px;align-items:center;column-gap:28px}
+  .st-band b{font-size:26px}
+  .st-band span{order:3;font-size:19px}
+  .st-band i{grid-column:auto;height:44px}
+  .st-kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
+  .st-bild{position:sticky;top:0;height:100svh;min-height:560px;padding:44px 40px 0 var(--kant)}
+  .st-bild h2{font-size:min(6.2vw,104px)}
+  .st-bild .dans{height:min(66svh,700px)}
+  .st-text{padding:110px var(--kant) 120px 72px;gap:28px;font-size:18px;justify-content:center}
+  .st-fakta{gap:18px}
+  .st-fakta div{grid-template-columns:120px minmax(0,1fr)}
+  .st-lyssna li{font-size:17px}
+  .st-lyssna b{font-size:23px}
+  .zaag{padding-block:170px 130px;gap:64px}
+  .zaag-text{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 72px;font-size:20px}
+  .zaag .labb{padding-block:64px 68px}
+  .zaag-sidor{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
+  .zaag-sidor li{font-size:19px}
+  .zaag-sidor li b{font-size:26px}
+  .zaag-sidor ul{gap:24px;margin-top:26px}
+  .zaag-tid{gap:30px}
+  .zaag-tid li{grid-template-columns:190px minmax(0,1fr);gap:28px;font-size:20px;align-items:baseline;max-width:1000px}
+  .zaag-tid b{font-stretch:112%;font-size:58px;line-height:.8}
+  .st-dans-falt{padding-top:120px;gap:44px}
+  .st-danser{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
+  .st-danser dt{font-size:40px}
+  .st-ledrad{height:clamp(280px,48svh,460px)}
+}
+</style>
+</head>
+<body>
+
+<a class="hoppa" href="#innehall">Till innehållet</a>
+
+<header class="topp">
+  <a class="logga" href="/" aria-label="HARDLIST, till startsidan">HARD<span>LIST</span></a>
+  <nav class="meny" aria-label="Huvudmeny">
+    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Hem</a>
+    <a href="/releaser/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Releaser</a>
+    <a href="/events/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Event</a>
+    <a href="/spel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>Spel</a>
+    <a href="/scenen/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Scenen</a>
+  </nav>
+  <a class="konto" id="konto-knapp" href="/konto/"><span class="konto-bild" aria-hidden="true"></span><span class="konto-namn">Logga in</span></a>
+</header>
+
+<main class="sida" id="innehall">
+  <div class="sidhuvud utan-publik st-huvud">
+    <h1 style="--tecken:11.4">Hör<br>skillnaden.</h1>
+    <p class="ingress">Fem stilar, åtta kickar och en såg. Dansarna rör sig i sin stils tempo. Tryck på en för att börja där.</p>
+    <nav class="st-rad" aria-label="Stilarna">
+      <a class="st-dansare g-hardstyle" href="#hardstyle"><canvas class="dans" aria-hidden="true" data-dans="marsch" data-bpm="150" data-vinkel="42" data-farg="--g" data-hojd="1.9" data-huvud="keps"></canvas><span class="st-namn">Hardstyle</span></a>
+      <a class="st-dansare g-raw" href="#raw"><canvas class="dans" aria-hidden="true" data-dans="hopp" data-bpm="155" data-vinkel="-18" data-farg="--g" data-hojd="1.9" data-huvud="svans" data-ton="1"></canvas><span class="st-namn">Raw</span></a>
+      <a class="st-dansare g-uptempo" href="#uptempo"><canvas class="dans" aria-hidden="true" data-dans="hakk" data-bpm="200" data-vinkel="52" data-farg="--g" data-hojd="1.9" data-huvud="keps" data-ton="1"></canvas><span class="st-namn">Uptempo</span></a>
+      <a class="st-dansare g-hardcore" href="#hardcore"><canvas class="dans" aria-hidden="true" data-dans="spark" data-bpm="175" data-vinkel="-48" data-farg="--g" data-hojd="1.9" data-huvud="kal" data-ton="2"></canvas><span class="st-namn">Hardcore</span></a>
+      <a class="st-dansare g-techno" href="#hardtechno"><canvas class="dans" aria-hidden="true" data-dans="twist" data-bpm="145" data-vinkel="24" data-farg="--g" data-hojd="1.9" data-huvud="hatt"></canvas><span class="st-namn">Hard techno</span></a>
+    </nav>
+  </div>
+
+  <section class="st-labb falt-petrol fullt" id="kickarna" aria-labelledby="kickRubrik">
+    <h2 class="st-stor" id="kickRubrik">Allt sitter<br>i kicken</h2>
+    <p class="st-under">Kicken är bastrumman, och hela scenen är byggd runt den. Tryck på en och se ett slag i taget. Sänk volymen först om du har hörlurar.</p>
+    <div data-kicklabb></div>
+    <p class="st-not">Ljuden är förenklade exempel som räknas fram i din webbläsare. De är inte tagna ur någon låt.</p>
+  </section>
+
+  <section class="st-karta" aria-labelledby="tempoRubrik">
+    <h2 class="st-stor" id="tempoRubrik">Så fort går det</h2>
+    <p class="st-under">Slag i minuten. Vid 150 kommer kicken två och en halv gång i sekunden, vid 200 mer än tre.</p>
+    <ul class="st-band-lista">
+        <li class="st-band g-techno" style="--fran:140;--till:160"><b>Hard techno</b><span>140–160</span><i></i></li>
+        <li class="st-band g-hardstyle" style="--fran:140;--till:160"><b>Hardstyle</b><span>140–160</span><i></i></li>
+        <li class="st-band g-raw" style="--fran:150;--till:165"><b>Raw</b><span>150–165</span><i></i></li>
+        <li class="st-band g-hardcore" style="--fran:165;--till:180"><b>Hardcore</b><span>165–180</span><i></i></li>
+        <li class="st-band g-hardcore" style="--fran:180;--till:220"><b>Frenchcore</b><span>180–220</span><i></i></li>
+        <li class="st-band g-uptempo" style="--fran:180;--till:230"><b>Uptempo</b><span>180–230</span><i></i></li>
+        <li class="st-band g-hardcore" style="--fran:250;--till:270"><b>Terror</b><span>250 +</span><i></i></li>
+    </ul>
+    <p class="st-not">Ungefärliga spann. Källorna är inte helt överens, och det finns alltid låtar som går utanför.</p>
+  </section>
+
+  <div class="fullt st-uppslag" style="padding-inline:0">
+    <article class="st-kap g-hardstyle" id="hardstyle" aria-labelledby="hardstyleRubrik">
+      <div class="st-bild">
+        <h2 id="hardstyleRubrik">Hardstyle</h2>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="euphoric">Hör kicken</button>
+        <canvas class="dans" aria-hidden="true" data-dans="marsch" data-bpm="150" data-vinkel="42" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="keps" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3"></canvas>
+      </div>
+      <div class="st-text">
+        <p class="st-led">Melodin bär, kicken driver. Kan du sjunga med är det här.</p>
+        <dl class="st-fakta">
+          <div><dt>Tempo</dt><dd>Runt 150 slag i minuten.</dd></div>
+          <div><dt>Kicken</dt><dd>Kort klick, sedan en rund svans som byter ton och följer melodin.</dd></div>
+          <div><dt>Melodin</dt><dd>Störst av allt. Breda synthar, ofta sång och en refräng.</dd></div>
+          <div><dt>Publiken</dt><dd>Armarna upp i refrängen, hopp i droppet.</dd></div>
+        </dl>
+        <p>Hardstyle växte fram i Nederländerna, Belgien och Italien runt år 2000. Den tog basen från hard trance och hårdheten från gabber och landade i ett tempo mitt emellan. Den melodiska grenen kallas <strong>euphoric</strong> och är den lättaste vägen in.</p>
+        <p>Den tidiga hardstylen byggde på <strong>reverse bass</strong>: kicken på slaget och en distad bas mellan slagen, som växer tills nästa kick kapar den. Det är den som får det att gunga framåt.</p>
+        <h3>Börja med</h3>
+        <ul class="st-lyssna">
+          <li><b>Tonight</b>Headhunterz, Wildstylez &amp; Noisecontrollers, 2009</li>
+          <li><b>Imaginary</b>Brennan Heart &amp; Jonathan Mendelsohn</li>
+          <li><b>FTS</b>Showtek, för den tidiga hårdare sidan</li>
+        </ul>
+      </div>
+    </article>
+    <article class="st-kap g-raw" id="raw" aria-labelledby="rawRubrik">
+      <div class="st-bild">
+        <h2 id="rawRubrik">Raw</h2>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="raw">Hör kicken</button>
+        <canvas class="dans" aria-hidden="true" data-dans="hopp" data-bpm="155" data-vinkel="-18" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="svans" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3" data-ton="1"></canvas>
+      </div>
+      <div class="st-text">
+        <p class="st-led">Samma grund, men melodin har fått ge plats åt kicken.</p>
+        <dl class="st-fakta">
+          <div><dt>Tempo</dt><dd>Runt 150 till 165.</dd></div>
+          <div><dt>Kicken</dt><dd>Distad tills svansen skär. Den låter som metall som slås hårt.</dd></div>
+          <div><dt>Melodin</dt><dd>Kort och mörk. I droppet svarar i stället en <strong>screech</strong>, ett skrikande synthljud.</dd></div>
+          <div><dt>Publiken</dt><dd>Knuten näve och hela kroppen i kicken.</dd></div>
+        </dl>
+        <p>Raw, eller rawstyle, kom runt 2010 som ett svar på att hardstylen blivit mjukare. Producenterna gick tillbaka till det mörka och lade tiden på kicken i stället för på refrängen.</p>
+        <p>Den hårdaste änden kallas <strong>xtra raw</strong>. Därifrån kommer PVC-kicken, som låter ihåligt, ungefär som att slå på ett plaströr.</p>
+        <h3>Börja med</h3>
+        <ul class="st-lyssna">
+          <li><b>Living For The Moment</b>Ran-D</li>
+          <li><b>Magic</b>B-Front &amp; Frontliner</li>
+          <li><b>Burning Down</b>Dual Damage</li>
+        </ul>
+      </div>
+    </article>
+    <article class="st-kap g-uptempo" id="uptempo" aria-labelledby="uptempoRubrik">
+      <div class="st-bild">
+        <h2 id="uptempoRubrik">Uptempo</h2>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="uptempo">Hör kicken</button>
+        <canvas class="dans" aria-hidden="true" data-dans="hakk" data-bpm="200" data-vinkel="52" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="keps" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3" data-ton="1"></canvas>
+      </div>
+      <div class="st-text">
+        <p class="st-led">Runt 200 slag i minuten och inget att vila på.</p>
+        <dl class="st-fakta">
+          <div><dt>Tempo</dt><dd>Ungefär 180 till 230.</dd></div>
+          <div><dt>Kicken</dt><dd>Ljus, studsig och rasslande. Den hackas ofta upp i snabba rullar, <strong>kickrolls</strong>.</dd></div>
+          <div><dt>Melodin</dt><dd>En kort slinga eller en röst, sedan kick igen.</dd></div>
+          <div><dt>Publiken</dt><dd>Snabba fötter. Det är här du ser mest hakken.</dd></div>
+        </dl>
+        <p>Uptempo låter som ett syskon till raw men kommer ur hardcore och gabber. Den tog form i Nederländerna under 2010-talet, när yngre producenter gjorde hardcoren snabbare, ljusare och stökigare.</p>
+        <p>Humorn är en del av grejen. En gammal hit kan få en uptempokick mitt i refrängen, utan förvarning. Ur uptempo kommer också <a href="#zaag">zaagkicken</a>.</p>
+        <h3>Börja med</h3>
+        <ul class="st-lyssna">
+          <li><b>The FOMO</b>Noxiouz, Kili &amp; Complex</li>
+          <li><b>Massive Bass</b>The Dark Horror, 2020</li>
+        </ul>
+      </div>
+    </article>
+    <article class="st-kap g-hardcore" id="hardcore" aria-labelledby="hardcoreRubrik">
+      <div class="st-bild">
+        <h2 id="hardcoreRubrik">Hardcore</h2>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="hardcore">Hör kicken</button>
+        <canvas class="dans" aria-hidden="true" data-dans="spark" data-bpm="175" data-vinkel="-48" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="kal" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3" data-ton="2"></canvas>
+      </div>
+      <div class="st-text">
+        <p class="st-led">Äldst av alla. Utan Rotterdam hade inget av det andra funnits.</p>
+        <dl class="st-fakta">
+          <div><dt>Tempo</dt><dd>165 till 180. Frenchcore går i 180 till 220 och terror börjar runt 250.</dd></div>
+          <div><dt>Kicken</dt><dd>En trummaskin som körts så hårt att den spricker.</dd></div>
+          <div><dt>Melodin</dt><dd>Från ingen alls till stora mörka teman.</dd></div>
+          <div><dt>Publiken</dt><dd>Hakken, i trettio år.</dd></div>
+        </dl>
+        <p>Hardcore, eller <strong>gabber</strong>, föddes i Rotterdam i början av 90-talet som ett svar på den mjukare housen i Amsterdam. Gabber är slang för kompis. Rotterdam Records startade 1992, och första skivan var Euromasters som frågade var Amsterdam ligger.</p>
+        <p><strong>Frenchcore</strong> lägger två kickar på varje slag och rullar i stället för att stampa. <strong>Terror</strong> är den extrema änden, där slagen nästan flyter ihop.</p>
+        <h3>Börja med</h3>
+        <ul class="st-lyssna">
+          <li><b>Amsterdam waar lech dat dan?</b>Euromasters, 1992</li>
+          <li><b>Raise Your Fist</b>Angerfist</li>
+        </ul>
+      </div>
+    </article>
+    <article class="st-kap g-techno" id="hardtechno" aria-labelledby="hardtechnoRubrik">
+      <div class="st-bild">
+        <h2 id="hardtechnoRubrik">Hard techno</h2>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="techno">Hör kicken</button>
+        <canvas class="dans" aria-hidden="true" data-dans="twist" data-bpm="150" data-vinkel="24" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="hatt" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3"></canvas>
+      </div>
+      <div class="st-text">
+        <p class="st-led">Inte en gren av hardstyle, men granne på samma festival.</p>
+        <dl class="st-fakta">
+          <div><dt>Tempo</dt><dd>Runt 140 till 160.</dd></div>
+          <div><dt>Kicken</dt><dd>Dov och tung, med ett muller som fyller luckan till nästa.</dd></div>
+          <div><dt>Melodin</dt><dd>Nästan ingen. Små förändringar över lång tid.</dd></div>
+          <div><dt>Publiken</dt><dd>Rör sig i ett sträck i stället för att vänta på droppet.</dd></div>
+        </dl>
+        <p>Hard techno kommer ur industrial techno och bygger på upprepning. Där hardstyle bygger upp och släpper lös håller techno kvar trycket.</p>
+        <p>De senaste åren har gränsen suddats ut. Vieze Asbak och Fantasm spelar på samma festivaler som raw och uptempo, och zaagljudet har letat sig in här också.</p>
+        <h3>Börja med</h3>
+        <ul class="st-lyssna">
+          <li><b>Bass Powah</b>Holy Priest &amp; Krowdexx, hard techno med zaag</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <section class="zaag falt-orange fullt" id="zaag" aria-labelledby="zaagRubrik">
+    <span class="zaag-blad" aria-hidden="true"></span>
+    <h2 class="zaag-rubrik" id="zaagRubrik">Zaag</h2>
+    <p class="zaag-led">Nederländska för såg. Det är precis så den låter.</p>
+    <div class="zaag-text">
+      <p>En vanlig kick har två delar: ett klick du hör och en djup svans du känner. I en zaagkick är klicket nästan borta. I stället ligger ett sågande ljud kvar över hela slaget och maler tills nästa kick tar över.</p>
+      <p>Det byggs oftast av en sågtandsvåg. Den heter så för att den ser ut som ett sågblad, och den är full av övertoner. Sedan distas den, flera gånger, tills den skär igenom allt annat i låten.</p>
+    </div>
+    <div data-kicklabb data-kickar="raw,uptempo,zaag" data-start="zaag"></div>
+    <div class="zaag-sidor">
+      <div>
+        <h3>Därför älskar folk den</h3>
+        <ul>
+          <li><b>Den känns i hela kroppen</b>En vanlig kick är ett slag i bröstet. En zaag är samma slag, utdraget över hela droppet. På ett stort ljudsystem finns det inget som liknar det.</li>
+          <li><b>Den är gjord för publiken</b>Falska drop, avbrott och sedan rakt in i sågen. Halva nöjet är att se vad folk runt en gör när den kommer.</li>
+          <li><b>Den hörs i mobilen</b>Djup bas försvinner i en telefon, men zaagens övertoner finns kvar. Därför sprids den i korta klipp på ett sätt som en vanlig kick inte gör.</li>
+          <li><b>Den är för mycket, med flit</b>Dr Donk, en av de största på det här, har berättat att han började för att musiken var så löjlig att han måste testa själv.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Därför hatar folk den</h3>
+        <ul>
+          <li><b>Den är svår att dansa till</b>Det är klicket man stampar på. När det försvinner är det lätt att tappa takten.</li>
+          <li><b>Den låter tunn utan ljudsystem</b>Den är gjord för festivalen. I hörlurar på bussen kan samma drop vara rent oljud.</li>
+          <li><b>Den används till allt</b>När varje drop är en zaag är det ingen överraskning längre.</li>
+          <li><b>Den tar melodins plats</b>För den som kom hit för refrängerna är det fel håll. Bråket om vad som är för hårt är äldre än zaagen.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="zaag-citat">
+      <q>Droppet och kicken är superintensiva. Men vi lägger timmar på melodierna också. Det måste fortfarande funka på dansgolvet.</q>
+      <figcaption>ALBINO, en av artisterna bakom zaagkvällen Friction, till Hard News i februari 2026. Vår översättning.</figcaption>
+    </figure>
+    <div class="zaag-text">
+      <div>
+        <h3>Deutsche krach</h3>
+        <p>Den långsammare och djupare sorten. Noiseflow, Dr Donk och Schlot.</p>
+      </div>
+      <div>
+        <h3>Mikrovågskickar</h3>
+        <p>Gällare och med hårdare anslag. Invaderz, ALBINO och Equal2. Fans har tagit med riktiga mikrovågsugnar till spelningarna.</p>
+      </div>
+    </div>
+    <div>
+      <h3 class="zaag-led" style="margin-bottom:28px">Från skämt till stora scenen</h3>
+      <ol class="zaag-tid">
+        <li><b>2013</b><span>Verktyget Zaagtool läggs ut gratis. Vem som gjorde den första zaagkicken är ingen överens om.</span></li>
+        <li><b>2020</b><span>The Dark Horror släpper Massive Bass. Uptempo har fått ett nytt favoritljud.</span></li>
+        <li><b>2022</b><span>Rebelion och Vertile spelar Numb på Qlimax. Året efter röstas den till trea i Q-dance Top 100.</span></li>
+        <li><b>2024</b><span>Headhunterz släpper How Far Can You Go? med zaag i droppet, och fansen delar sig mitt itu.</span></li>
+        <li><b>2025</b><span>Zaagen hörs i slutshowen på Defqon.1.</span></li>
+        <li><b>2026</b><span>Friction i Nijmegen, en hel kväll med Invaderz och ALBINO, säljer slut på tre veckor.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="st-dans-falt falt-stal fullt" aria-labelledby="dansRubrik">
+    <h2 class="st-stor" id="dansRubrik">Så dansar man</h2>
+    <dl class="st-danser">
+      <div><dt>Hakken</dt><dd>Snabba steg på stället, en fot på varje kick, med överkroppen lätt framåt. Kommer från gabbern i Rotterdam. Ordet betyder hacka.</dd></div>
+      <div><dt>Jumpstyle</dt><dd>Sparkar och hopp i ett fast mönster, ofta två och två. Stort i Belgien och Nederländerna på 00-talet.</dd></div>
+      <div><dt>Shuffle</dt><dd>Fötterna glider i stället för att stampa. Kommer från raven i Melbourne runt 1990.</dd></div>
+    </dl>
+    <p class="st-under">Till zaag finns ingen egen dans. De flesta följer kickrullarna med hela kroppen, och ingen bryr sig om hur det ser ut.</p>
+    <canvas class="dans st-ledrad" aria-hidden="true" data-dans="hakk,marsch,spark,enben" data-bpm="160" data-vinkel="50,30,-40,20" data-tat="1.15" data-farg="--petrol,--orange,--petrol,--tegel" data-hojd="1.9" data-efter=".2" data-huvud="keps,svans,kal,hatt,keps"></canvas>
+  </section>
+
+  <section class="st-kallor text" aria-labelledby="kallRubrik">
+    <h2 id="kallRubrik">Källor</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=hTJqvMiUW8I" target="_blank" rel="noopener">How an Ugly Noise Took Over Dance Music, Saturation på YouTube</a></li>
+      <li><a href="https://hardnews.nl/en/invaderz-and-albino-finally-put-zaag-on-the-dutch-map/" target="_blank" rel="noopener">Invaderz and ALBINO finally put zaag on the Dutch map, Hard News</a></li>
+      <li><a href="https://edmidentity.com/2026/08/24/dr-donk-zaagstep-interview/" target="_blank" rel="noopener">Intervju med Dr Donk, EDM Identity</a></li>
+      <li><a href="https://www.kickbacknl.app/blog/uptempo-vs-rawstyle-vs-zaag/" target="_blank" rel="noopener">Uptempo vs rawstyle vs zaag, Kickback</a></li>
+      <li><a href="https://hardmusic-culture.com/glossaire" target="_blank" rel="noopener">Ordlista över kickar och stilar, Hard Music Culture</a></li>
+      <li><a href="https://designmuseum.nl/en/verdieping-item/from-the-exhibition-gabber/" target="_blank" rel="noopener">Utställningen om gabber, Design Museum Den Bosch</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Hardstyle" target="_blank" rel="noopener">Hardstyle, Wikipedia</a></li>
+    </ul>
+    <p class="st-not">Dansarna är riktiga människors rörelser, inspelade med motion capture. Ingen i den databasen dansar hakken, så det är charleston, marsch, sparkar och hopp som ligger nära, uppspelade i stilens tempo. The data used in this project was obtained from <a style="padding:0" href="http://mocap.cs.cmu.edu" target="_blank" rel="noopener">mocap.cs.cmu.edu</a>. The database was created with funding from NSF EIA-0196217.</p>
+  </section>
+</main>
+
+<footer class="sidfot">
+  <div class="sidfot-inre">
+    <div class="sidfot-topp">
+      <div class="sidfot-om">
+        <a class="logga" href="/" aria-label="HARDLIST, till startsidan">HARD<span>LIST</span></a>
+        <p>Releaser, event och spel för den hårda scenen i Norden.</p>
+      </div>
+      <div class="sidfot-grupper">
+        <nav aria-labelledby="sf-sajten">
+          <span class="sidfot-rubrik" id="sf-sajten">Sajten</span>
+          <a href="/releaser/">Releaser</a>
+          <a href="/events/">Event</a>
+          <a href="/spel/">Spel</a>
+          <a href="/scenen/">Scenen</a>
+        </nav>
+        <nav aria-labelledby="sf-prenumerera">
+          <span class="sidfot-rubrik" id="sf-prenumerera">Prenumerera</span>
+          <a href="webcal://hardlist.se/kalender.ics">Kalendern i mobilen</a>
+          <a href="/releaser.xml">Releaser som RSS</a>
+        </nav>
+        <nav aria-labelledby="sf-bidra">
+          <span class="sidfot-rubrik" id="sf-bidra">Bidra</span>
+          <a href="mailto:hardlisthelp@gmail.com?subject=Tips%20om%20event">Tipsa om ett event</a>
+          <a href="mailto:hardlisthelp@gmail.com?subject=R%C3%A4ttelse">Rätta en uppgift</a>
+          <a class="bara-dator" href="mailto:hardlisthelp@gmail.com">hardlisthelp@gmail.com</a>
+        </nav>
+        <nav aria-labelledby="sf-om">
+          <span class="sidfot-rubrik" id="sf-om">Om sajten</span>
+          <a href="/integritet/">Integritet</a>
+          <a href="/konto/">Ditt konto</a>
+        </nav>
+      </div>
+    </div>
+    <div class="sidfot-status">
+      <span id="sidfotStatus">Releaserna uppdateras varje morgon.</span>
+      <span>Inga annonser och inga cookies.</span>
+      <a class="sidfot-post" href="mailto:hardlisthelp@gmail.com">hardlisthelp@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/dans.js?v=2026-12-22c" defer></script>
+<script src="/kick.js?v=2026-12-22c" defer></script>
+<script src="/ram.js" defer></script>
+<script src="/inloggning.js" defer></script>
+<script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
