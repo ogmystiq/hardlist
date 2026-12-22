@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/events/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4F1F">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 .sektion{margin-top:52px;scroll-margin-top:16px}
 .sidhuvud + .sektion{margin-top:0}
@@ -44,12 +44,17 @@
 /* Väljer man en genre tar hallen över färgen, som på /releaser/. */
 .sidhuvud{transition:background-color 420ms var(--ease-ut)}
 .sidhuvud h1{transition:color var(--t-byt)}
-.sida:has(.chip[data-g][aria-pressed="true"]) .sidhuvud h1{color:var(--mork)}
-.sida:has(.chip[data-g="hardstyle"][aria-pressed="true"]) .sidhuvud{--bg:var(--hardstyle)}
-.sida:has(.chip[data-g="raw"][aria-pressed="true"]) .sidhuvud{--bg:var(--raw)}
-.sida:has(.chip[data-g="uptempo"][aria-pressed="true"]) .sidhuvud{--bg:var(--uptempo)}
-.sida:has(.chip[data-g="hardcore"][aria-pressed="true"]) .sidhuvud{--bg:var(--hardcore)}
-.sida:has(.chip[data-g="techno"][aria-pressed="true"]) .sidhuvud{--bg:var(--techno)}
+/* Vald genre lyser upp hela hallen: rubriken blir ljus och publiken får
+   genrens färg, dovt. */
+.sida:has(.chip[data-g][aria-pressed="true"]) .sidhuvud{--hall-ljus:var(--vald);--hall-yta:var(--mork)}
+.sida:has(.chip[data-g][aria-pressed="true"]) .sidhuvud h1{color:var(--ljus)}
+.sida:has(.chip[data-g][aria-pressed="true"]) .pub-bak{--farg:color-mix(in srgb,var(--vald) 34%,var(--gran))}
+.sida:has(.chip[data-g][aria-pressed="true"]) .pub-mitt{--farg:color-mix(in srgb,var(--vald) 16%,var(--gran))}
+.sida:has(.chip[data-g="hardstyle"][aria-pressed="true"]) .sidhuvud{--vald:var(--hardstyle)}
+.sida:has(.chip[data-g="raw"][aria-pressed="true"]) .sidhuvud{--vald:var(--raw)}
+.sida:has(.chip[data-g="uptempo"][aria-pressed="true"]) .sidhuvud{--vald:var(--uptempo)}
+.sida:has(.chip[data-g="hardcore"][aria-pressed="true"]) .sidhuvud{--vald:var(--hardcore)}
+.sida:has(.chip[data-g="techno"][aria-pressed="true"]) .sidhuvud{--vald:var(--techno)}
 
 /* Region och genre är två olika val och står som två grupper, var och en
    med sin etikett. Raderna bryts i stället för att rulla i sidled. */
@@ -97,7 +102,7 @@ a.event .event-genrer{margin-right:-24px}
 .event.nasta-event{margin:0 calc(50% - 50vw) 10px;padding:34px var(--kant) 38px;grid-template-columns:minmax(0,1fr);gap:18px;background:var(--bg);color:var(--text)}
 .nasta-event > *{grid-column:1}
 .nasta-event .datum{flex-direction:row;align-items:flex-end;gap:12px}
-.nasta-event .datum-dag{color:var(--orange);font-stretch:140%;font-size:min(34vw,160px);line-height:.74}
+.nasta-event .datum-dag{color:var(--eld);font-stretch:140%;font-size:min(34vw,160px);line-height:.74}
 .nasta-event .datum-man{font-family:var(--rubrik);font-weight:900;font-size:24px;line-height:.9;color:var(--text)}
 .nasta-event .event-namn{font-stretch:92%;font-size:clamp(34px,10vw,48px);line-height:1}
 .nasta-event .event-plats{font-size:19px;color:var(--text)}
@@ -121,10 +126,10 @@ a.event .event-genrer{margin-right:-24px}
 
 /* Festivalguiderna. Fakta, scener och tips är rader med luft emellan, inte
    egna lådor. På dator står namnet kvar till vänster medan man läser. */
-.not a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--orange)}
+.not a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--eld)}
 .flikar{margin-top:18px}
 .panel{position:relative;margin-top:26px;padding-top:26px}
-.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--orange);transform-origin:0 50%;animation:streck 520ms var(--ease-ut)}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--eld);transform-origin:0 50%;animation:streck 520ms var(--ease-ut)}
 @keyframes streck{from{transform:scaleX(0)}}
 .panel > * + *{margin-top:18px}
 .panel-huvud{display:flex;flex-direction:column;gap:14px}
@@ -139,7 +144,7 @@ a.event .event-genrer{margin-right:-24px}
 /* Vanliga punktlistor. Faktachipsen och scenlistan är också listor men har
    egen form, därför undantas de. */
 .panel ul:not(.panel-fakta):not(.stages){padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.panel ul:not(.panel-fakta):not(.stages) li::marker{color:var(--orange)}
+.panel ul:not(.panel-fakta):not(.stages) li::marker{color:var(--eld)}
 .panel ul strong,.panel p strong{color:var(--text)}
 .facts{margin-bottom:0;display:grid;gap:18px}
 .facts dt{font-family:var(--rubrik);font-stretch:96%;font-size:16px;font-weight:850}
@@ -169,12 +174,12 @@ a.event .event-genrer{margin-right:-24px}
 .karta{overflow-x:auto;margin:22px calc(50% - 50vw) 18px;background:var(--yta-2)}
 .karta svg{display:block;width:100%;min-width:720px;height:auto}
 .karta text{font-family:'Archivo',system-ui,sans-serif}
-.k-text{font-size:15px;font-weight:650;fill:#052A33}
+.k-text{font-size:15px;font-weight:650;fill:#14211C}
 .k-ljus{fill:#fff}
-.k-dov{font-weight:500;fill:#CFE3E5}
+.k-dov{font-weight:500;fill:#CBDACA}
 .karta .k-mellan{font-family:'Anybody','Archivo',sans-serif;font-stretch:92%;font-size:26px;font-weight:900;fill:#fff}
 .karta .k-stor{font-family:'Anybody','Archivo',sans-serif;font-stretch:92%;font-size:40px;font-weight:900;fill:#fff}
-.k-avstand text{font-size:14px;font-weight:550;fill:#052A33}
+.k-avstand text{font-size:14px;font-weight:550;fill:#14211C}
 .not + .not{margin-top:4px}
 .panel + .not{margin-top:36px}
 .camping-rad{margin-top:44px}
@@ -236,7 +241,7 @@ a.event .event-genrer{margin-right:-24px}
 }
 </style>
 </head>
-<body class="hall-orange">
+<body class="hall-glod">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -254,11 +259,10 @@ a.event .event-genrer{margin-right:-24px}
 
 <main class="sida" id="innehall">
 
-  <div class="sidhuvud med-dans dans-rad">
+  <div class="sidhuvud med-dans">
     <h1 style="--tecken:5">Event</h1>
     <p class="ingress">Bekräftade rave i Norden och Europa, och guider till de stora festivalerna.</p>
-    <canvas class="dans" aria-hidden="true" data-dans="hopp,vagg,hopp,enben" data-bpm="150" data-tat=".62" data-platt data-farg="--tegel" data-hojd="1.75" data-ned=".18" data-efter=".19" data-vinkel="0,30,-20,10" data-huvud="kal,keps,svans,kal,hatt"></canvas>
-    <canvas class="dans" aria-hidden="true" data-dans="hopp,vagg,twist" data-bpm="150" data-tat="1.05" data-farg="--petrol" data-hojd="2" data-ned=".34" data-efter=".31" data-vinkel="8,-24,16,-10" data-huvud="keps,svans,kal,hatt"></canvas>
+    <canvas class="dans" aria-hidden="true" data-dans="reverse,hakken" data-klader="B,A" data-antal="2" data-vand="1,0" data-avst=".8" data-hojd="1.13" data-fas="3,10" data-ljus="eld"></canvas>
   </div>
 
   <section class="sektion" id="kalender" aria-labelledby="kalRubrik">
@@ -291,7 +295,7 @@ a.event .event-genrer{margin-right:-24px}
       <p class="tom">Hämtar kalendern.</p>
     </div>
 
-    <div class="prenumerera falt-orange fullt">
+    <div class="prenumerera falt-glod fullt">
       <h3>Kalendern i mobilen</h3>
       <p class="ingress">Prenumerera så dyker nya event upp i din egen kalender när de bekräftas.</p>
       <div class="knapprad">
@@ -607,70 +611,70 @@ a.event .event-genrer{margin-right:-24px}
       <svg viewBox="0 0 900 620" role="img" aria-label="Schematisk karta över ett typiskt festivalområde: camping och parkering till vänster, entrén i mitten, inomhushallar och mainstage till höger, där Hall B har hardcore och uptempo och en hall har hard techno, och en genväg bakom mainstage.">
         <defs>
           <pattern id="trad" width="16" height="16" patternUnits="userSpaceOnUse">
-            <circle cx="8" cy="8" r="1.6" fill="#B9C5C8"/>
+            <circle cx="8" cy="8" r="1.6" fill="#93A994"/>
           </pattern>
         </defs>
-        <rect width="900" height="620" fill="#D6E2E3"/>
+        <rect width="900" height="620" fill="#A9BCAA"/>
         <rect width="900" height="620" fill="url(#trad)" opacity=".6"/>
 
-        <path d="M150 560 L150 120 L760 120" stroke="#fff" stroke-width="14" fill="none"/>
-        <path d="M150 330 L620 330" stroke="#fff" stroke-width="10" fill="none"/>
-        <path d="M420 560 L420 120" stroke="#fff" stroke-width="10" fill="none"/>
+        <path d="M150 560 L150 120 L760 120" stroke="#C9D6C4" stroke-width="14" fill="none"/>
+        <path d="M150 330 L620 330" stroke="#C9D6C4" stroke-width="10" fill="none"/>
+        <path d="M420 560 L420 120" stroke="#C9D6C4" stroke-width="10" fill="none"/>
 
-        <rect x="40" y="60" width="160" height="90" fill="#fff"/>
-        <rect x="40" y="170" width="160" height="90" fill="#fff"/>
-        <rect x="40" y="280" width="160" height="90" fill="#fff"/>
+        <rect x="40" y="60" width="160" height="90" fill="#C9D6C4"/>
+        <rect x="40" y="170" width="160" height="90" fill="#C9D6C4"/>
+        <rect x="40" y="280" width="160" height="90" fill="#C9D6C4"/>
         <text x="120" y="110" class="k-text" text-anchor="middle">Camping 1</text>
         <text x="120" y="220" class="k-text" text-anchor="middle">Camping 2</text>
         <text x="120" y="330" class="k-text" text-anchor="middle">Camping 3</text>
 
-        <rect x="40" y="430" width="230" height="130" fill="#C4CFD2"/>
+        <rect x="40" y="430" width="230" height="130" fill="#8FA891"/>
         <text x="155" y="500" class="k-text" text-anchor="middle">Parkering</text>
 
-        <rect x="300" y="300" width="90" height="60" fill="#FF4F1F"/>
+        <rect x="300" y="300" width="90" height="60" fill="#D08046"/>
         <text x="345" y="336" class="k-text" text-anchor="middle">Entré</text>
 
-        <rect x="620" y="70" width="240" height="200" fill="#073540"/>
-        <rect x="700" y="82" width="80" height="26" fill="#FF4F1F"/>
+        <rect x="620" y="70" width="240" height="200" fill="#22382F"/>
+        <rect x="700" y="82" width="80" height="26" fill="#D08046"/>
         <text x="740" y="180" class="k-stor" text-anchor="middle">Mainstage</text>
         <text x="740" y="208" class="k-text k-dov" text-anchor="middle">utomhus, störst</text>
 
-        <rect x="450" y="70" width="140" height="100" fill="#073540"/>
+        <rect x="450" y="70" width="140" height="100" fill="#22382F"/>
         <text x="520" y="118" class="k-mellan" text-anchor="middle">Hall A</text>
         <text x="520" y="142" class="k-text k-dov" text-anchor="middle">inomhus</text>
 
-        <rect x="450" y="195" width="140" height="100" fill="#073540"/>
-        <rect x="464" y="205" width="54" height="6" fill="#35CF6B"/>
-        <rect x="522" y="205" width="54" height="6" fill="#FFD21F"/>
+        <rect x="450" y="195" width="140" height="100" fill="#22382F"/>
+        <rect x="464" y="205" width="54" height="6" fill="#7DBB4C"/>
+        <rect x="522" y="205" width="54" height="6" fill="#D6B163"/>
         <text x="520" y="243" class="k-mellan" text-anchor="middle">Hall B</text>
         <text x="520" y="267" class="k-text k-dov" text-anchor="middle">hardcore, uptempo</text>
 
-        <rect x="640" y="330" width="110" height="80" fill="#073540"/>
+        <rect x="640" y="330" width="110" height="80" fill="#22382F"/>
         <text x="695" y="377" class="k-mellan" text-anchor="middle">UV</text>
 
-        <rect x="770" y="330" width="100" height="80" fill="#073540"/>
-        <rect x="784" y="340" width="72" height="6" fill="#B9C2C7"/>
+        <rect x="770" y="330" width="100" height="80" fill="#22382F"/>
+        <rect x="784" y="340" width="72" height="6" fill="#A3A9B0"/>
         <text x="820" y="366" class="k-text k-ljus" text-anchor="middle">Hard</text>
         <text x="820" y="388" class="k-text k-ljus" text-anchor="middle">techno</text>
 
-        <rect x="450" y="360" width="150" height="46" fill="#073540"/>
+        <rect x="450" y="360" width="150" height="46" fill="#22382F"/>
         <text x="525" y="389" class="k-text k-ljus" text-anchor="middle">Mat och marknad</text>
 
-        <circle cx="410" cy="230" r="16" fill="none" stroke="#052A33" stroke-width="2.5"/>
-        <path d="M403 230 h14 M410 223 v14" stroke="#052A33" stroke-width="2.5"/>
+        <circle cx="410" cy="230" r="16" fill="none" stroke="#14211C" stroke-width="2.5"/>
+        <path d="M403 230 h14 M410 223 v14" stroke="#14211C" stroke-width="2.5"/>
         <text x="410" y="268" class="k-text" text-anchor="middle">Sjukvård</text>
 
         <g class="k-avstand">
-          <path d="M155 430 L155 375" stroke="#052A33" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M155 430 L155 375" stroke="#14211C" stroke-width="2" stroke-dasharray="3 3"/>
           <text x="168" y="405">15–20 min med vagn</text>
-          <path d="M205 330 L295 330" stroke="#052A33" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M205 330 L295 330" stroke="#14211C" stroke-width="2" stroke-dasharray="3 3"/>
           <text x="215" y="318">10 min</text>
-          <path d="M595 120 L615 120" stroke="#052A33" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M595 120 L615 120" stroke="#14211C" stroke-width="2" stroke-dasharray="3 3"/>
           <text x="450" y="52">5–8 min mellan scener, mer när det är fullt</text>
-          <path d="M700 302 L700 325" stroke="#052A33" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M700 302 L700 325" stroke="#14211C" stroke-width="2" stroke-dasharray="3 3"/>
         </g>
 
-        <path d="M860 90 L882 90 L882 300 L760 300" stroke="#C93500" stroke-width="5" fill="none" stroke-dasharray="7 5"/>
+        <path d="M860 90 L882 90 L882 300 L760 300" stroke="#7A3A1C" stroke-width="5" fill="none" stroke-dasharray="7 5"/>
         <text x="866" y="292" class="k-text" text-anchor="end">Genväg bakom mainstage</text>
       </svg>
     </div>
@@ -816,7 +820,7 @@ function ritaEvents(){
        leder till och att den öppnas i en ny flik. */
     const namnet = esc(e.name) + ', ' + d.getDate() + ' ' + MANADER[d.getMonth()] + ar + ', ' +
       esc(egenText ? e.urlText : 'Biljetter').toLowerCase() + ' (öppnas i ny flik)';
-    return (rad ? '<a class="event" href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + namnet + '">' : '<article class="event' + (forst ? ' nasta-event falt-petrol' : '') + '">') +
+    return (rad ? '<a class="event" href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + namnet + '">' : '<article class="event' + (forst ? ' nasta-event falt-djup' : '') + '">') +
       '<div class="datum"><span class="datum-dag">' + d.getDate() + '</span>' +
         '<span class="datum-man">' + MANADER[d.getMonth()] + ar + '</span></div>' +
       '<div class="event-mitt"><h3 class="event-namn">' + esc(e.name) + '</h3>' +
@@ -904,7 +908,7 @@ document.getElementById('kopieraKal').addEventListener('click', async function()
 ladda();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
-<script src="/dans.js?v=2026-12-22c" defer></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

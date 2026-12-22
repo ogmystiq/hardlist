@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/anthems/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4F1F">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Arkivet är ett eget mörkt fält. Åren är det man letar efter och står
    störst, låten bredvid. */
@@ -48,7 +48,7 @@
 .anthem-intro{max-width:62ch;font-size:17px;line-height:1.5;color:var(--text-2)}
 .anthems{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
 .anthems li{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:16px}
-.ar{font-family:var(--rubrik);font-stretch:66%;font-weight:900;font-size:46px;line-height:1;color:var(--orange)}
+.ar{font-family:var(--rubrik);font-stretch:66%;font-weight:900;font-size:46px;line-height:1;color:var(--eld)}
 .anthem-lat{display:flex;flex-direction:column;gap:3px;min-width:0}
 .anthem-lat b{font-family:var(--rubrik);font-stretch:84%;font-weight:850;font-size:21px;line-height:1.12}
 .anthem-lat span{font-size:15px;color:var(--text-2)}
@@ -75,7 +75,7 @@
 }
 </style>
 </head>
-<body class="hall-orange">
+<body class="hall-glod">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -95,10 +95,10 @@
   <div class="sidhuvud med-dans" style="--nasta-falt:var(--djup)">
     <h1 style="--tecken:13">Varje anthem.<br><em>År för år.</em></h1>
     <p class="ingress">Festivalens officiella låt är det enda spåret hela fältet garanterat kan. Här ligger alla, från 2003 och framåt.</p>
-    <canvas class="dans" aria-hidden="true" data-dans="hopp" data-bpm="150" data-vinkel="24" data-farg="--mork" data-eko="5" data-steg=".08" data-glid=".5" data-at=".32" data-hojd="1.95" data-ned=".16" data-huvud="keps" data-ton="2" data-sko="--vitt"></canvas>
+    <canvas class="dans" aria-hidden="true" data-dans="hakken,reverse" data-klader="A,D" data-antal="2" data-vand="1,0" data-avst=".8" data-hojd="1.13" data-fas="16,0" data-ljus="eld"></canvas>
   </div>
 
-  <section class="arkiv-falt falt-petrol fullt">
+  <section class="arkiv-falt falt-djup fullt">
       <div class="rull flikar" id="valjare" role="tablist" aria-label="Välj festival"></div>
       <div class="ruta arkiv" id="arkiv"></div>
   </section>
@@ -234,7 +234,7 @@ const SEED_ANTHEMS = {"defqon":{"namn":"Defqon.1","ort":"Biddinghuizen, NL · se
 /* SEED_ANTHEMS:END */
 start();
 </script>
-<script src="/dans.js?v=2026-12-22c" defer></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

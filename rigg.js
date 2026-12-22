@@ -6,10 +6,10 @@
    och bara window.hardlistRigg blir globalt, eftersom rader.js och sidornas
    skript delar namnrymd.
 
-   Fem staplar, en per genre, och varje högtalare är ett släpp, så att
-   veckan går att räkna och inte bara att ana. På varje stapel står en
-   dansare i genrens färg (dans.js). Väljer man en genre dränks hallen i
-   genrens färg.
+   Väggen är scenen två dansare står på (dans.js). Varje högtalare är ett
+   släpp, grupperade efter genre, så att veckan går att räkna och inte bara
+   att ana. Under hallen står fem knappar, en per genre, med antalet i text.
+   Väljer man en genre får hallen genrens ljus och dansarna genrens kläder.
 
    Siffrorna ska alltid vara sanna. Räkningen finns bara här, så att
    startsidan och releasesidans "Senaste sju dagarna" aldrig kan visa olika,
@@ -19,9 +19,6 @@
      album lika. Listans egna regler, där album syns i 30 dagar, gäller bara
      listan. */
   const VECKA = 6;
-  /* En lugn vecka ska se lugn ut: högtalarna blir aldrig större än om
-     veckans högsta stapel hade sex släpp. */
-  const MINSTA_TAK = 6;
   const ZON = 'Europe/Stockholm';
 
   function rakna(releaser){
@@ -38,36 +35,21 @@
     return { summa, antal };
   }
 
-  function tak(antal){
-    return Math.max(MINSTA_TAK, ...GENRER.map(g => (antal && antal[g]) || 0));
-  }
-
-  /* Hur många högtalare i bredd staplarna ska ha för att högtalarna ska bli
-     så stora som möjligt, när den högsta stapeln har så här många släpp.
-     Alla staplar delar mått, annars gick de inte att jämföra. */
-  function kolumner(hogst, bredd, hojd){
+  /* Hur många rader väggen ska ha för att högtalarna ska bli så stora som
+     möjligt på den här ytan. Varje genre börjar på en ny kolumn, och
+     överkanten är alltid hel, annars gick det inte att dansa på den. */
+  const kolumner = (antal, rader) => GENRER.reduce((s, g) => s + Math.ceil(((antal && antal[g]) || 0) / rader), 0);
+  function rader(antal, bredd, hojd){
     let bast = 1, storst = 0;
-    for (let k = 1; k <= 8; k++){
-      const sida = Math.min(bredd / k, hojd / Math.ceil(hogst / k));
-      if (sida > storst + .5){ bast = k; storst = sida; }
+    for (let r = 1; r <= 8; r++){
+      const sida = Math.min(bredd / Math.max(1, kolumner(antal, r)), hojd / r);
+      if (sida > storst + .5){ bast = r; storst = sida; }
     }
     return bast;
   }
-  /* En stapels mått på en vanlig mobil och en vanlig dator. Bara till för
-     att välja antalet i bredd, den exakta storleken räknar stil.css ut. */
-  const MOBIL = [60, 250], DATOR = [235, 380], KOMPAKT_MOBIL = [60, 120], KOMPAKT_DATOR = [235, 190];
-
-  /* Vem som står på vilken stapel. Rörelsen är vald efter hur stilen känns:
-     marsch till hardstyle, hopp till raw, snabba fötter till uptempo, sparkar
-     till hardcore och ett vridande gung till hard techno. Takterna är vanliga
-     för stilen, aldrig en viss låts. */
-  const DANSARE = {
-    hardstyle: 'data-dans="marsch" data-bpm="150" data-vinkel="42" data-huvud="keps"',
-    raw: 'data-dans="hopp" data-bpm="155" data-vinkel="-18" data-huvud="svans" data-ton="1"',
-    uptempo: 'data-dans="hakk" data-bpm="200" data-vinkel="52" data-huvud="keps" data-ton="1"',
-    hardcore: 'data-dans="spark" data-bpm="175" data-vinkel="-48" data-huvud="kal" data-ton="2"',
-    techno: 'data-dans="twist" data-bpm="145" data-vinkel="24" data-huvud="hatt"'
-  };
+  /* Väggens yta på en vanlig mobil och en vanlig dator. Bara till för att
+     välja antalet rader, den exakta storleken räknar stil.css ut. */
+  const MOBIL = [362, 96], DATOR = [690, 205], KOMPAKT_MOBIL = [362, 60], KOMPAKT_DATOR = [800, 106];
 
   const publik = hoppar => window.hardlistScen ? window.hardlistScen.publik(null, hoppar) : '';
 
@@ -100,39 +82,35 @@
   function markup(o){
     o = o || {};
     const klass = 'rigg' + (o.kompakt ? ' rigg-kompakt' : '');
-    const fond = '<span class="rigg-fond" aria-hidden="true"></span>';
+    const ljus = '<canvas class="scenljus" aria-hidden="true"></canvas>';
     /* Medan Försök igen hämtar syns det att något händer. Raden kan ta
        fokus, så att den som tryckte inte tappar sin plats på sidan. */
     if (o.laddar){
-      return '<div class="' + klass + ' rigg-fel rigg-laddar">' + fond + publik() +
-        '<p class="rigg-besked" role="status" tabindex="-1" data-fokus="laddar">Hämtar releaserna.</p></div>';
+      return '<div class="' + klass + ' rigg-fel rigg-laddar"><div class="rigg-hall">' + ljus + publik() +
+        '<p class="rigg-besked" role="status" tabindex="-1" data-fokus="laddar">Hämtar releaserna.</p></div></div>';
     }
     if (o.fel){
-      return '<div class="' + klass + ' rigg-fel">' + fond + publik() +
+      return '<div class="' + klass + ' rigg-fel"><div class="rigg-hall">' + ljus + publik() +
         '<p class="rigg-besked">Releaserna gick inte att hämta. ' +
-        '<button class="chip rigg-forsok" type="button" data-genre="forsok">Försök igen</button></p></div>';
+        '<button class="chip rigg-forsok" type="button" data-genre="forsok">Försök igen</button></p></div></div>';
     }
     const { summa, antal } = rakna(o.releaser);
     const vald = GENRER.includes(o.vald) ? o.vald : null;
-    const forra = GENRER.includes(o.forra) ? o.forra : null;
-    const byte = o.tands || (forra && !vald);
-    const hogst = tak(antal);
-    const km = kolumner(hogst, ...(o.kompakt ? KOMPAKT_MOBIL : MOBIL)), kd = kolumner(hogst, ...(o.kompakt ? KOMPAKT_DATOR : DATOR));
-    const staplar = GENRER.map((g, i) => {
+    const [rm, rd] = (o.kompakt ? [KOMPAKT_MOBIL, KOMPAKT_DATOR] : [MOBIL, DATOR]).map(y => rader(antal, ...y));
+    const vagg = GENRER.filter(g => antal[g]).map(g =>
+      '<span class="rigg-grupp' + (vald === g ? ' vald' : '') + (o.tands === g ? ' tands' : '') + '" style="--g:var(--' + g + ')">' +
+        [...Array(antal[g])].map((_, j) => '<i style="--rad:' + j + '"><b></b></i>').join('') +
+      '</span>').join('');
+    /* Två dansare mot varandra: vanlig hakken till vänster, reverse till höger. */
+    const dansare = summa
+      ? '<canvas class="dans rigg-dansare" aria-hidden="true" data-dans="hakken,reverse" data-klader="A,B" data-vand="1,0" data-antal="2" data-avst=".78" data-hojd="1.13" data-fas="0,2"' + (vald ? ' data-genre="' + vald + '"' : '') + ' data-ljus="eld"></canvas>'
+      : '';
+    const lampor = GENRER.map(g => {
       const n = antal[g];
-      return '<button class="rigg-lampa' + (o.tands === g ? ' tands' : '') + '" type="button" data-genre="' + g + '"' + (n ? '' : ' data-av') +
-        ' style="--g:var(--' + g + ');--i:' + i + '"' +
-        ' aria-pressed="' + (vald === g) + '" aria-label="' + GENRE_NAMN[g] + ', ' + n + ' släpp">' +
-        /* Ingen släpp, ingen som dansar. */
-        (n ? '<canvas class="dans rigg-dansare" aria-hidden="true" data-farg="--dansfarg" data-hojd="1.9" ' + DANSARE[g] + '></canvas>' : '') +
-        '<span class="rigg-stapel" aria-hidden="true">' +
-          [...Array(n)].map((_, j) => '<i style="--rad:' + Math.floor(j / kd) + '"><b></b></i>').join('') +
-        '</span>' +
-        '<span class="rigg-skylt" aria-hidden="true">' +
-          '<b data-tal="' + n + '">' + n + '</b>' +
-          '<span class="rigg-namn">' + GENRE_NAMN[g] + '</span>' +
-        '</span>' +
-        '</button>';
+      return '<button class="rigg-lampa" type="button" data-genre="' + g + '"' + (n ? '' : ' data-av') +
+        ' style="--g:var(--' + g + ')" aria-pressed="' + (vald === g) + '" aria-label="' + GENRE_NAMN[g] + ', ' + n + ' släpp">' +
+        '<b aria-hidden="true" data-tal="' + n + '">' + n + '</b><span class="prick" aria-hidden="true"></span>' +
+        '<span class="rigg-namn" aria-hidden="true">' + GENRE_NAMN[g] + '</span></button>';
     }).join('');
     const nytt = senast(o.releaser);
     const upp = uppdateradText(o.status);
@@ -142,20 +120,22 @@
           (nytt ? '<span>Senast in: ' + esc(nytt.title || nytt.titel || '') + ', ' + esc(artister(nytt.artist)) + '</span>' : '') +
         '</p>'
       : '<p class="rigg-lever"><span>Inga släpp de senaste sju dagarna.</span></p>';
-    const stil = '--km:' + km + ';--rm:' + Math.ceil(hogst / km) + ';--kd:' + kd + ';--rd:' + Math.ceil(hogst / kd) +
-      (vald ? ';--vald:var(--' + vald + ')' : '') +
-      (byte ? ';--forra:var(--' + (forra || 'hall') + ');--fran:' + GENRER.indexOf(vald || forra) : '');
-    return '<div class="' + klass + (vald ? ' har-val' : '') + (o.intro ? ' intro' : '') + (byte ? ' slag' : '') + '" style="' + stil + '">' +
-      fond + publik(o.intro || byte) +
-      '<div class="rigg-fot">' +
-        '<div class="rigg-topp">' +
-          '<span class="rigg-antal" data-tal="' + summa + '">' + summa + '</span>' +
-          '<span class="rigg-text">släpp de senaste sju dagarna</span>' +
-          '<button class="chip rigg-alla" type="button" data-genre="alla"' + (vald ? '' : ' hidden') + '>Visa alla</button>' +
+    const stil = '--rm:' + rm + ';--km:' + Math.max(1, kolumner(antal, rm)) + ';--rd:' + rd + ';--kd:' + Math.max(1, kolumner(antal, rd)) +
+      (vald ? ';--vald:var(--' + vald + ')' : '');
+    return '<div class="' + klass + (vald ? ' har-val' : '') + (o.intro ? ' intro' : '') + '" style="' + stil + '">' +
+      '<div class="rigg-hall">' + ljus + publik(o.intro || o.tands) +
+        '<div class="rigg-fot">' +
+          '<div class="rigg-topp">' +
+            '<span class="rigg-antal" data-tal="' + summa + '">' + summa + '</span>' +
+            '<span class="rigg-text">släpp de senaste sju dagarna</span>' +
+          '</div>' +
+          lever +
         '</div>' +
-        lever +
+        '<div class="rigg-scen" aria-hidden="true">' + dansare + '<div class="rigg-vagg">' + vagg + '</div></div>' +
       '</div>' +
-      '<div class="rigg-lampor" role="group" aria-label="Visa genre">' + staplar + '</div>' +
+      '<div class="rigg-lampor" role="group" aria-label="Visa genre">' + lampor +
+        '<button class="chip rigg-alla" type="button" data-genre="alla"' + (vald ? '' : ' hidden') + '>Visa alla</button>' +
+      '</div>' +
     '</div>';
   }
 
@@ -189,17 +169,27 @@
     const forsta = !el.dataset.ritad;
     const forra = forsta ? '' : el.dataset.vald;
     const tands = o.vald && !forsta && o.vald !== forra ? o.vald : null;
-    el.innerHTML = markup(Object.assign({}, o, { intro: o.intro && forsta && !o.fel && !o.laddar, tands, forra: o.vald === forra ? '' : forra }));
+    /* Tavlorna flyttas med till den nya markupen. Annars hade dansarna börjat
+       om vid varje tryck, och webbläsaren till slut vägrat rita fler. */
+    const kvar = ['scenljus', 'rigg-dansare'].map(k => [k, el.querySelector('canvas.' + k)]);
+    el.innerHTML = markup(Object.assign({}, o, { intro: o.intro && forsta && !o.fel && !o.laddar, tands }));
+    kvar.forEach(([k, gammal]) => {
+      const ny = el.querySelector('canvas.' + k);
+      if (!gammal || !gammal.hardlistTavla || !ny) return;
+      if (ny.dataset.genre) gammal.dataset.genre = ny.dataset.genre; else delete gammal.dataset.genre;
+      ny.replaceWith(gammal);
+      window.hardlistDans.byt(gammal);
+    });
     if (!o.fel && !o.laddar){ el.dataset.ritad = '1'; el.dataset.vald = o.vald || ''; }
     if (window.hardlistDans) window.hardlistDans.satt(el);
     if (o.intro && forsta && !o.fel && !o.laddar) raknaUpp(el);
     if (nyckel){
-      const mal = el.querySelector('[data-genre="' + nyckel + '"]:not([hidden])') ||
+      const mal = el.querySelector('button[data-genre="' + nyckel + '"]:not([hidden])') ||
         el.querySelector('.rigg-lampa, .rigg-forsok, [data-fokus]');
       if (mal) mal.focus({ preventScroll: true });
     }
     el.onclick = e => {
-      const k = e.target.closest('[data-genre]');
+      const k = e.target.closest('button[data-genre]');
       if (k && o && typeof o.valj === 'function') o.valj(k.dataset.genre);
     };
   }
@@ -219,5 +209,5 @@
     } catch(e){ return null; }
   }
 
-  window.hardlistRigg = { rakna, kolumner, markup, rita, uppdateradText, spara, sparad };
+  window.hardlistRigg = { rakna, rader, kolumner, markup, rita, uppdateradText, spara, sparad };
 })();

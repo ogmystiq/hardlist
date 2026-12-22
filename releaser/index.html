@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/releaser/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#C9D6D7">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 .tom{padding:20px 0;color:var(--text-2)}
 .sektionstext{font-size:16px;color:var(--text-2)}
@@ -42,15 +42,22 @@
    båda i genrens färg, så att det syns i hela toppen vad listan visar. */
 .sidhuvud{transition:background-color 420ms var(--ease-ut)}
 .sidhuvud h1{transition:color var(--t-byt)}
-.sida:has(.har-val) .sidhuvud h1{color:var(--mork)}
-.sida:has(.rigg-lampa[data-genre="hardstyle"][aria-pressed="true"]) .sidhuvud{--bg:var(--hardstyle)}
-.sida:has(.rigg-lampa[data-genre="raw"][aria-pressed="true"]) .sidhuvud{--bg:var(--raw)}
-.sida:has(.rigg-lampa[data-genre="uptempo"][aria-pressed="true"]) .sidhuvud{--bg:var(--uptempo)}
-.sida:has(.rigg-lampa[data-genre="hardcore"][aria-pressed="true"]) .sidhuvud{--bg:var(--hardcore)}
-.sida:has(.rigg-lampa[data-genre="techno"][aria-pressed="true"]) .sidhuvud{--bg:var(--techno)}
+.sida:has(.rigg-lampa[data-genre="hardstyle"][aria-pressed="true"]) .sidhuvud{--vald:var(--hardstyle)}
+.sida:has(.rigg-lampa[data-genre="raw"][aria-pressed="true"]) .sidhuvud{--vald:var(--raw)}
+.sida:has(.rigg-lampa[data-genre="uptempo"][aria-pressed="true"]) .sidhuvud{--vald:var(--uptempo)}
+.sida:has(.rigg-lampa[data-genre="hardcore"][aria-pressed="true"]) .sidhuvud{--vald:var(--hardcore)}
+.sida:has(.rigg-lampa[data-genre="techno"][aria-pressed="true"]) .sidhuvud{--vald:var(--techno)}
 
 /* Fredagsraden står efter listan, som en förklaring till den. */
-.vecka .rigg{padding-top:34px}
+/* Rubriken och ljudväggen är samma hall: scenljuset fortsätter ner bakom
+   väggen, och knapparna under täcker det som sticker ut. */
+.sidhuvud{overflow:visible;--ljus-y:74;--ljus-r:66}
+.sidhuvud > .scenljus{height:calc(100% + var(--bakom,196px))}
+.vecka .rigg{background:none}
+.vecka .rigg-hall{background:none}
+.vecka .rigg-hall > .scenljus{display:none}
+.vecka .rigg-lampor{background:var(--gran)}
+@media (min-width:860px){.sidhuvud{--bakom:172px;--ljus-x:76;--ljus-r:58}}
 .vecka-not{margin-top:28px;font-size:15px;line-height:1.45;color:var(--text-2)}
 .kommande{display:flex;flex-direction:column;gap:8px;margin-top:36px}
 .verktyg{margin-top:26px}
@@ -87,7 +94,7 @@
      från förra sidan. Renderingen väntar tills skriptet som ritar den har körts. -->
 <link rel="expect" href="#riggklar" blocking="render">
 </head>
-<body class="hall-stal">
+<body class="hall-mossa">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -186,8 +193,8 @@
 </footer>
 
 <script src="/rader.js"></script>
-<script src="/dans.js?v=2026-12-22c"></script>
-<script src="/rigg.js?v=2026-12-22c"></script>
+<script src="/dans.js?v=2026-12-22d"></script>
+<script src="/rigg.js?v=2026-12-22d"></script>
 <script>
 /* "Senaste sju dagarna" är idag och de sex dagarna före. */
 const VECKA = 6;

@@ -19,21 +19,21 @@
   /* genre är färgen, bpm en vanlig takt för stilen och delar vad som syns i
      vågen, i andelar av slaget. Takten är aldrig en viss låts. */
   const KICKAR = {
-    euphoric: { namn: 'Euphoric', genre: 'hardstyle', bpm: 150, dans: 'marsch', delar: [[0, .12, 'Klicket'], [.14, .95, 'Svansen, i tonart']],
+    euphoric: { namn: 'Euphoric', genre: 'hardstyle', bpm: 150, dans: 'hakken', delar: [[0, .12, 'Klicket'], [.14, .95, 'Svansen, i tonart']],
       text: 'Kort klick, sedan en rund svans som byter ton. Kicken spelar med i melodin.' },
-    reverse: { namn: 'Reverse bass', genre: 'hardstyle', bpm: 145, dans: 'steg', delar: [[0, .4, 'Kicken'], [.48, 1, 'Basen, på offbeaten']],
+    reverse: { namn: 'Reverse bass', genre: 'hardstyle', bpm: 145, dans: 'reverse', delar: [[0, .4, 'Kicken'], [.48, 1, 'Basen, på offbeaten']],
       text: 'Kick på slaget, bas mellan slagen. Basen växer in i nästa kick och suger en framåt.' },
-    raw: { namn: 'Raw', genre: 'raw', bpm: 155, dans: 'hopp', delar: [[0, .12, 'Klicket'], [.16, .95, 'Svansen, distad']],
+    raw: { namn: 'Raw', genre: 'raw', bpm: 155, dans: 'hakken', delar: [[0, .12, 'Klicket'], [.16, .95, 'Svansen, distad']],
       text: 'Samma uppbyggnad, mycket mer distorsion. Svansen skär i stället för att sjunga.' },
-    uptempo: { namn: 'Uptempo', genre: 'uptempo', bpm: 200, dans: 'hakk', delar: [[0, .16, 'Klicket'], [.18, .95, 'Rasslet']],
+    uptempo: { namn: 'Uptempo', genre: 'uptempo', bpm: 200, dans: 'hakken', delar: [[0, .16, 'Klicket'], [.18, .95, 'Rasslet']],
       text: 'Snabbt, ljust och studsigt. Svansen hackas upp så att den rasslar.' },
-    zaag: { namn: 'Zaag', genre: 'uptempo', bpm: 200, dans: 'hakk', delar: [[0, 1, 'Sågen, hela slaget']],
+    zaag: { namn: 'Zaag', genre: 'uptempo', bpm: 200, dans: 'reverse', delar: [[0, 1, 'Sågen, hela slaget']],
       text: 'Knappt något klick alls. En sågtandsvåg, hårt distad, som maler från slag till slag.' },
-    hardcore: { namn: 'Hardcore', genre: 'hardcore', bpm: 175, dans: 'spark', delar: [[0, .14, 'Klicket'], [.16, .9, 'Svansen, en spräckt trumma']],
+    hardcore: { namn: 'Hardcore', genre: 'hardcore', bpm: 175, dans: 'hakken', delar: [[0, .14, 'Klicket'], [.16, .9, 'Svansen, en spräckt trumma']],
       text: 'Gabberns kick: en trummaskin som körts så hårt att den spricker.' },
-    frenchcore: { namn: 'Frenchcore', genre: 'hardcore', bpm: 200, dans: 'enben', delar: [[0, .46, 'Första kicken'], [.5, .96, 'Andra kicken']],
+    frenchcore: { namn: 'Frenchcore', genre: 'hardcore', bpm: 200, dans: 'reverse', delar: [[0, .46, 'Första kicken'], [.5, .96, 'Andra kicken']],
       text: 'Två kickar på varje slag, den andra ljusare. Det rullar i stället för att stampa.' },
-    techno: { namn: 'Hard techno', genre: 'techno', bpm: 150, dans: 'twist', delar: [[0, .22, 'Kicken'], [.25, 1, 'Mullret']],
+    techno: { namn: 'Hard techno', genre: 'techno', bpm: 150, dans: 'hakken', delar: [[0, .22, 'Kicken'], [.25, 1, 'Mullret']],
       text: 'Dov kick och ett muller emellan. Inget bryter av, det bara fortsätter.' }
   };
   const SLAG = 8;
@@ -250,7 +250,7 @@
       '<div class="labb-val" role="group" aria-label="Välj kick">' + val.map(k =>
         '<button class="chip g-' + KICKAR[k].genre + '" type="button" data-kick="' + k + '" aria-pressed="false"><span class="prick"></span>' + KICKAR[k].namn + '</button>').join('') + '</div>' +
       '<div class="labb-scen">' +
-        '<canvas class="dans labb-dans" aria-hidden="true" data-dans="hakk" data-farg="--g" data-hojd="1.85" data-vinkel="48"></canvas>' +
+        '<canvas class="dans labb-dans" aria-hidden="true" data-dans="hakken" data-klader="A" data-hojd="1.13"></canvas>' +
         '<div class="labb-vag"><canvas aria-hidden="true"></canvas><div class="labb-delar" aria-hidden="true"></div></div>' +
       '</div>' +
       '<div class="labb-fot">' +
@@ -280,7 +280,7 @@
       rot.querySelectorAll('[data-kick]').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.kick === k)));
       $('.labb-text').innerHTML = '<b>' + o.namn + '</b> ' + o.text;
       $('.labb-delar').innerHTML = o.delar.map(([a, e, n]) => '<span style="left:' + a * 100 + '%;width:' + (e - a) * 100 + '%">' + n + '</span>').join('');
-      if (window.hardlistDans) window.hardlistDans.byt(dans, { dans: o.dans, bpm: o.bpm });
+      if (window.hardlistDans) window.hardlistDans.byt(dans, { dans: o.dans, genre: o.genre, bpm: o.bpm });
       rita();
       knappen();
     }

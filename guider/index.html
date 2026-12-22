@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/guider/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#C9D6D7">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,14 +34,14 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Festivalerna som kapitel: ett tjockt streck som dras ut när man rullar
    fram till dem, namnet stort och reglerna bredvid. */
 .fest-lista{display:flex;flex-direction:column;gap:52px;margin-top:20px}
 .fest{background:none;padding:24px 0 0;gap:20px;overflow:visible}
-.fest::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--orange);transform-origin:0 50%}
+.fest::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--eld);transform-origin:0 50%}
 @supports (animation-timeline:view()){
   .fest::before{animation:streck linear both;animation-timeline:view();animation-range:entry 0% entry 420px}
 }
@@ -68,7 +68,7 @@
 }
 </style>
 </head>
-<body class="hall-stal">
+<body class="hall-mossa">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -85,10 +85,10 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="sidhuvud med-dans dans-rad">
+  <div class="sidhuvud med-dans">
     <h1 style="--tecken:11">Packa rätt.<br><em>Åk hem hel.</em></h1>
     <p class="ingress">En packlista som håller hela helgen, och det som skiljer festivalernas regler åt.</p>
-    <canvas class="dans dans-gar" aria-hidden="true" data-dans="marsch" data-bpm="140" data-vinkel="72" data-tat="1.1" data-farg="--petrol,--orange,--petrol,--tegel" data-hojd="1.95" data-ned=".16" data-efter=".25" data-huvud="hatt,keps,svans,keps"></canvas>
+    <canvas class="dans" aria-hidden="true" data-dans="hakken,hakken" data-klader="C,B" data-antal="2" data-vand="1,0" data-avst=".8" data-hojd="1.13" data-fas="12,3"></canvas>
   </div>
 
   <section class="avsnitt prosa text med-spalt">
@@ -287,7 +287,7 @@
   </div>
 </footer>
 
-<script src="/dans.js?v=2026-12-22c" defer></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

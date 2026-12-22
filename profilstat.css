@@ -3,9 +3,9 @@
    spel. Allt annat står i textfärg, ytor och sajtens orange. */
 
 /* ---------- rangen ---------- */
-/* Rangen är profilens stora siffra och står på petrol. */
+/* Rangen är profilens stora siffra och står på ett mörkt fält. */
 .pn{
-  --text:var(--vitt);--text-2:#CFE3E5;--text-3:#A6C8CD;--yta-2:#186070;
+  --text:var(--ljus);--text-2:#B4C6B6;--text-3:#9DB1A1;--yta-2:#2A4037;
   background:var(--djup);color:var(--text);padding:24px 20px 26px;gap:26px;
 }
 .pn-huvud{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
@@ -21,7 +21,7 @@
 .pn-text{margin:0;font-size:17px;color:var(--text-2)}
 .pn-text b{color:var(--text)}
 .pn-stapel{height:26px;background:var(--yta-2)}
-.pn-stapel i{display:block;height:100%;min-width:8px;background:var(--orange);transform-origin:0 50%}
+.pn-stapel i{display:block;height:100%;min-width:8px;background:var(--eld);transform-origin:0 50%}
 .pn-grans{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--text-2)}
 /* Staplarna fylls medan man rullar fram till dem. */
 @supports (animation-timeline:view()){
@@ -35,7 +35,7 @@
 .ps-topp{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
 .ps-topp h3{margin:0;display:flex;align-items:center;gap:10px;font-stretch:96%;font-weight:900;font-size:23px;line-height:1.1}
 .ps-topp h3 svg{flex:none;width:24px;height:24px}
-.ps-pill{flex:none;padding:6px 12px;background:var(--mork);color:var(--vitt);font-size:14px;font-weight:650}
+.ps-pill{flex:none;padding:6px 12px;background:var(--mork);color:var(--ljus);font-size:14px;font-weight:650}
 
 .ps-rad-stor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
 .ps-siffra{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -44,14 +44,14 @@
 .ps-ring{position:relative;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .ps-ring svg{width:60px;height:60px}
 .ps-ring-spar{stroke:var(--yta-2)}
-.ps-ring-fyll{stroke:var(--orange);stroke-linecap:butt}
+.ps-ring-fyll{stroke:var(--eld);stroke-linecap:butt}
 .ps-ring b{position:absolute;top:0;left:0;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-family:var(--rubrik);font-stretch:70%;font-weight:900;font-size:18px;line-height:1}
 .ps-ring b small{font-size:12px;margin-left:1px}
 
 .ps-svit{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .ps-svit-nu{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--yta-2);font-size:16px;font-weight:750}
 .ps-svit-nu svg{width:17px;height:17px}
-.ps-svit-nu.het{background:var(--orange);color:var(--mork)}
+.ps-svit-nu.het{background:var(--eld);color:var(--mork)}
 .ps-svit-basta{font-size:14px;color:var(--text-2)}
 
 .ps-rubrik{margin:0;font-size:14px;color:var(--text-2)}
@@ -63,7 +63,7 @@
 .ps-diagram b{font-size:16px;line-height:1;color:var(--text)}
 .ps-diagram i{display:block;width:100%;background:var(--mork);opacity:.3}
 .ps-diagram span{font-size:13px;color:var(--text-2)}
-.ps-diagram .ps-mest i{background:var(--orange);opacity:1}
+.ps-diagram .ps-mest i{background:var(--eld);opacity:1}
 .ps-diagram .ps-mest span{color:var(--text);font-weight:700}
 
 /* Fritt spel: rätta låtar per svårighet och mest spelade genre. */
@@ -72,7 +72,7 @@
 .ps-staplar span{font-size:15px;color:var(--text)}
 .ps-staplar b{text-align:right;font-size:16px}
 .ps-spar{height:16px;background:var(--yta-2)}
-.ps-spar i{display:block;height:100%;background:var(--orange)}
+.ps-spar i{display:block;height:100%;background:var(--eld)}
 .ps-genre{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .ps-genre .ps-spar{align-self:stretch}
 .ps-genre .ps-spar i{background:var(--g)}
@@ -92,9 +92,9 @@
 .ps-rk-genrer b{text-align:right;font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
 
 /* Dagens fråga är spelet alla börjar med och får sajtens färg. */
-.ps-fraga:not(.ps-tomt){--yta:var(--orange);--yta-2:#FF8866;--text-2:var(--mork)}
+.ps-fraga:not(.ps-tomt){--yta:var(--eld);--yta-2:#B26A38;--text-2:var(--mork)}
 .ps-fraga:not(.ps-tomt) .ps-ring-fyll{stroke:var(--mork)}
-.ps-fraga .ps-svit-nu.het{background:var(--mork);color:var(--vitt)}
+.ps-fraga .ps-svit-nu.het{background:var(--mork);color:var(--ljus)}
 
 /* Ett spel som inte spelats: bara rubriken och en rad. */
 .ps-tomt{gap:8px}

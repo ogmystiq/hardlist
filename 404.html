@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sidan finns inte — HARDLIST</title>
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#0B4350">
+<meta name="theme-color" content="#1C2C26">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -13,8 +13,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* 404 fyller hela hallen. Publiken står framför den, men trycken går igenom
    publiken till siffrorna. */
@@ -24,7 +24,7 @@
 .ruta-siffra{
   align-self:flex-start;font-family:var(--rubrik);font-stretch:150%;font-weight:900;
   font-size:min(calc((100vw - 2 * var(--marginal)) / 3.06),62svh,400px);line-height:.8;letter-spacing:-.02em;
-  color:var(--mork);padding:.04em 0;
+  color:var(--hall-ljus);padding:.04em 0;
 }
 .fel-ledtrad{font-size:16px;font-weight:600;line-height:1.45}
 /* Den stora 404:an tar emot tryck men är ingen knapp: den ska inte synas
@@ -43,9 +43,9 @@
 /* Varje tryck: en kick och en strobe i vitt, som sedan släpper tillbaka
    till 404:ans egen färg. */
 .fel-topp > .ruta-siffra.kick{animation:fel-kick .22s ease-out}
-@keyframes fel-kick{0%{transform:scale(1);color:var(--vitt)}35%{transform:scale(1.04,1.12)}100%{transform:scale(1)}}
+@keyframes fel-kick{0%{transform:scale(1);color:var(--ljus)}35%{transform:scale(1.04,1.12)}100%{transform:scale(1)}}
 /* Med minskad rörelse står animationerna still, så strobet sätts direkt. */
-.fel-topp > .ruta-siffra.blixt{color:var(--vitt)}
+.fel-topp > .ruta-siffra.blixt{color:var(--ljus)}
 .fel-topp > .ruta-siffra.blixt::after{content:none}
 /* Fel takt: en kort skakning i sidled, ingenting annat. */
 .fel-topp > .ruta-siffra.skak{animation:fel-skak .4s ease-in-out}

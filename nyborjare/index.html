@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/nyborjare/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#C9D6D7">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Stilarna i korthet: namnet på sin färg och en mening bredvid. Varje rad
    leder till stilens uppslag på /stilar/. */
@@ -44,13 +44,14 @@
 .nyb-stil::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease-ut)}
 .nyb-stil:is(:hover,:focus-visible)::after{transform:none}
 .nyb-stil b{display:flex;align-items:center;min-height:56px;padding:4px 18px 6px;background:var(--g);color:var(--mork);font-family:var(--rubrik);font-stretch:112%;font-weight:900;font-size:26px;line-height:1}
-.nyb-stil span{padding:13px 18px 16px;font-size:17px;line-height:1.4;font-weight:600;color:var(--mork)}
+.nyb-stil span{padding:13px 18px 16px;font-size:17px;line-height:1.4;font-weight:600;color:var(--text);transition:color var(--t-snabb)}
+.nyb-stil:is(:hover,:focus-visible) span{color:var(--mork)}
 .nyb-stilar + .knapp{align-self:flex-start;margin-top:10px}
 
 /* Klassikerlistan: numrerad, med årtal och stil som små plattor. */
 .prosa ol.tracks{list-style:none;padding:0;counter-reset:spar;gap:26px}
 .tracks li{counter-increment:spar;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:7px}
-.tracks li::before{content:counter(spar);grid-row:span 4;font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:40px;line-height:.86;color:var(--orange-text)}
+.tracks li::before{content:counter(spar);grid-row:span 4;font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:40px;line-height:.86;color:var(--eld-text)}
 .tracks b{font-family:var(--rubrik);font-stretch:88%;color:var(--text);font-weight:850;font-size:20px;line-height:1.15}
 .tracks .av{margin-top:-4px;font-size:16px;font-weight:650;color:var(--text)}
 .spar-fakta{display:flex;flex-wrap:wrap;gap:4px}
@@ -60,7 +61,7 @@
 /* Slangen: ord och förklaring som rader, utan lådor. */
 .terms{margin:8px 0 0;display:grid;gap:22px}
 .term dt{font-family:var(--rubrik);font-stretch:96%;font-size:20px;font-weight:850;line-height:1.15}
-.term dd a{color:var(--text);font-weight:650;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+.term dd a{color:var(--text);font-weight:650;text-decoration:underline;text-decoration-color:var(--eld);text-decoration-thickness:2px;text-underline-offset:4px}
 .term dd{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--text-2)}
 @media (min-width:860px){
   .nyb-stil{grid-template-columns:380px minmax(0,1fr);align-items:stretch}
@@ -75,7 +76,7 @@
 }
 </style>
 </head>
-<body class="hall-stal">
+<body class="hall-mossa">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -95,7 +96,7 @@
   <div class="sidhuvud med-dans">
     <h1 style="--tecken:18">Från noll<br><em>till första ravet.</em></h1>
     <p class="ingress">Var det kommer ifrån, vilka som spelar överallt, låtarna hela fältet kan och vad alla orden betyder.</p>
-    <canvas class="dans" aria-hidden="true" data-dans="steg" data-bpm="150" data-vinkel="50" data-farg="--orange" data-eko="5" data-steg=".06" data-glid=".42" data-at=".3" data-hojd="1.9" data-ned=".1" data-huvud="keps" data-ton="1"></canvas>
+    <canvas class="dans" aria-hidden="true" data-dans="hakken" data-klader="A" data-hojd="1.13" data-fas="8"></canvas>
   </div>
 
   <section class="avsnitt prosa text med-spalt">
@@ -264,7 +265,7 @@
   </div>
 </footer>
 
-<script src="/dans.js?v=2026-12-22c" defer></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

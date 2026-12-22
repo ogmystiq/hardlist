@@ -7,7 +7,7 @@
 <meta name="description" content="Din profil på HARDLIST: badges, rang och poäng från dagens fråga. Logga in med Google, byt bild och namn eller radera kontot när du vill.">
 <link rel="canonical" href="https://hardlist.se/konto/">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#0B4350">
+<meta name="theme-color" content="#1C2C26">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -28,10 +28,10 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
-<link rel="stylesheet" href="/profilstat.css?v=2026-12-22c">
-<link rel="stylesheet" href="/badges.css?v=2026-12-22c">
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
+<link rel="stylesheet" href="/profilstat.css?v=2026-12-22d">
+<link rel="stylesheet" href="/badges.css?v=2026-12-22d">
 <style>
 /* Rubriken är hallen, och när man är inloggad står man själv på scen: bild,
    namn och rang ligger i det orange fältet. Resten av profilen är gemensam
@@ -58,7 +58,7 @@
   display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0 18px;
   border:0;background:none;color:var(--text);text-align:left;font-size:17px;font-weight:650;
 }
-.kt-rad::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--ease-ut)}
+.kt-rad::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--eld);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--ease-ut)}
 @media (hover:hover){.kt-rad:hover::after{transform:none}.kt-rad:hover,.kt-rad:hover svg{color:var(--mork)}}
 .kt-rad:focus-visible{outline-offset:-3px}
 .kt-ikon{flex:none;width:22px;height:22px}
@@ -76,16 +76,16 @@
 
 .kt-form{display:flex;flex-direction:column;gap:8px}
 .kt-etikett{font-size:14px;color:var(--text-2)}
-.kt-falt{height:52px;padding:0 16px;border:0;border-radius:0;background:var(--vitt);color:var(--text);font-size:17px;font-weight:600}
+.kt-falt{height:52px;padding:0 16px;border:0;border-radius:0;background:var(--ljus);color:var(--text);font-size:17px;font-weight:600}
 .kt-falt:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 /* Fel fält markeras med röd ring, och meddelandet under säger vad som är fel. */
 .kt-falt[aria-invalid="true"]{outline:3px solid var(--fel-text);outline-offset:2px}
 .kt-knappar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .kt-knappar .knapp{min-height:52px;padding:0 24px;font-size:17px}
 .kt-hint{font-size:15px;line-height:1.5;color:var(--text-2)}
-/* Googles egen logga ska stå på neutral botten, inte på sajtens orange. */
-.kt-google{color:var(--text)}
-.kt-google::before{background:var(--vitt)}
+/* Googles egen logga ska stå på neutral botten, inte på sajtens färger. */
+.kt-google{color:var(--mork)}
+.kt-google::before{background:var(--ljus)}
 .kt-google svg{width:20px;height:20px;flex:none}
 .kt-besked{font-size:15px;line-height:1.5;color:var(--text-2)}
 .kt-besked:empty{display:none}
@@ -307,10 +307,11 @@
   </div>
 </footer>
 
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js"></script>
 <script src="/badges.js?v=2026-10-26"></script>
-<script src="/profilvy.js?v=2026-12-22c"></script>
+<script src="/profilvy.js?v=2026-12-22d"></script>
 <script>
 (function(){
   const K = window.hardlistKonto;

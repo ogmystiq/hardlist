@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/latspel/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#C9D6D7">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Klippet spelas på en egen scen direkt under hallen, och svaren ligger
    under den. Duellen har samma delar, men med sökfält i stället för fyra
@@ -56,14 +56,14 @@
 .l-fordelning-spar{display:block}
 .l-fordelning-spar span{display:block;min-width:34px;padding:6px 10px;background:var(--yta-2);font-size:15px;font-weight:750;text-align:right}
 .l-fordelning .nu em{color:var(--text);font-weight:700}
-.l-fordelning .nu .l-fordelning-spar span{background:var(--orange);color:var(--mork)}
+.l-fordelning .nu .l-fordelning-spar span{background:var(--eld);color:var(--mork)}
 
 .l-mot-rubrik{font-size:34px}
 .l-mot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .l-mot div{background:var(--yta);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .l-mot span{font-size:15px;color:var(--text-2)}
 .l-mot b{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:56px;line-height:1}
-.l-mot .ledare{background:var(--orange);color:var(--mork)}
+.l-mot .ledare{background:var(--eld);color:var(--mork)}
 .l-mot .ledare span{color:var(--mork)}
 .l-resultat{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:38px;line-height:1.05}
 .l-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -104,7 +104,7 @@
 }
 </style>
 </head>
-<body class="hall-stal">
+<body class="hall-mossa">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -135,7 +135,7 @@
       <p class="q-datum">Hämtar dagens låt.</p>
     </div>
 
-    <section class="l-duell falt-petrol fullt" id="duell" aria-label="Duell">
+    <section class="l-duell falt-djup fullt" id="duell" aria-label="Duell">
       <div class="l-duell-inre" id="lDuellRuta">
         <h2>Utmana en kompis</h2>
         <p>Fem låtar, samma för er båda och samma klippregler som fritt spel: sex försök med sök. Rätt på första klippet ger 6 poäng, på sjätte 1, och en miss ger 0. Du spelar först och skickar sen länken med din poäng.</p>
@@ -1223,6 +1223,7 @@ const SEED_LATSPEL = [{"id":"act-of-rage-raging-city","artist":"Act of Rage","ti
 start();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

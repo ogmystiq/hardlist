@@ -92,14 +92,18 @@
   const publik = (lager, hoppar) => (lager || LAGER).map(l =>
     '<span class="pub pub-' + l + (hoppar && !RO ? ' hoppar' : '') + '" aria-hidden="true"></span>').join('');
 
-  /* Där det finns dansare i hallen räcker främsta raden, annars skyms de. */
-  const lagerFor = s => s.classList.contains('med-dans') ? ['fram'] : LAGER;
-
   function stall(rot, lager, hoppar){
     if (!rot || rot.querySelector(':scope > .pub')) return;
     /* Först i fältet: sidan läses fortfarande in och resten av innehållet
        kommer efter. Ordningen på skärmen styrs av z-index. */
     rot.insertAdjacentHTML('afterbegin', publik(lager, hoppar));
+  }
+
+  /* Tavlan för scenljuset, som dans.js ritar på. Aldrig på felsidan: där ska
+     inget röra sig i en takt som kan tas för en ledtråd. */
+  function ljus(rot){
+    if (!rot || rot.matches('.fel-topp') || rot.querySelector(':scope > .scenljus')) return;
+    rot.insertAdjacentHTML('afterbegin', '<canvas class="scenljus" aria-hidden="true"></canvas>');
   }
 
   function hoppa(rot){
@@ -208,7 +212,7 @@
     lager.className = 'gnistor';
     lager.setAttribute('aria-hidden', 'true');
     const golv = Math.min(innerHeight - 20, r.bottom);
-    const farger = [farg, farg, 'var(--orange)', 'var(--mork)'];
+    const farger = [farg, farg, 'var(--eld)', 'var(--eld-ljus)'];
     let sist = 0;
     for (let i = 0; i < (antal || 46); i++){
       const g = document.createElement('i');
@@ -238,7 +242,8 @@
     const h = document.querySelector('main h1');
     if (!h || !(h.nextElementSibling || document.readyState !== 'loading')) return false;
     const s = h.closest('.sidhuvud');
-    if (s && !s.classList.contains('utan-publik')) stall(s, lagerFor(s), true);
+    if (s && !s.classList.contains('utan-publik')) stall(s, null, true);
+    ljus(s);
     dela(h);
     equalizer(h);
     return true;
@@ -249,7 +254,9 @@
     forsok();
     vakt.disconnect();
     /* Sidor där sidhuvudet ritas senare av skriptet. */
-    document.querySelectorAll('.sidhuvud:not(.utan-publik)').forEach(s => stall(s, lagerFor(s)));
+    document.querySelectorAll('.sidhuvud:not(.utan-publik)').forEach(s => stall(s));
+    document.querySelectorAll('.sidhuvud').forEach(ljus);
+    if (window.hardlistDans) window.hardlistDans.satt();
     tryck();
     motiv();
     plattor();

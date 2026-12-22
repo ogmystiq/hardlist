@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0B4350">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Startsidan är en kväll uppifrån och ner. Man står framför ljudväggen,
    rullar in i publiken, går förbi de tre spelen, som ligger ovanpå varandra,
@@ -43,7 +43,7 @@
    Varje fält har en egen färg och går kant i kant med nästa. */
 .hem{display:flex;flex-direction:column}
 .idag{display:flex;flex-direction:column}
-.idag .rigg{--nasta-falt:var(--orange)}
+.idag .rigg{--nasta-falt:var(--gran)}
 .tom{padding:12px 0;color:var(--text-2)}
 .status-chip{padding:4px 10px;background:var(--yta-2);font-size:14px;font-weight:650;color:var(--text)}
 .nytt,.snart,.topp3{display:flex;flex-direction:column;min-width:0}
@@ -62,7 +62,7 @@
 .topplista-rader .p2{order:1;--pelare:160px}
 .topplista-rader .p3{order:3;--pelare:110px}
 .tp-rad{display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-align:center}
-.tp-bild{order:1;flex:none;display:flex;width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--orange);color:var(--mork);align-items:center;justify-content:center;font-family:var(--rubrik);font-stretch:110%;font-weight:900;font-size:24px}
+.tp-bild{order:1;flex:none;display:flex;width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--eld);color:var(--mork);align-items:center;justify-content:center;font-family:var(--rubrik);font-stretch:110%;font-weight:900;font-size:24px}
 .p1 .tp-bild{width:78px;height:78px;font-size:34px}
 .tp-bild img{display:block;width:100%;height:100%;object-fit:cover}
 .tp-namnrad{order:2;max-width:100%;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
@@ -74,9 +74,9 @@
   background:var(--yta);
   font-family:var(--rubrik);font-stretch:120%;font-weight:900;font-size:60px;line-height:.86;letter-spacing:-.03em;transition:background-color var(--t-snabb);
 }
-.p1 .tp-plats{background:var(--yta-2);font-size:86px;color:#F2C14E}
-.p2 .tp-plats{color:#CDD3DE}
-.p3 .tp-plats{color:#DB9A62}
+.p1 .tp-plats{background:var(--yta-2);font-size:86px;color:#E3BC62}
+.p2 .tp-plats{color:#C6CFD0}
+.p3 .tp-plats{color:#CB8F60}
 .tp-rad:hover .tp-namn{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 /* Din egen rad när du är längre ner: en rad under pallen, inte en pelare. */
 .topplista-rader li:not(.p1,.p2,.p3){order:4;grid-column:1 / -1;background:var(--yta)}
@@ -98,13 +98,13 @@
    varje genre på kvällen, i genrens färg. Affischen växer fram till full
    storlek medan man rullar. */
 .nasta{
-  --bg:var(--petrol);--text:var(--vitt);--text-2:#D6E9EB;--yta-2:#1B6675;--svep:var(--orange);--pa-svep:var(--mork);--fokus:var(--vitt);
-  margin-inline:calc(50% - 50vw);padding:52px var(--kant) 0;gap:24px;isolation:isolate;background:var(--petrol);color:var(--vitt);
+  --bg:var(--mossa);--text-2:#C3D3C3;--yta:#365446;--yta-2:#426454;
+  margin-inline:calc(50% - 50vw);padding:52px var(--kant) 0;gap:24px;isolation:isolate;background:var(--bg);color:var(--text);
 }
 .nasta-dans{order:9;width:calc(100% + var(--kant) * 2);height:min(64vw,300px);margin:6px calc(var(--kant) * -1) 0}
 .nasta-topp{display:flex;flex-direction:column;gap:20px}
 .nasta-datum{display:flex;align-items:flex-end;gap:12px}
-.nasta-dag{color:var(--orange);font-family:var(--rubrik);font-stretch:150%;font-weight:900;font-size:min(37vw,170px);line-height:.72;letter-spacing:-.05em}
+.nasta-dag{color:var(--mint);font-family:var(--rubrik);font-stretch:150%;font-weight:900;font-size:min(37vw,170px);line-height:.72;letter-spacing:-.05em}
 .nasta-man{font-family:var(--rubrik);font-stretch:100%;font-weight:900;font-size:26px;line-height:.9}
 .nasta-namnet{display:flex;flex-direction:column;gap:8px;min-width:0}
 .nasta-kvar{font-family:var(--rubrik);font-stretch:100%;font-size:20px;font-weight:850}
@@ -113,10 +113,10 @@
 .nasta-plats{font-size:19px;font-weight:700}
 .nasta-text{max-width:60ch;font-size:17px;line-height:1.5;font-weight:550}
 .nasta-genrer{display:flex;flex-wrap:wrap;gap:4px}
-.nasta-genrer span:not(.prick){display:inline-flex;align-items:center;gap:8px;padding:5px 12px 6px 10px;background:var(--mork);color:var(--vitt);font-family:var(--rubrik);font-stretch:92%;font-size:14px;font-weight:800}
+.nasta-genrer span:not(.prick){display:inline-flex;align-items:center;gap:8px;padding:5px 12px 6px 10px;background:var(--mork);color:var(--ljus);font-family:var(--rubrik);font-stretch:92%;font-size:14px;font-weight:800}
 .nasta-knappar{display:flex;flex-wrap:wrap;gap:8px}
 .nasta .knapp-sek{color:var(--mork)}
-.nasta .knapp-sek::before{background:var(--vitt)}
+.nasta .knapp-sek::before{background:var(--ljus)}
 .nedrakning{display:flex;flex-direction:column;gap:12px}
 .ned-rubrik{font-size:16px;font-weight:750}
 .ned-tal{display:flex;gap:20px}
@@ -139,9 +139,9 @@
 
 /* Kicklabbet i liten form. Själva labbet är stil.css .labb. */
 .hor{margin-top:72px;padding-block:58px 56px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.hor h2{font-stretch:92%;font-size:clamp(38px,11.4vw,132px);line-height:.98;letter-spacing:-.015em;color:var(--vitt)}
+.hor h2{font-stretch:92%;font-size:clamp(38px,11.4vw,132px);line-height:.98;letter-spacing:-.015em;color:var(--ljus)}
 .hor-text{max-width:44ch;font-size:17px;line-height:1.45;font-weight:600}
-.hor .labb{--bg:var(--djup);--yta:#0F4C5A;--yta-2:#186070;--text:var(--vitt);--text-2:#CFE3E5;--svep:var(--orange);--fokus:var(--vitt);align-self:stretch;background:var(--djup);color:var(--vitt);margin:10px calc(var(--kant) * -1);padding:32px var(--kant) 36px}
+.hor .labb{--bg:var(--mork);--yta:#1E3029;--yta-2:#2A4037;--text:var(--ljus);--text-2:#B4C6B6;--svep:var(--mint);--fokus:var(--mint);align-self:stretch;background:var(--bg);color:var(--text);margin:10px calc(var(--kant) * -1);padding:32px var(--kant) 36px}
 .hor + *{margin-top:0}
 
 /* Eventen efter det som en lineup: datumet stort, namnet stort. */
@@ -1033,7 +1033,7 @@
     </section>
 
     <aside class="hem-sida">
-      <section class="topp3 falt-petrol fullt" aria-labelledby="toppRubrik">
+      <section class="topp3 falt-djup fullt" aria-labelledby="toppRubrik">
         <div class="sektionshuvud">
           <h2 id="toppRubrik">Topplistan</h2>
           <a class="sektionslank" href="/topplista/">Hela listan</a>
@@ -1053,7 +1053,7 @@
         </div>
       </section>
 
-      <section class="hor falt-orange fullt" aria-labelledby="horRubrik">
+      <section class="hor falt-glod fullt" aria-labelledby="horRubrik">
         <h2 id="horRubrik">Vad är en zaag?</h2>
         <p class="hor-text">Tryck på raw, sedan på zaag, så hör du varför halva scenen älskar den och andra halvan inte står ut.</p>
         <div data-kicklabb data-kickar="euphoric,raw,uptempo,zaag" data-start="zaag"></div>
@@ -1106,9 +1106,9 @@
 </footer>
 
 <script src="/rader.js"></script>
-<script src="/dans.js?v=2026-12-22c"></script>
-<script src="/kick.js?v=2026-12-22c"></script>
-<script src="/rigg.js?v=2026-12-22c"></script>
+<script src="/dans.js?v=2026-12-22d"></script>
+<script src="/kick.js?v=2026-12-22d"></script>
+<script src="/rigg.js?v=2026-12-22d"></script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
 <script>
 /* Reservkopia av data/events.json, så att "Snart" visar något även när
@@ -1840,7 +1840,7 @@ function ritaNasta(e, t){
   const framtid = Math.round((d - t) / 86400000) >= 2;
   $('nastaEvent').innerHTML =
     '<article class="ruta nasta">' +
-      '<canvas class="dans nasta-dans" aria-hidden="true" data-dans="' + (genrer.length ? genrer : ['hardstyle']).map(g => DANS[g] || 'hopp').join() + '" data-farg="' + (genrer.length ? genrer.map(g => '--' + g).join() : '--orange') + '" data-antal="' + (genrer.length || 1) + '" data-bpm="150" data-vinkel="-28,34,-20,40,24" data-huvud="keps,svans,kal,hatt,keps" data-hojd="1.95" data-efter=".21"></canvas>' +
+      '<canvas class="dans nasta-dans" aria-hidden="true" data-dans="reverse,hakken" data-klader="B,C" data-genre="' + (genrer.length ? genrer.slice(0, 2).join() : 'hardstyle') + '" data-antal="' + Math.min(2, genrer.length || 1) + '" data-avst=".76" data-vand="' + (genrer.length > 1 ? '1,0' : '0') + '" data-fas="0,9" data-hojd="1.13"></canvas>' +
       '<div class="nasta-topp">' +
         '<span class="nasta-datum"><span class="nasta-dag">' + d.getDate() + '</span>' +
           '<span class="nasta-man">' + MANADER_KORT[d.getMonth()] + ar + '</span></span>' +

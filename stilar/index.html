@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/stilar/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0B4350">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Fem dansare, en per stil, och var och en dansar i sin stils tempo. Raden
    är också sidans innehållsförteckning: tryck på en så hamnar du hos den. */
@@ -73,14 +73,13 @@
    ligger bilden kvar medan texten rullar förbi. */
 .st-kap{display:flex;flex-direction:column;scroll-margin-top:0}
 .st-bild{
-  --text:var(--mork);--bg:var(--g);--fokus:var(--mork);--dans-eko:var(--g-eko);
+  --g-dov:color-mix(in srgb,var(--g) 44%,var(--mork));--bg:var(--g-dov);--yta:var(--mork);--fokus:var(--ljus);
   position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;flex-direction:column;align-items:flex-start;gap:16px;
-  min-height:500px;padding:30px var(--kant) 0;background:var(--g);color:var(--mork);
+  min-height:500px;padding:30px var(--kant) 0;background:var(--g-dov);color:var(--ljus);
 }
 .st-bild h2{font-stretch:112%;font-size:clamp(40px,13.3vw,60px);line-height:.96;letter-spacing:-.02em}
 .st-bild .dans{position:absolute;left:0;right:0;bottom:0;width:100%;height:340px;z-index:-1}
-.st-bild .knapp{color:var(--vitt)}
-.g-hardstyle{--g-eko:#1FA9D2}.g-raw{--g-eko:#DB3A73}.g-uptempo{--g-eko:#DDB204}.g-hardcore{--g-eko:#24AE55}.g-techno{--g-eko:#9CA7AD}
+.st-bild h2{color:color-mix(in srgb,var(--g) 55%,var(--ljus))}
 .st-text{padding:34px var(--kant) 64px;display:flex;flex-direction:column;gap:20px;font-size:17px;line-height:1.6;color:var(--text-2)}
 .st-text p{margin:0;max-width:62ch}
 .st-text strong{color:var(--text)}
@@ -99,7 +98,7 @@
 .zaag{position:relative;padding-block:92px 80px;display:flex;flex-direction:column;gap:30px;scroll-margin-top:-20px}
 .zaag-blad{position:absolute;left:0;right:0;top:-1px;height:46px;overflow:hidden;overflow:clip}
 .zaag-blad::before{
-  content:"";position:absolute;inset:0 -184px 0 -184px;background:var(--vitt);
+  content:"";position:absolute;inset:0 -184px 0 -184px;background:var(--ljus);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M0 0h46v6L4 46 0 6z'/%3E%3C/svg%3E") 0 0 / 46px 46px repeat-x;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M0 0h46v6L4 46 0 6z'/%3E%3C/svg%3E") 0 0 / 46px 46px repeat-x;
 }
@@ -107,11 +106,11 @@
   .zaag-blad::before{animation:saga linear both;animation-timeline:view();animation-range:cover}
 }
 @keyframes saga{from{transform:translateX(-184px)}to{transform:translateX(184px)}}
-.zaag-rubrik{font-stretch:150%;font-weight:900;font-size:min(25vw,calc(var(--bredd) * .262));line-height:.8;letter-spacing:-.05em;margin-left:-.03em;color:var(--vitt)}
+.zaag-rubrik{font-stretch:150%;font-weight:900;font-size:min(25vw,calc(var(--bredd) * .262));line-height:.8;letter-spacing:-.05em;margin-left:-.03em;color:var(--ljus)}
 .zaag-led{max-width:22ch;font-family:var(--rubrik);font-stretch:96%;font-weight:900;font-size:clamp(28px,8vw,58px);line-height:1.06;text-wrap:balance}
 .zaag-text{display:grid;gap:18px;font-size:17px;line-height:1.55;font-weight:550}
 .zaag-text p{margin:0;max-width:60ch}
-.zaag .labb{--bg:var(--djup);--yta:#0F4C5A;--yta-2:#186070;--text:var(--vitt);--text-2:#CFE3E5;--svep:var(--orange);--fokus:var(--vitt);background:var(--djup);color:var(--vitt);margin-inline:calc(var(--kant) * -1);padding:34px var(--kant) 38px}
+.zaag .labb{--bg:var(--mork);--yta:#1E3029;--yta-2:#2A4037;--text:var(--ljus);--text-2:#B4C6B6;--svep:var(--mint);--fokus:var(--mint);background:var(--bg);color:var(--text);margin-inline:calc(var(--kant) * -1);padding:34px var(--kant) 38px}
 /* För och emot, sida vid sida på dator. */
 .zaag-sidor{display:grid;gap:36px}
 .zaag-sidor h3{font-stretch:112%;font-weight:900;font-size:clamp(27px,7.6vw,46px);line-height:1.04}
@@ -119,7 +118,7 @@
 .zaag-sidor li{font-size:17px;line-height:1.5;font-weight:550}
 .zaag-sidor li b{display:block;font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:21px;line-height:1.2}
 .zaag-citat{margin:0;display:flex;flex-direction:column;gap:12px}
-.zaag-citat q{max-width:24ch;font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:clamp(27px,7.4vw,60px);line-height:1.06;color:var(--vitt);quotes:"”" "”"}
+.zaag-citat q{max-width:24ch;font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:clamp(27px,7.4vw,60px);line-height:1.06;color:var(--ljus);quotes:"”" "”"}
 .zaag-citat figcaption{font-size:16px;font-weight:650}
 /* Historien är en ordning i tid, därför årtal till vänster. */
 .zaag-tid{margin:0;padding:0;list-style:none;display:grid;gap:20px}
@@ -193,17 +192,17 @@
 <main class="sida" id="innehall">
   <div class="sidhuvud utan-publik st-huvud">
     <h1 style="--tecken:11.4">Hör<br>skillnaden.</h1>
-    <p class="ingress">Fem stilar, åtta kickar och en såg. Dansarna rör sig i sin stils tempo. Tryck på en för att börja där.</p>
+    <p class="ingress">Fem stilar, åtta kickar och en såg. Tryck på en dansare för att börja där.</p>
     <nav class="st-rad" aria-label="Stilarna">
-      <a class="st-dansare g-hardstyle" href="#hardstyle"><canvas class="dans" aria-hidden="true" data-dans="marsch" data-bpm="150" data-vinkel="42" data-farg="--g" data-hojd="1.9" data-huvud="keps"></canvas><span class="st-namn">Hardstyle</span></a>
-      <a class="st-dansare g-raw" href="#raw"><canvas class="dans" aria-hidden="true" data-dans="hopp" data-bpm="155" data-vinkel="-18" data-farg="--g" data-hojd="1.9" data-huvud="svans" data-ton="1"></canvas><span class="st-namn">Raw</span></a>
-      <a class="st-dansare g-uptempo" href="#uptempo"><canvas class="dans" aria-hidden="true" data-dans="hakk" data-bpm="200" data-vinkel="52" data-farg="--g" data-hojd="1.9" data-huvud="keps" data-ton="1"></canvas><span class="st-namn">Uptempo</span></a>
-      <a class="st-dansare g-hardcore" href="#hardcore"><canvas class="dans" aria-hidden="true" data-dans="spark" data-bpm="175" data-vinkel="-48" data-farg="--g" data-hojd="1.9" data-huvud="kal" data-ton="2"></canvas><span class="st-namn">Hardcore</span></a>
-      <a class="st-dansare g-techno" href="#hardtechno"><canvas class="dans" aria-hidden="true" data-dans="twist" data-bpm="145" data-vinkel="24" data-farg="--g" data-hojd="1.9" data-huvud="hatt"></canvas><span class="st-namn">Hard techno</span></a>
+      <a class="st-dansare g-hardstyle" href="#hardstyle"><canvas class="dans" aria-hidden="true" data-dans="hakken" data-genre="hardstyle" data-klader="A" data-fas="0" data-vand="0" data-hojd="1.13"></canvas><span class="st-namn">Hardstyle</span></a>
+      <a class="st-dansare g-raw" href="#raw"><canvas class="dans" aria-hidden="true" data-dans="reverse" data-genre="raw" data-klader="B" data-fas="0" data-vand="0" data-hojd="1.13"></canvas><span class="st-namn">Raw</span></a>
+      <a class="st-dansare g-uptempo" href="#uptempo"><canvas class="dans" aria-hidden="true" data-dans="hakken" data-genre="uptempo" data-klader="C" data-fas="8" data-vand="0" data-hojd="1.13"></canvas><span class="st-namn">Uptempo</span></a>
+      <a class="st-dansare g-hardcore" href="#hardcore"><canvas class="dans" aria-hidden="true" data-dans="reverse" data-genre="hardcore" data-klader="E" data-fas="4" data-vand="1" data-hojd="1.13"></canvas><span class="st-namn">Hardcore</span></a>
+      <a class="st-dansare g-techno" href="#hardtechno"><canvas class="dans" aria-hidden="true" data-dans="hakken" data-genre="techno" data-klader="D" data-fas="16" data-vand="1" data-hojd="1.13"></canvas><span class="st-namn">Hard techno</span></a>
     </nav>
   </div>
 
-  <section class="st-labb falt-petrol fullt" id="kickarna" aria-labelledby="kickRubrik">
+  <section class="st-labb falt-djup fullt" id="kickarna" aria-labelledby="kickRubrik">
     <h2 class="st-stor" id="kickRubrik">Allt sitter<br>i kicken</h2>
     <p class="st-under">Kicken är bastrumman, och hela scenen är byggd runt den. Tryck på en och se ett slag i taget. Sänk volymen först om du har hörlurar.</p>
     <div data-kicklabb></div>
@@ -230,7 +229,7 @@
       <div class="st-bild">
         <h2 id="hardstyleRubrik">Hardstyle</h2>
         <button class="knapp kick-knapp" type="button" data-spela-kick="euphoric">Hör kicken</button>
-        <canvas class="dans" aria-hidden="true" data-dans="marsch" data-bpm="150" data-vinkel="42" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="keps" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3"></canvas>
+        <canvas class="dans" aria-hidden="true" data-dans="reverse,hakken" data-genre="hardstyle" data-klader="A,N" data-antal="2" data-avst=".72" data-vand="1,0" data-fas="0,2" data-hojd="1.13"></canvas>
       </div>
       <div class="st-text">
         <p class="st-led">Melodin bär, kicken driver. Kan du sjunga med är det här.</p>
@@ -254,7 +253,7 @@
       <div class="st-bild">
         <h2 id="rawRubrik">Raw</h2>
         <button class="knapp kick-knapp" type="button" data-spela-kick="raw">Hör kicken</button>
-        <canvas class="dans" aria-hidden="true" data-dans="hopp" data-bpm="155" data-vinkel="-18" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="svans" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3" data-ton="1"></canvas>
+        <canvas class="dans" aria-hidden="true" data-dans="hakken,reverse" data-genre="raw" data-klader="B,N" data-antal="2" data-avst=".72" data-vand="1,0" data-fas="0,2" data-hojd="1.13"></canvas>
       </div>
       <div class="st-text">
         <p class="st-led">Samma grund, men melodin har fått ge plats åt kicken.</p>
@@ -278,7 +277,7 @@
       <div class="st-bild">
         <h2 id="uptempoRubrik">Uptempo</h2>
         <button class="knapp kick-knapp" type="button" data-spela-kick="uptempo">Hör kicken</button>
-        <canvas class="dans" aria-hidden="true" data-dans="hakk" data-bpm="200" data-vinkel="52" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="keps" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3" data-ton="1"></canvas>
+        <canvas class="dans" aria-hidden="true" data-dans="reverse,hakken" data-genre="uptempo" data-klader="C,N" data-antal="2" data-avst=".72" data-vand="1,0" data-fas="8,2" data-hojd="1.13"></canvas>
       </div>
       <div class="st-text">
         <p class="st-led">Runt 200 slag i minuten och inget att vila på.</p>
@@ -301,7 +300,7 @@
       <div class="st-bild">
         <h2 id="hardcoreRubrik">Hardcore</h2>
         <button class="knapp kick-knapp" type="button" data-spela-kick="hardcore">Hör kicken</button>
-        <canvas class="dans" aria-hidden="true" data-dans="spark" data-bpm="175" data-vinkel="-48" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="kal" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3" data-ton="2"></canvas>
+        <canvas class="dans" aria-hidden="true" data-dans="hakken,reverse" data-genre="hardcore" data-klader="E,N" data-antal="2" data-avst=".72" data-vand="1,0" data-fas="4,2" data-hojd="1.13"></canvas>
       </div>
       <div class="st-text">
         <p class="st-led">Äldst av alla. Utan Rotterdam hade inget av det andra funnits.</p>
@@ -324,7 +323,7 @@
       <div class="st-bild">
         <h2 id="hardtechnoRubrik">Hard techno</h2>
         <button class="knapp kick-knapp" type="button" data-spela-kick="techno">Hör kicken</button>
-        <canvas class="dans" aria-hidden="true" data-dans="twist" data-bpm="150" data-vinkel="24" data-farg="--petrol" data-bak="--g" data-hojd="1.86" data-huvud="hatt" data-eko="4" data-steg=".07" data-glid=".5" data-at="0.3"></canvas>
+        <canvas class="dans" aria-hidden="true" data-dans="reverse,hakken" data-genre="techno" data-klader="D,N" data-antal="2" data-avst=".72" data-vand="1,0" data-fas="16,2" data-hojd="1.13"></canvas>
       </div>
       <div class="st-text">
         <p class="st-led">Inte en gren av hardstyle, men granne på samma festival.</p>
@@ -344,7 +343,7 @@
     </article>
   </div>
 
-  <section class="zaag falt-orange fullt" id="zaag" aria-labelledby="zaagRubrik">
+  <section class="zaag falt-glod fullt" id="zaag" aria-labelledby="zaagRubrik">
     <span class="zaag-blad" aria-hidden="true"></span>
     <h2 class="zaag-rubrik" id="zaagRubrik">Zaag</h2>
     <p class="zaag-led">Nederländska för såg. Det är precis så den låter.</p>
@@ -400,7 +399,7 @@
     </div>
   </section>
 
-  <section class="st-dans-falt falt-stal fullt" aria-labelledby="dansRubrik">
+  <section class="st-dans-falt falt-mossa fullt" aria-labelledby="dansRubrik">
     <h2 class="st-stor" id="dansRubrik">Så dansar man</h2>
     <dl class="st-danser">
       <div><dt>Hakken</dt><dd>Snabba steg på stället, en fot på varje kick, med överkroppen lätt framåt. Kommer från gabbern i Rotterdam. Ordet betyder hacka.</dd></div>
@@ -408,7 +407,7 @@
       <div><dt>Shuffle</dt><dd>Fötterna glider i stället för att stampa. Kommer från raven i Melbourne runt 1990.</dd></div>
     </dl>
     <p class="st-under">Till zaag finns ingen egen dans. De flesta följer kickrullarna med hela kroppen, och ingen bryr sig om hur det ser ut.</p>
-    <canvas class="dans st-ledrad" aria-hidden="true" data-dans="hakk,marsch,spark,enben" data-bpm="160" data-vinkel="50,30,-40,20" data-tat="1.15" data-farg="--petrol,--orange,--petrol,--tegel" data-hojd="1.9" data-efter=".2" data-huvud="keps,svans,kal,hatt,keps"></canvas>
+    <canvas class="dans st-ledrad" aria-hidden="true" data-dans="hakken,reverse,hakken" data-klader="A,D,B" data-antal="3" data-avst=".9" data-vand="1,0,0" data-fas="4,0,14" data-hojd="1.13"></canvas>
   </section>
 
   <section class="st-kallor text" aria-labelledby="kallRubrik">
@@ -421,9 +420,10 @@
       <li><a href="https://hardmusic-culture.com/glossaire" target="_blank" rel="noopener">Ordlista över kickar och stilar, Hard Music Culture</a></li>
       <li><a href="https://designmuseum.nl/en/verdieping-item/from-the-exhibition-gabber/" target="_blank" rel="noopener">Utställningen om gabber, Design Museum Den Bosch</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Hardstyle" target="_blank" rel="noopener">Hardstyle, Wikipedia</a></li>
-      <li><a href="http://mocap.cs.cmu.edu" target="_blank" rel="noopener">CMU Graphics Lab Motion Capture Database</a></li>
+      <li><a href="https://www.tiktok.com/@nickoly.x" target="_blank" rel="noopener">Hakken, dansad av @nickoly.x på TikTok</a></li>
+      <li><a href="https://www.tiktok.com/@backflipquinn" target="_blank" rel="noopener">Reverse hakken, dansad av @backflipquinn på TikTok</a></li>
     </ul>
-    <p class="st-not">Dansarna är riktiga människors rörelser, inspelade med motion capture. Ingen i den databasen dansar hakken, så det är charleston, marsch, sparkar och hopp som ligger nära, uppspelade i stilens tempo. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</p>
+    <p class="st-not">Alla dansare på sajten dansar hakken. Stegen är tecknade efter filmer på två riktiga dansare, @nickoly.x och @backflipquinn. De går i ungefär 150 slag i minuten, även i de snabbare stilarna, så att det går att följa fötterna.</p>
   </section>
 </main>
 
@@ -468,8 +468,8 @@
   </div>
 </footer>
 
-<script src="/dans.js?v=2026-12-22c" defer></script>
-<script src="/kick.js?v=2026-12-22c" defer></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
+<script src="/kick.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

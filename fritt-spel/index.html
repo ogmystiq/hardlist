@@ -7,7 +7,7 @@
 <meta name="description" content="Känn igen hardstyle, raw, uptempo, hardcore och hard techno på en halv sekund. Sex försök, längre klipp för varje miss och tusentals låtar.">
 <link rel="canonical" href="https://hardlist.se/fritt-spel/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0B4350">
+<meta name="theme-color" content="#1C2C26">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -28,26 +28,25 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Genren är spelets färg. Hallen byter färg när man väljer genre, och under
    en låt växer hallen ihop med scenen: spelknappen, klippet som ljudvåg och
    publiken, allt i samma fält. Namnet på genren står alltid med, och Blandat
    har ingen genre och därför sajtens egen orange. */
-.fs{--g:var(--orange);display:flex;flex-direction:column;gap:22px}
+.fs{--g:var(--eld);display:flex;flex-direction:column;gap:22px}
 .fs[data-genre="hardstyle"]{--g:var(--hardstyle)}
 .fs[data-genre="raw"]{--g:var(--raw)}
 .fs[data-genre="uptempo"]{--g:var(--uptempo)}
 .fs[data-genre="hardcore"]{--g:var(--hardcore)}
 .fs[data-genre="techno"]{--g:var(--techno)}
-.fs-topp{--bg:var(--g);margin-bottom:6px;transition:background-color 420ms var(--ease-ut)}
+.fs-topp{margin-bottom:6px}
+/* Vald genre ger hallen genrens ljus, se dans.js. */
+.fs:not([data-genre="blandat"]) .fs-topp{--vald:var(--g)}
 .fs-topp h1{transition:color var(--t-byt)}
-/* Vitt syns inte mot gult och cyan, så loggan blir helt mörk när en genre
-   är vald. */
-body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
-.fs:not([data-genre="blandat"]) .fs-topp h1{color:var(--mork)}
-.fs[data-genre]:not([data-genre="blandat"]) .pub-bak{--farg:color-mix(in srgb,var(--g) 62%,var(--mork))}
+.fs[data-genre]:not([data-genre="blandat"]) .pub-bak{--farg:color-mix(in srgb,var(--g) 34%,var(--gran))}
+.fs[data-genre]:not([data-genre="blandat"]) .pub-mitt{--farg:color-mix(in srgb,var(--g) 16%,var(--gran))}
 
 /* Under en låt behövs bara rubriken, så att scenen får plats på skärmen. */
 .fs.spelar .fs-topp{--publik:0px;margin-bottom:0;padding-bottom:0;gap:0}
@@ -86,11 +85,11 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 /* Valet fyller plattan nerifrån, som ljudväggen på startsidan. */
 .fs-genre::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--mork);transform:scaleY(0);transform-origin:50% 100%;transition:transform 260ms var(--ease-ut)}
 @media (hover:hover){.fs-genre:hover::after{transform:scaleY(.12)}}
-.fs-genre[aria-checked="true"]{color:var(--vitt)}
+.fs-genre[aria-checked="true"]{color:var(--ljus)}
 .fs-genre[aria-checked="true"]::after{transform:none}
 .fs-genre .prick{position:absolute;right:14px;top:14px;width:22px;height:22px;opacity:0}
 .fs-genre[aria-checked="true"] .prick{opacity:1}
-.fs-genre[data-val="blandat"] .prick{background:var(--orange)}
+.fs-genre[data-val="blandat"] .prick{background:var(--eld)}
 
 /* Svårigheten: fyra steg i rad, med staplar som visar nivån så att valet
    syns även utan att läsa. */
@@ -124,7 +123,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 .fs-poangtabell div:nth-child(5){--p:20;--k:"8 s"}
 .fs-poangtabell div:nth-child(6){--p:10;--k:"16 s"}
 .fs-poangtabell dd{order:1;margin:0;font-family:var(--rubrik);font-stretch:84%;font-weight:900;font-size:25px;line-height:1;font-variant-numeric:tabular-nums}
-.fs-poangtabell div::before{content:"";order:2;height:calc(var(--p) * 1.3px);background:var(--orange);transform-origin:50% 100%}
+.fs-poangtabell div::before{content:"";order:2;height:calc(var(--p) * 1.3px);background:var(--eld);transform-origin:50% 100%}
 .fs-poangtabell dt{order:3;font-size:14px;font-weight:650;color:var(--text);line-height:1.25}
 .fs-poangtabell dt::after{content:var(--k);display:block;font-weight:500;color:var(--text-2)}
 @supports (animation-timeline:view()){
@@ -137,22 +136,22 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 .rk-match[hidden],.fs-runda[hidden]{display:none}
 .fs-scen{
   --bg:var(--g);--yta-2:color-mix(in srgb,var(--g) 78%,var(--mork));--text:var(--mork);--text-2:var(--mork);--fokus:var(--mork);
-  --vag-spar:color-mix(in srgb,var(--g) 76%,var(--mork));--vag-upplast:var(--vitt);--vag-spelat:var(--mork);
+  --vag-spar:color-mix(in srgb,var(--g) 76%,var(--mork));--vag-upplast:var(--ljus);--vag-spelat:var(--mork);
   position:relative;isolation:isolate;overflow:hidden;overflow:clip;
   margin-inline:calc(50% - 50vw);padding:16px var(--kant) 74px;
   display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 20px;
   background:var(--bg);color:var(--text);
 }
-.fs-scen::after{background:var(--vitt)}
+.fs-scen::after{background:var(--ljus)}
 .fs-scen > *{grid-column:1 / -1}
 .fs-scen-rad{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.fs-val-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--mork);color:var(--vitt);font-size:15px;font-weight:700}
+.fs-val-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--mork);color:var(--ljus);font-size:15px;font-weight:700}
 .fs-val-chip .prick{background:var(--g)}
 .fs[data-genre="blandat"] .fs-val-chip .prick{display:none}
 .fs-summa{font-size:16px;font-weight:650}
 .fs-scen > .fs-play{grid-column:1}
-.fs-play{display:flex;width:112px;height:112px;border:0;border-radius:50%;background:var(--mork);color:var(--vitt);align-items:center;justify-content:center;transition:background-color var(--t-snabb),color var(--t-snabb),transform .12s}
-.fs-play:hover:not(:disabled){background:var(--vitt);color:var(--mork)}
+.fs-play{display:flex;width:112px;height:112px;border:0;border-radius:50%;background:var(--mork);color:var(--ljus);align-items:center;justify-content:center;transition:background-color var(--t-snabb),color var(--t-snabb),transform .12s}
+.fs-play:hover:not(:disabled){background:var(--ljus);color:var(--mork)}
 .fs-play:active{transform:scale(.95)}
 .fs-play:disabled{opacity:.6;cursor:default}
 .fs-play svg{width:38px;height:38px;fill:currentColor}
@@ -170,7 +169,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 /* Vad låten gav till rangen, på en egen rad med stor siffra. */
 .fs-rang{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4;color:var(--text-2)}
 .fs-rang:empty{display:none}
-.fs-rang-ikon{flex:none;display:flex;width:44px;height:44px;border-radius:50%;background:var(--mork);color:var(--vitt);align-items:center;justify-content:center}
+.fs-rang-ikon{flex:none;display:flex;width:44px;height:44px;border-radius:50%;background:var(--mork);color:var(--ljus);align-items:center;justify-content:center}
 .fs-rang-ikon svg{width:21px;height:21px}
 .fs-rang-tal{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:36px;line-height:1;color:var(--text)}
 .fs-rang a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
@@ -200,7 +199,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 .rk-oppen[hidden]{display:none}
 .rk-oppen .knapp{align-self:flex-start}
 .rk-regler{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:66ch;font-size:16px;line-height:1.5;color:var(--text-2)}
-.rk-regler li::marker{color:var(--orange)}
+.rk-regler li::marker{color:var(--eld)}
 .rk-senaste{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column}
 .rk-senaste li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;font-size:16px}
 .rk-senaste b{font-weight:750}
@@ -210,20 +209,20 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 
 /* Motståndaren på en mörk platta, så att titelns färg går att läsa oavsett
    vilken genre scenen har. */
-.rk-mot{padding:10px 14px;background:var(--mork);color:var(--vitt);font-size:17px;font-weight:600;line-height:1.45}
+.rk-mot{padding:10px 14px;background:var(--mork);color:var(--ljus);font-size:17px;font-weight:600;line-height:1.45}
 .rk-mot .rt-titel{margin-left:8px;vertical-align:1px}
 .rk-mot b{font-weight:800}
 .rk-mot .rk-live{margin-right:6px}
 .rk-motlive{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 
 /* Klockan per klipp. Rosa de sista tio sekunderna, som klockan i quizet. */
-.rk-klocka{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 14px;background:var(--mork);color:var(--vitt)}
+.rk-klocka{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 14px;background:var(--mork);color:var(--ljus)}
 .rk-klocka[hidden]{display:none}
-.rk-klocka-spar{height:16px;background:#6B1827}
-.rk-klocka-spar i{display:block;height:100%;width:100%;background:var(--vitt)}
+.rk-klocka-spar{height:16px;background:#4A2A30}
+.rk-klocka-spar i{display:block;height:100%;width:100%;background:var(--ljus)}
 .rk-klocka-text{font-family:var(--rubrik);font-size:17px;font-weight:850;font-variant-numeric:tabular-nums}
 .rk-klocka.snart .rk-klocka-spar i{background:var(--fel)}
-.rk-klocka.snart .rk-klocka-text{color:#FF8DB4}
+.rk-klocka.snart .rk-klocka-text{color:#E8A0B0}
 
 .rk-alt{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .rk-alt:empty{display:none}
@@ -268,7 +267,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 :is(.rk-ko,.rk-vantar) .knapp{align-self:flex-start}
 .rk-ko-spar{height:36px;background:var(--yta-2)}
 .rk-ko-spar i{display:block;height:100%;width:0;background:var(--g)}
-.rk-live{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;background:var(--orange);color:var(--mork);font-size:15px;font-weight:750}
+.rk-live{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;background:var(--eld);color:var(--mork);font-size:15px;font-weight:750}
 .rk-live::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 .rk-vantar-tal{font-family:var(--rubrik);font-stretch:104%;font-weight:900;font-size:60px;line-height:.9}
 
@@ -337,7 +336,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 }
 </style>
 </head>
-<body class="hall-orange">
+<body class="hall-glod">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -460,7 +459,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
       <div class="ruta rk-las" id="rkLas" hidden></div>
 
       <div class="rk-val" id="rkVal" hidden>
-        <div class="rk-jag falt-petrol fullt" id="rkJag"></div>
+        <div class="rk-jag falt-djup fullt" id="rkJag"></div>
         <div class="rk-oppen" id="rkOppen" hidden></div>
         <div class="fs-grupp">
           <span class="fs-etikett" id="rkGenreEtikett">Genre</span>
@@ -479,7 +478,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
         <a class="rk-lank" href="/topplista/?lista=rankat">Rankat-topplistan</a>
       </div>
 
-      <div class="rk-ko falt-petrol fullt" id="rkKo" hidden aria-live="polite">
+      <div class="rk-ko falt-djup fullt" id="rkKo" hidden aria-live="polite">
         <h2>Letar motståndare</h2>
         <p class="rk-text" id="rkKoText"></p>
         <div class="rk-ko-spar" aria-hidden="true"><i id="rkKoBar"></i></div>
@@ -518,7 +517,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
           <p class="fs-facit-lat" id="rkFacitLat"></p>
           <div class="q-knappar"><button class="knapp" id="rkNasta" type="button">Nästa låt</button></div>
         </div>
-        <div class="rk-vantar falt-petrol fullt" id="rkVantar" hidden aria-live="polite"></div>
+        <div class="rk-vantar falt-djup fullt" id="rkVantar" hidden aria-live="polite"></div>
         <button class="rk-ge-upp" id="rkGeUpp" type="button">Ge upp matchen</button>
       </div>
 
@@ -572,6 +571,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 </footer>
 
 <script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/ljud.js"></script>
 <script src="/inloggning.js"></script>
@@ -1523,7 +1523,7 @@ body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
     else rang = '<span class="fs-rang-ikon">' + IKON_RANG + '</span><span>Inget till rangen, dagens tak på 20 poäng från rankat är nått.</span>';
 
     $('rkResultat').innerHTML =
-      '<section class="rk-res falt-petrol fullt" aria-labelledby="rkResRubrik">' +
+      '<section class="rk-res falt-djup fullt" aria-labelledby="rkResRubrik">' +
         (m.live ? '<span class="rk-live">Live-match</span>' : '') +
         '<h2 class="rk-res-utfall" id="rkResRubrik">' + ikonUt + (v.avbruten ? 'Uppgiven' : UTFALL[v.resultat]) + '</h2>' +
         '<div class="rk-tavla">' +

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/topplista/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0B4350">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Topplistan är ett mörkt fält och rankat ett ljust. Valen står till
    vänster och följer med medan man rullar, namnen är stora som i en lineup. */
@@ -49,7 +49,7 @@
 .q-om{display:flex;flex-direction:column;gap:14px;padding-top:26px;font-size:17px;line-height:1.55;color:var(--text-2)}
 .q-om h2{font-size:34px;color:var(--text)}
 .q-om ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.q-om li::marker{color:var(--orange)}
+.q-om li::marker{color:var(--eld)}
 .q-om li strong{color:var(--text)}
 @media (min-width:860px){
   .q-lista{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 72px;padding-block:96px 130px;align-items:start}
@@ -79,15 +79,15 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="sidhuvud med-dans utan-publik" style="--nasta-falt:var(--djup)">
+  <div class="sidhuvud med-dans" style="--nasta-falt:var(--djup)">
     <h1 style="--tecken:10">Topplistan</h1>
     <p class="ingress">Poängen från Dagens fråga, Dagens låt, fritt spel och rankat räknas ihop till rangen. Här kan du se dem ihop eller ett spel i taget.</p>
-    <canvas class="dans" aria-hidden="true" data-dans="vagg" data-bpm="150" data-vinkel="30" data-farg="--orange" data-eko="5" data-steg=".06" data-glid=".46" data-at=".34" data-hojd="1.85" data-huvud="hatt" data-ton="2"></canvas>
+    <canvas class="dans" aria-hidden="true" data-dans="reverse" data-klader="D" data-hojd="1.13"></canvas>
   </div>
 
   <div class="q">
 
-    <section class="q-lista falt-petrol fullt" aria-labelledby="qListaRubrik">
+    <section class="q-lista falt-djup fullt" aria-labelledby="qListaRubrik">
       <div class="q-styr">
         <h2 id="qListaRubrik">Alla spel</h2>
         <div class="q-val">
@@ -456,7 +456,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else start();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
-<script src="/dans.js?v=2026-12-22c" defer></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

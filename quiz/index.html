@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/quiz/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4F1F">
+<meta name="theme-color" content="#1C2C26">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
-<script src="/scen.js?v=2026-12-22c"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22d">
+<script src="/scen.js?v=2026-12-22d"></script>
 <style>
 /* Frågan står på mörkt direkt under hallen och är sidans största text. På
    dator ligger den till vänster och svaren till höger. */
@@ -56,7 +56,7 @@
 
 /* Klockan: en tjock stapel som krymper, siffran stor bredvid. Rosa de sista
    tio sekunderna. */
-.q-klocka{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;--klocka:var(--vitt)}
+.q-klocka{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;--klocka:var(--ljus)}
 .q-klocka.snart{--klocka:var(--fel)}
 .q-klocka-topp{display:contents}
 .q-klocka-topp > span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -127,7 +127,7 @@
 }
 </style>
 </head>
-<body class="hall-orange">
+<body class="hall-glod">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -148,7 +148,7 @@
     <h1 style="--tecken:12">Dagens fråga</h1>
   </div>
 
-  <div class="q-scen falt-petrol fullt">
+  <div class="q-scen falt-djup fullt">
     <div id="qTopp"></div>
 
     <div class="q-kort" id="qKort">
@@ -841,6 +841,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else start();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/dans.js?v=2026-12-22d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/ljud.js" defer></script>
 <script src="/inloggning.js" defer></script>

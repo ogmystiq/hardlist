@@ -62,12 +62,13 @@ stil.css                →  all gemensam stil, se nedan
 ram.js                  →  statusraden i sidfoten, läser data/status.json
 inloggning.js           →  inloggningen, laddas av varje sida
 rader.js                →  releaseraden, delad av startsidan och /releaser/
-rigg.js                 →  genreriggen, veckans släpp per genre, se nedan
+rigg.js                 →  genreriggen, scenen av veckans släpp, se nedan
 scen.js                 →  hallen: rubrikens bokstäver, publiken, plattornas motiv, konfettin
-dans.js                 →  dansarna: ritar inspelade rörelser på en canvas, se nedan
-dans.json               →  rörelserna, byggd av scripts/bygg-dans.mjs, aldrig för hand
+dans.js                 →  allt som rör sig hela tiden: dansarna, scenljuset och elden, se nedan
+dans.json               →  dansarnas rörelser, packade tal, aldrig för hand
 kick.js                 →  kicklabbet: räknar fram kickljuden i webbläsaren, se nedan
-bilder/publik-*.svg     →  publiken, ritad av scripts/rita-publik.mjs, aldrig för hand
+bilder/publik-*.svg     →  publiken i tre lager, aldrig för hand
+bilder/hogtalare.svg    →  högtalaren som scenen under dansarna är byggd av
 rorelse.js              →  animationerna som delas: puls, uppräkning, rangfirandet
 ljud.js                 →  avstängningen av iTunes-ljud och raden om förlyssningen
 badges.js, badges.css   →  badgesens utseende, texter och popuper, ritade i designen
@@ -100,9 +101,10 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
   larmar kontrollskriptet för.
 - **Knappens färg ligger i `.knapp::before`** och färgen som sveper in i
   `::after`. En bakgrund på själva knappen hamnar under dem och syns inte.
-- **Genreriggen (`rigg.js`) är sajtens kännetecken:** en vägg av högtalare,
-  en stapel per genre och en högtalare per släpp, så att veckan går att räkna.
-  Väljer man en genre dränks hallen i genrens färg. Den räknar veckans släpp, samma sju dagar som releasesidans "Senaste sju dagarna", och den
+- **Genreriggen (`rigg.js`) är sajtens kännetecken:** scenen är en vägg av
+  högtalare, en högtalare per släpp, i grupper efter genre, så att veckan går
+  att räkna. På den dansar två stycken hakken. Väljer man en genre får hallen
+  genrens ljus och dansarna genrens kläder. Den räknar veckans släpp, samma sju dagar som releasesidans "Senaste sju dagarna", och den
   räkningen finns bara där. Ändra den aldrig på en sida för sig. Går
   hämtningen inte visar riggen felet, aldrig nollor. Test:
   `node scripts/test-rigg.mjs`.
@@ -115,26 +117,33 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
   Kontrollskriptet larmar för titel över 60 tecken, description över 160 och
   delningsbild utanför `bilder/dela/`.
 
-Utseendet gjordes om från grunden i december 2026, på Jontes uppdrag: ingen
-svart bakgrund, ingen lila och inget som ser ut som en sida gjord av AI. Den
-gamla designfilen (`hardlist-design.md`) gäller inte längre. Idén är en
-**screentryckt affisch för en hall på natten**: stora platta färgfält som
-ligger på varandra, enorma rubriker, en publik i siluett och dansare i
-träningsoverall som rör sig som riktiga människor.
+Utseendet gjordes om i december 2026, på Jontes uppdrag, och sedan en gång till
+samma månad: den första versionen var för ljus och jobbig för ögonen. Nu är
+sajten **en mörkgrön hall på natten med eld på scenen**: ringar av plattor som
+vrider sig på kicken, två som dansar hakken på en vägg av högtalare och en
+stor publik i siluett. Den gamla designfilen (`hardlist-design.md`) gäller inte
+längre. Det Jonte sagt, och som gäller:
 
-- **Färgerna** står som variabler överst i `stil.css`. Petrol är hallen på
-  natten (`--petrol`, `--djup` och `--mork` är samma färg i tre styrkor),
-  orange är elden, stål är dagsljuset och vitt är pappret. Det finns ingen
-  svart. Orange används aldrig för text på vitt eller stål, kontrasten räcker
-  inte. Där används `--tegel`.
+- Det ska vara skönt för ögonen. Inga stora ljusa eller knallfärgade ytor och
+  inga vita blixtar.
+- Dansarna ska vara platta 2D-figurer, inte 3D-modeller.
+- Hakken ska se riktig ut, med hela kroppen, och aldrig gå för fort.
+- Ingen lila, och inget som ser ut som en sida gjord av AI.
+
+- **Färgerna** står som variabler överst i `stil.css`. Gran är hallen på
+  natten (`--gran`, `--djup` och `--mork` är samma gröna i tre styrkor), mossa
+  är samma gröna i ljus (`--mossa`), mint är det valda och det viktiga
+  (`--mint`), eld är lågorna (`--eld`, `--eld-ljus`) och glöd är skenet på väggen
+  (`--glod`). Texten är `--ljus`, aldrig rent vit. Eld används aldrig för
+  löptext på glöd, kontrasten räcker inte. Där används `--eld-ljus`.
 - **Hallen** är sidans första fält och finns i tre ljus, så att menyvalen
-  skiljer sig åt. Klassen står på `body`: `.hall-orange` (event, anthems,
-  quiz, fritt spel), `.hall-stal` (releaser, guider, nybörjarguiden, dagens
-  låt, integritet) och ingen klass för petrol (resten).
-- **Fälten.** `.falt-orange`, `.falt-petrol` och `.falt-stal` byter alla färger
-  på en gång, och `.fullt` gör fältet lika brett som fönstret. Skriv därför stil med
-  betydelserna (`--bg`, `--text`, `--yta`, `--fokus`), aldrig med färgerna, så
-  fungerar samma knapp på alla fält. `.pa-mork` ger rankats titlar ljusare
+  skiljer sig åt. Klassen står på `body`: `.hall-glod` (event, anthems, quiz,
+  fritt spel), `.hall-mossa` (releaser, guider, nybörjarguiden, dagens låt,
+  integritet) och ingen klass för gran (resten).
+- **Fälten.** `.falt-glod`, `.falt-djup` och `.falt-mossa` byter alla färger på
+  en gång, och `.fullt` gör fältet lika brett som fönstret. Skriv därför stil
+  med betydelserna (`--bg`, `--text`, `--yta`, `--fokus`), aldrig med färgerna,
+  så fungerar samma knapp på alla fält. `.pa-mork` ger rankats titlar ljusare
   färger på en mörk platta.
 - **Två typsnitt.** Anybody i rubriker, siffror och knappar, Archivo i allt
   man läser. Rubrikerna är breda på dator och smala på mobil. `--tecken` på
@@ -162,8 +171,8 @@ träningsoverall som rör sig som riktiga människor.
   - Innehållet väntar aldrig på en animation. Allt går att läsa inom 400 ms.
   - Inget loopar i onödan. Publiken i spelaren och spelknappen loopar bara
     medan ett klipp spelar. Dansarna rör sig så länge de syns på skärmen, och
-    därför finns pausknappen i toppen. Den syns bara på sidor med dansare och
-    valet sparas i webbläsaren.
+    det gör scenljuset också. Därför finns pausknappen i toppen. Den stannar
+    båda, och valet sparas i webbläsaren.
   - Inget blinkar mer än tre gånger per sekund.
   - Allt står still med `prefers-reduced-motion`. Då ligger plattorna också
     efter varandra i stället för ovanpå varandra.
@@ -185,26 +194,34 @@ träningsoverall som rör sig som riktiga människor.
 
   Badges har sina egna regler: tagna extremt sällsynta badges rör sig hela
   tiden, och popupen och firandet för en ny badge får visas när sidan laddas.
-- **Dansarna** är riktiga människors rörelser, inspelade med motion capture och
-  fria att använda (CMU Graphics Lab). `scripts/bygg-dans.mjs` gör om dem till
-  `dans.json`, och `dans.js` ritar dem. En dansare är
-  `<canvas class="dans" aria-hidden="true" data-dans="hakk" …>`, och vad varje
+- **Dansarna** dansar riktig hakken. Rörelserna är avlästa ur filmer på två
+  dansare på TikTok, @nickoly.x (vanlig hakken) och @backflipquinn (reverse), och
+  `dans.js` ritar figuren i ren 2D. En dansare är
+  `<canvas class="dans" aria-hidden="true" data-dans="hakken" …>`, och vad varje
   `data-` gör står överst i `dans.js`. Att veta:
-  - Ingen i databasen dansar hakken, jumpstyle eller shuffle. Det står på
-    `/stilar/`, och det ska stå kvar så länge det är sant. Källan också, det är
-    villkoret för att använda dem.
-  - Dansarens färg är genrens när den står för en genre, annars sajtens egna.
-  - **Aldrig en dansare på felsidan.** Den hade gett en falsk ledtråd till
-    Påskägget.
+  - Filmerna får aldrig läggas i repot. Bara talen i `dans.json` finns här.
+  - Båda dansarna står bland källorna på `/stilar/`. Säger någon av dem nej tas
+    den dansen bort ur `dans.json`, och då dansar alla den andra.
+  - Takten är 150 BPM och aldrig över 155 (`TAK`), också för snabbare stilar.
+    Fortare ser onaturligt ut.
+  - Dansarens kläder har genrens färg när den står för en genre (`data-genre`),
+    annars sajtens egna.
+  - Scenen de står på är en `::after` på `.med-dans`, och publiken står framför.
+  - **Aldrig en dansare eller scenljus på felsidan.** Det hade gett en falsk
+    ledtråd till Påskägget.
+- **Scenljuset** är en `<canvas class="scenljus">` som `scen.js` lägger i varje
+  hall och `dans.js` ritar med WebGL: ringarna av plattor, strålkastarna och
+  lågorna. Mitten, storleken, styrkan och lågorna styrs med `--ljus-…` och
+  `--lagor` i `stil.css`. Kan webbläsaren inte WebGL är hallen en platt färg, och
+  allt annat fungerar. Där texten står är plattorna dämpade, så att den går
+  att läsa. Behåll det.
 - **Kicklabbet** (`kick.js`) räknar fram åtta kickljud i webbläsaren. De är våra
   egna, inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
   ensam knapp `<button data-spela-kick="raw">`.
 - **Publiken** är tre bilder som används som mask, så att färgen kommer från
   fältet. `--nasta-falt` på `.sidhuvud` är färgen på det som kommer under, så
-  att främsta raden går ihop med nästa fält. Ändra figurerna i
-  `scripts/rita-publik.mjs` och kör det. Fröet är fast, så samma skript ger
-  samma publik.
+  att främsta raden går ihop med nästa fält. Bilderna går ihop i sidled.
 - Synligt fokus: 3 px ring i fältets textfärg (`--fokus`).
 
 ---
@@ -758,8 +775,8 @@ de: byt datumet i `?v=` i sidorna som laddar dem och i `BADGE_VERSION` i
 `inloggning.js`.
 
 **Det enda undantaget:** ytorna i `badges.css` (firandet, popupen och
-knapparna) har sajtens petrol och orange och raka hörn, och `theme-color` och
-`background_color` i `site.webmanifest` är petrol. Badgesens
+knapparna) har sajtens gröna och eld och raka hörn, och `theme-color` och
+`background_color` i `site.webmanifest` är gran. Badgesens
 egna färger, former och animationer, och allt i `badges.js`, är orörda och
 får inte ändras. Därför är hardcore fortfarande lila där, fast den är grön på
 resten av sajten. Badges visas alltid på ett mörkt fält, de är ritade för det.
@@ -908,7 +925,7 @@ Hårt, högt och kompromisslöst. Passar ämnet.
     scenlista.
   - Plats 1, 2 och 3 i topplistan: siffran i guld, silver och brons. Aldrig
     som bakgrund på raden, och siffran står alltid med.
-  - Orange, petrol, stål och vitt är sajtens egna färger och betyder ingen genre.
+  - Gran, mossa, mint, eld och glöd är sajtens egna färger och betyder ingen genre.
   - I spelen: rätt svar i cyan, fel svar i rosa och klockans sista tio
     sekunder i rosa.
   - Deezers logga (`bilder/deezer.png`) är lila och visas i sin egen färg,
