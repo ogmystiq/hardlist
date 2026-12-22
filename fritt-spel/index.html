@@ -7,7 +7,7 @@
 <meta name="description" content="Känn igen hardstyle, raw, uptempo, hardcore och hard techno på en halv sekund. Sex försök, längre klipp för varje miss och tusentals låtar.">
 <link rel="canonical" href="https://hardlist.se/fritt-spel/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4D12">
+<meta name="theme-color" content="#0B4350">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -28,8 +28,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
-<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
 <style>
 /* Genren är spelets färg. Hallen byter färg när man väljer genre, och under
    en låt växer hallen ihop med scenen: spelknappen, klippet som ljudvåg och
@@ -43,6 +43,9 @@
 .fs[data-genre="techno"]{--g:var(--techno)}
 .fs-topp{--bg:var(--g);margin-bottom:6px;transition:background-color 420ms var(--ease-ut)}
 .fs-topp h1{transition:color var(--t-byt)}
+/* Vitt syns inte mot gult och cyan, så loggan blir helt mörk när en genre
+   är vald. */
+body:has(.fs[data-genre]:not([data-genre="blandat"])){--hall-rubrik:var(--mork)}
 .fs:not([data-genre="blandat"]) .fs-topp h1{color:var(--mork)}
 .fs[data-genre]:not([data-genre="blandat"]) .pub-bak{--farg:color-mix(in srgb,var(--g) 62%,var(--mork))}
 
@@ -334,7 +337,7 @@
 }
 </style>
 </head>
-<body>
+<body class="hall-orange">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -457,7 +460,7 @@
       <div class="ruta rk-las" id="rkLas" hidden></div>
 
       <div class="rk-val" id="rkVal" hidden>
-        <div class="rk-jag falt-vin fullt" id="rkJag"></div>
+        <div class="rk-jag falt-petrol fullt" id="rkJag"></div>
         <div class="rk-oppen" id="rkOppen" hidden></div>
         <div class="fs-grupp">
           <span class="fs-etikett" id="rkGenreEtikett">Genre</span>
@@ -476,7 +479,7 @@
         <a class="rk-lank" href="/topplista/?lista=rankat">Rankat-topplistan</a>
       </div>
 
-      <div class="rk-ko falt-vin fullt" id="rkKo" hidden aria-live="polite">
+      <div class="rk-ko falt-petrol fullt" id="rkKo" hidden aria-live="polite">
         <h2>Letar motståndare</h2>
         <p class="rk-text" id="rkKoText"></p>
         <div class="rk-ko-spar" aria-hidden="true"><i id="rkKoBar"></i></div>
@@ -515,7 +518,7 @@
           <p class="fs-facit-lat" id="rkFacitLat"></p>
           <div class="q-knappar"><button class="knapp" id="rkNasta" type="button">Nästa låt</button></div>
         </div>
-        <div class="rk-vantar falt-vin fullt" id="rkVantar" hidden aria-live="polite"></div>
+        <div class="rk-vantar falt-petrol fullt" id="rkVantar" hidden aria-live="polite"></div>
         <button class="rk-ge-upp" id="rkGeUpp" type="button">Ge upp matchen</button>
       </div>
 
@@ -1520,7 +1523,7 @@
     else rang = '<span class="fs-rang-ikon">' + IKON_RANG + '</span><span>Inget till rangen, dagens tak på 20 poäng från rankat är nått.</span>';
 
     $('rkResultat').innerHTML =
-      '<section class="rk-res falt-vin fullt" aria-labelledby="rkResRubrik">' +
+      '<section class="rk-res falt-petrol fullt" aria-labelledby="rkResRubrik">' +
         (m.live ? '<span class="rk-live">Live-match</span>' : '') +
         '<h2 class="rk-res-utfall" id="rkResRubrik">' + ikonUt + (v.avbruten ? 'Uppgiven' : UTFALL[v.resultat]) + '</h2>' +
         '<div class="rk-tavla">' +

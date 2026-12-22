@@ -3,9 +3,9 @@
    spel. Allt annat står i textfärg, ytor och sajtens orange. */
 
 /* ---------- rangen ---------- */
-/* Rangen är profilens stora siffra och står på vinrött. */
+/* Rangen är profilens stora siffra och står på petrol. */
 .pn{
-  --text:var(--vitt);--text-2:#F6D3C8;--text-3:#E8B3A4;--yta-2:#771E2E;
+  --text:var(--vitt);--text-2:#CFE3E5;--text-3:#A6C8CD;--yta-2:#186070;
   background:var(--djup);color:var(--text);padding:24px 20px 26px;gap:26px;
 }
 .pn-huvud{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
@@ -92,7 +92,7 @@
 .ps-rk-genrer b{text-align:right;font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
 
 /* Dagens fråga är spelet alla börjar med och får sajtens färg. */
-.ps-fraga:not(.ps-tomt){--yta:var(--orange);--yta-2:#FF8A5F;--text-2:var(--mork)}
+.ps-fraga:not(.ps-tomt){--yta:var(--orange);--yta-2:#FF8866;--text-2:var(--mork)}
 .ps-fraga:not(.ps-tomt) .ps-ring-fyll{stroke:var(--mork)}
 .ps-fraga .ps-svit-nu.het{background:var(--mork);color:var(--vitt)}
 

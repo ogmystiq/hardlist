@@ -27,7 +27,7 @@ Menyn har fem val, och varje sida hör till ett av dem:
 | Releaser | `/releaser/` |
 | Event | `/events/` (kalendern och festivalguiderna), `/guider/` (camping) |
 | Spel | `/spel/`, `/quiz/`, `/latspel/`, `/fritt-spel/`, `/topplista/`, `/badges/` |
-| Scenen | `/scenen/`, `/nyborjare/`, `/anthems/` |
+| Scenen | `/scenen/`, `/stilar/`, `/nyborjare/`, `/anthems/` |
 
 Konto (`/konto/`, Din profil), den offentliga profilen (`/profil/`), integritet och 404 hör inte till något menyval.
 
@@ -47,6 +47,7 @@ quiz/index.html         →  hardlist.se/quiz/
 fritt-spel/index.html   →  hardlist.se/fritt-spel/     låtspelet, fritt spel
 latspel/index.html      →  hardlist.se/latspel/        dagens låt, det gamla låtspelet
 scenen/index.html       →  hardlist.se/scenen/
+stilar/index.html       →  hardlist.se/stilar/         stilarna, kickarna och zaag
 nyborjare/index.html    →  hardlist.se/nyborjare/
 anthems/index.html      →  hardlist.se/anthems/
 konto/index.html        →  hardlist.se/konto/          Din profil
@@ -63,6 +64,9 @@ inloggning.js           →  inloggningen, laddas av varje sida
 rader.js                →  releaseraden, delad av startsidan och /releaser/
 rigg.js                 →  genreriggen, veckans släpp per genre, se nedan
 scen.js                 →  hallen: rubrikens bokstäver, publiken, plattornas motiv, konfettin
+dans.js                 →  dansarna: ritar inspelade rörelser på en canvas, se nedan
+dans.json               →  rörelserna, byggd av scripts/bygg-dans.mjs, aldrig för hand
+kick.js                 →  kicklabbet: räknar fram kickljuden i webbläsaren, se nedan
 bilder/publik-*.svg     →  publiken, ritad av scripts/rita-publik.mjs, aldrig för hand
 rorelse.js              →  animationerna som delas: puls, uppräkning, rangfirandet
 ljud.js                 →  avstängningen av iTunes-ljud och raden om förlyssningen
@@ -114,15 +118,21 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
 Utseendet gjordes om från grunden i december 2026, på Jontes uppdrag: ingen
 svart bakgrund, ingen lila och inget som ser ut som en sida gjord av AI. Den
 gamla designfilen (`hardlist-design.md`) gäller inte längre. Idén är en
-**screentryckt affisch för en hall dränkt i orange ljus**: stora platta
-färgfält som ligger på varandra, enorma rubriker och en publik i siluett.
+**screentryckt affisch för en hall på natten**: stora platta färgfält som
+ligger på varandra, enorma rubriker, en publik i siluett och dansare i
+träningsoverall som rör sig som riktiga människor.
 
-- **Färgerna** står som variabler överst i `stil.css`. Orange är hallen, vitt
-  är pappret och `--vin`, `--djup` och `--mork` är samma vinröda i tre styrkor.
-  Det finns ingen svart. Orange används aldrig för text på vitt, kontrasten
-  räcker inte.
-- **Fälten.** `.falt-orange` och `.falt-vin` byter alla färger på en gång, och
-  `.fullt` gör fältet lika brett som fönstret. Skriv därför stil med
+- **Färgerna** står som variabler överst i `stil.css`. Petrol är hallen på
+  natten (`--petrol`, `--djup` och `--mork` är samma färg i tre styrkor),
+  orange är elden, stål är dagsljuset och vitt är pappret. Det finns ingen
+  svart. Orange används aldrig för text på vitt eller stål, kontrasten räcker
+  inte. Där används `--tegel`.
+- **Hallen** är sidans första fält och finns i tre ljus, så att menyvalen
+  skiljer sig åt. Klassen står på `body`: `.hall-orange` (event, anthems,
+  quiz, fritt spel), `.hall-stal` (releaser, guider, nybörjarguiden, dagens
+  låt, integritet) och ingen klass för petrol (resten).
+- **Fälten.** `.falt-orange`, `.falt-petrol` och `.falt-stal` byter alla färger
+  på en gång, och `.fullt` gör fältet lika brett som fönstret. Skriv därför stil med
   betydelserna (`--bg`, `--text`, `--yta`, `--fokus`), aldrig med färgerna, så
   fungerar samma knapp på alla fält. `.pa-mork` ger rankats titlar ljusare
   färger på en mörk platta.
@@ -150,8 +160,10 @@ färgfält som ligger på varandra, enorma rubriker och en publik i siluett.
   rubrikens bokstäver, spelknappen), och *djupet*, fält som rör sig olika fort
   eller lägger sig över varandra när man rullar. Fyra krav gäller alltid:
   - Innehållet väntar aldrig på en animation. Allt går att läsa inom 400 ms.
-  - Inget loopar i onödan. Bara publiken i spelaren och spelknappen loopar, och
-    bara medan ett klipp spelar.
+  - Inget loopar i onödan. Publiken i spelaren och spelknappen loopar bara
+    medan ett klipp spelar. Dansarna rör sig så länge de syns på skärmen, och
+    därför finns pausknappen i toppen. Den syns bara på sidor med dansare och
+    valet sparas i webbläsaren.
   - Inget blinkar mer än tre gånger per sekund.
   - Allt står still med `prefers-reduced-motion`. Då ligger plattorna också
     efter varandra i stället för ovanpå varandra.
@@ -173,6 +185,21 @@ färgfält som ligger på varandra, enorma rubriker och en publik i siluett.
 
   Badges har sina egna regler: tagna extremt sällsynta badges rör sig hela
   tiden, och popupen och firandet för en ny badge får visas när sidan laddas.
+- **Dansarna** är riktiga människors rörelser, inspelade med motion capture och
+  fria att använda (CMU Graphics Lab). `scripts/bygg-dans.mjs` gör om dem till
+  `dans.json`, och `dans.js` ritar dem. En dansare är
+  `<canvas class="dans" aria-hidden="true" data-dans="hakk" …>`, och vad varje
+  `data-` gör står överst i `dans.js`. Att veta:
+  - Ingen i databasen dansar hakken, jumpstyle eller shuffle. Det står på
+    `/stilar/`, och det ska stå kvar så länge det är sant. Källan också, det är
+    villkoret för att använda dem.
+  - Dansarens färg är genrens när den står för en genre, annars sajtens egna.
+  - **Aldrig en dansare på felsidan.** Den hade gett en falsk ledtråd till
+    Påskägget.
+- **Kicklabbet** (`kick.js`) räknar fram åtta kickljud i webbläsaren. De är våra
+  egna, inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
+  `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
+  ensam knapp `<button data-spela-kick="raw">`.
 - **Publiken** är tre bilder som används som mask, så att färgen kommer från
   fältet. `--nasta-falt` på `.sidhuvud` är färgen på det som kommer under, så
   att främsta raden går ihop med nästa fält. Ändra figurerna i
@@ -731,8 +758,8 @@ de: byt datumet i `?v=` i sidorna som laddar dem och i `BADGE_VERSION` i
 `inloggning.js`.
 
 **Det enda undantaget:** ytorna i `badges.css` (firandet, popupen och
-knapparna) har sajtens vinröda och orange och raka hörn, och `theme-color` och
-`background_color` i `site.webmanifest` är orange. Badgesens
+knapparna) har sajtens petrol och orange och raka hörn, och `theme-color` och
+`background_color` i `site.webmanifest` är petrol. Badgesens
 egna färger, former och animationer, och allt i `badges.js`, är orörda och
 får inte ändras. Därför är hardcore fortfarande lila där, fast den är grön på
 resten av sajten. Badges visas alltid på ett mörkt fält, de är ritade för det.
@@ -881,7 +908,7 @@ Hårt, högt och kompromisslöst. Passar ämnet.
     scenlista.
   - Plats 1, 2 och 3 i topplistan: siffran i guld, silver och brons. Aldrig
     som bakgrund på raden, och siffran står alltid med.
-  - Orange, vitt och vinrött är sajtens egna färger och betyder ingen genre.
+  - Orange, petrol, stål och vitt är sajtens egna färger och betyder ingen genre.
   - I spelen: rätt svar i cyan, fel svar i rosa och klockans sista tio
     sekunder i rosa.
   - Deezers logga (`bilder/deezer.png`) är lila och visas i sin egen färg,
@@ -900,8 +927,10 @@ Hårt, högt och kompromisslöst. Passar ämnet.
 
   Färgen står aldrig ensam — alltid tillsammans med ikon eller text. Inga fler
   undantag.
-- BPM visas inte — Spotify lämnar inte ut den, och att gissa och presentera det
-  som fakta är sämre än att utelämna.
+- BPM visas inte på låtar — Spotify lämnar inte ut den, och att gissa och
+  presentera det som fakta är sämre än att utelämna. På `/stilar/` står ungefär
+  vilket tempo varje stil ligger i, eftersom det hör till skillnaden mellan
+  dem. Där är det spann, med källor längst ner på sidan.
 
 **Skriv aldrig ut siffror eller påståenden du inte kan belägga.** Bättre att
 säga "många" än att hitta på en procentsats.
@@ -926,7 +955,7 @@ plugins. Var de kommer ifrån, vilken commit och vilken licens står i
 
 **Kör kontrollskriptet:** `node scripts/kontrollera.mjs`
 
-Det går igenom alla sidor (17 just nu, nya mappar med `index.html` räknas av sig själva) och larmar för:
+Det går igenom alla sidor (18 just nu, nya mappar med `index.html` räknas av sig själva) och larmar för:
 
 - obalanserade taggar, JavaScript som inte parsar, och mer än ett eget
   `<style>`-block

@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/anthems/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4D12">
+<meta name="theme-color" content="#FF4F1F">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
-<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
 <style>
 /* Arkivet är ett eget mörkt fält. Åren är det man letar efter och står
    störst, låten bredvid. */
@@ -75,7 +75,7 @@
 }
 </style>
 </head>
-<body>
+<body class="hall-orange">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -92,12 +92,13 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="sidhuvud" style="--nasta-falt:var(--djup)">
+  <div class="sidhuvud med-dans" style="--nasta-falt:var(--djup)">
     <h1 style="--tecken:13">Varje anthem.<br><em>År för år.</em></h1>
     <p class="ingress">Festivalens officiella låt är det enda spåret hela fältet garanterat kan. Här ligger alla, från 2003 och framåt.</p>
+    <canvas class="dans" aria-hidden="true" data-dans="hopp" data-bpm="150" data-vinkel="24" data-farg="--mork" data-eko="5" data-steg=".08" data-glid=".5" data-at=".32" data-hojd="1.95" data-ned=".16" data-huvud="keps" data-ton="2" data-sko="--vitt"></canvas>
   </div>
 
-  <section class="arkiv-falt falt-vin fullt">
+  <section class="arkiv-falt falt-petrol fullt">
       <div class="rull flikar" id="valjare" role="tablist" aria-label="Välj festival"></div>
       <div class="ruta arkiv" id="arkiv"></div>
   </section>
@@ -105,12 +106,12 @@
   <div class="arkiv-noter">
       <div class="not text">
         <b>Snabbaste sättet att fatta hur stilen förändrats</b>
-        Lyssna på tre Defqon-anthems i ordning — 2006, 2015 och 2026. Du hör hela resan från tidig hardstyle via euphoric till dagens hårdare ljud på en kvart.
+        Lyssna på tre Defqon-anthems i ordning: 2006, 2015 och 2026. På en kvart hör du hela vägen från tidig hardstyle via euphoric till dagens hårdare ljud.
       </div>
 
       <div class="not text">
         <b>Hjälp till att fylla luckorna</b>
-        Dominator, Intents, Rebirth och Reverze har egna anthemtraditioner som inte ligger inne än, och Decibels lista har hål. Jag lägger bara in år jag kan verifiera mot en ordentlig källa — hellre rätt än fullständigt.
+        Dominator, Intents, Rebirth och Reverze har egna anthemtraditioner som inte ligger inne än, och Decibels lista har hål. Jag lägger bara in år som går att kontrollera mot en ordentlig källa.
         <a href="mailto:hardlisthelp@gmail.com">Sitter du på uppgifterna?</a>
       </div>
     </div>
@@ -233,6 +234,7 @@ const SEED_ANTHEMS = {"defqon":{"namn":"Defqon.1","ort":"Biddinghuizen, NL · se
 /* SEED_ANTHEMS:END */
 start();
 </script>
+<script src="/dans.js?v=2026-12-22c" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

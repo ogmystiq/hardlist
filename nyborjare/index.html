@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hardstyle för nybörjare: stilar, artister, slang – HARDLIST</title>
-<meta name="description" content="Skillnaden mellan euphoric, raw och uptempo, vad reverse bass är, artisterna du bör känna till, klassikerna alla kan och fyra tips inför första gången.">
+<meta name="description" content="Var hardstyle kommer ifrån, artisterna du bör känna till, klassikerna alla kan, vad orden betyder och fyra tips inför första ravet.">
 <meta name="keywords" content="vad är hardstyle, euphoric raw skillnad, reverse bass, hardstyle klassiker, gabber, hardstyle artister">
 <link rel="canonical" href="https://hardlist.se/nyborjare/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4D12">
+<meta name="theme-color" content="#C9D6D7">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:url" content="https://hardlist.se/nyborjare/">
 <meta property="og:title" content="Hardstyle för nybörjare: stilar, artister och slang">
-<meta property="og:description" content="Skillnaden mellan euphoric, raw och uptempo, vad reverse bass är, artisterna du bör känna till, klassikerna alla kan och fyra tips inför första gången.">
+<meta property="og:description" content="Var hardstyle kommer ifrån, artisterna du bör känna till, klassikerna alla kan, vad orden betyder och fyra tips inför första ravet.">
 <meta property="og:image" content="https://hardlist.se/bilder/dela/nyborjare.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ny i hardstyle? Euphoric, raw, uptempo, hardcore och hard techno förklarade.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hardstyle för nybörjare: stilar, artister och slang">
-<meta name="twitter:description" content="Skillnaden mellan euphoric, raw och uptempo, vad reverse bass är, artisterna du bör känna till, klassikerna alla kan och fyra tips inför första gången.">
+<meta name="twitter:description" content="Var hardstyle kommer ifrån, artisterna du bör känna till, klassikerna alla kan, vad orden betyder och fyra tips inför första ravet.">
 <meta name="twitter:image" content="https://hardlist.se/bilder/dela/nyborjare.png">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -34,26 +34,25 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
-<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
 <style>
-/* Stilarna som skivomslag i en bunt: varje kort lägger sig över det förra
-   när man rullar, och namnen ligger kvar synliga ovanför. Färgen visar
-   vilken genre kortet handlar om, inget annat. */
-.gkort-lista{display:flex;flex-direction:column;margin-top:8px}
-.gkort{background:var(--g);color:var(--mork);padding:20px 20px 30px;gap:14px;overflow:visible}
-.gkort h3{font-stretch:86%;font-weight:900;font-size:clamp(26px,7.8vw,36px);line-height:1}
-.gkort-tempo{align-self:flex-start;padding:7px 12px;background:var(--mork);color:var(--vitt);font-size:14px;font-weight:650}
-.gkort-tempo .prick{display:none}
-.gkort p{font-size:16px;line-height:1.5;font-weight:550}
-.gkort{position:sticky;top:var(--stopp,0px);--hylla:0px;min-height:330px}
-.gkort:nth-child(2){--hylla:50px}.gkort:nth-child(3){--hylla:100px}.gkort:nth-child(4){--hylla:150px}.gkort:nth-child(5){--hylla:200px}
+/* Stilarna i korthet: namnet på sin färg och en mening bredvid. Varje rad
+   leder till stilens uppslag på /stilar/. */
+.nyb-stilar{display:flex;flex-direction:column;gap:4px;margin:6px 0 4px}
+.nyb-stil{position:relative;isolation:isolate;display:grid;gap:0;background:var(--yta);transition:color var(--t-snabb)}
+.nyb-stil::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease-ut)}
+.nyb-stil:is(:hover,:focus-visible)::after{transform:none}
+.nyb-stil b{display:flex;align-items:center;min-height:56px;padding:4px 18px 6px;background:var(--g);color:var(--mork);font-family:var(--rubrik);font-stretch:112%;font-weight:900;font-size:26px;line-height:1}
+.nyb-stil span{padding:13px 18px 16px;font-size:17px;line-height:1.4;font-weight:600;color:var(--mork)}
+.nyb-stilar + .knapp{align-self:flex-start;margin-top:10px}
 
 /* Klassikerlistan: numrerad, med årtal och stil som små plattor. */
 .prosa ol.tracks{list-style:none;padding:0;counter-reset:spar;gap:26px}
 .tracks li{counter-increment:spar;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:7px}
-.tracks li::before{content:counter(spar);grid-row:span 3;font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:40px;line-height:.86;color:var(--orange-text)}
+.tracks li::before{content:counter(spar);grid-row:span 4;font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:40px;line-height:.86;color:var(--orange-text)}
 .tracks b{font-family:var(--rubrik);font-stretch:88%;color:var(--text);font-weight:850;font-size:20px;line-height:1.15}
+.tracks .av{margin-top:-4px;font-size:16px;font-weight:650;color:var(--text)}
 .spar-fakta{display:flex;flex-wrap:wrap;gap:4px}
 .spar-fakta span{padding:3px 10px;background:var(--yta);font-size:14px;font-weight:600;color:var(--text)}
 .tracks li > span:last-child{font-size:16px;line-height:1.5}
@@ -61,12 +60,12 @@
 /* Slangen: ord och förklaring som rader, utan lådor. */
 .terms{margin:8px 0 0;display:grid;gap:22px}
 .term dt{font-family:var(--rubrik);font-stretch:96%;font-size:20px;font-weight:850;line-height:1.15}
+.term dd a{color:var(--text);font-weight:650;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
 .term dd{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--text-2)}
 @media (min-width:860px){
-  .gkort{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:64px;align-content:start;padding:26px 40px 48px}
-  .gkort h3{grid-column:1 / -1;font-stretch:130%;font-size:clamp(52px,5.4vw,80px)}
-  .gkort-tempo{justify-self:start;margin-top:10px;font-size:17px;padding:10px 18px}
-  .gkort p{font-size:19px}
+  .nyb-stil{grid-template-columns:380px minmax(0,1fr);align-items:stretch}
+  .nyb-stil b{min-height:92px;padding-inline:26px;font-size:40px}
+  .nyb-stil span{display:flex;align-items:center;padding:12px 32px;font-size:20px}
   .tracks li{grid-template-columns:96px minmax(0,1fr)}
   .tracks li::before{font-size:68px}
   .tracks b{font-size:28px}
@@ -74,13 +73,9 @@
   .term dt{font-size:27px}
   .term dd{font-size:18px}
 }
-@media (min-width:860px){
-  .gkort{min-height:360px}
-  .gkort:nth-child(2){--hylla:96px}.gkort:nth-child(3){--hylla:192px}.gkort:nth-child(4){--hylla:288px}.gkort:nth-child(5){--hylla:384px}
-}
 </style>
 </head>
-<body>
+<body class="hall-stal">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -97,72 +92,46 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="sidhuvud">
+  <div class="sidhuvud med-dans">
     <h1 style="--tecken:18">Från noll<br><em>till första ravet.</em></h1>
-    <p class="ingress">Var stilen kommer ifrån, vad de olika grenarna heter, vilka artister som spelar överallt, låtarna hela fältet kan — och all slang så du fattar vad folk säger.</p>
+    <p class="ingress">Var det kommer ifrån, vilka som spelar överallt, låtarna hela fältet kan och vad alla orden betyder.</p>
+    <canvas class="dans" aria-hidden="true" data-dans="steg" data-bpm="150" data-vinkel="50" data-farg="--orange" data-eko="5" data-steg=".06" data-glid=".42" data-at=".3" data-hojd="1.9" data-ned=".1" data-huvud="keps" data-ton="1"></canvas>
   </div>
 
   <section class="avsnitt prosa text med-spalt">
       <h2>Varifrån det kommer</h2>
-      <p>Hardstyle uppstod i Nederländerna kring år 2000, i glappet mellan hardcore techno och trance. Producenter som The Prophet, Luna, Zany och DJ Isaac spelade i Rotterdam och Eindhoven och började <strong>sakta ner den 160+ BPM snabba hardcore-kicken till 140–150</strong>, och lade trance-liknande synthar ovanpå. Det blev en egen sak.</p>
-      <p>Q-dance varumärkesskyddade ordet "hardstyle" den 4 juli 2002 och körde första Defqon.1 året därpå. Sedan dess har de i praktiken styrt scenens utveckling.</p>
-      <p>Hardcore är äldre och har en helt annan historia. Den föddes i Rotterdam 1991–92 som ett medvetet hårdare och aggressivare svar på husmusiken i Amsterdam. Paul Elstak, DJ Dano, DJ Rob och Euromasters var först — Euromasters spår "Rotterdam Hardcore" från 1992 satte namn på hela grejen. Hardcore kallas också <strong>gabber</strong>, vilket är nederländsk slang för kompis.</p>
-      <p>Runt 2010 delade hardstylen upp sig. Melodierna blev viktigare för många, och det blev <strong>euphoric</strong>. Samtidigt ville en stor del av publiken åt motsatt håll, mörkare och hårdare, och då växte <strong>raw</strong> fram. Den uppdelningen håller fortfarande.</p>
+      <p>Allt börjar i Rotterdam. I början av 90-talet gjorde DJ:s som Paul Elstak och DJ Rob en hårdare och snabbare musik som svar på den mjukare housen i Amsterdam. Den fick namnet <strong>gabber</strong>, slang för kompis, och blev det vi i dag kallar hardcore. Rotterdam Records startade 1992. Första skivan var Euromasters <strong>Amsterdam waar lech dat dan?</strong>, ungefär ”Amsterdam, var ligger det?”.</p>
+      <p>Runt år 2000 sänkte några producenter tempot. The Prophet, Luna, Zany och DJ Isaac blandade hårdheten från gabber med basen från hard trance, och det blev <strong>hardstyle</strong>. Q-dance registrerade ordet som varumärke sommaren 2002 och höll första Defqon.1 året efter.</p>
+      <p>Runt 2010 delade hardstylen sig. Den ena halvan blev mer melodisk och kallas <strong>euphoric</strong>. Den andra gick åt det mörka och blev <strong>raw</strong>. Samtidigt drog hardcoren iväg åt sitt håll och födde <strong>uptempo</strong>, och ur uptempo kom <strong>zaag</strong>, ljudet scenen bråkar om just nu.</p>
     </section>
 
   <section class="avsnitt">
-      <h2>Stilarna</h2>
-      <p class="ingress">De hårdare stilarna skiljer sig i tempo och känsla — här är en snabb karta.</p>
-
-      <div class="gkort-lista staplas">
-        <article class="ruta gkort g-hardstyle">
-          <h3>Euphoric</h3>
-          <span class="gkort-tempo"><span class="prick"></span>Lägre tempo</span>
-          <p>Melodisk hardstyle med ljusa synthar, ofta riktig sång och tydliga refränger. Kicken pitchas kraftigt så att den bär melodin. Det här är den lättaste ingången — låtarna är byggda som poplåtar med hårda trummor. Här hittar du också <em>reverse bass</em>, se nedan.</p>
-        </article>
-        <article class="ruta gkort g-raw">
-          <h3>Raw / rawstyle</h3>
-          <span class="gkort-tempo"><span class="prick"></span>Lägre tempo, hårdare</span>
-          <p>Mörkare och hårdare. Melodin är nedtonad eller helt borta och ersatt av <em>screeches</em> — gnisslande, dissonanta ljud. Lånar från mainstream hardcore, gabber och den tidiga hardstylen. Störst på festival idag, och den gren som växt mest sedan 2010.</p>
-        </article>
-        <article class="ruta gkort g-uptempo">
-          <h3>Uptempo</h3>
-          <span class="gkort-tempo"><span class="prick"></span>Högt tempo</span>
-          <p>Snabbt och distat, ren energi utan omvägar. Ligger tempomässigt närmare hardcore än hardstyle men har växt fram ur raw-scenen. Har egna stages på i princip alla stora festivaler nu.</p>
-        </article>
-        <article class="ruta gkort g-techno">
-          <h3>Hard techno</h3>
-          <span class="gkort-tempo"><span class="prick"></span>Lägre tempo, repetitivt</span>
-          <p>Inte en gren av hardstyle utan en egen värld — industrial techno med hårda, distade kickar. Har vuxit in i hard dance-scenen de senaste åren och har egna stages på bland annat Decibel. Snabbare och tyngre än vanlig techno, men bygger på repetition istället för drop.</p>
-        </article>
-        <article class="ruta gkort g-hardcore">
-          <h3>Hardcore / gabber</h3>
-          <span class="gkort-tempo"><span class="prick"></span>Högt tempo</span>
-          <p>Äldst av alla, från Rotterdam 1991. Rå, snabb och kompromisslös, med egna label och egen festivalkrets. <strong>Frenchcore</strong> är den franska grenen — ännu snabbare och mer rullande. <strong>Terror</strong> är den extrema änden.</p>
-        </article>
+      <h2>Stilarna på en minut</h2>
+      <div class="nyb-stilar">
+        <a class="nyb-stil g-hardstyle" href="/stilar/#hardstyle"><b>Hardstyle</b><span>Stora melodier och sång. Den lättaste vägen in.</span></a>
+        <a class="nyb-stil g-raw" href="/stilar/#raw"><b>Raw</b><span>Samma tempo, men mörkt. Kicken tar melodins plats.</span></a>
+        <a class="nyb-stil g-uptempo" href="/stilar/#uptempo"><b>Uptempo</b><span>Runt 200 slag i minuten. Ljust, rasslande och utan paus.</span></a>
+        <a class="nyb-stil g-hardcore" href="/stilar/#hardcore"><b>Hardcore</b><span>Äldst av alla. Rotterdam, trummaskin och hakken.</span></a>
+        <a class="nyb-stil g-techno" href="/stilar/#hardtechno"><b>Hard techno</b><span>En granne, inte en gren. Bygger på upprepning, inte på drop.</span></a>
       </div>
+      <a class="knapp" href="/stilar/#kickarna">Hör kickarna</a>
 
       <div class="not text">
-        <b>Reverse bass — det som gör hardstyle till hardstyle</b>
-        Kicken slår på ettan. Direkt efter, på offbeaten, kommer en distad bas i samma taktslag. Det ger den där studsande, "framåtlutande" känslan som ingen annan genre har. Hör du det är det hardstyle, inte hardcore.
-      </div>
-
-      <div class="not text">
-        <b>Enklaste testet på plats</b>
-        Kan du nynna melodin är det euphoric. Låter det som en motorsåg är det raw. Går det för snabbt för att gå i takt är det uptempo eller hardcore.
+        <b>Så hör du skillnad på plats</b>
+        Kan du nynna melodin är det hardstyle. Skriker en synt mellan kickarna är det raw. Hinner du inte stampa på varje slag är det uptempo eller hardcore. Låter det som en motorsåg är det zaag.
       </div>
     </section>
 
   <section class="avsnitt prosa text med-spalt">
       <h2>Artisterna</h2>
-      <p>De här namnen står på nästan varje affisch. Kan du dem hänger du med i vilket samtal som helst.</p>
+      <p>De här namnen står på nästan varje affisch.</p>
 
       <h4>Euphoric</h4>
       <ul>
-        <li><strong>Headhunterz</strong> och <strong>Wildstylez</strong> — de två största namnen i stilens historia. Tillsammans är de Project One.</li>
-        <li><strong>Brennan Heart</strong> — pionjär för den sångbara hardstylen och den som drog in en ny publik. Driver labeln I AM HARDSTYLE.</li>
+        <li><strong>Headhunterz</strong> och <strong>Wildstylez</strong>, de två största namnen i stilens historia. Tillsammans är de Project One.</li>
+        <li><strong>Brennan Heart</strong>, som gjorde sången till en del av hardstylen. Driver skivbolaget I AM HARDSTYLE.</li>
         <li><strong>Da Tweekaz</strong>, <strong>Sound Rush</strong>, <strong>Devin Wild</strong>, <strong>Refuzion</strong>, <strong>Coone</strong>.</li>
-        <li><strong>D-Block &amp; S-te-Fan</strong>, <strong>Atmozfears</strong>, <strong>Noisecontrollers</strong>, <strong>Showtek</strong> (numera i andra genrer, men grundpelare).</li>
+        <li><strong>D-Block &amp; S-te-Fan</strong>, <strong>Atmozfears</strong>, <strong>Noisecontrollers</strong>, <strong>Showtek</strong>, som gjort mycket annat sedan dess men var med och byggde grunden.</li>
       </ul>
 
       <h4>Raw</h4>
@@ -174,80 +143,82 @@
 
       <h4>Uptempo</h4>
       <ul>
-        <li><strong>Yoshiko</strong>, <strong>Kill The Bass</strong>, <strong>Bloodlust</strong>, <strong>Deadly Guns</strong>, <strong>Nolz</strong>, <strong>Tha Watcher</strong>.</li>
+        <li><strong>Yoshiko</strong>, <strong>Kill The Bass</strong>, <strong>Bloodlust</strong>, <strong>Deadly Guns</strong>, <strong>Nolz</strong>, <strong>Tha Watcher</strong>, <strong>Kili</strong>, <strong>Noxiouz</strong>.</li>
+        <li>För zaag: <strong>The Dark Horror</strong>, <strong>Invaderz</strong>, <strong>ALBINO</strong>, <strong>Noiseflow</strong>, <strong>Dr Donk</strong>.</li>
       </ul>
 
       <h4>Hardcore och frenchcore</h4>
       <ul>
-        <li><strong>Angerfist</strong> — det mest kända hardcore-namnet som finns.</li>
+        <li><strong>Angerfist</strong>, det mest kända namnet i hardcore.</li>
         <li><strong>Miss K8</strong>, <strong>Nosferatu</strong>, <strong>Tha Playah</strong>, <strong>N-Vitral</strong>, <strong>Partyraiser</strong>.</li>
-        <li><strong>Paul Elstak</strong> — en av grundarna från 1991, spelar fortfarande.</li>
+        <li><strong>Paul Elstak</strong>, en av dem som startade alltihop. Spelar fortfarande.</li>
         <li><strong>Dr. Peacock</strong>, <strong>Sefa</strong>, <strong>Billx</strong> för frenchcore.</li>
       </ul>
 
 
       <div class="not text">
         <b>Börja här om du bara har tio minuter</b>
-        Lyssna på årets anthem för Defqon.1 och Decibel. Varje festival släpper en officiell låt varje år, hela publiken kan den, och den fångar exakt var scenen står just nu. Sen tar du klassikerlistan nedan.
+        Lyssna på årets anthem för Defqon.1 och Decibel. Festivalerna släpper en egen låt varje år, och den visar rätt bra var scenen står. Alla ligger i <a href="/anthems/">anthem-arkivet</a>. Ta sedan klassikerna här under.
       </div>
     </section>
 
   <section class="avsnitt prosa text med-spalt">
       <h2>Klassikerna</h2>
-      <p>Gamla låtar som hela fältet fortfarande sjunger eller skriker med i. De flesta av dem ligger högt på Hardstyle Top 100, listan scenen själv röstar fram. Lär dig dem innan du åker.</p>
+      <p>Gamla låtar som hela fältet fortfarande skriker med i. Lär dig dem innan du åker.</p>
       <ol class="tracks">
-        <li><b>Headhunterz, Wildstylez &amp; Noisecontrollers — Tonight</b><span class="spar-fakta"><span>2009</span><span>euphoric</span></span><span>Har legat först på Hardstyle Top 100. Släppt 2009 och spelad sönder sedan dess, utan att någon tröttnat.</span></li>
-        <li><b>B-Front &amp; Frontliner — Magic</b><span class="spar-fakta"><span>raw</span></span><span>Bevis på att raw också kan bli allsång.</span></li>
-        <li><b>Showtek — FTS</b><span class="spar-fakta"><span>tidig hardstyle</span></span><span>Från när stilen fortfarande var ung. Rakt, grovt och odödligt.</span></li>
-        <li><b>Brennan Heart ft. Jonathan Mendelsohn — Imaginary</b><span class="spar-fakta"><span>euphoric</span></span><span>Den melodiska hardstylen i sin renaste form.</span></li>
-        <li><b>Headhunterz — Scrap Attack</b><span class="spar-fakta"><span>Defqon.1 2009 anthem</span></span><span>Ett av de mest älskade festival-anthemen någonsin.</span></li>
-        <li><b>Brennan Heart &amp; Wildstylez — Lose My Mind</b><span class="spar-fakta"><span>2012</span><span>euphoric</span></span><span>Refrängen alla kan utantill. Över åtta miljoner visningar på YouTube redan tidigt, ovanligt för hardstyle.</span></li>
-        <li><b>Wasted Penguinz — Melancholia</b><span class="spar-fakta"><span>euphoric</span></span><span>Svenskarnas bidrag till kanonen.</span></li>
-        <li><b>Atmozfears ft. David Spekter — Release</b><span class="spar-fakta"><span>euphoric</span></span><span>Sång och kick i perfekt balans.</span></li>
-        <li><b>D-Block &amp; S-te-Fan — Music Made Addict</b><span class="spar-fakta"><span>hardstyle</span></span><span>Titeln beskriver ungefär vad som händer med folk.</span></li>
-        <li><b>Headhunterz — The Sacrifice</b><span class="spar-fakta"><span>hardstyle</span></span><span>En av de mest ikoniska låtarna som gjorts i genren.</span></li>
-        <li><b>Showtek — Colours of the Harder Styles</b><span class="spar-fakta"><span>Defqon.1 2006 anthem</span></span><span>Äldst i listan. Melodin känner varenda hard dance-fan igen.</span></li>
-        <li><b>Headhunterz — Dragonborn</b><span class="spar-fakta"><span>euphoric</span></span><span>Definierade en hel era av stilen.</span></li>
-        <li><b>Ran-D — Living For The Moment</b><span class="spar-fakta"><span>raw</span></span><span>Ran-D:s mest spelade, år efter år.</span></li>
-        <li><b>Brennan Heart &amp; Coone ft. Max P — Fight For Something</b><span class="spar-fakta"><span>2019</span></span><span>Nyare men redan klassiker. Släppt på I AM HARDSTYLE i november 2019.</span></li>
+        <li><b>Tonight</b><span class="av">Headhunterz, Wildstylez &amp; Noisecontrollers</span><span class="spar-fakta"><span>2009</span><span>euphoric</span></span><span>Spelad sönder sedan 2009 utan att någon tröttnat.</span></li>
+        <li><b>Magic</b><span class="av">B-Front &amp; Frontliner</span><span class="spar-fakta"><span>raw</span></span><span>Bevis på att raw också kan bli allsång.</span></li>
+        <li><b>FTS</b><span class="av">Showtek</span><span class="spar-fakta"><span>tidig hardstyle</span></span><span>Från när stilen fortfarande var ung. Rakt, grovt och odödligt.</span></li>
+        <li><b>Imaginary</b><span class="av">Brennan Heart ft. Jonathan Mendelsohn</span><span class="spar-fakta"><span>euphoric</span></span><span>Den melodiska hardstylen i sin renaste form.</span></li>
+        <li><b>Scrap Attack</b><span class="av">Headhunterz</span><span class="spar-fakta"><span>Defqon.1 2009 anthem</span></span><span>Ett av de mest älskade festival-anthemen någonsin.</span></li>
+        <li><b>Lose My Mind</b><span class="av">Brennan Heart &amp; Wildstylez</span><span class="spar-fakta"><span>2012</span><span>euphoric</span></span><span>Refrängen alla kan utantill.</span></li>
+        <li><b>Melancholia</b><span class="av">Wasted Penguinz</span><span class="spar-fakta"><span>euphoric</span></span><span>Svenskarnas bidrag till kanonen.</span></li>
+        <li><b>Release</b><span class="av">Atmozfears ft. David Spekter</span><span class="spar-fakta"><span>euphoric</span></span><span>Sång och kick i perfekt balans.</span></li>
+        <li><b>Music Made Addict</b><span class="av">D-Block &amp; S-te-Fan</span><span class="spar-fakta"><span>hardstyle</span></span><span>Titeln beskriver ungefär vad som händer med folk.</span></li>
+        <li><b>The Sacrifice</b><span class="av">Headhunterz</span><span class="spar-fakta"><span>hardstyle</span></span><span>En av de mest ikoniska låtarna som gjorts i genren.</span></li>
+        <li><b>Colours of the Harder Styles</b><span class="av">Showtek</span><span class="spar-fakta"><span>Defqon.1 2006 anthem</span></span><span>Äldst i listan. Melodin känner varenda hard dance-fan igen.</span></li>
+        <li><b>Dragonborn</b><span class="av">Headhunterz</span><span class="spar-fakta"><span>euphoric</span></span><span>Definierade en hel era av stilen.</span></li>
+        <li><b>Living For The Moment</b><span class="av">Ran-D</span><span class="spar-fakta"><span>raw</span></span><span>Ran-D:s mest spelade, år efter år.</span></li>
+        <li><b>Fight For Something</b><span class="av">Brennan Heart &amp; Coone ft. Max P</span><span class="spar-fakta"><span>2019</span></span><span>Yngst i listan, men redan en klassiker.</span></li>
       </ol>
 
-      <h3>Hardcore-kanonen</h3>
-      <p>Hardcore har en egen historia och egna klassiker. Vill du förstå var allt började är <strong>Euromasters — Rotterdam Hardcore</strong> från 1992 startpunkten. Den satte namn på genren. Därifrån går vägen via <strong>Paul Elstak</strong>, <strong>Neophyte</strong> och <strong>Angerfist</strong> fram till dagens uptempo.</p>
+      <h3>Och från hardcoren</h3>
+      <p>Börja med Euromasters från 1992, gå vidare till <strong>Paul Elstak</strong> och <strong>Neophyte</strong> och sluta hos <strong>Angerfist</strong>. Då har du hört vägen från gabber till i dag.</p>
     </section>
 
   <section class="avsnitt">
-      <h2>Slangen</h2>
+      <h2>Vad orden betyder</h2>
       <dl class="terms">
-        <div class="term"><dt>Kick</dt><dd>Bastrumman. Hela stilen bygger på den, och hur den är formad avgör vilken subgenre du lyssnar på.</dd></div>
-        <div class="term"><dt>Reverse bass</dt><dd>Den distade basen på offbeaten, i samma taktslag som kicken. Hardstyles signatur.</dd></div>
-        <div class="term"><dt>Screech</dt><dd>Det gnisslande, dissonanta ljudet i raw. Ersätter melodin.</dd></div>
-        <div class="term"><dt>Drop</dt><dd>När kicken kommer in efter uppbyggnaden. Det är det du väntar på.</dd></div>
-        <div class="term"><dt>Kickroll</dt><dd>När kicken hackas upp i snabb följd, ofta precis före droppet.</dd></div>
-        <div class="term"><dt>Anthem</dt><dd>Festivalens officiella låt för året. Spelas alltid, alla kan den.</dd></div>
-        <div class="term"><dt>Endshow</dt><dd>Avslutningen på sista dagen. Pyro, fyrverkerier och den låt alla väntat på.</dd></div>
-        <div class="term"><dt>Track ID</dt><dd>Att fråga vad en okänd låt heter. "ID?" i kommentarsfältet betyder exakt det.</dd></div>
-        <div class="term"><dt>Edit / bootleg</dt><dd>Inofficiell remix. Ofta bara spelad live, aldrig släppt.</dd></div>
-        <div class="term"><dt>Hakken</dt><dd>Den nederländska dansstilen — snabba fotsteg på stället. Kommer från gabber-scenen.</dd></div>
-        <div class="term"><dt>Shuffle</dt><dd>Den andra stora dansstilen. Glidande, mer i hela kroppen.</dd></div>
-        <div class="term"><dt>Gabber</dt><dd>Både musiken och publiken. Nederländska för kompis.</dd></div>
-        <div class="term"><dt>Q-dance</dt><dd>Arrangören bakom Defqon.1. Varumärkesskyddade ordet hardstyle 2002.</dd></div>
-        <div class="term"><dt>Warriors</dt><dd>Vad Defqon.1 kallar sin publik. "Forever One Tribe" är deras devis.</dd></div>
-        <div class="term"><dt>Holy Grounds</dt><dd>Defqon.1:s namn på festivalområdet.</dd></div>
-        <div class="term"><dt>Wasted Lands</dt><dd>Campingen på Defqon.1.</dd></div>
-        <div class="term"><dt>Power Hour</dt><dd>Defqon.1-tradition på lördagen. Allt annat stannar.</dd></div>
-        <div class="term"><dt>Totem</dt><dd>Flaggan eller skylten gänget höjer så ni hittar varandra i folkhavet.</dd></div>
-        <div class="term"><dt>Terror</dt><dd>Den extrema änden av hardcore. Snabbare och hårdare än allt annat.</dd></div>
+        <div class="term"><dt>Kick</dt><dd>Bastrumman. Hur den är formad avgör vilken stil du lyssnar på.</dd></div>
+        <div class="term"><dt>Reverse bass</dt><dd>Distad bas mellan kickarna i stället för under dem. Den tidiga hardstylens kännetecken.</dd></div>
+        <div class="term"><dt>Screech</dt><dd>Det skrikande synthljudet i raw. Svarar kicken där melodin annars hade legat.</dd></div>
+        <div class="term"><dt>Drop</dt><dd>När kicken kommer in efter uppbyggnaden. Det är det alla väntar på.</dd></div>
+        <div class="term"><dt>Fake drop</dt><dd>Allt byggs upp, sedan händer något helt annat. Det riktiga droppet kommer strax efter.</dd></div>
+        <div class="term"><dt>Kickroll</dt><dd>Kicken hackas upp i snabb följd så att den rullar.</dd></div>
+        <div class="term"><dt>Zaag</dt><dd>Nederländska för såg. En kick som maler i stället för att slå. <a href="/stilar/#zaag">Hör den här.</a></dd></div>
+        <div class="term"><dt>PVC-kick</dt><dd>Ihålig kick i raw som låter som ett slag på ett plaströr.</dd></div>
+        <div class="term"><dt>Anthem</dt><dd>Festivalens egen låt för året.</dd></div>
+        <div class="term"><dt>Endshow</dt><dd>Avslutningen sista kvällen. Pyro, fyrverkerier och låten alla väntat på.</dd></div>
+        <div class="term"><dt>Track ID</dt><dd>Frågan om vad en okänd låt heter. ”ID?” i ett kommentarsfält betyder exakt det.</dd></div>
+        <div class="term"><dt>Edit och bootleg</dt><dd>Inofficiella versioner av andras låtar. Spelas ofta bara live.</dd></div>
+        <div class="term"><dt>Hakken</dt><dd>Gabberns dans. Snabba steg på stället, en fot på varje kick.</dd></div>
+        <div class="term"><dt>Shuffle</dt><dd>Dansen där fötterna glider i stället för att stampa.</dd></div>
+        <div class="term"><dt>Gabber</dt><dd>Både musiken och de som lyssnar på den. Slang för kompis.</dd></div>
+        <div class="term"><dt>Terror</dt><dd>Den extrema änden av hardcore, från runt 250 slag i minuten.</dd></div>
+        <div class="term"><dt>Q-dance</dt><dd>Arrangören bakom Defqon.1.</dd></div>
+        <div class="term"><dt>Warriors</dt><dd>Vad Defqon.1 kallar sin publik.</dd></div>
+        <div class="term"><dt>Power Hour</dt><dd>Traditionen på Defqon.1 där en timme är fullt ös och allt annat får vänta.</dd></div>
+        <div class="term"><dt>Totem</dt><dd>Flaggan eller skylten som gänget håller upp för att hitta varandra.</dd></div>
       </dl>
     </section>
 
   <section class="avsnitt prosa text med-spalt">
       <h2>Fyra saker till första gången</h2>
       <ul>
-        <li><strong>Öronproppar.</strong> Om du bara tar med en sak, ta med det här. Ljudnivån ligger långt över vad hörseln klarar en hel helg, och den kommer inte tillbaka.</li>
-        <li><strong>Drick vatten.</strong> Påfyllningsstationerna är gratis. De flesta som hamnar hos sjukvården är uttorkade, inget annat. Defqon.1 fick ställas in helt 2026 på grund av värme — ta det på allvar.</li>
-        <li><strong>Bestäm en mötesplats</strong> innan ni går in. Mobilnätet dör när tiotusen personer står på samma åker.</li>
-        <li><strong>Lämna aldrig någon ensam</strong> som mår dåligt. Ta med dem till sjukvårdstältet — de får hjälp, inte problem.</li>
+        <li><strong>Öronproppar.</strong> Tar du med en enda sak, ta med de här. Hörsel som försvunnit kommer inte tillbaka.</li>
+        <li><strong>Drick vatten.</strong> Drick innan du är törstig, särskilt utomhus på sommaren. Defqon.1 fick avbrytas efter första dagen 2026 på grund av värmen.</li>
+        <li><strong>Bestäm en mötesplats</strong> innan ni går in. Mobilnätet brukar ge upp när tiotusentals står på samma åker.</li>
+        <li><strong>Lämna aldrig någon ensam</strong> som mår dåligt. Gå med till sjukvårdstältet. Där får man hjälp.</li>
       </ul>
     </section>
 </main>
@@ -293,6 +264,7 @@
   </div>
 </footer>
 
+<script src="/dans.js?v=2026-12-22c" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

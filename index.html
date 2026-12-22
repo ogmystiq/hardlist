@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4D12">
+<meta name="theme-color" content="#0B4350">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
-<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
 <style>
 /* Startsidan är en kväll uppifrån och ner. Man står framför ljudväggen,
    rullar in i publiken, går förbi de tre spelen, som ligger ovanpå varandra,
@@ -43,7 +43,7 @@
    Varje fält har en egen färg och går kant i kant med nästa. */
 .hem{display:flex;flex-direction:column}
 .idag{display:flex;flex-direction:column}
-.idag .rigg{--nasta-falt:var(--djup)}
+.idag .rigg{--nasta-falt:var(--orange)}
 .tom{padding:12px 0;color:var(--text-2)}
 .status-chip{padding:4px 10px;background:var(--yta-2);font-size:14px;font-weight:650;color:var(--text)}
 .nytt,.snart,.topp3{display:flex;flex-direction:column;min-width:0}
@@ -94,30 +94,29 @@
 .topplista-not{order:1;margin-top:-6px;font-size:16px;line-height:1.45;color:var(--text-2)}
 .topplista-not:empty{display:none}
 
-/* Nästa event som en affisch över hela bredden, i eventets genrefärger. Har
-   det flera genrer delar de ytan i lodräta fält. Affischen växer fram till
-   full storlek medan man rullar. */
+/* Nästa event som en affisch: datumet i eldens färg och en dansare för
+   varje genre på kvällen, i genrens färg. Affischen växer fram till full
+   storlek medan man rullar. */
 .nasta{
-  --text:var(--mork);--text-2:var(--mork);--bg:var(--orange);--yta-2:var(--mork);--svep:var(--vitt);--fokus:var(--mork);
-  margin-inline:calc(50% - 50vw);padding:52px var(--kant) 48px;gap:24px;isolation:isolate;background:var(--orange);color:var(--mork);
+  --bg:var(--petrol);--text:var(--vitt);--text-2:#D6E9EB;--yta-2:#1B6675;--svep:var(--orange);--pa-svep:var(--mork);--fokus:var(--vitt);
+  margin-inline:calc(50% - 50vw);padding:52px var(--kant) 0;gap:24px;isolation:isolate;background:var(--petrol);color:var(--vitt);
 }
-.nasta-ljus{position:absolute;inset:0;z-index:-1;display:flex;pointer-events:none}
-.nasta-ljus i{flex:1;background:var(--g)}
+.nasta-dans{order:9;width:calc(100% + var(--kant) * 2);height:min(64vw,300px);margin:6px calc(var(--kant) * -1) 0}
 .nasta-topp{display:flex;flex-direction:column;gap:20px}
 .nasta-datum{display:flex;align-items:flex-end;gap:12px}
-.nasta-dag{font-family:var(--rubrik);font-stretch:150%;font-weight:900;font-size:min(37vw,170px);line-height:.72;letter-spacing:-.05em}
+.nasta-dag{color:var(--orange);font-family:var(--rubrik);font-stretch:150%;font-weight:900;font-size:min(37vw,170px);line-height:.72;letter-spacing:-.05em}
 .nasta-man{font-family:var(--rubrik);font-stretch:100%;font-weight:900;font-size:26px;line-height:.9}
 .nasta-namnet{display:flex;flex-direction:column;gap:8px;min-width:0}
 .nasta-kvar{font-family:var(--rubrik);font-stretch:100%;font-size:20px;font-weight:850}
-.nasta-namn{font-stretch:92%;font-weight:900;font-size:clamp(34px,10.6vw,48px);line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
+/* --ord är längsta ordet i tecken, så att det aldrig bryts på mitten. */
+.nasta-namn{font-stretch:92%;font-weight:900;font-size:min(clamp(34px,10.6vw,48px),calc((100vw - 2 * var(--kant)) / var(--ord,9) / .74));line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
 .nasta-plats{font-size:19px;font-weight:700}
 .nasta-text{max-width:60ch;font-size:17px;line-height:1.5;font-weight:550}
 .nasta-genrer{display:flex;flex-wrap:wrap;gap:4px}
-/* På sin egen färg syns inte genrens platta, så här är den mörk med en ruta
-   i färgen. */
 .nasta-genrer span:not(.prick){display:inline-flex;align-items:center;gap:8px;padding:5px 12px 6px 10px;background:var(--mork);color:var(--vitt);font-family:var(--rubrik);font-stretch:92%;font-size:14px;font-weight:800}
 .nasta-knappar{display:flex;flex-wrap:wrap;gap:8px}
-.nasta .knapp-sek{color:var(--vitt)}
+.nasta .knapp-sek{color:var(--mork)}
+.nasta .knapp-sek::before{background:var(--vitt)}
 .nedrakning{display:flex;flex-direction:column;gap:12px}
 .ned-rubrik{font-size:16px;font-weight:750}
 .ned-tal{display:flex;gap:20px}
@@ -138,6 +137,13 @@
 @keyframes vaxa{from{transform:scale(.8)}}
 @keyframes dag-in{from{transform:scaleY(.35)}}
 
+/* Kicklabbet i liten form. Själva labbet är stil.css .labb. */
+.hor{margin-top:72px;padding-block:58px 56px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.hor h2{font-stretch:92%;font-size:clamp(38px,11.4vw,132px);line-height:.98;letter-spacing:-.015em;color:var(--vitt)}
+.hor-text{max-width:44ch;font-size:17px;line-height:1.45;font-weight:600}
+.hor .labb{--bg:var(--djup);--yta:#0F4C5A;--yta-2:#186070;--text:var(--vitt);--text-2:#CFE3E5;--svep:var(--orange);--fokus:var(--vitt);align-self:stretch;background:var(--djup);color:var(--vitt);margin:10px calc(var(--kant) * -1);padding:32px var(--kant) 36px}
+.hor + *{margin-top:0}
+
 /* Eventen efter det som en lineup: datumet stort, namnet stort. */
 .snart{padding-block:76px 0}
 .snart-lista{display:flex;flex-direction:column;padding-top:18px}
@@ -145,7 +151,7 @@
 .snart-dag{font-family:var(--rubrik);font-stretch:112%;font-weight:900;font-size:40px;line-height:.8;letter-spacing:-.03em}
 .snart-man{font-size:14px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:color var(--t-snabb)}
 .snart-mitt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.snart-namn{font-family:var(--rubrik);font-stretch:80%;font-weight:900;font-size:23px;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snart-namn{font-family:var(--rubrik);font-stretch:80%;font-weight:900;font-size:23px;line-height:1.08;text-wrap:balance;overflow-wrap:anywhere}
 .snart-plats{font-size:14px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color var(--t-snabb)}
 /* Genrerna får bara plats på dator. På mobil står de i kalendern. */
 .snart-genrer{display:none}
@@ -170,11 +176,17 @@
   .p1 .tp-plats{font-size:240px}
 
   .nasta{padding-block:96px 88px;gap:34px}
+  .nasta > :not(.nasta-dans){max-width:62%}
+  .nasta-dans{position:absolute;right:0;bottom:0;z-index:-1;width:50%;height:min(74%,680px,46vw);margin:0}
+  /* Texten nedtill håller sig till sin halva, och fler dansare blir mindre,
+     så att ingen dansar över det man ska läsa. */
+  .nasta > :is(.nasta-text,.nasta-genrer,.nasta-plats){max-width:46%}
+  .nasta-dans:is([data-antal="3"],[data-antal="4"],[data-antal="5"]){height:min(74%,31vw)}
   .nasta-topp{gap:56px}
   .nasta-datum{gap:20px}
   .nasta-dag{font-size:min(30vw,440px)}
   .nasta-man{font-size:64px;padding-bottom:2px}
-  .nasta-namn{font-stretch:112%;font-size:clamp(52px,6.6vw,112px);line-height:.98}
+  .nasta-namn{font-stretch:112%;font-size:min(clamp(52px,6.6vw,112px),calc(min(52vw,760px) / var(--ord,9) / .82));line-height:.98}
   .nasta-plats{font-size:26px}
   .nasta-text{font-size:20px}
   .nasta-genrer span:not(.prick){font-size:18px;padding:7px 16px 8px 14px}
@@ -183,14 +195,19 @@
   .ned-ord{font-size:18px}
   .ned-rubrik{font-size:20px}
 
+  .hor{margin-top:150px;padding-block:120px 100px;gap:34px}
+  .hor-text{font-size:21px}
+  .hor .labb{margin-block:22px;padding-block:60px 64px}
+
   .snart{padding-block:160px 0}
   .snart-lista{padding-top:40px}
   .snart-datum{width:150px;gap:8px}
   .snart-dag{font-size:82px}
   .snart-man{font-size:17px}
-  .snart-namn{font-stretch:96%;font-size:50px;line-height:1.05}
+  .snart-namn{font-stretch:96%;font-size:clamp(34px,3.2vw,46px);line-height:1.05}
   .snart-plats{font-size:18px}
-  .snart-genrer{flex:none;display:flex;gap:6px}
+  /* Taket är två plattor i bredd, så att fem genrer inte trycker ihop namnet. */
+  .snart-genrer{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:236px}
   .snart-genrer .genre-platta{min-height:34px;padding:4px 14px;font-size:16px}
 }
 </style>
@@ -239,7 +256,7 @@
       "@type": "ItemList",
       "name": "Kommande hard dance-event i Norden",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
-      "numberOfItems": 18,
+      "numberOfItems": 27,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -273,34 +290,6 @@
           "position": 2,
           "item": {
             "@type": "MusicEvent",
-            "name": "Monday Bar Halloween Cruise",
-            "startDate": "2026-11-06",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "location": {
-              "@type": "Place",
-              "name": "Birka Gotland",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Stockholm",
-                "addressCountry": "SE"
-              }
-            },
-            "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "6–7 november. Egen black floor för de hårdare stilarna.",
-            "url": "https://www.mondaybar.com/",
-            "endDate": "2026-11-07",
-            "organizer": {
-              "@type": "Organization",
-              "name": "Monday Bar"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "MusicEvent",
             "name": "REBELLiON Indoor — Break The System",
             "startDate": "2026-11-14",
             "eventStatus": "https://schema.org/EventScheduled",
@@ -321,7 +310,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 3,
           "item": {
             "@type": "MusicEvent",
             "name": "Deztination",
@@ -344,35 +333,116 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 4,
           "item": {
             "@type": "MusicEvent",
-            "name": "Thunderdome",
-            "startDate": "2026-12-11",
+            "name": "Harderpeople",
+            "startDate": "2026-12-25",
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
             "location": {
               "@type": "Place",
-              "name": "AFAS Dome",
+              "name": "Monument",
               "address": {
                 "@type": "PostalAddress",
-                "addressLocality": "Antwerpen",
-                "addressCountry": "BE"
+                "addressLocality": "Göteborg",
+                "addressCountry": "SE"
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "11–12 december. Hardcore-varumärket som startade 1992 och byggde hela gabberkulturen. Hela scenen samlas, från early till terror.",
-            "url": "https://www.thunderdome.com/",
-            "endDate": "2026-12-12",
+            "description": "F*ck Xmas, I want hard techno. Juldagen från 21.30.",
+            "url": "https://www.tickster.com/se/sv/events/7kkdkarf0u6h7w6/2026-12-25/harderpeople-f-ck-xmas-i-want-hard-techno-25-12",
             "organizer": {
               "@type": "Organization",
-              "name": "ID&T"
+              "name": "Harderpeople"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Gearbox – The Grand Tour Finland",
+            "startDate": "2027-01-01",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Vanha Ylioppilastalo",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Helsingfors",
+                "addressCountry": "FI"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Lil Texas, So Juice, Anderex, Deezl, BMBERJCK, Miia Solar, Hardravers, Yugimas, Sasha F, Bionator Project, Arkestra och Emtity. 20.00 till 04.00. 18 år.",
+            "url": "https://biletti.fi/e/ravespace-presents-gearbox-the-grand-tour-finland-helsinki",
+            "organizer": {
+              "@type": "Organization",
+              "name": "Ravespace"
             }
           }
         },
         {
           "@type": "ListItem",
           "position": 6,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Elusion Festival – Whispers of Valhalla",
+            "startDate": "2027-01-08",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "SJF Bank Arena",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Odense",
+                "addressCountry": "DK"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Två kvällar med bland andra D-Sturb på fredagen och Angerfist, Gunz For Hire, Dimitri K och MC Robs.",
+            "url": "https://elusionevents.com/tickets",
+            "endDate": "2027-01-09",
+            "organizer": {
+              "@type": "Organization",
+              "name": "Elusion Events"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Hard Musikk: Bass Cave",
+            "startDate": "2027-01-09",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Labyrinth",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Oslo",
+                "addressCountry": "NO"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Killswitch, Hyprdrve, Refelct b2b Svane, Markz, Fade och MC Ruud. 21.00 till 03.00. 20 år.",
+            "url": "https://billet.to/2104289-clubbingno",
+            "organizer": {
+              "@type": "Organization",
+              "name": "Clubbing.no"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
           "item": {
             "@type": "MusicEvent",
             "name": "Supremacy – Return to the Classics",
@@ -389,20 +459,20 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Hard dance-event i Utrecht",
-            "url": "https://www.mastersofhardcore.com/events/supremacy-2027-return-to-the-classics/",
+            "description": "Raw från åren då stilen tog form, som liveset.",
+            "url": "https://www.supremacyclassics.nl/",
             "organizer": {
               "@type": "Organization",
-              "name": "Masters of Hardcore"
+              "name": "Art of Dance"
             }
           }
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 9,
           "item": {
             "@type": "MusicEvent",
-            "name": "Sana Duri",
+            "name": "Sana Duri – The Great Alignment",
             "startDate": "2027-01-30",
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -416,8 +486,8 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Lineup är inte annonserad ännu.",
-            "url": "https://sanaduri.se/",
+            "description": "Headhunterz, Da Tweekaz, Audiotricz, Sound Rush, D-Block & S-te-Fan, Ran-D, Act of Rage vs D-Sturb, Regain vs Rejecta vs Unresolved, Evil Activities vs Korsakoff, Max Enforcer, Kemal, Mish och MC Villain. Fyra scener, 12.00 till 01.00. 18 år.",
+            "url": "https://secure.tickster.com/sv/47kznw2g1bzjdv6",
             "organizer": {
               "@type": "Organization",
               "name": "Shuffle Group"
@@ -426,10 +496,10 @@
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 10,
           "item": {
             "@type": "MusicEvent",
-            "name": "Zaandam",
+            "name": "Zaandam – The Fortress of Faith",
             "startDate": "2027-02-06",
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -443,13 +513,17 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Hardstyle, rawstyle och uptempo i Gävle. Uppkallad efter den nederländska orten där den första hardstylefesten hölls år 2000.",
-            "url": "https://www.tickster.com/se/sv/events/cekbbrwuphb01c7/2027-02-06/zaandam-the-fortress-of-faith"
+            "description": "Radera, Wiqtory, Freddz, MC LilaLW och fler. 19.00 till runt 01.00. 18 år.",
+            "url": "https://www.tickster.com/se/sv/events/cekbbrwuphb01c7/2027-02-06/zaandam-the-fortress-of-faith",
+            "organizer": {
+              "@type": "Organization",
+              "name": "Dansklubb Zaandam"
+            }
           }
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 11,
           "item": {
             "@type": "MusicEvent",
             "name": "Nektra",
@@ -466,13 +540,17 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Hard dance-event i Karlstad",
-            "url": "https://www.tickster.com/se/sv/events/pw1tgn4jx6b8byn/2027-02-13/nektra-february-13-2027"
+            "description": "Lekkerfaces, Satirized, Adjuzt, So Juice, Testarossa, Miia Solar och Markz. 18 år.",
+            "url": "https://www.tickster.com/se/sv/events/pw1tgn4jx6b8byn/2027-02-13/nektra-february-13-2027",
+            "organizer": {
+              "@type": "Organization",
+              "name": "DAP Event"
+            }
           }
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 12,
           "item": {
             "@type": "MusicEvent",
             "name": "Reverze",
@@ -489,8 +567,8 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "26–27 februari, AFAS Dome + Lotto Arena. Säsongsöppnaren. Biljetterna är inte släppta än — förhandsanmälan ger första tillgång.",
-            "url": "https://www.reverze.be/pre-registration",
+            "description": "Temat är Disruption. Två arenor, två kvällar.",
+            "url": "https://www.reverze.be/tickets",
             "endDate": "2027-02-27",
             "organizer": {
               "@type": "Organization",
@@ -500,7 +578,34 @@
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 13,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Hard Paradise",
+            "startDate": "2027-03-12",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Serena Waterpark",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Esbo",
+                "addressCountry": "FI"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Rave i ett äventyrsbad. Dual Damage, Darren Styles, Da Tweekaz, Lekkerfaces, OKO, 99PRBLMZ, Devin Wild, Ikkhi, Hyperverb, BOBB, MC Robs, Miia Solar, MXY vs Zhaipaa och No Hero. 18.00 till 01.30.",
+            "url": "https://hardparadise.fi/",
+            "organizer": {
+              "@type": "Organization",
+              "name": "Hard Voltage Events"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
           "item": {
             "@type": "MusicEvent",
             "name": "Masters of Hardcore",
@@ -517,13 +622,40 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Hard dance-event i 's-Hertogenbosch",
+            "description": "Temat är The Masterplan.",
             "url": "https://www.mastersofhardcore.com/"
           }
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 15,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Nektra pres. Overkill",
+            "startDate": "2027-04-03",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "A75 Event, Johanneshov",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Stockholm",
+                "addressCountry": "SE"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Kili, Akimbo, Missy, Double Trouble och Fade. Värd är Nolz. Bara uptempo, 22.00 till 03.00. 18 år.",
+            "url": "https://nektra.tickivo.app/890370/nektra-pres-overkill-april-3-2027",
+            "organizer": {
+              "@type": "Organization",
+              "name": "DAP Event"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
           "item": {
             "@type": "MusicEvent",
             "name": "REBiRTH Festival",
@@ -540,14 +672,37 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Hard dance-event i Helvoirt",
+            "description": "Över 300 artister och 20 scener, bland dem en egen yta för zaag och krach. Temat är A Neverending Story.",
             "url": "https://www.rebirth-festival.nl/",
             "endDate": "2027-04-11"
           }
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 17,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Restricted – Moments Tour",
+            "startDate": "2027-04-09",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Trädgår'n",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Göteborg",
+                "addressCountry": "SE"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Restricted. Kvällen håller på till 04.00. 18 år.",
+            "url": "https://www.noje.se/goteborg/evenemang/restricted-gothenburg-april-9-40645"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
           "item": {
             "@type": "MusicEvent",
             "name": "Harmony of Hardcore",
@@ -556,7 +711,7 @@
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
             "location": {
               "@type": "Place",
-              "name": "Erp",
+              "name": "De Roost",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Erp",
@@ -564,12 +719,13 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Hard dance-event i Erp"
+            "description": "Festivalen fyller 20 år. Lineup och biljetter släpps 27 januari.",
+            "url": "https://www.harmonyofhardcore.nl/"
           }
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 19,
           "item": {
             "@type": "MusicEvent",
             "name": "Soundvault Festival",
@@ -592,7 +748,35 @@
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 20,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Solbrent Festival",
+            "startDate": "2027-05-21",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Odderøya",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Kristiansand",
+                "addressCountry": "NO"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Två scener, en för hardstyle och en för hard techno. 18 år.",
+            "url": "https://tikkio.com/events/65823-solbrent-2027",
+            "endDate": "2027-05-22",
+            "organizer": {
+              "@type": "Organization",
+              "name": "Bass Rave"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
           "item": {
             "@type": "MusicEvent",
             "name": "Intents Festival",
@@ -609,14 +793,14 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Hard dance-event i Oisterwijk",
+            "description": "Tre dagar med camping. Temat är Gate 27.",
             "url": "https://www.intentsfestival.nl/",
             "endDate": "2027-06-06"
           }
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 22,
           "item": {
             "@type": "MusicEvent",
             "name": "Defqon.1",
@@ -633,7 +817,7 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "24–27 juni, fyra dagar på Holy Grounds. Temat för 2027 är The Deepening. Efter att 2026 ställdes in fick alla biljettinnehavare välja mellan återbetalning och att behålla biljetten till 2027 — valet stängde i juli. Många behöll, så en stor del av platserna är redan tagna innan försäljningen öppnar. ",
+            "description": "Fyra dagar, temat The Deepening. Slutsålt. Q-dance har en väntelista. Många behöll sina biljetter när 2026 avbröts efter första dagen.",
             "url": "https://www.defqon1.com/",
             "endDate": "2027-06-27",
             "organizer": {
@@ -644,7 +828,55 @@
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 23,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Dominator",
+            "startDate": "2027-07-15",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "E3 Strand",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Eersel",
+                "addressCountry": "NL"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Över 200 artister. Campingen öppnar på torsdagen. Biljetterna släpps 25 januari klockan 19.",
+            "url": "https://www.dominatorfestival.com/",
+            "endDate": "2027-07-17"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "One Vision Festival",
+            "startDate": "2027-07-29",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Kristianstad",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Kristianstad",
+                "addressCountry": "SE"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Tre festivaldagar, 29 till 31 juli, och camping till söndagen. Lineup är inte annonserad ännu.",
+            "url": "https://secure.tickster.com/yznlwvhdn6d56gm",
+            "endDate": "2027-08-01"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
           "item": {
             "@type": "MusicEvent",
             "name": "Decibel Outdoor",
@@ -661,8 +893,8 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "30+ scener över hela hard dance-spektrumet.",
-            "url": "https://www.decibeloutdoor.com/",
+            "description": "Festivalen fyller 25 år. Över 30 scener med alla hårda stilar.",
+            "url": "https://www.decibeloutdoor.com/tickets",
             "endDate": "2027-08-29",
             "organizer": {
               "@type": "Organization",
@@ -672,7 +904,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 26,
           "item": {
             "@type": "MusicEvent",
             "name": "Syndicate",
@@ -689,8 +921,35 @@
               }
             },
             "image": "https://hardlist.se/bilder/dela/event.png",
-            "description": "Tysklands största inomhusevent för de hårdare stilarna sedan 2006. Fyra floors — mainstage, hardstyle, uptempo och early hardcore — med 40+ artister och upp till 20 000 besökare. Åldersgräns 16 år, till skillnad från nästan allt annat i genren.",
-            "url": "https://www.syndicate-festival.de/en"
+            "description": "Festivalen fyller 20 år. Fyra scener: mainstage, hardstyle, uptempo och early hardcore. Åldersgränsen är 16 år.",
+            "url": "https://www.syndicate-festival.de/en/tickets"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "MusicEvent",
+            "name": "Trønderdome",
+            "startDate": "2027-11-13",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Lager11",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Trondheim",
+                "addressCountry": "NO"
+              }
+            },
+            "image": "https://hardlist.se/bilder/dela/event.png",
+            "description": "Lineup är inte annonserad ännu. 18 år.",
+            "url": "https://tikkio.com/club-wonderland",
+            "organizer": {
+              "@type": "Organization",
+              "name": "Club-Wonderland"
+            }
           }
         }
       ]
@@ -774,7 +1033,7 @@
     </section>
 
     <aside class="hem-sida">
-      <section class="topp3 falt-vin fullt" aria-labelledby="toppRubrik">
+      <section class="topp3 falt-petrol fullt" aria-labelledby="toppRubrik">
         <div class="sektionshuvud">
           <h2 id="toppRubrik">Topplistan</h2>
           <a class="sektionslank" href="/topplista/">Hela listan</a>
@@ -792,6 +1051,13 @@
         <div class="snart-lista" id="snartLista">
           <p class="tom">Hämtar kalendern.</p>
         </div>
+      </section>
+
+      <section class="hor falt-orange fullt" aria-labelledby="horRubrik">
+        <h2 id="horRubrik">Vad är en zaag?</h2>
+        <p class="hor-text">Tryck på raw, sedan på zaag, så hör du varför halva scenen älskar den och andra halvan inte står ut.</p>
+        <div data-kicklabb data-kickar="euphoric,raw,uptempo,zaag" data-start="zaag"></div>
+        <a class="knapp" href="/stilar/">Alla stilar och kickar</a>
       </section>
     </aside>
 
@@ -840,7 +1106,9 @@
 </footer>
 
 <script src="/rader.js"></script>
-<script src="/rigg.js?v=2026-12-22b"></script>
+<script src="/dans.js?v=2026-12-22c"></script>
+<script src="/kick.js?v=2026-12-22c"></script>
+<script src="/rigg.js?v=2026-12-22c"></script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
 <script>
 /* Reservkopia av data/events.json, så att "Snart" visar något även när
@@ -860,16 +1128,15 @@ const SEED_EVENTS = [
       ],
       "city": "Hilvarenbeek, NL",
       "venue": "Beekse Bergen",
-      "lineup": "30+ scener över hela hard dance-spektrumet.",
-      "url": "https://www.decibeloutdoor.com/",
-      "urlText": "Mer info",
+      "lineup": "Festivalen fyller 25 år. Över 30 scener med alla hårda stilar.",
+      "url": "https://www.decibeloutdoor.com/tickets",
+      "urlText": "Biljetter",
       "arrangor": "B2S",
       "date": "2027-08-27",
       "dateEnd": "2027-08-29"
     },
     {
       "name": "Monday Bar Halloween Cruise",
-      "date": "2026-11-06",
       "region": "norden",
       "genrer": [
         "hardstyle"
@@ -878,8 +1145,8 @@ const SEED_EVENTS = [
       "venue": "Birka Gotland",
       "lineup": "6–7 november. Egen black floor för de hårdare stilarna.",
       "url": "https://www.mondaybar.com/",
-      "dateEnd": "2026-11-07",
-      "arrangor": "Monday Bar"
+      "arrangor": "Monday Bar",
+      "season": "normalt i början av november"
     },
     {
       "name": "Reverze",
@@ -893,9 +1160,9 @@ const SEED_EVENTS = [
       ],
       "city": "Antwerpen, BE",
       "venue": "AFAS Dome + Lotto Arena",
-      "lineup": "26–27 februari, AFAS Dome + Lotto Arena. Säsongsöppnaren. Biljetterna är inte släppta än — förhandsanmälan ger första tillgång.",
-      "url": "https://www.reverze.be/pre-registration",
-      "urlText": "Förhandsanmälan",
+      "lineup": "Temat är Disruption. Två arenor, två kvällar.",
+      "url": "https://www.reverze.be/tickets",
+      "urlText": "Biljetter",
       "dateEnd": "2027-02-27",
       "arrangor": "Bass Events"
     },
@@ -972,7 +1239,7 @@ const SEED_EVENTS = [
         "hardcore"
       ],
       "city": "Stockholm–Tallinn",
-      "season": "normalt i juni"
+      "season": "normalt i maj eller juni"
     },
     {
       "name": "One Vision Festival",
@@ -985,7 +1252,11 @@ const SEED_EVENTS = [
         "techno"
       ],
       "city": "Kristianstad, SE",
-      "season": "normalt i augusti"
+      "date": "2027-07-29",
+      "dateEnd": "2027-08-01",
+      "lineup": "Tre festivaldagar, 29 till 31 juli, och camping till söndagen. Lineup är inte annonserad ännu.",
+      "url": "https://secure.tickster.com/yznlwvhdn6d56gm",
+      "urlText": "Biljetter"
     },
     {
       "name": "Ascend",
@@ -1008,20 +1279,24 @@ const SEED_EVENTS = [
       "city": "'s-Hertogenbosch, NL",
       "venue": "Brabanthallen",
       "url": "https://www.mastersofhardcore.com/",
-      "urlText": "Mer info"
+      "urlText": "Biljetter",
+      "lineup": "Temat är The Masterplan."
     },
     {
       "name": "REBiRTH Festival",
       "date": "2027-04-09",
       "region": "europa",
       "genrer": [
+        "hardstyle",
         "raw",
-        "hardstyle"
+        "uptempo",
+        "hardcore"
       ],
       "city": "Helvoirt, NL",
       "url": "https://www.rebirth-festival.nl/",
-      "urlText": "Mer info",
-      "dateEnd": "2027-04-11"
+      "urlText": "Biljetter",
+      "dateEnd": "2027-04-11",
+      "lineup": "Över 300 artister och 20 scener, bland dem en egen yta för zaag och krach. Temat är A Neverending Story."
     },
     {
       "name": "Harmony of Hardcore",
@@ -1030,7 +1305,11 @@ const SEED_EVENTS = [
         "hardcore"
       ],
       "city": "Erp, NL",
-      "date": "2027-05-15"
+      "date": "2027-05-15",
+      "url": "https://www.harmonyofhardcore.nl/",
+      "urlText": "Biljetter 27 januari",
+      "lineup": "Festivalen fyller 20 år. Lineup och biljetter släpps 27 januari.",
+      "venue": "De Roost"
     },
     {
       "name": "Intents Festival",
@@ -1044,7 +1323,9 @@ const SEED_EVENTS = [
       "city": "Oisterwijk, NL",
       "venue": "Sportpark d'n Donk",
       "url": "https://www.intentsfestival.nl/",
-      "dateEnd": "2027-06-06"
+      "dateEnd": "2027-06-06",
+      "urlText": "Biljetter",
+      "lineup": "Tre dagar med camping. Temat är Gate 27."
     },
     {
       "name": "Defqon.1",
@@ -1058,9 +1339,9 @@ const SEED_EVENTS = [
       ],
       "city": "Biddinghuizen, NL",
       "venue": "Walibi Holland",
-      "lineup": "24–27 juni, fyra dagar på Holy Grounds. Temat för 2027 är The Deepening. Efter att 2026 ställdes in fick alla biljettinnehavare välja mellan återbetalning och att behålla biljetten till 2027 — valet stängde i juli. Många behöll, så en stor del av platserna är redan tagna innan försäljningen öppnar. Biljettsläpp 27 oktober för medlemmar, 31 oktober för alla.",
+      "lineup": "Fyra dagar, temat The Deepening. Slutsålt. Q-dance har en väntelista. Många behöll sina biljetter när 2026 avbröts efter första dagen.",
       "url": "https://www.defqon1.com/",
-      "urlText": "Biljettsläpp 27–31 oktober",
+      "urlText": "Väntelista",
       "dateEnd": "2027-06-27",
       "arrangor": "Q-dance"
     },
@@ -1071,7 +1352,12 @@ const SEED_EVENTS = [
         "hardcore"
       ],
       "city": "Eersel, NL",
-      "season": "normalt i juli"
+      "date": "2027-07-15",
+      "dateEnd": "2027-07-17",
+      "venue": "E3 Strand",
+      "lineup": "Över 200 artister. Campingen öppnar på torsdagen. Biljetterna släpps 25 januari klockan 19.",
+      "url": "https://www.dominatorfestival.com/",
+      "urlText": "Biljetter 25 januari"
     },
     {
       "name": "Supremacy",
@@ -1081,7 +1367,7 @@ const SEED_EVENTS = [
       ],
       "city": "'s-Hertogenbosch, NL",
       "venue": "Brabanthallen",
-      "lineup": "Arrangeras av Art of Dance. Rawstyle-flaggskeppet. Nästan hela programmet består av liveshows på en enda scen, vilket skiljer det från de flesta festivaler i genren.",
+      "lineup": "Raw i en enda hall, nästan bara liveset.",
       "url": "https://www.supremacy.nl/",
       "urlText": "Mer info",
       "arrangor": "Art of Dance",
@@ -1091,13 +1377,16 @@ const SEED_EVENTS = [
       "name": "Syndicate",
       "region": "europa",
       "genrer": [
-        "hardcore"
+        "hardcore",
+        "uptempo",
+        "hardstyle"
       ],
       "city": "Dortmund, DE",
       "venue": "Westfalenhallen",
-      "lineup": "Tysklands största inomhusevent för de hårdare stilarna sedan 2006. Fyra floors — mainstage, hardstyle, uptempo och early hardcore — med 40+ artister och upp till 20 000 besökare. Åldersgräns 16 år, till skillnad från nästan allt annat i genren.",
-      "url": "https://www.syndicate-festival.de/en",
-      "date": "2027-10-02"
+      "lineup": "Festivalen fyller 20 år. Fyra scener: mainstage, hardstyle, uptempo och early hardcore. Åldersgränsen är 16 år.",
+      "url": "https://www.syndicate-festival.de/en/tickets",
+      "date": "2027-10-02",
+      "urlText": "Biljetter"
     },
     {
       "name": "REBELLiON Indoor — Break The System",
@@ -1114,17 +1403,15 @@ const SEED_EVENTS = [
     },
     {
       "name": "Thunderdome",
-      "date": "2026-12-11",
       "region": "europa",
       "genrer": [
         "hardcore"
       ],
       "city": "Antwerpen, BE",
       "venue": "AFAS Dome",
-      "lineup": "11–12 december. Hardcore-varumärket som startade 1992 och byggde hela gabberkulturen. Hela scenen samlas, från early till terror.",
       "url": "https://www.thunderdome.com/",
-      "dateEnd": "2026-12-12",
-      "arrangor": "ID&T"
+      "arrangor": "ID&T",
+      "season": "normalt i december"
     },
     {
       "name": "Supremacy – Return to the Classics",
@@ -1135,9 +1422,10 @@ const SEED_EVENTS = [
       ],
       "city": "Utrecht, NL",
       "venue": "Jaarbeurs",
-      "url": "https://www.mastersofhardcore.com/events/supremacy-2027-return-to-the-classics/",
-      "urlText": "Mer info",
-      "arrangor": "Masters of Hardcore"
+      "url": "https://www.supremacyclassics.nl/",
+      "urlText": "Biljetter",
+      "arrangor": "Art of Dance",
+      "lineup": "Raw från åren då stilen tog form, som liveset."
     },
     {
       "name": "Deztination",
@@ -1166,7 +1454,10 @@ const SEED_EVENTS = [
       ],
       "city": "Karlstad, SE",
       "venue": "Nöjesfabriken",
-      "url": "https://www.tickster.com/se/sv/events/pw1tgn4jx6b8byn/2027-02-13/nektra-february-13-2027"
+      "url": "https://www.tickster.com/se/sv/events/pw1tgn4jx6b8byn/2027-02-13/nektra-february-13-2027",
+      "lineup": "Lekkerfaces, Satirized, Adjuzt, So Juice, Testarossa, Miia Solar och Markz. 18 år.",
+      "arrangor": "DAP Event",
+      "urlText": "Biljetter"
     },
     {
       "name": "Timetwister",
@@ -1185,7 +1476,7 @@ const SEED_EVENTS = [
       "arrangor": "Midnight Collective"
     },
     {
-      "name": "Zaandam",
+      "name": "Zaandam – The Fortress of Faith",
       "date": "2027-02-06",
       "region": "norden",
       "genrer": [
@@ -1195,25 +1486,166 @@ const SEED_EVENTS = [
       ],
       "city": "Gävle, SE",
       "venue": "Gasklockorna, Stora Retorten",
-      "lineup": "Hardstyle, rawstyle och uptempo i Gävle. Uppkallad efter den nederländska orten där den första hardstylefesten hölls år 2000.",
+      "lineup": "Radera, Wiqtory, Freddz, MC LilaLW och fler. 19.00 till runt 01.00. 18 år.",
       "urlText": "Biljetter",
-      "url": "https://www.tickster.com/se/sv/events/cekbbrwuphb01c7/2027-02-06/zaandam-the-fortress-of-faith"
+      "url": "https://www.tickster.com/se/sv/events/cekbbrwuphb01c7/2027-02-06/zaandam-the-fortress-of-faith",
+      "arrangor": "Dansklubb Zaandam"
     },
     {
-      "name": "Sana Duri",
+      "name": "Sana Duri – The Great Alignment",
       "date": "2027-01-30",
       "region": "norden",
       "genrer": [
         "hardstyle",
         "raw",
+        "hardcore",
         "uptempo"
       ],
       "city": "Mölndal, SE",
       "venue": "Åby Arena",
-      "lineup": "Lineup är inte annonserad ännu.",
-      "url": "https://sanaduri.se/",
+      "lineup": "Headhunterz, Da Tweekaz, Audiotricz, Sound Rush, D-Block & S-te-Fan, Ran-D, Act of Rage vs D-Sturb, Regain vs Rejecta vs Unresolved, Evil Activities vs Korsakoff, Max Enforcer, Kemal, Mish och MC Villain. Fyra scener, 12.00 till 01.00. 18 år.",
+      "url": "https://secure.tickster.com/sv/47kznw2g1bzjdv6",
       "urlText": "Biljetter",
       "arrangor": "Shuffle Group"
+    },
+    {
+      "name": "Nektra pres. Overkill",
+      "date": "2027-04-03",
+      "region": "norden",
+      "genrer": [
+        "uptempo"
+      ],
+      "city": "Stockholm, SE",
+      "venue": "A75 Event, Johanneshov",
+      "lineup": "Kili, Akimbo, Missy, Double Trouble och Fade. Värd är Nolz. Bara uptempo, 22.00 till 03.00. 18 år.",
+      "url": "https://nektra.tickivo.app/890370/nektra-pres-overkill-april-3-2027",
+      "urlText": "Biljetter",
+      "arrangor": "DAP Event"
+    },
+    {
+      "name": "Harderpeople",
+      "date": "2026-12-25",
+      "region": "norden",
+      "genrer": [
+        "techno"
+      ],
+      "city": "Göteborg, SE",
+      "venue": "Monument",
+      "lineup": "F*ck Xmas, I want hard techno. Juldagen från 21.30.",
+      "url": "https://www.tickster.com/se/sv/events/7kkdkarf0u6h7w6/2026-12-25/harderpeople-f-ck-xmas-i-want-hard-techno-25-12",
+      "urlText": "Biljetter",
+      "arrangor": "Harderpeople"
+    },
+    {
+      "name": "Restricted – Moments Tour",
+      "date": "2027-04-09",
+      "region": "norden",
+      "genrer": [
+        "techno",
+        "hardstyle",
+        "raw"
+      ],
+      "city": "Göteborg, SE",
+      "venue": "Trädgår'n",
+      "lineup": "Restricted. Kvällen håller på till 04.00. 18 år.",
+      "url": "https://www.noje.se/goteborg/evenemang/restricted-gothenburg-april-9-40645",
+      "urlText": "Mer info"
+    },
+    {
+      "name": "Gearbox – The Grand Tour Finland",
+      "date": "2027-01-01",
+      "region": "norden",
+      "genrer": [
+        "raw",
+        "hardcore"
+      ],
+      "city": "Helsingfors, FI",
+      "venue": "Vanha Ylioppilastalo",
+      "lineup": "Lil Texas, So Juice, Anderex, Deezl, BMBERJCK, Miia Solar, Hardravers, Yugimas, Sasha F, Bionator Project, Arkestra och Emtity. 20.00 till 04.00. 18 år.",
+      "url": "https://biletti.fi/e/ravespace-presents-gearbox-the-grand-tour-finland-helsinki",
+      "urlText": "Biljetter",
+      "arrangor": "Ravespace"
+    },
+    {
+      "name": "Hard Paradise",
+      "date": "2027-03-12",
+      "region": "norden",
+      "genrer": [
+        "hardstyle",
+        "raw",
+        "uptempo",
+        "hardcore"
+      ],
+      "city": "Esbo, FI",
+      "venue": "Serena Waterpark",
+      "lineup": "Rave i ett äventyrsbad. Dual Damage, Darren Styles, Da Tweekaz, Lekkerfaces, OKO, 99PRBLMZ, Devin Wild, Ikkhi, Hyperverb, BOBB, MC Robs, Miia Solar, MXY vs Zhaipaa och No Hero. 18.00 till 01.30.",
+      "url": "https://hardparadise.fi/",
+      "urlText": "Biljetter",
+      "arrangor": "Hard Voltage Events"
+    },
+    {
+      "name": "Hard Musikk: Bass Cave",
+      "date": "2027-01-09",
+      "region": "norden",
+      "genrer": [
+        "hardcore",
+        "techno",
+        "hardstyle",
+        "raw",
+        "uptempo"
+      ],
+      "city": "Oslo, NO",
+      "venue": "Labyrinth",
+      "lineup": "Killswitch, Hyprdrve, Refelct b2b Svane, Markz, Fade och MC Ruud. 21.00 till 03.00. 20 år.",
+      "url": "https://billet.to/2104289-clubbingno",
+      "urlText": "Biljetter",
+      "arrangor": "Clubbing.no"
+    },
+    {
+      "name": "Solbrent Festival",
+      "date": "2027-05-21",
+      "dateEnd": "2027-05-22",
+      "region": "norden",
+      "genrer": [
+        "hardstyle",
+        "techno"
+      ],
+      "city": "Kristiansand, NO",
+      "venue": "Odderøya",
+      "lineup": "Två scener, en för hardstyle och en för hard techno. 18 år.",
+      "url": "https://tikkio.com/events/65823-solbrent-2027",
+      "urlText": "Biljetter",
+      "arrangor": "Bass Rave"
+    },
+    {
+      "name": "Trønderdome",
+      "date": "2027-11-13",
+      "region": "norden",
+      "genrer": [],
+      "city": "Trondheim, NO",
+      "venue": "Lager11",
+      "lineup": "Lineup är inte annonserad ännu. 18 år.",
+      "url": "https://tikkio.com/club-wonderland",
+      "urlText": "Biljetter",
+      "arrangor": "Club-Wonderland"
+    },
+    {
+      "name": "Elusion Festival – Whispers of Valhalla",
+      "date": "2027-01-08",
+      "dateEnd": "2027-01-09",
+      "region": "norden",
+      "genrer": [
+        "hardstyle",
+        "raw",
+        "hardcore",
+        "uptempo"
+      ],
+      "city": "Odense, DK",
+      "venue": "SJF Bank Arena",
+      "lineup": "Två kvällar med bland andra D-Sturb på fredagen och Angerfist, Gunz For Hire, Dimitri K och MC Robs.",
+      "url": "https://elusionevents.com/tickets",
+      "urlText": "Biljetter",
+      "arrangor": "Elusion Events"
     }
   ];
 /* SEED_EVENTS:END */
@@ -1395,6 +1827,9 @@ function ritaNedrakning(rot, mal, namn){
   nedrakning = setInterval(() => uppdatera(false), 30000);
 }
 
+/* Samma steg per genre som på högtalarväggen (rigg.js). */
+const DANS = { hardstyle:'marsch', raw:'hopp', uptempo:'hakk', hardcore:'spark', techno:'twist' };
+
 function ritaNasta(e, t){
   const d = lasDatum(e.date);
   const ar = d.getFullYear() !== t.getFullYear() ? ' ' + d.getFullYear() : '';
@@ -1405,12 +1840,12 @@ function ritaNasta(e, t){
   const framtid = Math.round((d - t) / 86400000) >= 2;
   $('nastaEvent').innerHTML =
     '<article class="ruta nasta">' +
-      '<span class="nasta-ljus" aria-hidden="true">' + genrer.map(g => '<i class="g-' + g + '"></i>').join('') + '</span>' +
+      '<canvas class="dans nasta-dans" aria-hidden="true" data-dans="' + (genrer.length ? genrer : ['hardstyle']).map(g => DANS[g] || 'hopp').join() + '" data-farg="' + (genrer.length ? genrer.map(g => '--' + g).join() : '--orange') + '" data-antal="' + (genrer.length || 1) + '" data-bpm="150" data-vinkel="-28,34,-20,40,24" data-huvud="keps,svans,kal,hatt,keps" data-hojd="1.95" data-efter=".21"></canvas>' +
       '<div class="nasta-topp">' +
         '<span class="nasta-datum"><span class="nasta-dag">' + d.getDate() + '</span>' +
           '<span class="nasta-man">' + MANADER_KORT[d.getMonth()] + ar + '</span></span>' +
         '<div class="nasta-namnet">' + (framtid ? '' : '<span class="nasta-kvar">' + kvarText(e, t) + '</span>') +
-          '<h3 class="nasta-namn">' + esc(e.name) + '</h3></div>' +
+          '<h3 class="nasta-namn" style="--ord:' + Math.max(...String(e.name).split(/[\s-]+/).map(o => o.length)) + '">' + esc(e.name) + '</h3></div>' +
       '</div>' +
       (framtid ? '<p class="nedrakning" role="timer" id="nedrakning"></p>' : '') +
       (plats ? '<p class="nasta-plats">' + esc(plats) + '</p>' : '') +
@@ -1421,6 +1856,7 @@ function ritaNasta(e, t){
          biljettknappen. */
       (e.url ? '<div class="nasta-knappar"><a class="knapp knapp-sek" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.urlText || 'Biljetter') + '</a></div>' : '') +
     '</article>';
+  if (window.hardlistDans) window.hardlistDans.satt($('nastaEvent'));
   if (framtid) ritaNedrakning($('nedrakning'), midnattSvensk(e.date), d.getDate() + ' ' + MANADER_HELA[d.getMonth()]);
 }
 

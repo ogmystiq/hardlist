@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/events/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4D12">
+<meta name="theme-color" content="#FF4F1F">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
-<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
 <style>
 .sektion{margin-top:52px;scroll-margin-top:16px}
 .sidhuvud + .sektion{margin-top:0}
@@ -97,7 +97,7 @@ a.event .event-genrer{margin-right:-24px}
 .event.nasta-event{margin:0 calc(50% - 50vw) 10px;padding:34px var(--kant) 38px;grid-template-columns:minmax(0,1fr);gap:18px;background:var(--bg);color:var(--text)}
 .nasta-event > *{grid-column:1}
 .nasta-event .datum{flex-direction:row;align-items:flex-end;gap:12px}
-.nasta-event .datum-dag{font-stretch:140%;font-size:min(34vw,160px);line-height:.74}
+.nasta-event .datum-dag{color:var(--orange);font-stretch:140%;font-size:min(34vw,160px);line-height:.74}
 .nasta-event .datum-man{font-family:var(--rubrik);font-weight:900;font-size:24px;line-height:.9;color:var(--text)}
 .nasta-event .event-namn{font-stretch:92%;font-size:clamp(34px,10vw,48px);line-height:1}
 .nasta-event .event-plats{font-size:19px;color:var(--text)}
@@ -169,12 +169,12 @@ a.event .event-genrer{margin-right:-24px}
 .karta{overflow-x:auto;margin:22px calc(50% - 50vw) 18px;background:var(--yta-2)}
 .karta svg{display:block;width:100%;min-width:720px;height:auto}
 .karta text{font-family:'Archivo',system-ui,sans-serif}
-.k-text{font-size:15px;font-weight:650;fill:#33060C}
+.k-text{font-size:15px;font-weight:650;fill:#052A33}
 .k-ljus{fill:#fff}
-.k-dov{font-weight:500;fill:#F6D3C8}
+.k-dov{font-weight:500;fill:#CFE3E5}
 .karta .k-mellan{font-family:'Anybody','Archivo',sans-serif;font-stretch:92%;font-size:26px;font-weight:900;fill:#fff}
 .karta .k-stor{font-family:'Anybody','Archivo',sans-serif;font-stretch:92%;font-size:40px;font-weight:900;fill:#fff}
-.k-avstand text{font-size:14px;font-weight:550;fill:#33060C}
+.k-avstand text{font-size:14px;font-weight:550;fill:#052A33}
 .not + .not{margin-top:4px}
 .panel + .not{margin-top:36px}
 .camping-rad{margin-top:44px}
@@ -200,9 +200,9 @@ a.event .event-genrer{margin-right:-24px}
   .event.nasta-event{grid-template-columns:auto minmax(0,1fr);column-gap:72px;padding-block:80px 84px;margin-bottom:24px;align-items:end}
   .nasta-event > .datum{grid-column:1;grid-row:1 / 3}
   .nasta-event > :not(.datum){grid-column:2;justify-self:start}
-  .nasta-event .datum-dag{font-size:min(24vw,360px)}
+  .nasta-event .datum-dag{font-size:min(20vw,330px)}
   .nasta-event .datum-man{font-size:44px}
-  .nasta-event .event-namn{font-stretch:108%;font-size:clamp(52px,5.4vw,92px)}
+  .nasta-event .event-namn{font-stretch:100%;font-size:clamp(44px,4.5vw,84px)}
   .nasta-event .event-plats{font-size:26px}
   .nasta-event .event-text{font-size:20px}
   .nasta-event .genre-platta{font-size:18px;padding:7px 16px}
@@ -236,7 +236,7 @@ a.event .event-genrer{margin-right:-24px}
 }
 </style>
 </head>
-<body>
+<body class="hall-orange">
 
 <a class="hoppa" href="#innehall">Till innehållet</a>
 
@@ -254,9 +254,11 @@ a.event .event-genrer{margin-right:-24px}
 
 <main class="sida" id="innehall">
 
-  <div class="sidhuvud">
+  <div class="sidhuvud med-dans dans-rad">
     <h1 style="--tecken:5">Event</h1>
     <p class="ingress">Bekräftade rave i Norden och Europa, och guider till de stora festivalerna.</p>
+    <canvas class="dans" aria-hidden="true" data-dans="hopp,vagg,hopp,enben" data-bpm="150" data-tat=".62" data-platt data-farg="--tegel" data-hojd="1.75" data-ned=".18" data-efter=".19" data-vinkel="0,30,-20,10" data-huvud="kal,keps,svans,kal,hatt"></canvas>
+    <canvas class="dans" aria-hidden="true" data-dans="hopp,vagg,twist" data-bpm="150" data-tat="1.05" data-farg="--petrol" data-hojd="2" data-ned=".34" data-efter=".31" data-vinkel="8,-24,16,-10" data-huvud="keps,svans,kal,hatt"></canvas>
   </div>
 
   <section class="sektion" id="kalender" aria-labelledby="kalRubrik">
@@ -313,7 +315,7 @@ a.event .event-genrer{margin-right:-24px}
     <p class="sektionstext">Scener, timing, profil och kostnad för de stora eventen. Välj en festival.</p>
     <div class="not">
         <b>Läs det här innan du packar</b>
-        Reglerna nedan är hämtade från arrangörernas egna sidor, men de <strong>ändras varje år</strong> — alkoholgränser, tillåtna högtalare, gasol, tältstorlekar och tider. Använd dem som en bild av vad som brukar gälla, inte som facit. Kolla alltid arrangörens egen do's &amp; don'ts innan du lastar bilen. Det är den enda källan som räknas i grinden.
+        Reglerna nedan är hämtade från arrangörernas egna sidor, men de <strong>ändras varje år</strong>. Det gäller alkohol, högtalare, gasol, tältstorlekar och tider. Läs alltid arrangörens egen do's &amp; don'ts innan du lastar bilen. Det är den som gäller i grinden.
       </div>
     <div class="rull flikar" id="picker" role="tablist" aria-label="Välj festival">
         <button class="chip" type="button" id="flik-defqon" data-f="defqon" role="tab" aria-controls="defqon" aria-selected="true">Defqon.1</button>
@@ -336,22 +338,20 @@ a.event .event-genrer{margin-right:-24px}
         </header>
 
         <div class="not">
-          <b>2026 ställdes in — och det påverkar 2027</b>
-          Defqon.1 2026 ("Sacred Oath") öppnade 25 juni men avbröts efter första dagen. KNMI utfärdade Nederländernas första kod röd för extrem värme någonsin, med temperaturer mot 40 grader, och Q-dance stängde grindarna i samråd med myndigheterna. Räkna med att värmeplanering blir en permanent del av festivalen framåt.
+          <b>2027 är slutsålt</b>
+          Q-dance har en väntelista i sin biljettbutik. Där säljs även boende och resor. Köper du i andra hand, använd bara försäljning som arrangören själv länkar till.
         </div>
 
         <div class="not">
-          <b>Nästa upplaga: 24–27 juni 2027</b>
-          Alla som hade biljett 2026 fick välja mellan full återbetalning och att behålla biljetten till 2027, till samma pris och skyddad mot höjningar. Valet stängde i slutet av juli 2026 och var slutgiltigt. <strong>Många behöll sina biljetter</strong>, vilket betyder att en stor del av platserna är tagna innan den öppna försäljningen ens börjar. Boende och resepaket kunde däremot inte flyttas över utan återbetalades.
-          <br><br>
-          Temat för 2027 är The Deepening. Bara en fjärdedel av biljetterna finns kvar, eftersom de flesta behöll sina biljetter från 2026. Biljettsläpp: 27 oktober för DEDIQATED-medlemmar, max två biljetter per order. 29 oktober Travel &amp; Stay. 31 oktober allmänt släpp. Den som hade Travel &amp; Stay 2026 och behöll biljetten får boka boende först, 8 oktober. Biljetterna säljs i Q-dance egen shop och kräver ett Paylogic-konto. Försäljningen sker i en virtuell kö, och den som laddar om sidan hamnar sist.
+          <b>Därför gick det så fort</b>
+          Defqon.1 2026 öppnade den 25 juni och avbröts efter första dagen. Nederländerna hade fått sin första röda varning för extrem värme någonsin, och Q-dance stängde grindarna i samråd med myndigheterna. Alla med biljett fick välja mellan pengarna tillbaka och en plats 2027. <strong>Många behöll sina biljetter</strong>, så det fanns få kvar när försäljningen öppnade i oktober. Temat 2027 är The Deepening.
         </div>
 
         <dl class="facts">
           <div><dt>Storlek</dt><dd>Världens största hard dance-festival. Rekordåret 2023 hade 250 000 besökare från 110 länder över fyra dagar. Över 350 artister bokade 2026.</dd></div>
-          <div><dt>Camping</dt><dd>Ja — "Wasted Lands". Incheckning från torsdag morgon, utcheckning måndag.</dd></div>
+          <div><dt>Camping</dt><dd>Ja, ”Wasted Lands”. Incheckning från torsdag morgon, utcheckning måndag.</dd></div>
           <div><dt>Ålder</dt><dd>18+, original-leg krävs. Kopia godkänns inte.</dd></div>
-          <div><dt>Pris</dt><dd>Helgbiljett med camping låg på 339,95 euro 2026, dagsbiljett runt 115 euro. Mot 95 euro 2013 är det en ökning på cirka 258 procent i tretton år.</dd></div>
+          <div><dt>Pris</dt><dd>Helgbiljett med camping låg på 339,95 euro 2026, dagsbiljett runt 115 euro. 2013 kostade den 95 euro.</dd></div>
           <div><dt>Avstånd</dt><dd>Cirka 75 km från Amsterdam, 90 km från Schiphol.</dd></div>
         </dl>
 
@@ -360,23 +360,23 @@ a.event .event-genrer{margin-right:-24px}
         <ul class="stages">
           <li><b><span class="scen scen-red" aria-hidden="true"></span>RED</b><span>Mainstage, utomhus. Hardstyle och euphoric, de största namnen. Här ligger Opening Ceremony och Endshow.</span></li>
           <li><b><span class="scen scen-blue" aria-hidden="true"></span>BLUE</b><span>Inomhus. Hardstyle och raw, ofta det tyngre och mer experimentella. Öppnar helgen på torsdag med The Gathering.</span></li>
-          <li><b><span class="scen scen-black" aria-hidden="true"></span>BLACK</b><span>Inomhus. Hardcore, frenchcore och uptempo. Ligger djupare in på området än RED — räkna med 5–8 minuters promenad, mer när det är fullt.</span></li>
+          <li><b><span class="scen scen-black" aria-hidden="true"></span>BLACK</b><span>Inomhus. Hardcore, frenchcore och uptempo. Ligger djupare in på området än RED. Räkna med 5–8 minuters promenad, mer när det är fullt.</span></li>
           <li><b><span class="scen scen-indigo" aria-hidden="true"></span>INDIGO</b><span>Tillsammans med BLACK den djupaste raw-bokningen på hela europeiska kalendern.</span></li>
           <li><b>Roterande</b><span><span class="scen-namn"><span class="scen scen-magenta" aria-hidden="true"></span>MAGENTA</span>, <span class="scen-namn"><span class="scen scen-green" aria-hidden="true"></span>GREEN</span>, <span class="scen-namn"><span class="scen scen-pink" aria-hidden="true"></span>PINK</span>, <span class="scen-namn"><span class="scen scen-uv" aria-hidden="true"></span>UV</span> och <span class="scen-namn"><span class="scen scen-gold" aria-hidden="true"></span>GOLD</span> byter roll mellan åren. GOLD är klassiker- och legendsscenen.</span></li>
         </ul>
 
         <h4>Dagarna</h4>
         <ul>
-          <li><strong>Torsdag</strong> — The Gathering. Bara några scener öppnar, sen kväll. Lugnaste dagen och bäst för att lära känna området innan det blir fullt.</li>
-          <li><strong>Fredag</strong> — full festivaldag, i praktiken likvärdig med lördag.</li>
-          <li><strong>Lördag</strong> — toppdagen. Power Hour och The Spotlight. Allt är fullt, överallt.</li>
-          <li><strong>Söndag</strong> — Legends Day, avslutas med Endshow på RED.</li>
+          <li><strong>Torsdag.</strong> The Gathering. Bara några scener öppnar, sen kväll. Lugnaste dagen och bäst för att lära känna området innan det blir fullt.</li>
+          <li><strong>Fredag.</strong> Full festivaldag, i praktiken likvärdig med lördag.</li>
+          <li><strong>Lördag.</strong> Toppdagen. Power Hour och The Spotlight. Allt är fullt, överallt.</li>
+          <li><strong>Söndag.</strong> Legends Day, avslutas med Endshow på RED.</li>
         </ul>
 
         <h4>Att röra sig på området</h4>
         <div class="not">
           <b>Snabbaste vägen ut från RED</b>
-          Enligt besökare är det oftast <strong>bakåt, bakom scenen</strong> — inte tillbaka samma väg. Publiken strömmar mot huvudingången medan transportytorna bakom mainstage står nästan tomma. Exakt var utgången ligger flyttas mellan åren, så ladda ner Q-dance <strong>officiella interaktiva karta</strong> i mobilen innan du åker, medan du har nät.
+          Enligt besökare är det oftast <strong>bakåt, bakom scenen</strong>, inte tillbaka samma väg. Publiken strömmar mot huvudingången medan transportytorna bakom mainstage står nästan tomma. Exakt var utgången ligger flyttas mellan åren, så ladda ner Q-dance <strong>officiella interaktiva karta</strong> i mobilen innan du åker, medan du har nät.
         </div>
         <p>Det här funkar däremot varje år, på varje stor festival:</p>
         <ul>
@@ -386,7 +386,7 @@ a.event .event-genrer{margin-right:-24px}
           <li><strong>Efter Endshow går hela festivalen ut samtidigt.</strong> Antingen är du bland de första, eller så sätter du dig ner en halvtimme. Mellanläget är sämst.</li>
           <li><strong>Toaletterna längst från scenerna har alltid kortast kö.</strong> Samma med barerna.</li>
           <li><strong>Ladda armbandet hemifrån.</strong> Top-up-köerna är värst precis vid öppning.</li>
-          <li><strong>Bestäm en fast mötesplats</strong> — en matvagn eller ett stagenamn, aldrig "vid scenen".</li>
+          <li><strong>Bestäm en fast mötesplats.</strong> En matvagn eller ett stagenamn, aldrig ”vid scenen”.</li>
         </ul>
 
         <div class="not">
@@ -399,10 +399,10 @@ a.event .event-genrer{margin-right:-24px}
       <article class="panel" id="decibel" role="tabpanel" aria-labelledby="flik-decibel" hidden>
         <header class="panel-huvud">
           <h3>Decibel Outdoor</h3>
-          <ul class="panel-fakta"><li>Beekse Bergen, Hilvarenbeek, NL</li><li>mitten av augusti</li></ul>
+          <ul class="panel-fakta"><li>Beekse Bergen, Hilvarenbeek, NL</li><li>27–29 augusti 2027</li></ul>
         </header>
         <dl class="facts">
-          <div><dt>Bredd</dt><dd>Störst spännvidd av alla. Över 30 scener som täcker mainstream hardstyle, raw, hardcore, uptempo, frenchcore och hard techno — varje gren får sin egen scen.</dd></div>
+          <div><dt>Bredd</dt><dd>Störst spännvidd av alla, och 25 år 2027. Över 30 scener med hardstyle, raw, hardcore, uptempo, frenchcore och hard techno. Varje gren får sin egen scen.</dd></div>
           <div><dt>Camping</dt><dd>Ja, på ett semesterområde. Riktiga faciliteter, duschar och matvagnar.</dd></div>
           <div><dt>Alkohol</dt><dd>1,5 liter per person på campingen, under 15 procent. Alkoholfritt obegränsat.</dd></div>
           <div><dt>Viktigt</dt><dd>Ingen dryck alls får bäras in på festivalområdet, inte ens alkoholfri.</dd></div>
@@ -410,7 +410,7 @@ a.event .event-genrer{margin-right:-24px}
         <h4>Vad du behöver veta</h4>
         <ul>
           <li>Med 30+ scener kan du <strong>inte se allt</strong>. Välj tre scener per dag och släpp resten.</li>
-          <li>Bästa festivalen om du inte vet vilken gren du gillar — du kan prova hela spektrumet på en helg.</li>
+          <li>Bästa festivalen om du inte vet vilken gren du gillar. Du hinner prova alla på en helg.</li>
           <li>Eftersom ingen dryck får tas in på området, <strong>budgetera för barpriser</strong> alla dagarna.</li>
           <li>Campingen är en semesterpark, inte en åker. Högre komfort, men också fler regler.</li>
         </ul>
@@ -425,14 +425,14 @@ a.event .event-genrer{margin-right:-24px}
         </header>
         <dl class="facts">
           <div><dt>Senaste upplagan</dt><dd>5–7 juni 2026, temat Rise of Titans, anthem av Vertile och The Saints.</dd></div>
-          <div><dt>Nästa</dt><dd>4–6 juni 2027 på Sportpark d'n Donk.</dd></div>
+          <div><dt>Nästa</dt><dd>4–6 juni 2027 på Sportpark d'n Donk. Temat är Gate 27 och biljetterna säljs.</dd></div>
           <div><dt>Profil</dt><dd>Bredare än de rena hardstyle-festivalerna. Hardstyle, hardcore och uptempo över flera scener. Alpha-scenen är hemvist för den hårdare publiken.</dd></div>
           <div><dt>Camping</dt><dd>IntentsCity. Egen mat och dryck tillåten på campingen, inte på festivalområdet.</dd></div>
           <div><dt>Tältregel</dt><dd>Tältet får vara för högst en person mer än ni är. Sover ni fyra får ni ha ett femmannatält.</dd></div>
         </dl>
         <h4>Vad du behöver veta</h4>
         <ul>
-          <li>Du får <strong>gå ut och in från campingen</strong> under angivna tider — bra om du vill sova ordentligt en stund.</li>
+          <li>Du får <strong>gå ut och in från campingen</strong> under angivna tider. Bra om du vill sova ordentligt en stund.</li>
           <li>Ett badhus har öppet dygnet runt. Ovanligt, och värt mycket på dag tre.</li>
           <li>Butik finns på campingen, så du behöver inte överpacka dryck.</li>
           <li>Ungefär en sixpack öl eller två flaskor vin per person är gränsen på campingen.</li>
@@ -444,20 +444,20 @@ a.event .event-genrer{margin-right:-24px}
       <article class="panel" id="dominator" role="tabpanel" aria-labelledby="flik-dominator" hidden>
         <header class="panel-huvud">
           <h3>Dominator</h3>
-          <ul class="panel-fakta"><li>E3 Strand, Eersel, NL</li><li>Normalt i juli</li></ul>
+          <ul class="panel-fakta"><li>E3 Strand, Eersel, NL</li><li>15–17 juli 2027</li></ul>
         </header>
         <dl class="facts">
-          <div><dt>Senaste upplagan</dt><dd>17–18 juli 2026, temat Fatal Fortune. Nästa brukar ligga i juli, datum inte släppt.</dd></div>
-          <div><dt>Storlek</dt><dd>10 scener, över 200 artister, med fullt program även på fredagen.</dd></div>
-          <div><dt>Profil</dt><dd>Världens största renodlade hardcore-festival. Hela programmet ligger i den hårdare änden — ingen euphoric hardstyle att tala om.</dd></div>
+          <div><dt>Senaste upplagan</dt><dd>17–18 juli 2026, temat Fatal Fortune.</dd></div>
+          <div><dt>Nästa</dt><dd>15–17 juli 2027, med campingen öppen från torsdagen. Biljetterna släpps 25 januari klockan 19.</dd></div>
+          <div><dt>Storlek</dt><dd>Över 200 artister och mer än 50 000 besökare, enligt arrangören.</dd></div>
+          <div><dt>Profil</dt><dd>Världens största renodlade hardcore-festival. Nästan ingen euphoric alls.</dd></div>
           <div><dt>Camping</dt><dd>Ja, sedan återkomsten 2022. Även förfest.</dd></div>
         </dl>
         <h4>Vad du behöver veta</h4>
         <ul>
           <li>Det här är <strong>inte en nybörjarfestival</strong>. Publiken kan sina låtar och tempot ligger högt hela dagen.</li>
-          <li>Öronproppar är obligatoriskt, inte valfritt.</li>
-          <li>Drar den mest hängivna publiken i hela scenen. Stämningen är därefter.</li>
-          <li>Kolla arrangörens sida för årets camping- och dryckesregler — jag har inte verifierat dem.</li>
+          <li>Publiken är hängiven och reser långt. Arrangören räknar till över 65 länder.</li>
+          <li>Kolla arrangörens sida för årets camping- och dryckesregler. Jag har inte kunnat kontrollera dem.</li>
         </ul>
         <div class="not"><b>Tips önskas</b><a href="mailto:hardlisthelp@gmail.com">Skicka in</a> om du varit där.</div>
       </article>
@@ -466,18 +466,19 @@ a.event .event-genrer{margin-right:-24px}
       <article class="panel" id="rebirth" role="tabpanel" aria-labelledby="flik-rebirth" hidden>
         <header class="panel-huvud">
           <h3>REBiRTH Festival</h3>
-          <ul class="panel-fakta"><li>Helvoirt, NL</li><li>april</li><li>3 dagar</li></ul>
+          <ul class="panel-fakta"><li>Helvoirt, NL</li><li>9–11 april 2027</li><li>3 dagar</li></ul>
         </header>
         <dl class="facts">
-          <div><dt>Roll</dt><dd>Öppnar den nederländska utomhussäsongen. Här hör du vad som kommer dominera resten av året.</dd></div>
-          <div><dt>Profil</dt><dd>Kompakt, raw-lutande och kompromisslös. Mindre än Defqon och Decibel, hårdare i snittet.</dd></div>
-          <div><dt>Plats</dt><dd>Antwerpsebaan i Helvoirt. Festivalen har flyttat — äldre guider anger Haaksbergen.</dd></div>
+          <div><dt>Roll</dt><dd>Öppnar den nederländska utomhussäsongen. Här hör du vad som kommer att spelas resten av året.</dd></div>
+          <div><dt>Nästa</dt><dd>9–11 april 2027, temat A Neverending Story. Biljetterna säljs.</dd></div>
+          <div><dt>Profil</dt><dd>Alla hårda stilar, med över 300 artister på 20 scener. Uptempo har en egen scen alla tre dagarna, och Madness Square är till för zaag och krach.</dd></div>
+          <div><dt>Plats</dt><dd>Antwerpsebaan i Helvoirt. Äldre guider skriver Haaksbergen, men festivalen har flyttat.</dd></div>
           <div><dt>Väder</dt><dd>April i Nederländerna. Kallaste campingen bland de stora.</dd></div>
         </dl>
         <h4>Vad du behöver veta</h4>
         <ul>
           <li><strong>Packa som för svensk vår</strong>, inte sommarfestival. Sovsäck som tål nollgradigt, inte en sommarsäck.</li>
-          <li>Att den ligger tidigt gör den till en bra "test-festival" innan du bokar de stora.</li>
+          <li>Vill du höra zaag live är det här ett säkert kort. Vet du inte vad det är, <a href="/stilar/#zaag">lyssna först</a>.</li>
           <li>Camping- och dryckesregler har jag inte kunnat verifiera. Läs arrangörens do's &amp; don'ts.</li>
         </ul>
         <div class="not"><b>Tips önskas</b><a href="mailto:hardlisthelp@gmail.com">Skicka in</a> om du varit där.</div>
@@ -487,10 +488,10 @@ a.event .event-genrer{margin-right:-24px}
       <article class="panel" id="reverze" role="tabpanel" aria-labelledby="flik-reverze" hidden>
         <header class="panel-huvud">
           <h3>Reverze</h3>
-          <ul class="panel-fakta"><li>Antwerpen, BE</li><li>februari</li><li>inomhus</li></ul>
+          <ul class="panel-fakta"><li>Antwerpen, BE</li><li>26–27 februari 2027</li><li>inomhus</li></ul>
         </header>
         <dl class="facts">
-          <div><dt>Nästa</dt><dd>26–27 februari 2027.</dd></div>
+          <div><dt>Nästa</dt><dd>26–27 februari 2027, temat Disruption. Biljetterna säljs.</dd></div>
           <div><dt>Format</dt><dd>Inomhus över två arenor, AFAS Dome och Lotto Arena. Starkt showkoncept med eget tema varje år.</dd></div>
           <div><dt>Roll</dt><dd>Öppnar hela hard dance-säsongen i Europa. Först på kalendern varje år.</dd></div>
           <div><dt>Camping</dt><dd>Nej. Hotell i Antwerpen.</dd></div>
@@ -498,7 +499,7 @@ a.event .event-genrer{margin-right:-24px}
         <h4>Vad du behöver veta</h4>
         <ul>
           <li>Antwerpen är enkelt att nå med tåg från Amsterdam eller Bryssel.</li>
-          <li>Två arenor betyder att du behöver <strong>bestämma i förväg</strong> vilken du prioriterar — det är inte gjort på två minuter att byta.</li>
+          <li>Två arenor betyder att du behöver <strong>bestämma i förväg</strong> vilken du prioriterar. Det tar tid att byta.</li>
           <li>Inomhus i februari betyder garderob. Räkna med kö både in och ut.</li>
         </ul>
         <div class="not"><b>Tips önskas</b><a href="mailto:hardlisthelp@gmail.com">Skicka in</a> om du varit där.</div>
@@ -518,7 +519,7 @@ a.event .event-genrer{margin-right:-24px}
         </dl>
         <h4>Vad du behöver veta</h4>
         <ul>
-          <li>Är raw din grej är det här eventet du inte ska missa. Är den inte det, hoppa över — här finns ingen euphoric-scen att fly till.</li>
+          <li>Är raw din grej är det här eventet du inte ska missa. Är den inte det, hoppa över. Det finns ingen euphoric-scen att gå till.</li>
           <li><strong>En scen betyder att du inte behöver planera.</strong> Du kommer, du står kvar, du ser allt. Motsatsen till Decibel.</li>
           <li>Art of Dance är kända för sina scenbyggen och produktioner. Det är en stor del av varför folk kommer tillbaka.</li>
           <li>Inomhus i september, ingen camping. Boende i 's-Hertogenbosch eller dagsresa.</li>
@@ -533,7 +534,8 @@ a.event .event-genrer{margin-right:-24px}
           <ul class="panel-fakta"><li>Brabanthallen, 's-Hertogenbosch, NL</li><li>27 mars 2027</li><li>inomhus</li></ul>
         </header>
         <dl class="facts">
-          <div><dt>Senaste upplagan</dt><dd>28 mars 2026. Nästa: 27 mars 2027 i Brabanthallen.</dd></div>
+          <div><dt>Senaste upplagan</dt><dd>28 mars 2026.</dd></div>
+          <div><dt>Nästa</dt><dd>27 mars 2027, temat The Masterplan. Biljetterna säljs.</dd></div>
           <div><dt>Format</dt><dd>Endagsevent.</dd></div>
           <div><dt>Profil</dt><dd>Världens största hardcore-festival. Early hardcore, mainstream hardcore, uptempo och exklusiva liveakter.</dd></div>
           <div><dt>2026-lineup</dt><dd>Bland huvudnamnen fanns Miss K8, Nosferatu, Tha Playah, Paul Elstak och Angerfist.</dd></div>
@@ -542,8 +544,8 @@ a.event .event-genrer{margin-right:-24px}
         <h4>Vad du behöver veta</h4>
         <ul>
           <li>Har en egen skivlabel med samma namn och en publik med extremt stark lojalitet. Det märks på plats.</li>
-          <li>Endagsevent inomhus gör det till den billigaste vägen in i hardcore-scenen — ingen camping, ingen helgbiljett.</li>
-          <li>Går i mars eller april. 2027 den 27 mars. <strong>Kolla datumet varje år.</strong></li>
+          <li>Endagsevent inomhus gör det till den billigaste vägen in i hardcore: ingen camping och ingen helgbiljett.</li>
+          <li>Går i mars eller april. <strong>Kolla datumet varje år.</strong></li>
         </ul>
         <div class="not"><b>Tips önskas</b><a href="mailto:hardlisthelp@gmail.com">Skicka in</a> om du varit där.</div>
       </article>
@@ -552,16 +554,17 @@ a.event .event-genrer{margin-right:-24px}
       <article class="panel" id="hoh" role="tabpanel" aria-labelledby="flik-hoh" hidden>
         <header class="panel-huvud">
           <h3>Harmony of Hardcore</h3>
-          <ul class="panel-fakta"><li>De Roost, Erp, NL</li><li>Normalt i maj</li></ul>
+          <ul class="panel-fakta"><li>De Roost, Erp, NL</li><li>15 maj 2027</li></ul>
         </header>
         <dl class="facts">
-          <div><dt>Senaste upplagan</dt><dd>Lördag 23 maj 2026, temat The Awakening, anthem av N-Vitral presents BOMBSQUAD och Nolz. Nästa brukar ligga lördagen före pingst, datum inte släppt.</dd></div>
+          <div><dt>Senaste upplagan</dt><dd>Lördag 23 maj 2026, temat The Awakening, anthem av N-Vitral presents BOMBSQUAD och Nolz.</dd></div>
+          <div><dt>Nästa</dt><dd>15 maj 2027, då festivalen fyller 20 år. Lineup och biljetter släpps 27 januari.</dd></div>
           <div><dt>Profil</dt><dd>Hardcore och frenchcore utomhus. 2026 hade Sefa, Angerfist, Miss K8 och N-Vitral BOMBSQUAD på mainstage, plus 13 sidoscener.</dd></div>
-          <div><dt>Camping</dt><dd>Kolla arrangören — jag har inte verifierat.</dd></div>
+          <div><dt>Camping</dt><dd>Kolla med arrangören. Jag har inte kunnat kontrollera det.</dd></div>
         </dl>
         <h4>Vad du behöver veta</h4>
         <ul>
-          <li>Många sidoscener i förhållande till storleken — bra om du vill upptäcka nytt istället för att stå vid mainstage hela dagen.</li>
+          <li>Många sidoscener för storleken. Bra om du vill upptäcka nytt i stället för att stå vid mainstage hela dagen.</li>
           <li>Ligger i maj, vilket gör den till en av de första utomhusdagarna på säsongen.</li>
           <li>Endagsevent, så du hinner inte allt. Planera.</li>
         </ul>
@@ -572,25 +575,26 @@ a.event .event-genrer{margin-right:-24px}
       <article class="panel" id="onevision" role="tabpanel" aria-labelledby="flik-onevision" hidden>
         <header class="panel-huvud">
           <h3>One Vision</h3>
-          <ul class="panel-fakta"><li>Kristianstad, SE</li><li>augusti</li></ul>
+          <ul class="panel-fakta"><li>Norra Åsum, Kristianstad, SE</li><li>29 juli–1 augusti 2027</li></ul>
         </header>
         <dl class="facts">
           <div><dt>Profil</dt><dd>Sveriges hardstyle-festival med camping.</dd></div>
+          <div><dt>Nästa</dt><dd>29 juli–1 augusti 2027, tre festivaldagar och camping till söndagen. Biljetterna säljs.</dd></div>
           <div><dt>Fördelen</dt><dd>Du kan köra dit. Ingen flygvikt, ingen valuta, ingen språkbarriär.</dd></div>
           <div><dt>Alkohol</dt><dd>Svenska regler, som är stramare än de nederländska. Utgå inte från Defqon-gränserna.</dd></div>
         </dl>
         <h4>Vad du behöver veta</h4>
         <ul>
           <li>Eftersom du kör: ta med ordentligt tält, kylbox och för mycket mat. Det kostar dig ingenting extra.</li>
-          <li>Minst av festivalerna i listan — kortare köer, och du hittar tillbaka till tältet.</li>
+          <li>Minst av festivalerna i listan. Det är lättare att hitta tillbaka till tältet.</li>
           <li>Bästa första camping-festivalen innan du satsar på en resa till Nederländerna.</li>
-          <li>Kolla arrangörens sida för årets datum och regler.</li>
+          <li>Läs arrangörens regler innan du packar.</li>
         </ul>
         <div class="not"><b>Tips önskas</b><a href="mailto:hardlisthelp@gmail.com">Skicka in</a> om du varit där.</div>
       </article>
     <div class="not">
         <b>Fler som är värda att känna till</b>
-        <strong>HARDFEST</strong> är ett nyare namn som bokar raw och uptempo och drar en publik som vill ha snabbast möjliga kickar. <strong>Emporium</strong> hör också till de etablerade. Och en varning: <strong>Qlimax, Qapital, The Qontinent, Q-BASE, Impaqt, EPIQ</strong> och alla <strong>X-Qlusive</strong>-event är nedlagda av Q-dance — hittar du gamla guider som listar dem är de föråldrade.
+        <strong>HARDFEST</strong> är ett nyare namn som bokar raw och uptempo och drar en publik som vill ha snabbast möjliga kickar. <strong>Emporium</strong> hör också till de etablerade. Och en varning: <strong>Qlimax, Qapital, The Qontinent, Q-BASE, Impaqt, EPIQ</strong> och alla <strong>X-Qlusive</strong>-event är nedlagda av Q-dance. En guide som listar dem är gammal.
       </div>
   </section>
 
@@ -606,7 +610,7 @@ a.event .event-genrer{margin-right:-24px}
             <circle cx="8" cy="8" r="1.6" fill="#B9C5C8"/>
           </pattern>
         </defs>
-        <rect width="900" height="620" fill="#DDE4E6"/>
+        <rect width="900" height="620" fill="#D6E2E3"/>
         <rect width="900" height="620" fill="url(#trad)" opacity=".6"/>
 
         <path d="M150 560 L150 120 L760 120" stroke="#fff" stroke-width="14" fill="none"/>
@@ -623,47 +627,47 @@ a.event .event-genrer{margin-right:-24px}
         <rect x="40" y="430" width="230" height="130" fill="#C4CFD2"/>
         <text x="155" y="500" class="k-text" text-anchor="middle">Parkering</text>
 
-        <rect x="300" y="300" width="90" height="60" fill="#FF4D12"/>
+        <rect x="300" y="300" width="90" height="60" fill="#FF4F1F"/>
         <text x="345" y="336" class="k-text" text-anchor="middle">Entré</text>
 
-        <rect x="620" y="70" width="240" height="200" fill="#4A0812"/>
-        <rect x="700" y="82" width="80" height="26" fill="#FF4D12"/>
+        <rect x="620" y="70" width="240" height="200" fill="#073540"/>
+        <rect x="700" y="82" width="80" height="26" fill="#FF4F1F"/>
         <text x="740" y="180" class="k-stor" text-anchor="middle">Mainstage</text>
         <text x="740" y="208" class="k-text k-dov" text-anchor="middle">utomhus, störst</text>
 
-        <rect x="450" y="70" width="140" height="100" fill="#4A0812"/>
+        <rect x="450" y="70" width="140" height="100" fill="#073540"/>
         <text x="520" y="118" class="k-mellan" text-anchor="middle">Hall A</text>
         <text x="520" y="142" class="k-text k-dov" text-anchor="middle">inomhus</text>
 
-        <rect x="450" y="195" width="140" height="100" fill="#4A0812"/>
+        <rect x="450" y="195" width="140" height="100" fill="#073540"/>
         <rect x="464" y="205" width="54" height="6" fill="#35CF6B"/>
         <rect x="522" y="205" width="54" height="6" fill="#FFD21F"/>
         <text x="520" y="243" class="k-mellan" text-anchor="middle">Hall B</text>
         <text x="520" y="267" class="k-text k-dov" text-anchor="middle">hardcore, uptempo</text>
 
-        <rect x="640" y="330" width="110" height="80" fill="#4A0812"/>
+        <rect x="640" y="330" width="110" height="80" fill="#073540"/>
         <text x="695" y="377" class="k-mellan" text-anchor="middle">UV</text>
 
-        <rect x="770" y="330" width="100" height="80" fill="#4A0812"/>
+        <rect x="770" y="330" width="100" height="80" fill="#073540"/>
         <rect x="784" y="340" width="72" height="6" fill="#B9C2C7"/>
         <text x="820" y="366" class="k-text k-ljus" text-anchor="middle">Hard</text>
         <text x="820" y="388" class="k-text k-ljus" text-anchor="middle">techno</text>
 
-        <rect x="450" y="360" width="150" height="46" fill="#4A0812"/>
+        <rect x="450" y="360" width="150" height="46" fill="#073540"/>
         <text x="525" y="389" class="k-text k-ljus" text-anchor="middle">Mat och marknad</text>
 
-        <circle cx="410" cy="230" r="16" fill="none" stroke="#33060C" stroke-width="2.5"/>
-        <path d="M403 230 h14 M410 223 v14" stroke="#33060C" stroke-width="2.5"/>
+        <circle cx="410" cy="230" r="16" fill="none" stroke="#052A33" stroke-width="2.5"/>
+        <path d="M403 230 h14 M410 223 v14" stroke="#052A33" stroke-width="2.5"/>
         <text x="410" y="268" class="k-text" text-anchor="middle">Sjukvård</text>
 
         <g class="k-avstand">
-          <path d="M155 430 L155 375" stroke="#33060C" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M155 430 L155 375" stroke="#052A33" stroke-width="2" stroke-dasharray="3 3"/>
           <text x="168" y="405">15–20 min med vagn</text>
-          <path d="M205 330 L295 330" stroke="#33060C" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M205 330 L295 330" stroke="#052A33" stroke-width="2" stroke-dasharray="3 3"/>
           <text x="215" y="318">10 min</text>
-          <path d="M595 120 L615 120" stroke="#33060C" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M595 120 L615 120" stroke="#052A33" stroke-width="2" stroke-dasharray="3 3"/>
           <text x="450" y="52">5–8 min mellan scener, mer när det är fullt</text>
-          <path d="M700 302 L700 325" stroke="#33060C" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M700 302 L700 325" stroke="#052A33" stroke-width="2" stroke-dasharray="3 3"/>
         </g>
 
         <path d="M860 90 L882 90 L882 300 L760 300" stroke="#C93500" stroke-width="5" fill="none" stroke-dasharray="7 5"/>
@@ -671,12 +675,12 @@ a.event .event-genrer{margin-right:-24px}
       </svg>
     </div>
     <div class="not">
-        <b>Räkna med att gå — mycket</b>
+        <b>Räkna med att gå mycket</b>
         Det här är den enskilt vanligaste överraskningen för förstagångsbesökare. Från parkeringen till tältplatsen är det ofta 15–20 minuter, med allt du äger på en vagn. Från campingen till entrén ytterligare tio. Väl inne är det 5–8 minuter mellan scenerna, och betydligt mer när femtiotusen personer rör sig samtidigt. Över en helg landar många på 15–25 kilometer. Skorna du väljer spelar större roll än jackan.
       </div>
     <div class="not">
         <b>Tips från besökare</b>
-        Snabbaste vägen ut från mainstage är oftast <strong>bakåt, bakom scenen</strong>, istället för tillbaka samma väg du kom. Publikströmmen går mot huvudingången, medan ytorna bakom scenen är byggda för transport och står nästan tomma. Kolla den officiella kartan för året så du vet var utgången bakom scenen ligger — den finns inte alltid utmarkerad på plats.
+        Snabbaste vägen ut från mainstage är oftast <strong>bakåt, bakom scenen</strong>, istället för tillbaka samma väg du kom. Publikströmmen går mot huvudingången, medan ytorna bakom scenen är byggda för transport och står nästan tomma. Kolla den officiella kartan för året så du vet var utgången bakom scenen ligger. Den är inte alltid utmarkerad på plats.
       </div>
   </section>
 
@@ -812,7 +816,7 @@ function ritaEvents(){
        leder till och att den öppnas i en ny flik. */
     const namnet = esc(e.name) + ', ' + d.getDate() + ' ' + MANADER[d.getMonth()] + ar + ', ' +
       esc(egenText ? e.urlText : 'Biljetter').toLowerCase() + ' (öppnas i ny flik)';
-    return (rad ? '<a class="event" href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + namnet + '">' : '<article class="event' + (forst ? ' nasta-event falt-vin' : '') + '">') +
+    return (rad ? '<a class="event" href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + namnet + '">' : '<article class="event' + (forst ? ' nasta-event falt-petrol' : '') + '">') +
       '<div class="datum"><span class="datum-dag">' + d.getDate() + '</span>' +
         '<span class="datum-man">' + MANADER[d.getMonth()] + ar + '</span></div>' +
       '<div class="event-mitt"><h3 class="event-namn">' + esc(e.name) + '</h3>' +
@@ -900,6 +904,7 @@ document.getElementById('kopieraKal').addEventListener('click', async function()
 ladda();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/dans.js?v=2026-12-22c" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

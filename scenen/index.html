@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/scenen/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FF4D12">
+<meta name="theme-color" content="#0B4350">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -32,18 +32,23 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
-<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22c">
+<script src="/scen.js?v=2026-12-22c"></script>
 <style>
 /* Två plattor: stilarna och festivalerna, med namnen som motiv. Stilarna är
    banderoller i sina egna färger, för här är det just genrerna orden
    betyder. Banderollerna glider isär medan man rullar. */
 .sidhuvud{margin-bottom:0}
-.sc .bana{justify-content:flex-start;gap:34px;padding-top:30px;min-height:min(78svh,620px)}
+.sc .bana{justify-content:flex-start;gap:34px;padding-top:30px;min-height:0}
 .sc h2{font-stretch:84%;font-size:clamp(34px,10.6vw,50px)}
 .sc-ord{display:flex;flex-direction:column;align-items:flex-start;font-family:var(--rubrik);font-weight:900;margin-left:calc(-1 * var(--kant))}
 .sc-ord span{padding:6px 18px 8px var(--kant);font-stretch:108%;font-size:clamp(25px,7.6vw,34px);line-height:1.05;background:var(--g,none);color:var(--mork);transition:padding 300ms var(--ease-ut)}
 .sc-ord span:not([class]){padding-block:1px;font-stretch:104%;font-size:clamp(30px,8.8vw,44px);white-space:nowrap;color:var(--vitt)}
+.sc-ord.sc-slang span{color:var(--tegel)}
+/* På mobil står dansaren mellan orden och texten, på dator i högra hörnet. */
+.sc-dans{flex:none;height:min(56vw,230px);width:calc(100% + var(--kant));margin-left:0}
+.sc .bana{isolation:isolate;gap:22px}
+.sc .bana-text{max-width:26ch}
 .sc .bana-inre{margin-top:auto}
 @supports (animation-timeline:view()){
   .sc .bana{view-timeline:--ord block}
@@ -56,6 +61,9 @@
   .sc .bana h2{max-width:58%;font-stretch:118%;font-size:clamp(60px,6vw,104px)}
   .sc .bana-inre{margin:auto 0 0;position:relative;z-index:1}
   .sc-ord{margin-bottom:auto}
+  .sc-dans{position:absolute;right:0;bottom:0;z-index:-1;width:50%;height:min(88%,760px)}
+  .sc .bana{gap:34px}
+  .sc .bana-text{max-width:34ch}
   .sc-ord span{padding-block:8px 12px;padding-right:32px;font-stretch:124%;font-size:clamp(42px,8.6svh,84px);line-height:1}
   .sc-ord span:not([class]){font-stretch:124%;font-size:clamp(60px,7.6vw,124px);line-height:1}
 }
@@ -79,13 +87,14 @@
 
 <main class="sida" id="innehall">
 
-  <div class="sidhuvud" style="--nasta-falt:var(--djup)">
+  <div class="sidhuvud med-dans dans-rad utan-publik" style="--nasta-falt:var(--orange)">
     <h1 style="--tecken:6.8">Scenen</h1>
-    <p class="ingress">Stilarna, artisterna och låtarna som byggt den.</p>
+    <p class="ingress">Hur det låter, var det kommer ifrån och låtarna alla kan.</p>
+    <canvas class="dans" aria-hidden="true" data-dans="hakk" data-bpm="190" data-vinkel="60" data-rad="8" data-farg="--orange" data-hojd="1.78" data-huvud="keps" data-vrid="50"></canvas>
   </div>
 
   <div class="banor sc">
-    <a class="bana" href="/nyborjare/" aria-labelledby="nybRubrik nybLank">
+    <a class="bana" href="/stilar/" aria-labelledby="stiRubrik stiLank">
       <span class="sc-ord" aria-hidden="true">
         <span class="g-hardstyle" style="--i:0">Hardstyle</span>
         <span class="g-raw" style="--i:1">Raw</span>
@@ -93,9 +102,24 @@
         <span class="g-hardcore" style="--i:3">Hardcore</span>
         <span class="g-techno" style="--i:4">Hard techno</span>
       </span>
+      <canvas class="dans sc-dans" style="--dans-eko:var(--tegel)" aria-hidden="true" data-dans="hakk" data-bpm="200" data-vinkel="52" data-farg="--petrol" data-bak="--bg" data-eko="4" data-steg=".07" data-glid=".5" data-at=".32" data-hojd="1.86" data-huvud="keps" data-ton="1"></canvas>
+      <div class="bana-inre">
+        <h2 id="stiRubrik">Hör skillnaden</h2>
+        <p class="bana-text">Åtta kickar att trycka på, vad som skiljer stilarna åt och varför folk älskar zaag.</p>
+        <span class="bana-lank" id="stiLank">Hör stilarna</span>
+      </div>
+    </a>
+    <a class="bana" href="/nyborjare/" aria-labelledby="nybRubrik nybLank">
+      <span class="sc-ord sc-slang" aria-hidden="true">
+        <span style="--i:0">Screech</span>
+        <span style="--i:1">Kickroll</span>
+        <span style="--i:2">Endshow</span>
+        <span style="--i:3">Track ID</span>
+      </span>
+      <canvas class="dans sc-dans" style="--dans-eko:var(--stal-2)" aria-hidden="true" data-dans="hopp" data-bpm="150" data-vinkel="-20" data-farg="--orange" data-bak="--bg" data-eko="4" data-steg=".07" data-glid=".5" data-at=".32" data-hojd="1.86" data-huvud="svans" data-ton="0"></canvas>
       <div class="bana-inre">
         <h2 id="nybRubrik">Nybörjarguiden</h2>
-        <p class="bana-text">Skillnaden mellan stilarna, vad reverse bass betyder, artisterna du bör känna till och låtarna hela fältet kan.</p>
+        <p class="bana-text">Historien, artisterna att känna till, klassikerna hela fältet kan och vad alla orden betyder.</p>
         <span class="bana-lank" id="nybLank">Läs guiden</span>
       </div>
     </a>
@@ -105,6 +129,7 @@
         <span style="--i:1">Decibel Outdoor</span>
         <span style="--i:2">Qlimax</span>
       </span>
+      <canvas class="dans sc-dans" style="--dans-eko:var(--petrol)" aria-hidden="true" data-dans="spark" data-bpm="150" data-vinkel="-46" data-farg="--orange" data-bak="--bg" data-eko="4" data-steg=".07" data-glid=".5" data-at=".32" data-hojd="1.86" data-huvud="kal" data-ton="2"></canvas>
       <div class="bana-inre">
         <h2 id="antRubrik">Anthem-arkivet</h2>
         <p class="bana-text">Anthems från Defqon.1, Qlimax och Decibel år för år, med artist.</p>
@@ -156,6 +181,7 @@
   </div>
 </footer>
 
+<script src="/dans.js?v=2026-12-22c" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
