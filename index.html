@@ -33,130 +33,165 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-10-26f">
+<link rel="stylesheet" href="/stil.css?v=2026-12-22">
+<script src="/scen.js?v=2026-12-22"></script>
 <style>
-/* Startsidan ska få den som kommer hit att stanna. Överst genreriggen,
-   veckans släpp som ljus, och direkt under den dagens två spel som en tunn
-   rad. Sedan releaserna, sist topplistan och eventen. På dator ligger
-   releaserna till vänster och topplistan och eventen i en spalt till höger. */
-.hem{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"idag" "nytt" "sida";gap:40px}
-.idag{grid-area:idag;display:flex;flex-direction:column;gap:18px;padding-top:6px}
-.hem-sida{grid-area:sida;display:flex;flex-direction:column;gap:40px;min-width:0}
-.nytt{grid-area:nytt}
+/* Startsidan är en konsert uppifrån och ner: riggen och publiken först, de
+   tre spelen som banor under, sedan veckans släpp som en lineup, pallen och
+   till sist affischen för nästa event. Allt går över hela bredden, och det
+   finns ingen sidospalt som gör något av det litet. */
+.hem{display:flex;flex-direction:column;gap:84px;margin-top:-12px}
+.idag{display:flex;flex-direction:column;gap:14px}
+.hem-sida{display:flex;flex-direction:column;gap:84px;min-width:0}
 .tom{padding:12px 0;color:var(--text-2)}
-
-/* Dagens fråga och Dagens låt som en tunn rad. Hela rutan är länken, och
-   texten under rubriken är dagens läge, som får ta den plats den behöver. */
-.spelrad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--glipa)}
-.spel-tunn{
-  display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 14px 12px;
-  background:var(--yta);border-radius:var(--horn-stor);color:var(--text);transition:background .15s;
-}
-.spel-tunn:hover{background:var(--yta-hover)}
-.spel-tunn h2{font-size:24px}
-.spel-tunn-text{font-size:14px;line-height:1.35;color:var(--text-2)}
-.spel-tunn-lank{margin-top:auto;padding-top:4px;font-size:14px;font-weight:750;color:var(--text)}
-.spel-tunn-status{display:flex;flex-wrap:wrap;gap:4px}
-.spel-tunn-status:not(:has(:not([hidden]))){display:none}
 .status-chip{padding:3px 8px;border-radius:var(--horn);background:var(--yta-2);font-size:13px;color:var(--text-2)}
-.fritt-rad{
-  grid-column:1 / -1;display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;
-  background:var(--yta);border-radius:var(--horn-stor);transition:background .15s;
+.sektionslank{
+  flex:none;display:inline-flex;align-items:center;min-height:44px;
+  font-stretch:82%;font-size:17px;font-weight:850;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--text-3);
 }
-.fritt-rad:hover{background:var(--yta-hover)}
-.fritt-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.fritt-text b{font-size:16px}
-.fritt-text span{font-size:14px;line-height:1.35;color:var(--text-2)}
-.fritt-pil{flex:none;width:20px;height:20px;color:var(--text-2)}
-
-.sektionslank{flex:none;font-size:15px;color:var(--text-2);min-height:44px;display:inline-flex;align-items:center}
-.sektionslank:hover{color:var(--text)}
-.nytt,.snart,.topp3{display:flex;flex-direction:column;gap:12px;min-width:0}
-.sektionshuvud{margin-bottom:0}
-.nytt-val{margin:-2px 0 0;font-size:14px;color:var(--text-2)}
+.sektionslank:hover{text-decoration-color:var(--text)}
+.nytt,.snart,.topp3{display:flex;flex-direction:column;gap:20px;min-width:0}
+.sektionshuvud{margin-bottom:0;flex-wrap:wrap;gap:6px 24px}
+.nytt-val{margin:-6px 0 0;font-size:15px;color:var(--text-2)}
 .nytt-val a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--text-3)}
 
-/* Topplistans tre i topp. Guld, silver och brons bara på siffran, som på
-   /topplista/, och siffran står alltid med. */
-.topplista-rader{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--glipa)}
-.topplista-rader li{border-radius:var(--horn-stor);background:var(--yta)}
-.topplista-rader li.jag{background:var(--yta-2)}
-.tp-rad{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:var(--horn-stor);color:inherit;text-decoration:none;transition:background .15s}
-.tp-rad:hover{background:var(--yta-hover)}
-.tp-namnrad{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+/* Pallen: etta i mitten och högst, tvåan till vänster, trean till höger.
+   Guld, silver och brons bara på siffran, aldrig som bakgrund, och siffran
+   står alltid med. Pelarna är ljus som faller nerifrån och upp. */
+.topplista-rader{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--glipa);align-items:end}
+.topplista-rader li{min-width:0}
+.topplista-rader .p1{order:2;--pelare:210px}
+.topplista-rader .p2{order:1;--pelare:150px}
+.topplista-rader .p3{order:3;--pelare:112px}
+.tp-rad{display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-align:center}
+.tp-bild{order:1;flex:none;display:flex;width:54px;height:54px;border-radius:50%;overflow:hidden;background:var(--yta-2);align-items:center;justify-content:center;font-stretch:62%;font-weight:900;font-size:26px}
+.p1 .tp-bild{width:72px;height:72px;font-size:36px}
+.tp-bild img{display:block;width:100%;height:100%;object-fit:cover}
+.tp-namnrad{order:2;max-width:100%;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
 .tp-namnrad .bm{flex:none}
-.tp-plats{flex:none;width:28px;font-stretch:62%;font-weight:900;font-size:24px;line-height:1;text-align:center}
-.p1 .tp-plats,.p2 .tp-plats,.p3 .tp-plats{font-size:32px}
-.p1 .tp-plats{color:#E8B84A}
+.tp-namn{min-width:0;font-stretch:75%;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-poang{order:3;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.tp-plats{
+  order:4;align-self:stretch;display:flex;justify-content:center;align-items:flex-start;height:var(--pelare,60px);margin-top:6px;padding-top:12px;
+  background:linear-gradient(180deg,#24242B,#0C0C0F);border-top:4px solid var(--text);
+  font-stretch:62%;font-weight:900;font-size:84px;line-height:.86;letter-spacing:-.03em;transition:background-color .15s;
+}
+.p1 .tp-plats{color:#E8B84A;font-size:118px}
 .p2 .tp-plats{color:#C4CAD6}
 .p3 .tp-plats{color:#CD8A52}
-.tp-bild{flex:none;display:flex;width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--yta-2);align-items:center;justify-content:center;font-weight:800;font-size:14px}
-.tp-bild img{display:block;width:100%;height:100%;object-fit:cover}
-.jag .tp-bild{background:var(--natt)}
-.tp-namn{min-width:0;font-weight:650;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tp-poang{flex:none;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.topplista-not{font-size:14px;line-height:1.45;color:var(--text-2)}
+.tp-rad:hover .tp-namn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* Din egen rad när du är längre ner: en rad under pallen, inte en pelare. */
+.topplista-rader li:not(.p1,.p2,.p3){order:4;grid-column:1 / -1;background:var(--yta);border-radius:var(--horn-stor)}
+.topplista-rader li:not(.p1,.p2,.p3) .tp-rad{flex-direction:row;gap:14px;min-height:64px;padding:8px 16px;text-align:left}
+.topplista-rader li:not(.p1,.p2,.p3) .tp-plats{order:0;height:auto;margin:0;padding:0;border:0;background:none;font-size:32px;align-self:center}
+.topplista-rader li:not(.p1,.p2,.p3) .tp-bild{width:40px;height:40px;font-size:20px}
+.topplista-rader li:not(.p1,.p2,.p3) .tp-namnrad{flex:1;justify-content:flex-start}
+@supports (animation-timeline:view()){
+  /* Pelarna reser sig medan man rullar fram till dem. */
+  .topplista-rader :is(.p1,.p2,.p3){animation:res linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .topplista-rader .p2{animation-range:entry 10% entry 90%}
+}
+@keyframes res{from{transform:translateY(70px)}}
+.topplista-not{font-size:15px;line-height:1.45;color:var(--text-2)}
 .topplista-not:empty{display:none}
 
-/* Nästa event: en ruta, och de närmaste efter det som rader. */
-.nasta{gap:12px}
-.nasta-topp{display:flex;align-items:center;gap:16px}
-.nasta-datum{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;padding:8px 0;border-radius:var(--horn);background:var(--yta-2)}
-.nasta-dag{font-stretch:62%;font-weight:900;font-size:40px;line-height:1}
-.nasta-man{font-size:13px;color:var(--text-2);white-space:nowrap}
-.nasta-namnet{display:flex;flex-direction:column;gap:4px;min-width:0}
-.nasta-kvar{font-size:14px;font-weight:700;color:var(--text-2)}
-.nasta-namn{font-stretch:62%;font-weight:900;font-size:30px;line-height:1;overflow-wrap:anywhere}
-.nasta-plats{font-size:15px;color:var(--text-2)}
-.nasta-text{font-size:15px;line-height:1.5;color:var(--text-2)}
-.nasta-genrer{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--text-2)}
-.nasta-genrer span{display:inline-flex;align-items:center;gap:6px}
+/* Nästa event som en affisch. En stråle per genre lyser på den, i genrens
+   färg, så att man ser vad det är för kväll innan man läst. */
+.nasta{
+  background:linear-gradient(180deg,#16161B,#0A0A0D);border-radius:0;
+  margin-inline:calc(50% - 50vw);padding:44px var(--marginal) 36px;gap:22px;isolation:isolate;
+}
+.nasta-ljus{position:absolute;inset:0;z-index:-1;display:flex;justify-content:space-evenly;pointer-events:none}
+.nasta-ljus i{position:relative;flex:1;max-width:520px}
+.nasta-ljus i::before{content:"";position:absolute;left:-30%;right:-30%;top:-10px;bottom:0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--g) 62%,transparent),color-mix(in srgb,var(--g) 10%,transparent) 72%,transparent);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:.62}
+.nasta-topp{display:flex;flex-direction:column;gap:16px}
+.nasta-datum{display:flex;align-items:flex-end;gap:12px}
+.nasta-dag{font-stretch:62%;font-weight:900;font-size:168px;line-height:.74;letter-spacing:-.04em}
+.nasta-man{font-stretch:62%;font-weight:900;font-size:34px;line-height:.92;color:var(--text)}
+.nasta-namnet{display:flex;flex-direction:column;gap:6px;min-width:0}
+.nasta-kvar{font-stretch:82%;font-size:20px;font-weight:850}
+.nasta-namn{font-stretch:62%;font-weight:900;font-size:46px;line-height:.9;letter-spacing:-.01em;overflow-wrap:anywhere}
+.nasta-plats{font-size:18px;font-weight:650}
+.nasta-text{max-width:60ch;font-size:16px;line-height:1.5;color:var(--text)}
+.nasta-genrer{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;font-weight:650}
+.nasta-genrer span{display:inline-flex;align-items:center;gap:8px}
 .nasta-knappar{display:flex;flex-wrap:wrap;gap:8px}
-.nedrakning{display:flex;flex-direction:column;gap:8px;margin:2px 0}
-.ned-rubrik{font-size:14px;font-weight:700;color:var(--text-2)}
-.ned-tal{display:flex;gap:var(--glipa)}
-.ned-del{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;background:var(--yta-2);border-radius:var(--horn)}
-.ned-ord{font-size:13px;color:var(--text-2)}
+.nasta .knapp-sek{color:var(--mork-text)}
+.nasta .knapp-sek::before{background-color:var(--text)}
+.nedrakning{display:flex;flex-direction:column;gap:10px}
+.ned-rubrik{font-size:15px;font-weight:700}
+.ned-tal{display:flex;gap:22px}
+.ned-del{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ned-ord{font-size:14px;font-weight:600}
 /* Siffran vänder som på en flip-klocka: den gamla fäller bort, den nya
    fäller fram. Båda ligger i samma cell, så inget hoppar. */
-.flip{display:grid;perspective:240px;font-stretch:62%;font-weight:900;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
-.flip-v{grid-area:1 / 1;justify-self:center;backface-visibility:hidden}
+.flip{display:grid;perspective:340px;font-stretch:62%;font-weight:900;font-size:76px;line-height:.8;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.flip-v{grid-area:1 / 1;justify-self:start;backface-visibility:hidden}
 .flip-v.in{animation:flip-in 320ms var(--ease-ut) both}
 .flip-v.ut{animation:flip-ut 200ms var(--ease-mjuk) both}
 @keyframes flip-in{from{opacity:0;transform:rotateX(-90deg)}}
 @keyframes flip-ut{to{opacity:0;transform:rotateX(90deg)}}
 
-.snart-lista{display:flex;flex-direction:column;gap:var(--glipa)}
-.snart-rad{
-  display:flex;align-items:center;gap:16px;min-height:72px;
-  padding:12px 16px 12px 12px;background:var(--yta);border-radius:var(--horn-stor);transition:background .15s;
+/* Eventen efter det som en lineup: datumet stort, namnet stort. */
+.snart-lista{display:flex;flex-direction:column}
+.snart-rad{position:relative;isolation:isolate;display:flex;align-items:center;gap:18px;min-height:86px;padding:8px 10px;margin:0 -10px;transition:color 120ms}
+.snart-rad::after{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--text);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform 260ms var(--ease-ut);
 }
-.snart-rad:hover{background:var(--yta-hover)}
-.snart-datum{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:var(--horn);background:var(--yta-2)}
-.snart-dag{font-stretch:62%;font-weight:900;font-size:28px;line-height:1}
-.snart-man{font-size:13px;color:var(--text-2);white-space:nowrap}
-.snart-mitt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.snart-namn{font-weight:650;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.snart-plats{font-size:14px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snart-datum{flex:none;width:66px;display:flex;flex-direction:column;gap:3px}
+.snart-dag{font-stretch:62%;font-weight:900;font-size:50px;line-height:.8}
+.snart-man{font-size:13px;color:var(--text-2);white-space:nowrap;transition:color 120ms}
+.snart-mitt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.snart-namn{font-stretch:62%;font-weight:850;font-size:28px;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snart-plats{font-size:14px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 120ms}
+.snart-rad:focus-visible::after,.snart-rad:active::after{transform:none}
+.snart-rad:is(:focus-visible,:active),.snart-rad:is(:focus-visible,:active) :is(.snart-man,.snart-plats){color:var(--mork-text)}
+@media (hover:hover){
+  .snart-rad:hover::after{transform:none}
+  .snart-rad:hover,.snart-rad:hover :is(.snart-man,.snart-plats){color:var(--mork-text)}
+}
 
 @media (min-width:860px){
-  .hem{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"idag idag" "nytt sida";gap:56px 48px}
-  .idag{gap:28px;padding-top:12px}
-  .spelrad{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .spel-tunn{min-height:128px;padding:20px 22px 18px}
-  .spel-tunn h2{font-size:32px}
-  .spel-tunn-text{font-size:15px}
-  .spel-tunn-lank{font-size:15px}
-  .fritt-rad{grid-column:auto;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:20px 22px 18px;position:relative}
-  .fritt-text b{font-stretch:62%;font-weight:900;font-size:32px;line-height:.95}
-  .fritt-pil{position:absolute;right:18px;top:20px}
-  .nytt,.snart,.topp3{gap:16px}
-  .sektionslank{font-size:16px}
-  .snart-rad{min-height:76px}
-  .snart-datum{width:56px;padding:7px 0}
-  .snart-dag{font-size:30px}
-  .hem-sida h2{font-size:32px}
-  .nasta{padding:24px}
+  .hem,.hem-sida{gap:160px}
+  .hem{margin-top:-12px}
+  .idag{gap:20px}
+  .sektionslank{font-size:20px}
+  .sektionshuvud{align-items:flex-end}
+  .nytt,.snart,.topp3{gap:36px}
+
+  .topplista-rader .p1{--pelare:330px}
+  .topplista-rader .p2{--pelare:236px}
+  .topplista-rader .p3{--pelare:170px}
+  .tp-bild{width:84px;height:84px;font-size:42px}
+  .p1 .tp-bild{width:112px;height:112px;font-size:58px}
+  .tp-namn{font-stretch:62%;font-weight:900;font-size:40px;line-height:1.05}
+  .p1 .tp-namn{font-size:58px}
+  .tp-poang{font-size:18px}
+  .tp-plats{font-size:150px;padding-top:22px}
+  .p1 .tp-plats{font-size:230px}
+
+  .nasta{padding:84px max(var(--marginal),calc(50vw - var(--bredd) / 2 + var(--marginal))) 72px;gap:30px}
+  .nasta-topp{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:56px}
+  .nasta-datum{align-items:flex-end;gap:20px}
+  .nasta-dag{font-size:min(30vw,420px)}
+  .nasta-man{font-size:60px;padding-bottom:4px}
+  .nasta-namn{font-size:clamp(60px,6.2vw,96px);line-height:.86}
+  .nasta-plats{font-size:24px}
+  .nasta-genrer{font-size:18px}
+  .ned-tal{gap:52px}
+  .flip{font-size:128px}
+  .ned-ord{font-size:17px}
+  .ned-rubrik{font-size:18px}
+
+  .snart-rad{min-height:128px;gap:40px;padding:12px 40px 12px 12px;margin:0}
+  .snart-datum{width:132px;gap:6px}
+  .snart-dag{font-size:92px}
+  .snart-man{font-size:16px}
+  .snart-namn{font-size:56px;font-weight:900;line-height:1}
+  .snart-plats{font-size:18px}
 }
 </style>
 <script>
@@ -691,24 +726,31 @@
       <h1 class="dold" id="idagRubrik">Idag, <span id="idagDatum"></span></h1>
       <div id="rigg"></div>
 
-      <div class="spelrad">
-        <a class="spel-tunn" id="fragaKnapp" href="/quiz/" aria-labelledby="fragaRubrik fragaText fragaLank">
+      <div class="banor">
+        <a class="bana lyser" id="fragaKnapp" href="/quiz/" aria-labelledby="fragaRubrik fragaText fragaLank">
+          <span class="lyser-fond" aria-hidden="true"></span>
+          <span data-motiv="klocka" aria-hidden="true"></span>
           <h2 id="fragaRubrik">Dagens fråga</h2>
-          <span class="spel-tunn-text" id="fragaText">En fråga om scenen, 30 sekunder.</span>
-          <span class="spel-tunn-status">
+          <span class="bana-text" id="fragaText">En fråga om scenen, 30 sekunder.</span>
+          <span class="bana-status">
             <span class="status-chip" id="fragaSvit" hidden></span>
             <span class="status-chip" id="fragaNiva" hidden></span>
           </span>
-          <span class="spel-tunn-lank" id="fragaLank">Öppna frågan</span>
+          <span class="bana-lank" id="fragaLank">Öppna frågan</span>
         </a>
-        <a class="spel-tunn" id="latKnapp" href="/latspel/" aria-labelledby="latRubrik latText latLank">
+        <a class="bana lyser" id="latKnapp" href="/latspel/" aria-labelledby="latRubrik latText latLank">
+          <span class="lyser-fond" aria-hidden="true"></span>
+          <span data-motiv="kick" aria-hidden="true"></span>
           <h2 id="latRubrik">Dagens låt</h2>
-          <span class="spel-tunn-text" id="latText">En låt, från en halv sekund.</span>
-          <span class="spel-tunn-lank" id="latLank">Gissa låten</span>
+          <span class="bana-text" id="latText">En låt, från en halv sekund.</span>
+          <span class="bana-lank" id="latLank">Gissa låten</span>
         </a>
-        <a class="fritt-rad" href="/fritt-spel/">
-          <span class="fritt-text"><b>Fritt spel</b><span>Känn igen låten, så många du vill</span></span>
-          <svg class="fritt-pil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <a class="bana lyser" href="/fritt-spel/" aria-labelledby="frittRubrik frittText frittLank">
+          <span class="lyser-fond" aria-hidden="true"></span>
+          <span data-motiv="trappa" aria-hidden="true"></span>
+          <h2 id="frittRubrik">Fritt spel</h2>
+          <span class="bana-text" id="frittText">Känn igen låten, så många du vill.</span>
+          <span class="bana-lank" id="frittLank">Spela fritt</span>
         </a>
       </div>
     </section>
@@ -796,7 +838,7 @@
 </footer>
 
 <script src="/rader.js"></script>
-<script src="/rigg.js?v=2026-10-26d"></script>
+<script src="/rigg.js?v=2026-12-22"></script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
 <script>
 /* Reservkopia av data/events.json, så att "Snart" visar något även när
@@ -1360,6 +1402,7 @@ function ritaNasta(e, t){
   const framtid = Math.round((d - t) / 86400000) >= 2;
   $('nastaEvent').innerHTML =
     '<article class="ruta nasta">' +
+      '<span class="nasta-ljus" aria-hidden="true">' + genrer.map(g => '<i class="g-' + g + '"></i>').join('') + '</span>' +
       '<div class="nasta-topp">' +
         '<span class="nasta-datum"><span class="nasta-dag">' + d.getDate() + '</span>' +
           '<span class="nasta-man">' + MANADER_KORT[d.getMonth()] + ar + '</span></span>' +
