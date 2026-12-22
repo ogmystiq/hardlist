@@ -34,29 +34,19 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22f">
-<script src="/scen.js?v=2026-12-22f"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22g">
+<script src="/scen.js?v=2026-12-22g"></script>
 <style>
-/* Klippet spelas på en egen scen direkt under hallen, och svaren ligger
-   under den. Duellen har samma delar, men med sökfält i stället för fyra
-   alternativ. */
-.l{display:flex;flex-direction:column;gap:26px;padding-top:0}
+/* Högtalaren står i hallen, och svaren ligger direkt under. Duellen har samma
+   delar, men med sökfält i stället för fyra alternativ. */
+.l{display:flex;flex-direction:column;padding-top:0}
 .l-paus{background:var(--yta);padding:22px;font-size:18px;line-height:1.5;color:var(--text-2)}
 .l-paus b{color:var(--text)}
-.q-siffror.fyra{grid-template-columns:repeat(2,minmax(0,1fr))}
-.q-siffror:empty{display:none}
-.l-kort{display:flex;flex-direction:column;gap:14px}
+#lTopp{margin-top:34px}
+#lTopp:empty{display:none}
 .q-datum{font-size:16px;font-weight:600}
-.l-etikett{font-family:var(--rubrik);font-stretch:112%;font-size:13px;font-weight:800;color:var(--text)}
 
-.l-utfallrad{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.l-fordelning{display:flex;flex-direction:column;gap:4px;margin-top:4px}
-.l-fordelning div{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:10px}
-.l-fordelning em{font-style:normal;font-size:15px;color:var(--text-2)}
-.l-fordelning-spar{display:block}
-.l-fordelning-spar span{display:block;min-width:34px;padding:6px 10px;background:var(--yta-2);font-size:15px;font-weight:750;text-align:right}
-.l-fordelning .nu em{color:var(--text);font-weight:700}
-.l-fordelning .nu .l-fordelning-spar span{background:var(--eld);color:var(--mork)}
+.l-utfallrad{display:flex;align-items:center;gap:18px}
 
 .l-mot-rubrik{font-size:34px}
 .l-mot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
@@ -76,26 +66,20 @@
 .d-artist{font-family:'Archivo',system-ui,sans-serif;font-size:16px;font-weight:550;color:var(--text-2)}
 :is(.alt-ratt,.alt-fel) .d-artist,.alt:hover:not(:disabled) .d-artist{color:var(--mork)}
 .alt .bricka{align-self:flex-start;margin-top:4px}
-.d-langre{min-height:60px;font-size:18px}
 .l-integritet{max-width:70ch;font-size:15px;line-height:1.5;color:var(--text-2)}
 
-.sidhuvud h1.duellrubrik{text-wrap:balance}
-.l-duell{margin-top:30px;padding-block:44px 50px}
+.l-duell{margin-top:38px;padding-block:44px 50px}
 .l-duell-inre{display:flex;flex-direction:column;gap:18px}
 .l-duell-inre h2{font-stretch:104%;font-size:clamp(38px,11vw,56px)}
 .l-duell-inre p{max-width:54ch;font-size:17px;line-height:1.5;color:var(--text-2)}
 .l-duell-inre .knapp{align-self:flex-start}
 
 @media (min-width:860px){
-  .l{gap:36px}
-  .q-siffror.fyra{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .l-kort{gap:20px}
+  #lTopp{margin-top:56px}
   .q-datum{font-size:20px}
   .q-alt{grid-template-columns:repeat(2,minmax(0,1fr))}
   .d-artist{font-size:18px}
-  .d-langre{align-self:flex-start;min-height:72px;padding:0 36px;font-size:21px}
   .l-knappar.lika .knapp{flex:0 1 auto;padding:0 36px}
-  .sidhuvud h1.duellrubrik{--rubrik-max:88px}
   .l-duell{margin-top:80px;padding-block:120px}
   .l-duell-inre{gap:28px}
   .l-duell-inre h2{font-stretch:124%;font-size:clamp(64px,8.6vw,136px);line-height:.96}
@@ -123,22 +107,24 @@
 <main class="sida" id="innehall">
   <div class="l">
 
-    <div class="sidhuvud spelhall l-sidhuvud">
-      <span class="etikett-chip" id="lOgonbryn" hidden></span>
-      <h1 id="lRubrik" style="--tecken:14">Känner du igen<br><em>dagens låt?</em></h1>
-      <p class="ingress" id="lIngress">Fyra alternativ. Första klippet är en halv sekund, och det blir längre om du vill: 1, 3, 7 och 15 sekunder. Samma låt för alla, ny varje dygn.</p>
+    <div class="sidhuvud med-hog" id="lHall">
+      <div class="med-hog-rad">
+        <h1 id="lRubrik" style="--tecken:10">Dagens låt</h1>
+        <div class="hog-kalla" id="lKalla"></div>
+      </div>
+      <div class="hog" id="lHog"></div>
     </div>
 
-    <div class="q-siffror fyra" id="lTopp"></div>
-
-    <div class="l-kort" id="lKort">
+    <div class="spelplan" id="lKort">
       <p class="q-datum">Hämtar dagens låt.</p>
     </div>
+
+    <div id="lTopp"></div>
 
     <section class="l-duell falt-djup fullt" id="duell" aria-label="Duell">
       <div class="l-duell-inre" id="lDuellRuta">
         <h2>Utmana en kompis</h2>
-        <p>Fem låtar, samma för er båda och samma klippregler som fritt spel: sex försök med sök. Rätt på första klippet ger 6 poäng, på sjätte 1, och en miss ger 0. Du spelar först och skickar sen länken med din poäng.</p>
+        <p>Fem låtar, samma för er båda. Du spelar först och skickar sen länken med din poäng. Sök upp låten du hör, på högst sex försök.</p>
         <button class="knapp" id="lNyDuell" type="button">Starta en duell</button>
       </div>
     </section>
@@ -192,11 +178,12 @@
 </footer>
 
 <script src="/ljud.js"></script>
+<script src="/spel.js?v=2026-12-22g"></script>
 <script>
 /* Dagens låt som flerval. Servern väljer låten och alternativen, samma för
    alla, och rättar svaret. Sidan får ljudet först när klockan startar och
    vet aldrig vilket alternativ som är rätt förrän den har svarat.
-   Utmaningen mot en kompis i skriptet nedan är orörd. */
+   Utmaningen mot en kompis ligger i skriptet nedan. */
 (function(){
   const KLIPP = [0.5, 1, 3, 7, 15];
   const POANG = [100, 70, 40, 20, 10];
@@ -204,8 +191,6 @@
   const DAGNAMN = ['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'];
   // Utan konto minns webbläsaren bara dagens svar, så att facit står kvar.
   const NYCKEL = 'hardlist_dagens_lat';
-  const IKON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
-  const IKON_PAUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h4v13H3zM9 1.5h4v13H9z"/></svg>';
   const IKON_JA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const IKON_NEJ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Tyst ljudsnutt som låser upp ljudet i det första trycket på iPhone, så
@@ -226,6 +211,11 @@
   let volymText = !!hardlistLjud.telefonVolym;
   const spelare = new Audio();
   spelare.preload = 'auto';
+  // Högtalaren byggs direkt, så att hallen har rätt höjd innan servern svarat.
+  // Duellen har sex klipp i stället för fem och bygger sin egen.
+  const duell = /^[a-z0-9]{4,16}$/i.test(new URLSearchParams(location.search).get('duell') || '');
+  const hog = duell ? null : hardlistSpel.hogtalare(el('lHog'), { id: 'dPlay', klipp: KLIPP, poang: POANG });
+  if (hog) hog.nytt({ steg: 0 });
 
   /* Delningstexten säger bara datum och på vilket klipp man klarade den,
      aldrig låten, artisten eller alternativen. Rutorna står bredvid texten,
@@ -280,18 +270,19 @@
 
   function grans(){ return dag && !dag.klar ? KLIPP[dag.steg] : null; }
   function ikon(spelar){
-    const k = el('dPlay'); if (!k) return;
-    k.innerHTML = spelar ? IKON_PAUS : IKON_PLAY;
-    k.setAttribute('aria-label', spelar ? 'Pausa' : 'Spela klippet');
+    if (!hog) return;
+    hog.spelar(spelar);
+    if (!dag) return;
+    if (dag.klar) hog.text(spelar ? 'Hela klippet' : 'Tryck för att höra låten');
+    else if (spelar) hog.text('Vilken låt är det?');
   }
   function stoppa(){ cancelAnimationFrame(vakt); try { spelare.pause(); } catch(e){} ikon(false); }
   // Klippet stoppas efter ljudets egen position, så att laddtiden inte äter
   // av en halv sekund.
   function bevaka(){
     const g = grans(), t = spelare.currentTime;
-    const st = el('dSpelat');
-    if (g !== null && t >= g){ spelare.pause(); if (st) st.style.width = (g / 15 * 100) + '%'; return; }
-    if (st) st.style.width = Math.min(100, t / (g !== null ? 15 : (spelare.duration || 30)) * 100) + '%';
+    if (g !== null && t >= g){ spelare.pause(); hog.tid(g); return; }
+    hog.tid(t, spelare.duration);
     if (!spelare.paused) vakt = requestAnimationFrame(bevaka);
   }
   spelare.addEventListener('playing', function(){
@@ -315,7 +306,7 @@
     stoppa();
     try { spelare.currentTime = 0; } catch(e){}
     const p = spelare.play();
-    if (p && p.catch) p.catch(function(){ const t = el('dTid'); if (t) t.textContent = 'Kunde inte spela upp ljudet. Tryck igen.'; });
+    if (p && p.catch) p.catch(function(){ hog.text('Ljudet startade inte. Tryck igen.'); });
   }
   async function hamtaLjud(){
     if (ljudUrl) return;
@@ -338,46 +329,42 @@
     }).join('');
   }
 
-  function stapel(){
-    const g = grans();
-    return '<div class="l-bar" aria-hidden="true"><i class="upplast" style="width:' + (g === null ? 100 : g / 15 * 100) + '%"></i><i class="spelat" id="dSpelat"></i>' +
-      (g === null ? '' : KLIPP.slice(0, -1).map(function(k){ return '<i class="streck" style="left:' + (k / 15 * 100) + '%"></i>'; }).join('')) + '</div>';
-  }
-
-  function spelarRuta(rubrik, tid, apple){
-    return '<div class="q-spelare-ruta"><div class="q-spelare">' +
-      '<button class="q-play" id="dPlay" type="button" aria-label="Spela klippet">' + IKON_PLAY + '</button>' +
-      '<div class="info"><p class="q-spelare-rubrik">' + rubrik + '</p>' + stapel() +
-      '<p class="q-tid" id="dTid">' + tid + '</p></div></div>' +
-      (volymText ? '<p class="q-volym-not" id="dVolym">Volymen styr du med knapparna på sidan av telefonen.</p>' : '') +
-      hardlistLjud.kalla(apple) + '</div>';
-  }
+  /* Raden om iTunes står intill högtalaren, som Apples villkor kräver. */
+  function kalla(apple){ el('lKalla').innerHTML = hardlistLjud.kalla(apple); }
 
   function alternativ(facit){
     return '<div class="q-alt" id="dAlt">' + dag.alternativ.map(function(a, i){
       let klass = 'alt', bricka = 'ABCD'.charAt(i);
       if (facit){
-        if (i === facit.ratt_plats){ klass += ' alt-ratt'; bricka = IKON_JA; }
-        else if (i === facit.valde){ klass += ' alt-fel'; bricka = IKON_NEJ; }
-        else klass += ' alt-dov';
+        /* Rätt låt står redan stort ovanför. Kvar är bara det man trodde. */
+        if (i !== facit.valde || facit.ratt) return '';
+        klass += ' alt-fel'; bricka = IKON_NEJ;
       }
       return '<button class="' + klass + '" type="button" data-plats="' + i + '"' + (facit ? ' disabled' : '') + '>' +
         '<span class="bricka" aria-hidden="true">' + bricka + '</span>' +
-        '<span class="alt-text"><b>' + skydda(a.titel) + '</b><br><span class="d-artist">' + skydda(a.artist) + '</span></span></button>';
+        '<span class="alt-text"><b>' + skydda(a.titel) + '</b><br><span class="d-artist">' + skydda(a.artist) + (facit ? '. Det svarade du.' : '') + '</span></span></button>';
     }).join('') + '</div>';
   }
 
-  function datumRad(){
-    return '<div class="q-datumrad"><p class="q-datum">' + datumText(dag.datum) + '</p></div>';
+  /* Vad ett längre klipp ger och kostar, på samma knapp. */
+  function ritaLangre(){
+    const b = el('dLangre'); if (!b) return;
+    const n = dag.steg + 1;
+    b.hidden = n >= KLIPP.length;
+    if (!b.hidden) b.innerHTML = '<span>Hör ' + sekunder(KLIPP[n]) + '</span><small>' + POANG[n] + ' poäng</small>';
   }
 
   function ritaRunda(){
-    const s = KLIPP[dag.steg];
-    el('lKort').innerHTML = datumRad() +
-      spelarRuta('Klipp ' + (dag.steg + 1) + ' av 5, ' + sekunder(s) + ', ' + POANG[dag.steg] + ' poäng', 'Tryck för att lyssna, så många gånger du vill.', null) +
-      (dag.steg < 4 ? '<button class="knapp knapp-sek d-langre" id="dLangre" type="button">Längre: ' + sekunder(KLIPP[dag.steg + 1]) + ', ' + POANG[dag.steg + 1] + ' poäng</button>' : '') +
-      alternativ(null) +
-      '<p class="q-felrad" id="dFel" role="alert"></p>';
+    hog.lugn();
+    hog.nytt({ steg: dag.steg });
+    hog.text('Tryck på högtalaren');
+    kalla(null);
+    el('lKort').innerHTML = alternativ(null) +
+      '<button class="langre" id="dLangre" type="button"></button>' +
+      '<p class="q-felrad" id="dFel" role="alert"></p>' +
+      (volymText ? '<p class="q-volym-not" id="dVolym">Volymen styr du med knapparna på sidan av telefonen.</p>' : '') +
+      '<p class="q-nasta">' + datumText(dag.datum) + '. Samma låt för alla, ny varje dygn.</p>';
+    ritaLangre();
     kopplaRunda();
   }
 
@@ -389,45 +376,55 @@
     return '<p class="q-nasta">+' + Number(f.rang_plus).toLocaleString('sv-SE', { maximumFractionDigits: 1 }) + ' till rangen</p>';
   }
 
-  function ritaFacit(f){
+  /* nyss är sant när man precis svarat. Då händer det i hallen, och hela
+     klippet spelas av sig självt. Vid en omladdning står facit bara där. */
+  function ritaFacit(f, nyss){
     stoppa();
+    dag.klar = true;
     const imorgon = new Date(dag.datum + 'T12:00:00'); imorgon.setDate(imorgon.getDate() + 1);
-    el('lKort').innerHTML = datumRad() +
+    kalla(f.lat.apple);
+    el('lKort').innerHTML =
+      '<div class="spelfacit">' +
       '<div class="l-utfallrad"><p class="q-utfall ' + (f.ratt ? 'ja' : 'nej') + '">' + (f.ratt ? IKON_JA + 'Rätt på ' + sekunder(f.sekunder) : IKON_NEJ + 'Inte den här gången') + '</p>' +
-      (f.ratt ? '<p class="q-plus">+' + f.poang + '</p>' : '') + '</div>' + rangRad(f) +
-      '<div class="l-facit"><b>' + skydda(f.lat.titel) + '</b><span>' + skydda(f.lat.artist) + '</span></div>' +
-      spelarRuta('Hela förlyssningen', 'Tryck för att lyssna.', f.lat.apple) +
+      (f.ratt ? '<p class="q-plus">+' + f.poang + '</p>' : '') + '</div>' +
+      '<div class="l-facit"><b id="dTitel">' + skydda(f.lat.titel) + '</b><span>' + skydda(f.lat.artist) + '</span></div>' +
+      rangRad(f) + '</div>' +
       alternativ(f) +
       '<div class="l-knappar lika"><a class="knapp" href="/fritt-spel/">Spela fler låtar</a>' +
       '<button class="knapp knapp-sek dela-knapp" id="dDela" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span aria-live="polite">Dela resultatet</span></button></div>' +
       '<p class="q-nasta">Ny låt ' + imorgon.getDate() + ' ' + MANAD[imorgon.getMonth()] + '.</p>';
     ljudUrl = f.lat.ljud;
     if (spelare.src !== ljudUrl) spelare.src = ljudUrl;
-    el('dPlay').addEventListener('click', function(){
+    hog.hel();
+    hog.text('Tryck för att höra låten');
+    hog.knapp.onclick = function(){
       lasUpp();
       if (!spelare.paused && spelare.src.indexOf('data:') !== 0){ stoppa(); return; }
       if (spelare.src !== ljudUrl) spelare.src = ljudUrl;
       spelaFranBorjan();
-    });
+    };
     el('dDela').addEventListener('click', function(){ delaResultat(this, delaText(f)); });
+    if (nyss) hardlistSpel.titel(el('dTitel'));
+    if (f.ratt) hog.ratt(null, 1, !nyss);
+    else if (nyss) hog.fel(); else hog.klar();
+    if (nyss) spelaFranBorjan();
   }
 
   function kopplaRunda(){
-    el('dPlay').addEventListener('click', async function(){
+    hog.knapp.onclick = async function(){
       lasUpp();
       if (!spelare.paused && spelare.src.indexOf('data:') !== 0){ stoppa(); return; }
       if (!ljudUrl){
         this.disabled = true;
-        el('dTid').textContent = 'Laddar klippet…';
+        hog.vantar(true);
         try { await hamtaLjud(); }
-        catch(e){ this.disabled = false; el('dTid').textContent = 'Kunde inte hämta klippet. Tryck igen.'; return; }
+        catch(e){ this.disabled = false; hog.vantar(false); hog.text('Klippet gick inte att hämta. Tryck igen.'); return; }
         this.disabled = false;
-        el('dTid').textContent = 'Tryck för att lyssna, så många gånger du vill.';
+        hog.vantar(false);
       }
       spelaFranBorjan();
-    });
-    const langre = el('dLangre');
-    if (langre) langre.addEventListener('click', async function(){
+    };
+    el('dLangre').addEventListener('click', async function(){
       lasUpp();
       this.disabled = true;
       try {
@@ -435,7 +432,9 @@
         const s = await K.rpc('dag_langre', { p_omgang: dag.omgang });
         if (!s || s.fel) throw new Error(s && s.fel);
         dag.steg = s.steg;
-        ritaRunda();
+        hog.nytt({ steg: dag.steg });
+        ritaLangre();
+        this.disabled = false;
         spelaFranBorjan();
       } catch(e){
         this.disabled = false;
@@ -445,7 +444,7 @@
     el('dAlt').addEventListener('click', async function(e){
       const b = e.target.closest('[data-plats]');
       if (!b || dag.klar) return;
-      if (!ljudUrl){ el('dFel').textContent = 'Lyssna på klippet först.'; return; }
+      if (!ljudUrl){ hog.puls(); hog.text('Lyssna först. Tryck på högtalaren'); return; }
       this.querySelectorAll('.alt').forEach(function(x){ x.disabled = true; });
       stoppa();
       let svar;
@@ -461,7 +460,7 @@
       if (svar.konto) dag.konto = svar.konto;
       if (!dag.sparas) sparaSvar(dag.datum, svar);
       ritaTopp();
-      ritaFacit(svar);
+      ritaFacit(svar, true);
       if (svar.nya_badges && svar.nya_badges.length){
         K.badges().then(function(B){ B.visaNya(svar.nya_badges); }).catch(function(){});
       }
@@ -470,7 +469,6 @@
 
   async function hamta(){
     K = window.hardlistKonto;
-    el('lKort').innerHTML = '<p class="q-datum">Hämtar dagens låt.</p>';
     try {
       dag = await K.rpc('dag_lat');
       if (!dag || dag.fel) throw new Error(dag && dag.fel);
@@ -496,52 +494,16 @@
 })();
 </script>
 <script>
-const NYCKEL       = 'hardlist_latspel_v1';
 const NYCKEL_DUELL = 'hardlist_latspel_duell_v1';
 const NYCKEL_VOL   = 'hardlist_latspel_vol';
 const ADRESS       = 'https://hardlist.se/latspel/';
 const KLIPP        = [0.5, 1, 2, 4, 8, 16];
 const DUELL_LATAR  = 5;
-const MANADER = ['januari','februari','mars','april','maj','juni',
-                 'juli','augusti','september','oktober','november','december'];
-const VECKODAGAR = ['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'];
 
 /* Rätt i cyan med bock, fel i rosa med kryss, som i quizet. */
 const IKON_RATT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const IKON_FEL  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const IKON_HOPP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-
-/* slump, blanda, midnatt och dagNr är kopierade från quizet. Ändras dagens
-   räkning där måste den ändras här också, annars byter spelen dag vid olika
-   tidpunkter. */
-function slump(fro){
-  return function(){
-    fro |= 0; fro = fro + 0x6D2B79F5 | 0;
-    let t = Math.imul(fro ^ fro >>> 15, 1 | fro);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-function blanda(lista, fro){
-  const a = [...lista], r = slump(fro);
-  for (let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(r() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-const midnatt = () => {
-  const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Stockholm' })
-    .format(new Date()).split('-').map(Number);
-  return new Date(y, m - 1, d);
-};
-const dagNr = () => Math.round((midnatt() - new Date(2026,0,1)) / 86400000);
-const datumNyckel = d => { const x = new Date(d);
-  return x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0'); };
-
-/* Numret i delningsraden räknas från första dagen spelet fanns. */
-const FORSTA_DAGEN = Math.round((new Date(2026,9,6) - new Date(2026,0,1)) / 86400000);
-const spelNr = () => dagNr() - FORSTA_DAGEN + 1;
 
 function hash(s){
   let h = 0;
@@ -556,20 +518,6 @@ const sek = s => String(s).replace('.', ',');
 
 /* ---------- lagring ---------- */
 
-const nyStat = () => ({ spelade:0, vunna:0, svit:0, basta:0, sistaVinst:'',
-                        fordelning:[0,0,0,0,0,0,0], dagar:{} });
-function lasStat(){
-  try {
-    const r = JSON.parse(localStorage.getItem(NYCKEL));
-    if (r && typeof r === 'object'){
-      const s = Object.assign(nyStat(), r);
-      if (!Array.isArray(s.fordelning) || s.fordelning.length !== 7) s.fordelning = [0,0,0,0,0,0,0];
-      if (!s.dagar || typeof s.dagar !== 'object') s.dagar = {};
-      return s;
-    }
-  } catch(e){}
-  return nyStat();
-}
 function lasDueller(){
   try {
     const r = JSON.parse(localStorage.getItem(NYCKEL_DUELL));
@@ -582,7 +530,6 @@ function spara(nyckel, varde){
   catch(e){ /* privat läge — spelet funkar, det sparas bara inte */ }
 }
 
-let stat = lasStat();
 let dueller = lasDueller();
 
 /* ---------- låtar och omgångar ---------- */
@@ -599,12 +546,6 @@ const poang = f => vann(f) ? KLIPP.length + 1 - f.length : 0;
 const aktuell = () => spel.rundor.findIndex(f => !klar(f));
 const latMedId = id => latar.find(l => l.id === id);
 
-function dagensLat(){
-  const n = latar.length;
-  const ordning = blanda(latar.map((_, k) => k), 20261006);
-  return latar[ordning[((dagNr() % n) + n) % n]];
-}
-
 /* Varje låt får ett eget nummer ur fröet och de fem lägsta vinner. Då rubbas
    en duell bara om just en av dess låtar försvinner — en blandning av hela
    listan hade gett en ny uppsättning varje gång en låt läggs till, och
@@ -615,15 +556,6 @@ function duellLatar(fro){
     .sort((a, b) => a.h - b.h || (a.l.id < b.l.id ? -1 : 1))
     .slice(0, DUELL_LATAR)
     .map(x => x.l);
-}
-
-function startaDag(){
-  const nyckel = datumNyckel(midnatt());
-  const lat = dagensLat();
-  let dag = stat.dagar[nyckel];
-  /* Byts dagens låt ut, t.ex. när en låt tas bort ur listan, börjar dagen om. */
-  if (!dag || dag.id !== lat.id || !Array.isArray(dag.f)) dag = stat.dagar[nyckel] = { id: lat.id, f: [] };
-  spel = { lage:'dag', nyckel, latar:[lat], rundor:[dag.f] };
 }
 
 function startaDuell(fro, mot){
@@ -638,45 +570,7 @@ function startaDuell(fro, mot){
   /* Bara de senaste dueller behövs. */
   const nycklar = Object.keys(dueller).sort((a, b) => (dueller[b].t || 0) - (dueller[a].t || 0));
   nycklar.slice(30).forEach(k => delete dueller[k]);
-  spel = { lage:'duell', fro, mot, latar: valda, rundor: d.rundor };
-}
-
-function sparaSpel(){
-  if (spel.lage === 'dag'){
-    const dagar = Object.keys(stat.dagar).sort();
-    if (dagar.length > 400) dagar.slice(0, dagar.length - 400).forEach(k => delete stat.dagar[k]);
-    spara(NYCKEL, stat);
-  } else {
-    spara(NYCKEL_DUELL, dueller);
-  }
-}
-
-function igarNyckel(){
-  const d = new Date(midnatt()); d.setDate(d.getDate() - 1);
-  return datumNyckel(d);
-}
-/* Sviten visas bara om senaste vinsten var idag eller igår — annars är den
-   redan bruten, även om ingen förlust hunnit registreras. */
-function synligSvit(){
-  return (stat.sistaVinst === spel?.nyckel || stat.sistaVinst === igarNyckel()) ? stat.svit : 0;
-}
-
-function avslutaDag(){
-  const dag = stat.dagar[spel.nyckel];
-  if (dag.raknad) return;
-  dag.raknad = true;
-  const f = spel.rundor[0];
-  stat.spelade += 1;
-  if (vann(f)){
-    stat.vunna += 1;
-    stat.fordelning[f.length - 1] += 1;
-    stat.svit = stat.sistaVinst === igarNyckel() ? stat.svit + 1 : 1;
-    stat.sistaVinst = spel.nyckel;
-    stat.basta = Math.max(stat.basta, stat.svit);
-  } else {
-    stat.fordelning[6] += 1;
-    stat.svit = 0;
-  }
+  spel = { fro, mot, latar: valda, rundor: d.rundor };
 }
 
 function gissa(post){
@@ -687,11 +581,14 @@ function gissa(post){
   f.push(post);
   stoppa();
   if (klar(f)){
-    if (spel.lage === 'dag') avslutaDag();
-    else facitFor = i;
+    facitFor = i;
   }
-  sparaSpel();
-  rita();
+  spara(NYCKEL_DUELL, dueller);
+  rita(true);
+  if (klar(f)) return;
+  /* Nästa klipp spelas direkt, så att man slipper trycka en gång till. */
+  if (post.t === 'fel') hog.fel(true);
+  spelaKlippet();
 }
 
 /* ---------- ljudet ---------- */
@@ -745,25 +642,13 @@ function bevaka(){
   if (!ljud.paused) vakt = requestAnimationFrame(bevaka);
 }
 
-function visaPosition(t){
-  const stapel = $('lSpelat');
-  if (stapel){
-    const skala = grans !== null ? KLIPP[KLIPP.length - 1] : (ljud.duration || 30);
-    stapel.style.width = Math.min(100, t / skala * 100) + '%';
-  }
-  const tid = $('lTid');
-  if (tid && grans === null && ljud.duration){
-    tid.textContent = Math.floor(t) + ' av ' + Math.floor(ljud.duration) + ' sekunder';
-  }
-}
+function visaPosition(t){ hog.tid(t, ljud.duration); }
 
-const IKON_PLAY = '<svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>';
-const IKON_PAUS = '<svg viewBox="0 0 16 16"><path d="M3 1.5h4v13H3zM9 1.5h4v13H9z"/></svg>';
 function ikon(spelar){
-  const k = $('lPlay');
-  if (!k) return;
-  k.innerHTML = spelar ? IKON_PAUS : IKON_PLAY;
-  k.setAttribute('aria-label', spelar ? 'Pausa' : 'Spela upp');
+  if (!hog) return;
+  hog.spelar(spelar);
+  if (grans === null) hog.text(spelar ? 'Hela klippet' : 'Tryck för att höra låten');
+  else if (spelar) hog.text('Vilken låt är det?');
 }
 
 ljud.addEventListener('playing', function(){
@@ -774,8 +659,7 @@ ljud.addEventListener('playing', function(){
 ljud.addEventListener('pause', function(){ cancelAnimationFrame(vakt); ikon(false); });
 ljud.addEventListener('ended', function(){ cancelAnimationFrame(vakt); ikon(false); franBorjan = true; });
 ljud.addEventListener('error', function(){
-  const tid = $('lTid');
-  if (tid && ljud.src) tid.textContent = 'Ljudfilen kunde inte laddas.';
+  if (hog && ljud.src) hog.text('Ljudfilen kunde inte laddas.');
 });
 /* Byter man flik slutar requestAnimationFrame gå, och då skulle klippet
    spela vidare utan att stoppas. */
@@ -805,29 +689,26 @@ function kopplaSpelare(url, sekunder){
     if (ruta) ruta.innerHTML = '<span class="q-volym-not">Volym styrs med knapparna på telefonen</span>';
   }
 
-  /* Första uppspelningen måste komma direkt ur ett tryck, annars stoppar
-     iPhone ljudet. Därför startas det bara härifrån. */
-  $('lPlay').addEventListener('click', function(){
+  hog.knapp.onclick = function(){
     if (!ljud.paused){ ljud.pause(); return; }
-    if (grans !== null || franBorjan){
-      try { ljud.currentTime = 0; } catch(e){}
-      franBorjan = false;
-    }
-    if (volymBiter) satt(reglage ? +reglage.value : sparadVolym());
-    const p = ljud.play();
-    if (p && p.catch) p.catch(function(){
-      const tid = $('lTid');
-      if (tid) tid.textContent = 'Kunde inte spela upp ljudet just nu.';
-    });
-  });
+    spelaKlippet();
+  };
+}
+
+/* Första uppspelningen måste komma direkt ur ett tryck, annars stoppar
+   iPhone ljudet. Därför anropas den bara från knappar. */
+function spelaKlippet(){
+  if (grans !== null || franBorjan){
+    try { ljud.currentTime = 0; } catch(e){}
+    franBorjan = false;
+  }
+  const reglage = $('lVol');
+  if (volymBiter) satt(reglage ? +reglage.value : sparadVolym());
+  const p = ljud.play();
+  if (p && p.catch) p.catch(function(){ hog.text('Ljudet startade inte. Tryck igen.'); });
 }
 
 /* ---------- utritning ---------- */
-
-function datumText(){
-  const d = midnatt();
-  return VECKODAGAR[d.getDay()] + ' ' + d.getDate() + ' ' + MANADER[d.getMonth()];
-}
 
 function ruta(tal, text){
   return '<div class="q-ruta"><span>' + text + '</span><b>' + tal + '</b></div>';
@@ -835,59 +716,29 @@ function ruta(tal, text){
 
 function ritaTopp(){
   const topp = $('lTopp');
-  if (spel.lage === 'dag'){
-    const andel = stat.spelade ? Math.round(stat.vunna / stat.spelade * 100) : 0;
-    topp.className = 'q-siffror fyra';
-    topp.innerHTML =
-      ruta(stat.spelade, 'Spelade') +
-      ruta(stat.vunna, 'Vunna, ' + andel + ' %') +
-      ruta(synligSvit(), 'Vinster i rad') +
-      ruta(stat.basta, 'Längsta svit');
-  } else {
-    const i = aktuell();
-    const summa = spel.rundor.reduce((s, f) => s + poang(f), 0);
-    topp.className = 'q-siffror';
-    topp.innerHTML =
-      ruta((i === -1 ? spel.latar.length : i + 1) + '/' + spel.latar.length, 'Låt') +
-      ruta(summa, 'Poäng') +
-      ruta(spel.latar.length * KLIPP.length, 'Max');
-  }
+  const i = aktuell();
+  const summa = spel.rundor.reduce((s, f) => s + poang(f), 0);
+  topp.className = 'q-siffror';
+  topp.innerHTML =
+    ruta((i === -1 ? spel.latar.length : i + 1) + '/' + spel.latar.length, 'Låt') +
+    ruta(summa, 'Poäng') +
+    ruta(spel.latar.length * KLIPP.length, 'Max');
 }
 
 /* lank: vart raden om iTunes ska leda. Under gissandet Apple Music i
    allmänhet, i facit en sökning på låten. */
-function spelarRuta(etikett, stapel, tid, lank){
-  return '<div class="q-spelare-ruta"><div class="q-spelare">' +
-    '<button class="q-play" id="lPlay" type="button" aria-label="Spela upp">' + IKON_PLAY + '</button>' +
-    '<div class="info">' +
-      '<p class="q-spelare-rubrik">' + etikett + '</p>' + stapel +
-      '<p class="q-tid" id="lTid">' + tid + '</p>' +
-      '<div class="q-volym">' +
-        '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2 3.5 5H1v6h2.5L7 14zM10 5.5a3.5 3.5 0 0 1 0 5v-1.4a2.1 2.1 0 0 0 0-2.2zM12 3a6.5 6.5 0 0 1 0 10v-1.5a5 5 0 0 0 0-7z"/></svg>' +
-        '<input type="range" id="lVol" min="0" max="100" step="1" value="50" aria-label="Volym">' +
-        '<span class="q-volnivå" id="lVolText">50%</span>' +
-      '</div>' +
-    '</div></div>' + hardlistLjud.kalla(lank) + '</div>';
-}
+function kalla(lank){ $('lKalla').innerHTML = hardlistLjud.kalla(lank); }
 
-/* Stapeln visar hela 16 sekunder. Det upplåsta klippet är ljusare, och
-   strecken markerar var nästa klipp slutar. */
-function klippStapel(upplast){
-  const max = KLIPP[KLIPP.length - 1];
-  return '<div class="l-bar">' +
-    '<span class="upplast" style="width:' + (upplast / max * 100) + '%"></span>' +
-    '<span class="spelat" id="lSpelat"></span>' +
-    KLIPP.slice(0, -1).map(k => '<span class="streck" style="left:' + (k / max * 100) + '%"></span>').join('') +
-    '</div>';
-}
+const VOLYM = '<div class="q-volym">' +
+  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2 3.5 5H1v6h2.5L7 14zM10 5.5a3.5 3.5 0 0 1 0 5v-1.4a2.1 2.1 0 0 0 0-2.2zM12 3a6.5 6.5 0 0 1 0 10v-1.5a5 5 0 0 0 0-7z"/></svg>' +
+  '<input type="range" id="lVol" min="0" max="100" step="1" value="50" aria-label="Volym">' +
+  '<span class="q-volnivå" id="lVolText">50%</span></div>';
 
-/* Sex rader, en per klipp. Färgen står aldrig ensam: ikonen och den dolda
-   texten säger samma sak. */
+/* Försöken hittills. Färgen står aldrig ensam: ikonen och den dolda texten
+   säger samma sak. */
 function forsokLista(f){
   let html = '<ol class="l-forsok">';
-  for (let k = 0; k < KLIPP.length; k++){
-    const x = f[k];
-    if (!x){ html += '<li class="tom"><span class="bricka" aria-hidden="true">' + (k + 1) + '</span><span class="dold">Inte gissat än</span></li>'; continue; }
+  for (const x of f){
     const lat = x.id ? latMedId(x.id) : null;
     const namn = lat ? lat.artist + ' — ' + lat.titel : '';
     if (x.t === 'hopp') html += '<li class="hopp"><span class="bricka" aria-hidden="true">' + IKON_HOPP + '</span>Överhoppat</li>';
@@ -898,42 +749,39 @@ function forsokLista(f){
   return html + '</ol>';
 }
 
-function ritaRunda(i){
+function ritaRunda(i, nyss){
   const lat = spel.latar[i];
   const f = spel.rundor[i];
   const k = f.length;
-  const nasta = k < KLIPP.length - 1 ? KLIPP[k + 1] - KLIPP[k] : 0;
 
+  if (!nyss || !k) hog.lugn();
+  hog.nytt({ steg: k, spar: f.map(x => x.t) });
+  hog.text(k ? 'Vilken låt är det?' : 'Tryck på högtalaren');
+  kalla(null);
   $('lKort').innerHTML =
-    datumRad(i) +
-    spelarRuta('Klipp ' + (k + 1) + ' av ' + KLIPP.length + ', ' + sek(KLIPP[k]) + '\u00a0s',
-               klippStapel(KLIPP[k]), 'Tryck för att lyssna, så många gånger du vill.') +
-    forsokLista(f) +
     '<div class="l-gissa">' +
-      '<label class="l-etikett" for="lSok">Din gissning</label>' +
+      '<label class="dold" for="lSok">Din gissning</label>' +
       '<input class="l-sok" id="lSok" type="text" autocomplete="off" autocapitalize="off" ' +
         'autocorrect="off" spellcheck="false" enterkeyhint="search" ' +
-        'placeholder="Sök artist eller titel" role="combobox" aria-expanded="false" ' +
+        'placeholder="Sök låt eller artist" role="combobox" aria-expanded="false" ' +
         'aria-controls="lForslag" aria-autocomplete="list">' +
       '<ul class="l-forslag" id="lForslag" role="listbox"></ul>' +
     '</div>' +
-    '<div class="l-knappar">' +
-      '<button class="knapp knapp-sek" id="lHoppa" type="button">' +
-        (nasta ? 'Hoppa över, +' + sek(nasta) + ' s' : 'Ge upp') + '</button>' +
-    '</div>';
+    '<button class="langre" id="lHoppa" type="button">' + (k < KLIPP.length - 1
+      ? '<span>Vet inte, hör ' + sek(KLIPP[k + 1]) + (KLIPP[k + 1] === 1 ? ' sekund' : ' sekunder') + '</span><small>' + (KLIPP.length - k - 1) + ' p</small>'
+      : '<span>Ge upp låten</span>') + '</button>' +
+    (k ? forsokLista(f) : '') +
+    VOLYM + datumRad(i);
 
   kopplaSpelare(lat.ljud, KLIPP[k]);
   kopplaSok();
   $('lHoppa').addEventListener('click', () => gissa({ t:'hopp' }));
 }
 
-/* Datum och spelnummer, eller var i duellen man är. Egna element i stället
-   för en rad med mittpunkt. */
+/* Var i duellen man är. */
 function datumRad(i){
-  return '<div class="q-datumrad">' + (spel.lage === 'dag'
-    ? '<p class="q-datum">' + datumText() + '</p><span class="q-chip">#' + spelNr() + '</span>'
-    : '<span class="q-chip">Duell</span><p class="q-datum">' + (i === null ? 'Klar' : 'Låt ' + (i + 1) + ' av ' + spel.latar.length) + '</p>') +
-    '</div>';
+  return '<div class="q-datumrad"><span class="q-chip">Duell</span><p class="q-datum">' +
+    (i === null ? 'Klar' : 'Låt ' + (i + 1) + ' av ' + spel.latar.length) + '</p></div>';
 }
 
 /* ---------- sökrutan ---------- */
@@ -992,10 +840,10 @@ function sokFras(lat){
 
 function facit(lat){
   const q = encodeURIComponent(sokFras(lat));
-  return '<div class="l-facit"><b>' + esc(lat.titel) + '</b><span>' + esc(lat.artist) + '</span></div>' +
-    spelarRuta('Hela klippet',
-               '<div class="q-bar"><i id="lSpelat"></i></div>', '30 sekunder. Tryck för att lyssna.',
-               'https://music.apple.com/se/search?term=' + q) +
+  kalla('https://music.apple.com/se/search?term=' + q);
+  hog.hel();
+  hog.text('Tryck för att höra låten');
+  return '<div class="l-facit"><b id="lTitel">' + esc(lat.titel) + '</b><span>' + esc(lat.artist) + '</span></div>' +
     '<div class="l-knappar">' +
       '<a class="knapp knapp-sek" href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener">Lyssna på Spotify</a>' +
       '<a class="knapp knapp-sek" href="https://music.apple.com/se/search?term=' + q + '" target="_blank" rel="noopener">Lyssna på Apple Music</a>' +
@@ -1013,50 +861,32 @@ function utfall(f){
     (vann(f) ? IKON_RATT : IKON_FEL) + utfallText(f) + '</p>';
 }
 
-function ritaSlutDag(){
-  const lat = spel.latar[0];
-  const f = spel.rundor[0];
-  const imorgon = new Date(midnatt()); imorgon.setDate(imorgon.getDate() + 1);
-  const max = Math.max(1, ...stat.fordelning);
-  const egen = vann(f) ? f.length - 1 : 6;
-
-  $('lKort').innerHTML =
-    datumRad(0) +
-    utfall(f) +
-    facit(lat) +
-    forsokLista(f) +
-    '<div class="l-knappar"><button class="knapp" id="lDela" type="button">Dela resultatet</button></div>' +
-    '<div class="l-fordelning" aria-label="Så många klipp du brukar behöva">' +
-      stat.fordelning.map((n, k) =>
-        '<div' + (k === egen ? ' class="nu"' : '') + '><em>' + (k < 6 ? 'Klipp ' + (k + 1) : 'Miss') + '</em>' +
-        '<span class="l-fordelning-spar"><span style="width:' + Math.max(8, n / max * 100) + '%">' + n + '</span></span></div>').join('') +
-    '</div>' +
-    '<p class="q-nasta">Ny låt ' + imorgon.getDate() + ' ' + MANADER[imorgon.getMonth()] + '.</p>';
-
-  kopplaSpelare(lat.ljud, null);
-  kopplaDela('lDela', delaDag);
-}
-
-function ritaFacitDuell(i){
+function ritaFacitDuell(i, nyss){
   const lat = spel.latar[i];
   const f = spel.rundor[i];
   const sista = i === spel.latar.length - 1;
   $('lKort').innerHTML =
-    datumRad(i) +
-    '<div class="l-utfallrad">' + utfall(f) + '<p class="q-plus">+' + poang(f) + '</p></div>' +
-    facit(lat) +
-    '<div class="l-knappar"><button class="knapp" id="lNasta" type="button">' +
-      (sista ? 'Se resultatet' : 'Nästa låt') + '</button></div>';
+    '<div class="spelfacit"><div class="l-utfallrad">' + utfall(f) + '<p class="q-plus">+' + poang(f) + '</p></div>' +
+    '<button class="knapp spel-nasta" id="lNasta" type="button">' + (sista ? 'Se resultatet' : 'Nästa låt') + '</button>' +
+    facit(lat) + '</div>' + VOLYM + datumRad(i);
   kopplaSpelare(lat.ljud, null);
+  if (nyss) hardlistSpel.titel($('lTitel'));
+  let svit = 0;
+  for (let n = i; n >= 0 && vann(spel.rundor[n]); n--) svit++;
+  if (vann(f)) hog.ratt(null, svit, !nyss); else if (nyss) hog.fel(); else hog.klar();
+  if (nyss) spelaKlippet();
   $('lNasta').addEventListener('click', function(){
     facitFor = null;
     stoppa();
     rita();
-    $('lKort').scrollIntoView({ block:'start', behavior:'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
 
 function ritaSlutDuell(){
+  hog.lugn();
+  $('lHog').hidden = true;
+  $('lKalla').innerHTML = '';
   const summa = spel.rundor.reduce((s, f) => s + poang(f), 0);
   const max = spel.latar.length * KLIPP.length;
   let mot = '';
@@ -1092,26 +922,15 @@ function ritaSlutDuell(){
   $('lNyDuell2').addEventListener('click', nyDuell);
 }
 
-function rita(){
+function rita(nyss){
   ritaTopp();
-  if (!spel.latar.length || !spel.latar[0]){
-    $('lKort').innerHTML = '<p class="q-datum">Inga låtar hittades. Ladda om sidan om en stund.</p>';
-    return;
-  }
-  if (spel.lage === 'duell' && facitFor !== null) return ritaFacitDuell(facitFor);
+  if (facitFor !== null) return ritaFacitDuell(facitFor, nyss);
   const i = aktuell();
-  if (i !== -1) return ritaRunda(i);
-  return spel.lage === 'dag' ? ritaSlutDag() : ritaSlutDuell();
+  if (i !== -1) return ritaRunda(i, nyss);
+  return ritaSlutDuell();
 }
 
 /* ---------- delning ---------- */
-
-const RUTA = { fel:'🟥', hopp:'⬛', ratt:'🟩' };
-
-function delaDag(){
-  return 'HARDLIST Låtspelet #' + spelNr() + '\n' +
-    spel.rundor[0].map(x => RUTA[x.t]).join('') + '\n' + ADRESS;
-}
 
 function delaDuell(){
   const summa = spel.rundor.reduce((s, f) => s + poang(f), 0);
@@ -1158,17 +977,15 @@ function lasAdress(){
   return { fro, mot };
 }
 
+let hog = null;
 function visaDuellHuvud(mot){
-  $('lOgonbryn').textContent = 'Duell';
-  $('lOgonbryn').hidden = false;
-  $('lRubrik').innerHTML = 'Fem låtar.<br><em>Samma för er\u00a0båda.</em>';
-  $('lRubrik').classList.add('duellrubrik');
-  $('lIngress').textContent = 'Samma klippregler som fritt spel. Rätt på första klippet ger 6 poäng, ' +
-    'på sjätte 1, och en miss ger 0. Max 30.' +
-    (mot !== null ? ' Du har blivit utmanad — utmanarens poäng visas när du spelat klart.' : '');
+  hog = hardlistSpel.hogtalare($('lHog'), { id: 'lPlay', klipp: KLIPP, poang: [6, 5, 4, 3, 2, 1] });
+  $('lRubrik').textContent = 'Duell';
   $('lDuellRuta').innerHTML =
-    '<h2>Dagens låt</h2>' +
-    '<p>Duellen räknas inte in i statistiken för dagens låt.</p>' +
+    '<h2>Så funkar duellen</h2>' +
+    '<p>Fem låtar, samma för er båda. Rätt på första klippet ger 6 poäng, på sjätte 1, och en miss ger 0. ' +
+    (mot !== null ? 'Du har blivit utmanad, och utmanarens poäng visas när du spelat klart. ' : '') +
+    'Duellen räknas inte in i siffrorna för dagens låt.</p>' +
     '<a class="knapp knapp-sek" href="/latspel/">Till dagens låt</a>';
   document.title = 'Duell — Låtspelet';
 }
@@ -1196,21 +1013,18 @@ async function start(){
 
   $('lNyDuell').addEventListener('click', nyDuell);
 
-  if (!latar.length){
-    spel = { lage:'dag', latar:[], rundor:[] };
-    rita();
-    return;
-  }
   const duell = lasAdress();
-  if (duell){
-    visaDuellHuvud(duell.mot);
-    startaDuell(duell.fro, duell.mot);
-  } else {
-    /* Dagens låt avgörs på servern, se skriptet för dagens låt ovan. Den
-       gamla dagliga koden här används inte längre, bara duellen. */
+  if (!duell){
+    /* Dagens låt avgörs på servern, se skriptet för dagens låt ovan. */
     window.hardlistDagensLat.starta();
     return;
   }
+  visaDuellHuvud(duell.mot);
+  if (!latar.length){
+    $('lKort').innerHTML = '<p class="q-datum">Inga låtar hittades. Ladda om sidan om en stund.</p>';
+    return;
+  }
+  startaDuell(duell.fro, duell.mot);
   rita();
 }
 </script>
@@ -1223,7 +1037,7 @@ const SEED_LATSPEL = [{"id":"act-of-rage-raging-city","artist":"Act of Rage","ti
 start();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
-<script src="/dans.js?v=2026-12-22f" defer></script>
+<script src="/dans.js?v=2026-12-22g" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
