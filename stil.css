@@ -1285,7 +1285,7 @@ html.ark-last{overflow:hidden}
   .motiv{top:50%;translate:0 -50%;width:min(27vw,56svh,400px)}
 
   .rigg{
-    --publik:clamp(150px,24svh,230px);--golv:calc(var(--publik) * 1.02);--mellan:18px;--vagg:clamp(200px,36svh,420px);
+    --publik:clamp(150px,24svh,230px);--golv:calc(var(--publik) * 1.02);--mellan:18px;--vagg:clamp(150px,50svh - 126px,420px);
     --kolumn:calc((min(100vw,var(--bredd)) - 2 * var(--marginal) - 4 * var(--mellan)) / 5);
     --k:var(--kd);--r:var(--rd);
     min-height:max(640px,100svh);padding-top:calc(var(--topp-hojd) + 20px);
