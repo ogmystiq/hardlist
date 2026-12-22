@@ -50,13 +50,19 @@ function sant(namn, varde){
 }
 
 const R = await ladda();
-const releaser = JSON.parse(await readFile(resolve(ROOT, 'data/releases.json'), 'utf8'));
 
-/* Räkningen. Siffrorna är veckan till och med 25 oktober 2026, samma som
-   releasesidan visade den dagen. */
+/* En påhittad vecka till och med IDAG. Testet läste förut data/releases.json,
+   men den byts varje morgon, så testet slutade stämma dagen efter. */
+const VECKANS = { hardstyle: 4, raw: 11, uptempo: 1, hardcore: 3, techno: 2 };
+const releaser = [{ title: 'Quiet Children', artist: 'Radical Redemption × Bössels', genre: 'raw', date: '2026-10-25' }];
+for (const [genre, antal] of Object.entries(VECKANS)){
+  for (let i = genre === 'raw' ? 1 : 0; i < antal; i++) releaser.push({ title: genre + ' ' + i, artist: 'Test', genre, date: '2026-10-' + (19 + i % 6) });
+}
+releaser.push({ title: 'För gammal', artist: 'Test', genre: 'raw', date: '2026-10-11' });
+
 const r = R.rakna(releaser);
-lika('rakna på releases.json, summan', r.summa, 21);
-lika('rakna på releases.json, per genre', r.antal, { hardstyle: 4, raw: 11, uptempo: 1, hardcore: 3, techno: 2 });
+lika('rakna en vecka, summan', r.summa, 21);
+lika('rakna en vecka, per genre', r.antal, VECKANS);
 lika('ett släpp i morgon räknas inte', R.rakna([{ genre: 'raw', date: '2026-10-26' }]).summa, 0);
 lika('ett släpp för sju dagar sedan räknas inte', R.rakna([{ genre: 'raw', date: '2026-10-18' }]).summa, 0);
 lika('ett släpp för sex dagar sedan räknas', R.rakna([{ genre: 'raw', date: '2026-10-19' }]).summa, 1);
