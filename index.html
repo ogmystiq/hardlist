@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22f">
-<script src="/scen.js?v=2026-12-22f"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22g">
+<script src="/scen.js?v=2026-12-22g"></script>
 <style>
 /* Startsidan är en kväll uppifrån och ner. Man står framför ljudväggen,
    rullar in i publiken, går förbi de tre spelen, som ligger ovanpå varandra,
@@ -45,7 +45,6 @@
 .idag{display:flex;flex-direction:column}
 .idag .rigg{--nasta-falt:var(--gran)}
 .tom{padding:12px 0;color:var(--text-2)}
-.status-chip{padding:4px 10px;background:var(--yta-2);font-size:14px;font-weight:650;color:var(--text)}
 .nytt,.snart,.topp3{display:flex;flex-direction:column;min-width:0}
 .nytt{padding-block:72px 76px}
 .nytt-val{margin:-6px 0 14px;font-size:16px;color:var(--text-2)}
@@ -957,12 +956,12 @@
       <h1 class="dold" id="idagRubrik">Idag, <span id="idagDatum"></span></h1>
       <div id="rigg"></div>
 
-      <div class="banor">
+      <div class="banor spelbanor">
         <a class="bana" id="fragaKnapp" href="/quiz/" aria-labelledby="fragaRubrik fragaText fragaLank">
           <span data-motiv="klocka" aria-hidden="true"></span>
           <div class="bana-inre">
             <h2 id="fragaRubrik">Dagens fråga</h2>
-            <span class="bana-text" id="fragaText">En fråga om scenen, 30 sekunder.</span>
+            <span class="bana-text" id="fragaText">En fråga om scenen, 30 sekunder. På fredagar är det en låt.</span>
             <span class="bana-status">
               <span class="status-chip" id="fragaSvit" hidden></span>
               <span class="status-chip" id="fragaNiva" hidden></span>
@@ -971,18 +970,18 @@
           </div>
         </a>
         <a class="bana" id="latKnapp" href="/latspel/" aria-labelledby="latRubrik latText latLank">
-          <span data-motiv="kick" aria-hidden="true"></span>
+          <span data-motiv="hogtalare" aria-hidden="true"></span>
           <div class="bana-inre">
             <h2 id="latRubrik">Dagens låt</h2>
-            <span class="bana-text" id="latText">En låt, från en halv sekund.</span>
+            <span class="bana-text" id="latText">Du hör en halv sekund. Vilken av fyra låtar är det?</span>
             <span class="bana-lank" id="latLank">Gissa låten</span>
           </div>
         </a>
         <a class="bana" href="/fritt-spel/" aria-labelledby="frittRubrik frittText frittLank">
-          <span data-motiv="trappa" aria-hidden="true"></span>
+          <span data-motiv="genrer" aria-hidden="true"></span>
           <div class="bana-inre">
             <h2 id="frittRubrik">Fritt spel</h2>
-            <span class="bana-text" id="frittText">Känn igen låten, så många du vill.</span>
+            <span class="bana-text" id="frittText">Välj genre och gissa hur många låtar du vill.</span>
             <span class="bana-lank" id="frittLank">Spela fritt</span>
           </div>
         </a>
@@ -1079,10 +1078,11 @@
 </footer>
 
 <script src="/rader.js"></script>
-<script src="/dans.js?v=2026-12-22f"></script>
-<script src="/kick.js?v=2026-12-22f"></script>
-<script src="/rigg.js?v=2026-12-22f"></script>
+<script src="/dans.js?v=2026-12-22g"></script>
+<script src="/kick.js?v=2026-12-22g"></script>
+<script src="/rigg.js?v=2026-12-22g"></script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/dagens.js?v=2026-12-22g"></script>
 <script>
 /* Reservkopia av data/events.json, så att "Snart" visar något även när
    filen inte går att hämta. Fylls av scripts/bygg-metadata.mjs mellan
@@ -1826,88 +1826,7 @@ async function laddaSnart(){
   ritaSnart(events);
 }
 
-/* ---------- Dagens fråga och topplistan ---------- */
-
-/* Utan konto frågar sidan inte quizservern om dagens fråga alls: första
-   frågan för dygnet låser vilken fråga som gäller, och det ska ske när
-   någon faktiskt vill svara. Webbläsaren vet ändå om man svarat idag. */
-function lokaltSvarIdag(){
-  try {
-    const s = JSON.parse(localStorage.getItem('hardlist_quiz_svar'));
-    return s && s.datum === svenskIdag() ? s : null;
-  } catch(e){ return null; }
-}
-
-/* Dagens låt: utan konto minns webbläsaren dagens svar, och då visar
-   kortet hur det gick. Sidan frågar inte servern, eftersom första frågan
-   för dygnet låser vilken låt som gäller. */
-function ritaLat(){
-  let s = null;
-  try { s = JSON.parse(localStorage.getItem('hardlist_dagens_lat')); } catch(e){}
-  if (!s || s.datum !== svenskIdag() || !s.facit) return;
-  const f = s.facit;
-  const sek = n => String(n).replace('.', ',') + (n === 1 ? ' sekund' : ' sekunder');
-  $('latText').textContent = (f.ratt && f.sekunder ? 'Rätt på ' + sek(f.sekunder) + ' idag.' : 'Inte den här gången.') + ' Ny låt i morgon.';
-  $('latLank').textContent = 'Se facit';
-}
-
-/* Hela rutan är länken, så det är bara länktexten längst ned som byts.
-   Den andra parametern betydde en knapp i den andra färgen, och rutan har
-   ingen sådan. */
-function satKnapp(text){
-  $('fragaLank').textContent = text;
-}
-
-async function ritaFraga(K){
-  if (!K || !K.inloggad()){
-    if (lokaltSvarIdag()){
-      $('fragaText').textContent = 'Du har svarat idag. Ny fråga i morgon.';
-      satKnapp('Se facit');
-    }
-    return;
-  }
-  let d;
-  try { d = await K.rpc('quiz_dagens', { p_starta: false }); }
-  catch(e){ return; }
-  if (!d || d.fel) return;
-
-  if (d.krav === 'visningsnamn'){
-    $('fragaText').textContent = 'Välj ett visningsnamn för att svara och samla poäng.';
-    satKnapp('Välj namn');
-    $('fragaKnapp').addEventListener('click', e => { e.preventDefault(); K.valjNamn(); });
-    return;
-  }
-
-  const k = d.konto;
-  if (k && typeof k.svit === 'number'){
-    /* Flamman slår upp i rorelse.js när sviten växt sedan förra gången. */
-    $('fragaSvit').innerHTML = (k.svit >= 2 ? FLAMMA : '') + 'Svit ' + k.svit + (k.svit === 1 ? ' dag' : ' dagar');
-    $('fragaSvit').dataset.svitNyckel = 'fraga';
-    $('fragaSvit').dataset.svit = k.svit;
-    $('fragaSvit').hidden = false;
-  }
-  if (k && k.rang){
-    $('fragaNiva').textContent = k.rang;
-    $('fragaNiva').hidden = false;
-    window.hardlistRorelse && hardlistRorelse.rang(k.rang);
-  }
-
-  if (d.svar){
-    const s = d.svar;
-    $('fragaText').textContent =
-      s.ratt ? 'Rätt idag, +' + s.plus + ' poäng. Ny fråga i morgon.'
-      : s.tid_ute ? 'Tiden gick ut idag. Ny fråga i morgon.'
-      : 'Fel idag. Ny fråga i morgon.';
-    satKnapp('Se facit');
-  } else if (d.startad){
-    $('fragaText').textContent = 'Du har öppnat frågan och klockan går.';
-    satKnapp('Till frågan');
-  } else {
-    $('fragaText').textContent = 'Klockan startar när du öppnar frågan. Du har 30 sekunder på dig.';
-  }
-}
-
-const FLAMMA = '<span class="svit-flamma" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg></span>';
+/* ---------- Topplistan ---------- */
 
 /* Poäng kan ha en decimal. */
 function tal(n){ return Number(n || 0).toLocaleString('sv-SE', { maximumFractionDigits: 1 }); }
@@ -1970,11 +1889,11 @@ async function ritaTopplista(K){
 })();
 laddaReleaser();
 laddaSnart();
-ritaLat();
+hardlistDagens.lat();
 /* inloggning.js laddas med defer och finns först när sidan är tolkad. */
 document.addEventListener('DOMContentLoaded', () => {
   const K = window.hardlistKonto;
-  ritaFraga(K);
+  hardlistDagens.fraga(K);
   if (K) ritaTopplista(K);
   else $('toppNot').textContent = 'Topplistan gick inte att hämta just nu.';
 });

@@ -32,19 +32,18 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22f">
-<script src="/scen.js?v=2026-12-22f"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22g">
+<script src="/scen.js?v=2026-12-22g"></script>
 <style>
-/* Samma tre plattor som på startsidan, men med reglerna i text. Under dem
-   topplistan och badgesen som stora rader. */
+/* Samma tre plattor som på startsidan. Under dem rankat, topplistan och
+   badgesen som stora rader. */
 .sidhuvud{margin-bottom:0}
 .sp-rader{display:flex;flex-direction:column;padding-top:40px}
 .sp-rader .storrad-namn{font-stretch:104%;font-size:40px}
-.bana-text{max-width:44ch}
 @media (min-width:860px){
-  .sp-rader{padding-top:110px}
-  .sp-rader .storrad{min-height:190px}
-  .sp-rader .storrad-namn{font-stretch:124%;font-size:clamp(70px,8vw,124px)}
+  .sp-rader{padding-top:70px}
+  .sp-rader .storrad{min-height:150px}
+  .sp-rader .storrad-namn{font-stretch:124%;font-size:clamp(60px,6.4vw,100px)}
   .sp-rader .storrad-under{font-size:21px}
 }
 </style>
@@ -74,34 +73,41 @@
   </div>
 
   <div class="sp">
-    <div class="banor">
-      <a class="bana" href="/quiz/" aria-labelledby="fragaRubrik fragaLank">
+    <div class="banor spelbanor">
+      <a class="bana" id="fragaKnapp" href="/quiz/" aria-labelledby="fragaRubrik fragaText fragaLank">
         <span data-motiv="klocka" aria-hidden="true"></span>
         <div class="bana-inre">
           <h2 id="fragaRubrik">Dagens fråga</h2>
-          <p class="bana-text">En fråga om scenen varje dag. Med konto har du 30 sekunder på dig och samlar poäng till topplistan. På fredagar är frågan en låt, och den ger dubbla poäng.</p>
+          <span class="bana-text" id="fragaText">En fråga om scenen, 30 sekunder. På fredagar är det en låt.</span>
+          <span class="bana-status">
+            <span class="status-chip" id="fragaSvit" hidden></span>
+            <span class="status-chip" id="fragaNiva" hidden></span>
+          </span>
           <span class="bana-lank" id="fragaLank">Öppna frågan</span>
         </div>
       </a>
-      <a class="bana" href="/latspel/" aria-labelledby="latRubrik latLank">
-        <span data-motiv="kick" aria-hidden="true"></span>
+      <a class="bana" href="/latspel/" aria-labelledby="latRubrik latText latLank">
+        <span data-motiv="hogtalare" aria-hidden="true"></span>
         <div class="bana-inre">
           <h2 id="latRubrik">Dagens låt</h2>
-          <p class="bana-text">En låt om dagen, samma för alla. Första klippet är en halv sekund, och fyra alternativ att välja på. Ju kortare klipp, desto fler poäng.</p>
+          <span class="bana-text" id="latText">Du hör en halv sekund. Vilken av fyra låtar är det?</span>
           <span class="bana-lank" id="latLank">Gissa låten</span>
         </div>
       </a>
       <a class="bana" href="/fritt-spel/" aria-labelledby="frittRubrik frittLank">
-        <span data-motiv="trappa" aria-hidden="true"></span>
+        <span data-motiv="genrer" aria-hidden="true"></span>
         <div class="bana-inre">
           <h2 id="frittRubrik">Fritt spel</h2>
-          <p class="bana-text">Känn igen låten på en halv sekund, med sex försök. Spela fritt, eller rankat mot andra.</p>
+          <span class="bana-text">Välj genre och gissa hur många låtar du vill.</span>
           <span class="bana-lank" id="frittLank">Spela fritt</span>
         </div>
       </a>
     </div>
 
     <div class="sp-rader">
+      <a class="storrad" href="/fritt-spel/#rankat">
+        <span class="storrad-mitt"><b class="storrad-namn">Rankat</b><span class="storrad-under">Tio låtar mot någon annan, live om någon är inne</span></span>
+      </a>
       <a class="storrad" href="/topplista/">
         <span class="storrad-mitt"><b class="storrad-namn">Topplistan</b><span class="storrad-under">Totalt och den här månaden</span></span>
       </a>
@@ -154,9 +160,16 @@
   </div>
 </footer>
 
-<script src="/dans.js?v=2026-12-22f" defer></script>
+<script src="/dans.js?v=2026-12-22g" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
+<script src="/dagens.js?v=2026-12-22g"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  hardlistDagens.lat();
+  hardlistDagens.fraga(window.hardlistKonto);
+});
+</script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
