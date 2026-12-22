@@ -34,44 +34,16 @@
 <link rel="stylesheet" href="/stil.css?v=2026-12-22">
 <script src="/scen.js?v=2026-12-22"></script>
 <style>
-/* Tre lika spelrutor med glipa emellan, och resten som rader under. Hela
-   rutan är länken, som på startsidan, så att inte tre rosa knappar tävlar
-   om blicken. Den stora siffran står på en egen rad överst, aldrig bakom
-   texten: sekunderna i Dagens fråga, första klippet i Dagens låt och de
-   sex försöken i fritt spel. */
-.sp{display:flex;flex-direction:column;gap:24px}
-.sp-spel{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--glipa)}
-.sp-ruta{
-  display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px 20px 20px;
-  background:var(--yta);border-radius:var(--horn-stor);color:var(--text);transition:background .15s;
-}
-.sp-ruta:hover{background:var(--yta-hover)}
-.sp-siffra{
-  align-self:flex-end;margin:-6px -4px -18px 0;
-  font-stretch:62%;font-weight:900;font-size:96px;line-height:1;letter-spacing:-.04em;
-  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3);
-}
-.sp-ruta h2{font-size:30px}
-.sp-ruta p{max-width:36ch;font-size:15px;line-height:1.45;color:var(--text-2)}
-.sp-lank{margin-top:auto;padding-top:6px;font-weight:750;font-size:15px}
-.sp-rader{display:flex;flex-direction:column;gap:var(--glipa)}
-.sp-rad{
-  display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;
-  background:var(--yta);border-radius:var(--horn-stor);transition:background .15s;
-}
-.sp-rad:hover{background:var(--yta-hover)}
-.sp-rad-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.sp-rad-text b{font-size:16px}
-.sp-rad-text span{font-size:14px;color:var(--text-2)}
-.sp-pil{flex:none;width:20px;height:20px;color:var(--text-2)}
+/* Samma tre banor som på startsidan, men högre och med reglerna i text.
+   Under dem topplistan och badgesen som stora rader. */
+.sp{display:flex;flex-direction:column;gap:30px}
+.sp .bana{padding-top:26px;padding-bottom:24px;gap:9px}
+.sp .bana-text{font-size:15px}
+.sp-rader{display:flex;flex-direction:column}
 @media (min-width:860px){
-  .sp{gap:32px}
-  .sp-spel{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .sp-ruta{min-height:340px;padding:22px 26px 26px}
-  .sp-siffra{font-size:150px;margin-bottom:-26px}
-  .sp-ruta h2{font-size:38px}
-  .sp-rader{flex-direction:row}
-  .sp-rad{flex:1}
+  .sp{gap:64px}
+  .sp .bana{padding-bottom:44px}
+  .sp .bana-text{font-size:17px;max-width:34ch}
 }
 </style>
 </head>
@@ -100,35 +72,36 @@
   </div>
 
   <div class="sp">
-    <div class="sp-spel">
-      <a class="sp-ruta" href="/quiz/" aria-labelledby="fragaRubrik fragaLank">
-        <span class="sp-siffra" aria-hidden="true">30</span>
+    <div class="banor banor-hoga">
+      <a class="bana lyser" href="/quiz/" aria-labelledby="fragaRubrik fragaLank">
+        <span class="lyser-fond" aria-hidden="true"></span>
+        <span data-motiv="klocka" aria-hidden="true"></span>
         <h2 id="fragaRubrik">Dagens fråga</h2>
-        <p>En fråga om scenen varje dag. Med konto har du 30 sekunder på dig och samlar poäng till topplistan. På fredagar är frågan en låt, och den ger dubbla poäng.</p>
-        <span class="sp-lank" id="fragaLank">Öppna frågan</span>
+        <p class="bana-text">En fråga om scenen varje dag. Med konto har du 30 sekunder på dig och samlar poäng till topplistan. På fredagar är frågan en låt, och den ger dubbla poäng.</p>
+        <span class="bana-lank" id="fragaLank">Öppna frågan</span>
       </a>
-      <a class="sp-ruta" href="/latspel/" aria-labelledby="latRubrik latLank">
-        <span class="sp-siffra" aria-hidden="true">0,5</span>
+      <a class="bana lyser" href="/latspel/" aria-labelledby="latRubrik latLank">
+        <span class="lyser-fond" aria-hidden="true"></span>
+        <span data-motiv="kick" aria-hidden="true"></span>
         <h2 id="latRubrik">Dagens låt</h2>
-        <p>En låt om dagen, samma för alla. Första klippet är en halv sekund, och fyra alternativ att välja på. Ju kortare klipp, desto fler poäng.</p>
-        <span class="sp-lank" id="latLank">Gissa låten</span>
+        <p class="bana-text">En låt om dagen, samma för alla. Första klippet är en halv sekund, och fyra alternativ att välja på. Ju kortare klipp, desto fler poäng.</p>
+        <span class="bana-lank" id="latLank">Gissa låten</span>
       </a>
-      <a class="sp-ruta" href="/fritt-spel/" aria-labelledby="frittRubrik frittLank">
-        <span class="sp-siffra" aria-hidden="true">6</span>
+      <a class="bana lyser" href="/fritt-spel/" aria-labelledby="frittRubrik frittLank">
+        <span class="lyser-fond" aria-hidden="true"></span>
+        <span data-motiv="trappa" aria-hidden="true"></span>
         <h2 id="frittRubrik">Fritt spel</h2>
-        <p>Känn igen låten på en halv sekund, med sex försök. Spela fritt, eller rankat mot andra.</p>
-        <span class="sp-lank" id="frittLank">Spela fritt</span>
+        <p class="bana-text">Känn igen låten på en halv sekund, med sex försök. Spela fritt, eller rankat mot andra.</p>
+        <span class="bana-lank" id="frittLank">Spela fritt</span>
       </a>
     </div>
 
     <div class="sp-rader">
-      <a class="sp-rad" href="/topplista/">
-        <span class="sp-rad-text"><b>Topplistan</b><span>Totalt och den här månaden</span></span>
-        <svg class="sp-pil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      <a class="storrad" href="/topplista/">
+        <span class="storrad-mitt"><b class="storrad-namn">Topplistan</b><span class="storrad-under">Totalt och den här månaden</span></span>
       </a>
-      <a class="sp-rad" href="/badges/">
-        <span class="sp-rad-text"><b>Badges</b><span>Alla 39, och vad som krävs</span></span>
-        <svg class="sp-pil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      <a class="storrad" href="/badges/">
+        <span class="storrad-mitt"><b class="storrad-namn">Badges</b><span class="storrad-under">Alla 39, och vad som krävs</span></span>
       </a>
     </div>
   </div>

@@ -136,23 +136,15 @@
 
 /* Eventen efter det som en lineup: datumet stort, namnet stort. */
 .snart-lista{display:flex;flex-direction:column}
-.snart-rad{position:relative;isolation:isolate;display:flex;align-items:center;gap:18px;min-height:86px;padding:8px 10px;margin:0 -10px;transition:color 120ms}
-.snart-rad::after{
-  content:"";position:absolute;inset:0;z-index:-1;background:var(--text);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);
-  transform:scaleX(0);transform-origin:0 50%;transition:transform 260ms var(--ease-ut);
-}
 .snart-datum{flex:none;width:66px;display:flex;flex-direction:column;gap:3px}
 .snart-dag{font-stretch:62%;font-weight:900;font-size:50px;line-height:.8}
 .snart-man{font-size:13px;color:var(--text-2);white-space:nowrap;transition:color 120ms}
 .snart-mitt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .snart-namn{font-stretch:62%;font-weight:850;font-size:28px;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .snart-plats{font-size:14px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 120ms}
-.snart-rad:focus-visible::after,.snart-rad:active::after{transform:none}
-.snart-rad:is(:focus-visible,:active),.snart-rad:is(:focus-visible,:active) :is(.snart-man,.snart-plats){color:var(--mork-text)}
-@media (hover:hover){
-  .snart-rad:hover::after{transform:none}
-  .snart-rad:hover,.snart-rad:hover :is(.snart-man,.snart-plats){color:var(--mork-text)}
-}
+/* Raden själv är stil.css .storrad. */
+.storrad:is(:focus-visible,:active) :is(.snart-man,.snart-plats){color:var(--mork-text)}
+@media (hover:hover){.storrad:hover :is(.snart-man,.snart-plats){color:var(--mork-text)}}
 
 @media (min-width:860px){
   .hem,.hem-sida{gap:160px}
@@ -186,7 +178,6 @@
   .ned-ord{font-size:17px}
   .ned-rubrik{font-size:18px}
 
-  .snart-rad{min-height:128px;gap:40px;padding:12px 40px 12px 12px;margin:0}
   .snart-datum{width:132px;gap:6px}
   .snart-dag{font-size:92px}
   .snart-man{font-size:16px}
@@ -1327,7 +1318,7 @@ function ritaSnart(events){
     const d = lasDatum(e.date);
     const ar = d.getFullYear() !== t.getFullYear() ? ' ' + d.getFullYear() : '';
     const plats = [e.venue, e.city].filter(Boolean).join(', ');
-    return '<a class="snart-rad" href="/events/#kalender">' +
+    return '<a class="storrad" href="/events/#kalender">' +
       '<span class="snart-datum"><span class="snart-dag">' + d.getDate() + '</span>' +
         '<span class="snart-man">' + MANADER_KORT[d.getMonth()] + ar + '</span></span>' +
       '<span class="snart-mitt"><span class="snart-namn">' + esc(e.name) + '</span>' +

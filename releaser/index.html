@@ -43,30 +43,35 @@
 .vecka-not{margin-top:24px;font-size:14px;line-height:1.45;color:var(--text-2)}
 
 .kommande{display:flex;flex-direction:column;gap:8px;margin-top:28px}
-.verktyg{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.verktyg{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 /* Källraden står sist, efter listan, så att första släppet syns direkt. */
 .kalla{margin-top:20px}
 
-/* Dagrubriken ligger kvar överst medan man scrollar genom dagen. */
+/* Dagen ligger kvar överst medan man rullar genom den. Datumet är stort,
+   för det är det man letar efter. */
 .dag{display:flex;flex-direction:column}
 .dag-huvud{
-  position:sticky;top:0;z-index:1;
+  position:sticky;top:0;z-index:2;
   display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-  padding:18px 0 8px;background:var(--bg);
+  padding:16px 0 6px;background:var(--bg);
 }
-.dag-huvud h2{font-size:26px}
+.dag-huvud h2{font-size:34px}
 .dag-antal{font-size:14px;color:var(--text-2)}
 .kommande .dag-huvud{position:static;padding-top:0}
 
 @media (min-width:860px){
   .vecka{gap:14px}
   .kommande{margin-top:40px}
-  .verktyg{flex-direction:row;align-items:center;gap:12px 24px;margin-top:28px}
-  .verktyg .sok{flex:0 1 420px}
+  .verktyg{flex-direction:row;align-items:center;gap:12px 24px;margin-top:20px}
+  .verktyg .sok{flex:1 1 auto;min-height:72px;padding:0 26px}
+  .verktyg .sok svg{width:26px;height:26px}
+  /* Fältet är sidans näst viktigaste verktyg och får rubrikens snitt. */
+  .verktyg .sok input{height:70px;font-stretch:62%;font-weight:850;font-size:34px}
 
-  .dag-huvud{justify-content:flex-start;padding:28px 12px 12px;border-bottom:1px solid var(--linje);margin-bottom:4px}
-  .dag-huvud h2{font-size:34px}
-  .dag-antal{font-size:15px}
+  .dag{margin-top:44px}
+  .dag-huvud{justify-content:space-between;align-items:flex-end;padding:18px 0 12px}
+  .dag-huvud h2{font-size:80px;line-height:.86;letter-spacing:-.015em}
+  .dag-antal{font-size:18px;font-weight:650}
   .kommande .dag-huvud{padding-top:0}
 }
 </style>

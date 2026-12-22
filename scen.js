@@ -208,6 +208,16 @@
     alla.forEach(m => o.observe(m));
   }
 
+  /* Lasrarnas solfjädrar: sju strålar var, i genrernas ordning. Båda
+     ändarna är lika, så att solfjädern ser hel ut. */
+  function lasrar(){
+    const G = ['hardcore', 'hardstyle', 'raw', 'uptempo', 'raw', 'hardstyle', 'hardcore'];
+    document.querySelectorAll('.lasrar').forEach(l => {
+      const bank = '<span>' + G.map((g, i) => '<i style="--g:var(--' + g + ');--j:' + (i - 3) + '"></i>').join('') + '</span>';
+      l.innerHTML = bank + bank;
+    });
+  }
+
   /* Namnet i sidfoten är samma equalizer som rubriken. Länken har redan
      hela namnet som aria-label. */
   function sidfot(){
@@ -280,6 +290,7 @@
     pekare();
     rutljus();
     motiv();
+    lasrar();
     sidfot();
     addEventListener('resize', () => { if (!mal) samla(); });
   });

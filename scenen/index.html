@@ -34,11 +34,18 @@
 <link rel="stylesheet" href="/stil.css?v=2026-12-22">
 <script src="/scen.js?v=2026-12-22"></script>
 <style>
-.scen-rutor{display:grid;gap:12px}
-.scen-rutor .knapp{align-self:flex-start;margin-top:4px}
+/* Två banor: stilarna och festivalerna, med namnen som motiv. Stilarna står
+   i sina egna färger, för här är det just genrerna orden betyder. */
+.sc .bana{min-height:0;padding:28px var(--marginal) 26px;gap:12px}
+.sc h2{font-size:52px}
+.sc-ord{display:flex;flex-direction:column;margin-bottom:16px;font-stretch:62%;font-weight:900;font-size:34px;line-height:.98}
+.sc-ord span{color:var(--g,var(--text-2));transition:transform 260ms var(--ease-ut)}
+@media (hover:hover){.bana:hover .sc-ord span{transform:translateX(calc(12px + var(--i) * 7px))}}
 @media (min-width:860px){
-  .scen-rutor{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .scen-rutor .ruta{min-height:300px;justify-content:flex-end}
+  .sc .bana{min-height:640px;padding:48px 84px 56px 104px}
+  .sc .bana:first-child{padding-left:max(var(--marginal),calc(50vw - var(--bredd) / 2 + var(--marginal)))}
+  .sc h2{font-size:clamp(60px,6.4vw,100px)}
+  .sc-ord{margin-bottom:auto;font-size:56px}
 }
 </style>
 </head>
@@ -65,16 +72,30 @@
     <p class="ingress">Stilarna, artisterna och låtarna som byggt den.</p>
   </div>
 
-  <div class="scen-rutor">
-    <a class="ruta" href="/nyborjare/">
-      <h2>Nybörjarguiden</h2>
-      <p class="ingress">Skillnaden mellan stilarna, vad reverse bass betyder, artisterna du bör känna till och låtarna hela fältet kan.</p>
-      <span class="knapp knapp-sek">Läs guiden</span>
+  <div class="banor banor-tva sc">
+    <a class="bana lyser" href="/nyborjare/" aria-labelledby="nybRubrik nybLank">
+      <span class="lyser-fond" aria-hidden="true"></span>
+      <span class="sc-ord" aria-hidden="true">
+        <span class="g-hardstyle" style="--i:0">Hardstyle</span>
+        <span class="g-raw" style="--i:1">Raw</span>
+        <span class="g-uptempo" style="--i:2">Uptempo</span>
+        <span class="g-hardcore" style="--i:3">Hardcore</span>
+        <span class="g-techno" style="--i:4">Hard techno</span>
+      </span>
+      <h2 id="nybRubrik">Nybörjarguiden</h2>
+      <p class="bana-text">Skillnaden mellan stilarna, vad reverse bass betyder, artisterna du bör känna till och låtarna hela fältet kan.</p>
+      <span class="bana-lank" id="nybLank">Läs guiden</span>
     </a>
-    <a class="ruta" href="/anthems/">
-      <h2>Anthem-arkivet</h2>
-      <p class="ingress">Anthems från Defqon.1, Qlimax och Decibel år för år, med artist.</p>
-      <span class="knapp knapp-sek">Öppna arkivet</span>
+    <a class="bana lyser" href="/anthems/" aria-labelledby="antRubrik antLank">
+      <span class="lyser-fond" aria-hidden="true"></span>
+      <span class="sc-ord" aria-hidden="true">
+        <span style="--i:0">Defqon.1</span>
+        <span style="--i:1">Decibel Outdoor</span>
+        <span style="--i:2">Qlimax</span>
+      </span>
+      <h2 id="antRubrik">Anthem-arkivet</h2>
+      <p class="bana-text">Anthems från Defqon.1, Qlimax och Decibel år för år, med artist.</p>
+      <span class="bana-lank" id="antLank">Öppna arkivet</span>
     </a>
   </div>
 
