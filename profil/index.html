@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv" class="tyst">
+<html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="description" content="En spelares profil på HARDLIST: badges, rang, poäng och svit från dagens fråga.">
 <link rel="canonical" href="https://hardlist.se/profil/">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#FF4D12">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -27,16 +27,20 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22">
-<script src="/scen.js?v=2026-12-22"></script>
-<link rel="stylesheet" href="/profilstat.css?v=2026-10-12">
-<link rel="stylesheet" href="/badges.css?v=2026-10-26">
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
+<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/profilstat.css?v=2026-12-22b">
+<link rel="stylesheet" href="/badges.css?v=2026-12-22b">
 <style>
-/* Lägena utan profil. Profilen själv är gemensam stil i stil.css. */
+/* Profilen står i hallen: bild, namn och rang i det orange fältet. Lägena
+   utan profil har sin rubrik i en egen ruta. */
 .kt-laddar{color:var(--text-2)}
-.p-text{font-size:15px;line-height:1.5;color:var(--text-2)}
-.p-knapp{align-self:flex-start;min-height:44px}
-#p-saknas h1,#p-fel h1{font-size:32px}
+.p-text{font-size:17px;line-height:1.5;color:var(--text-2)}
+.p-knapp{align-self:flex-start}
+#p-saknas,#p-fel{max-width:720px}
+#p-saknas h1,#p-fel h1{font-stretch:92%;font-size:clamp(34px,9vw,60px);line-height:1}
+.sidhuvud .pf-topp{min-height:48px}
 #p-hoger{display:flex;justify-content:flex-end}
 </style>
 </head>
@@ -57,12 +61,15 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="pf">
-
+  <div class="sidhuvud">
     <div class="pf-topp">
       <span class="pf-topp-titel">Profil</span>
       <span id="p-hoger"></span>
     </div>
+    <section class="pf-huvud" id="p-huvud" aria-label="Profil"></section>
+  </div>
+
+  <div class="pf">
 
     <p class="kt-laddar" id="p-laddar">Läser in profilen.</p>
 
@@ -82,7 +89,6 @@
     </div>
 
     <div class="pf" id="p-profil" hidden>
-      <section class="pf-huvud" id="p-huvud" aria-label="Profil"></section>
       <div class="pf-nasta" id="p-nasta"></div>
       <div class="pf-siffror" id="p-siffror"></div>
       <section class="pf-avsnitt" aria-labelledby="p-badges-rubrik">
@@ -141,7 +147,7 @@
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js"></script>
 <script src="/badges.js?v=2026-10-26"></script>
-<script src="/profilvy.js"></script>
+<script src="/profilvy.js?v=2026-12-22"></script>
 <script>
 (function(){
   const K = window.hardlistKonto;

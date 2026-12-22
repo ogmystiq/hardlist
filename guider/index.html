@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv" class="tyst">
+<html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/guider/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#FF4D12">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -33,22 +33,38 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22">
-<script src="/scen.js?v=2026-12-22"></script>
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
+<script src="/scen.js?v=2026-12-22b"></script>
 <style>
-.fest-lista{display:flex;flex-direction:column;gap:var(--glipa);margin-top:4px}
-.fest{gap:14px}
-.fest-huvud{display:flex;flex-direction:column;gap:10px}
-.fest-huvud h3{font-size:28px}
-.fest-fakta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.fest-fakta li{padding:7px 12px;border-radius:var(--horn);background:var(--yta-2);font-size:14px}
+/* Festivalerna som kapitel: ett tjockt streck som dras ut när man rullar
+   fram till dem, namnet stort och reglerna bredvid. */
+.fest-lista{display:flex;flex-direction:column;gap:52px;margin-top:20px}
+.fest{background:none;padding:24px 0 0;gap:20px;overflow:visible}
+.fest::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--orange);transform-origin:0 50%}
+@supports (animation-timeline:view()){
+  .fest::before{animation:streck linear both;animation-timeline:view();animation-range:entry 0% entry 420px}
+}
+@keyframes streck{from{transform:scaleX(0)}}
+.fest-huvud{display:flex;flex-direction:column;gap:14px}
+.fest-huvud h3{font-stretch:100%;font-weight:900;font-size:clamp(32px,9.4vw,40px);line-height:1}
+.fest-fakta{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
+.fest-fakta li{padding:7px 12px;background:var(--yta);font-size:14px;font-weight:600}
 /* Reglerna är rader i festivalens ruta, inte egna lådor. */
-.rules{margin:0;display:grid;gap:14px}
-.rule dt{font-size:14px;color:var(--text-3)}
-.rule dd{margin:2px 0 0;font-size:15px;line-height:1.5}
+.rules{margin:0;display:grid;gap:18px}
+.rule dt{font-family:var(--rubrik);font-stretch:96%;font-size:16px;font-weight:850}
+.rule dd{margin:3px 0 0;font-size:16px;line-height:1.5;color:var(--text-2)}
 @media (min-width:860px){
-  .fest-huvud h3{font-size:36px}
-  .rules{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+  .fest-lista{gap:110px;margin-top:36px}
+  .fest{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;padding-top:40px;align-items:start}
+  .fest::before{height:14px}
+  .fest-huvud{position:sticky;top:28px;gap:22px}
+  .fest > :not(.fest-huvud){grid-column:2}
+  .fest-huvud h3{font-stretch:108%;font-size:clamp(50px,5vw,76px)}
+  .fest-fakta li{font-size:16px;padding:9px 14px}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px}
+  .rule dt{font-size:20px}
+  .rule dd{font-size:17px}
 }
 </style>
 </head>
@@ -70,7 +86,6 @@
 
 <main class="sida" id="innehall">
   <div class="sidhuvud">
-    <span class="etikett-chip">Camping</span>
     <h1 style="--tecken:11">Packa rätt.<br><em>Åk hem hel.</em></h1>
     <p class="ingress">En packlista som funkar överallt, plus reglerna som faktiskt skiljer festivalerna åt — mest alkohol, högtalare och gasol.</p>
   </div>

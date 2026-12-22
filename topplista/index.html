@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/topplista/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#FF4D12">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -31,83 +31,34 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22">
-<script src="/scen.js?v=2026-12-22"></script>
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
+<script src="/scen.js?v=2026-12-22b"></script>
 <style>
-.q{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:22px;padding-top:4px}
-.q-rubrik{font-size:38px}
-.q-lista{padding:10px;gap:4px;border-radius:var(--horn-stor);scroll-margin-top:16px}
+/* Topplistan är ett mörkt fält och rankat ett ljust. Valen står till
+   vänster och följer med medan man rullar, namnen är stora som i en lineup. */
+.sidhuvud{margin-bottom:0}
+.q-lista{scroll-margin-top:0;padding-block:40px 56px}
+.q-lista h2{font-stretch:104%;font-size:clamp(38px,11vw,56px)}
+.q-styr{display:flex;flex-direction:column;gap:22px;margin-bottom:22px}
+.q-forsok{margin-left:10px}
+.q-rk-rubrik{display:flex;flex-direction:column;gap:10px}
+.q-rk-rubrik p{font-size:16px;line-height:1.5;color:var(--text-2)}
+.q-rk-rubrik a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 
-/* Perioden och spelet är två olika val och ska se olika ut. Perioden är en
-   lägesväljare, två lika breda knappar som sitter ihop. Spelet är fyllda
-   filterknappar under, som bryter till ny rad i stället för att tryckas ihop. */
-.q-lista-topp{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:6px 8px 4px}
-.q-lista-topp h2{font-stretch:100%;font-weight:700;font-size:18px;line-height:1.3;letter-spacing:0}
-.q-val{display:flex;flex-direction:column;padding:0 8px 8px}
-.q-lista-topp .q-val{padding:0}
-.q-val .val-etikett{margin-bottom:8px}
-.q-flikar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--glipa);max-width:340px}
-.q-flikar .chip{justify-content:center;min-height:48px;font-weight:750;background:var(--yta-2)}
-.q-spel{display:flex;flex-wrap:wrap;gap:8px}
-.q-spel .chip{min-height:44px;padding:0 14px;background:var(--yta-2);white-space:nowrap}
-.q-flikar .chip:hover,.q-spel .chip:hover{background:#26262C;color:var(--text)}
-.q-flikar .chip[aria-pressed="true"],.q-spel .chip[aria-pressed="true"]{background:var(--text);color:var(--mork-text)}
-.q-forsok{margin-left:10px;min-height:44px;background:var(--yta-2);color:var(--text)}
-
-/* Raderna: plats, bild, namn med rang under, poäng. Allt på en rad. */
-.q-rader{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.q-rader li{border-radius:var(--horn-stor)}
-.q-rader li:nth-child(even){background:color-mix(in srgb,var(--yta-2) 45%,transparent)}
-.q-rader li.jag{background:var(--yta-2)}
-.q-rad{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;border-radius:var(--horn-stor);color:inherit;text-decoration:none;transition:background .15s}
-.q-rad:hover{background:var(--yta-hover)}
-.q-rad:focus-visible{outline-offset:-2px}
-.q-rader .plats{flex:none;width:34px;text-align:center;font-stretch:62%;font-weight:900;font-size:22px;line-height:1}
-.q-rader .bild{flex:none;display:flex;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--yta-2);align-items:center;justify-content:center;font-weight:800;font-size:16px}
-.q-rader .jag .bild{background:var(--natt)}
-.q-rader .bild img{display:block;width:100%;height:100%;object-fit:cover}
-.q-rader .namn-del{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.q-rader .namn-rad{display:flex;align-items:center;gap:6px;min-width:0}
-.q-rader .namn-rad .bm{flex:none}
-.q-rader .namn{min-width:0;font-weight:650;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.q-rader .du{flex:none;padding:2px 8px;border-radius:var(--horn);background:var(--natt);font-size:13px;font-weight:700;color:var(--text-2)}
-.q-rader .rang{font-size:13px;line-height:1.2;color:var(--text-3)}
-.q-rader .poang{flex:none;min-width:64px;text-align:right;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
-
-/* Plats 1 till 3: större siffra med guld, silver och brons som accent. Siffran
-   står alltid med, så färgen är aldrig ensam. */
-.q-rader .p1 .plats,.q-rader .p2 .plats,.q-rader .p3 .plats{font-size:30px}
-.q-rader .p1 .plats{color:#E8B84A}
-.q-rader .p2 .plats{color:#C4CAD6}
-.q-rader .p3 .plats{color:#CD8A52}
-.q-jag-etikett{font-size:13px;color:var(--text-3)}
-/* Din rad lyser upp en gång, i två slag, när listan laddats. */
-.q-rader li.jag{position:relative;isolation:isolate}
-.q-rader li.jag.lyser::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--text);opacity:0;pointer-events:none;animation:lyser calc(var(--takt) * 2) var(--ease-mjuk) 1}
-@keyframes lyser{0%{opacity:0}25%{opacity:.16}100%{opacity:0}}
-.q-flytt{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-weight:700;color:var(--text)}
-.q-flytt svg{width:13px;height:13px}
-/* Titeln från rankat bredvid namnet, efter fem matcher. Färgen ligger på
-   namnet, och titeln står alltid som text. */
-.q-rader .rang .rt-titel{margin-left:8px;font-size:13px}
-.q-rk-rubrik{display:flex;flex-direction:column;gap:6px;padding:6px 8px 8px}
-.q-rk-rubrik h2{font-stretch:100%;font-weight:700;font-size:18px;line-height:1.3;letter-spacing:0}
-.q-rk-rubrik p{font-size:14px;line-height:1.5;color:var(--text-3)}
-.q-rk-rubrik a{color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
-
-.q-tom{color:var(--text-2);font-size:15px}
-.q-jag{padding:6px 10px;font-size:14px;line-height:1.5;color:var(--text-3);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.q-jag:empty{display:none}
-.q-jag .q-rader{align-self:stretch}
-.q-jag.fast{position:sticky;bottom:calc(var(--meny-hojd) + env(safe-area-inset-bottom) + 8px);z-index:2;margin:0 -4px;padding:8px 4px;border-radius:var(--horn-stor);background:var(--yta)}
-.q-om{display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55;color:var(--text-2)}
-.q-om h2{font-size:26px;color:var(--text)}
-.q-om ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.q-om{display:flex;flex-direction:column;gap:14px;padding-top:26px;font-size:17px;line-height:1.55;color:var(--text-2)}
+.q-om h2{font-size:34px;color:var(--text)}
+.q-om ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.q-om li::marker{color:var(--orange)}
 .q-om li strong{color:var(--text)}
 @media (min-width:860px){
-  .q{padding-top:20px;gap:26px}
-  .q-rubrik{font-size:52px}
-  .q-om h2{font-size:32px}
+  .q-lista{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 72px;padding-block:96px 130px;align-items:start}
+  .q-lista > *{grid-column:2}
+  .q-styr{grid-column:1;grid-row:1 / 3;position:sticky;top:36px;gap:32px;margin:0}
+  .q-lista h2{font-stretch:92%;font-size:clamp(46px,4.6vw,72px)}
+  .q-om{max-width:none;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 72px;padding-top:40px;font-size:19px}
+  .q-om > *{grid-column:2}
+  .q-om h2{grid-column:1;grid-row:1 / 5;font-size:clamp(46px,4.6vw,72px)}
 }
 </style>
 </head>
@@ -128,15 +79,16 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="q lasrar-ram">
-    <div class="lasrar" aria-hidden="true"><i></i><i></i><i></i></div>
-
-    <h1 class="q-rubrik" style="--tecken:10">Topplistan</h1>
+  <div class="sidhuvud" style="--nasta-falt:var(--djup)">
+    <h1 style="--tecken:10">Topplistan</h1>
     <p class="ingress">Poängen från Dagens fråga, Dagens låt, fritt spel och rankat räknas ihop till rangen. Här kan du se dem ihop eller ett spel i taget.</p>
+  </div>
 
-    <section class="ruta q-lista" aria-labelledby="qListaRubrik">
-      <div class="q-lista-topp">
-        <h2 id="qListaRubrik">Topplistan</h2>
+  <div class="q">
+
+    <section class="q-lista falt-vin fullt" aria-labelledby="qListaRubrik">
+      <div class="q-styr">
+        <h2 id="qListaRubrik">Alla spel</h2>
         <div class="q-val">
           <p class="val-etikett" id="qPeriodEtikett">Period</p>
           <div class="q-flikar" id="qFlikar" role="group" aria-labelledby="qPeriodEtikett">
@@ -144,7 +96,6 @@
             <button class="chip" type="button" data-period="total" aria-pressed="false">Totalt</button>
           </div>
         </div>
-      </div>
       <div class="q-val">
       <p class="val-etikett" id="qSpelEtikett">Spel</p>
       <div class="q-spel" id="qSpel" role="group" aria-labelledby="qSpelEtikett">
@@ -155,11 +106,13 @@
         <button class="chip" type="button" data-spel="rankat" aria-pressed="false">Rankat</button>
       </div>
       </div>
+      </div>
       <ol class="q-rader" id="qRader"><li class="q-tom">Hämtar topplistan.</li></ol>
       <div class="q-jag" id="qJag"></div>
     </section>
 
-    <section class="ruta q-lista" id="rankat" aria-labelledby="qRkRubrik">
+    <section class="q-lista" id="rankat" aria-labelledby="qRkRubrik">
+      <div class="q-styr">
       <div class="q-rk-rubrik">
         <h2 id="qRkRubrik">Rankat</h2>
         <p>Rating från matcherna i <a href="/fritt-spel/#rankat">rankat</a>. Du syns här efter fem matcher.</p>
@@ -173,6 +126,7 @@
         <button class="chip" type="button" data-genre="uptempo" aria-pressed="false"><span class="prick g-uptempo" aria-hidden="true"></span>Uptempo</button>
         <button class="chip" type="button" data-genre="hardcore" aria-pressed="false"><span class="prick g-hardcore" aria-hidden="true"></span>Hardcore</button>
         <button class="chip" type="button" data-genre="techno" aria-pressed="false"><span class="prick g-techno" aria-hidden="true"></span>Hard techno</button>
+      </div>
       </div>
       </div>
       <ol class="q-rader" id="qRkRader"><li class="q-tom">Hämtar rankat.</li></ol>

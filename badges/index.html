@@ -7,7 +7,7 @@
 <meta name="description" content="Alla 39 badges på HARDLIST: vad som krävs för varje, och hur sällsynt den är. Servern delar ut dem, så ingen kan fuska till sig en.">
 <link rel="canonical" href="https://hardlist.se/badges/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#FF4D12">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -27,42 +27,51 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22">
-<script src="/scen.js?v=2026-12-22"></script>
-<link rel="stylesheet" href="/badges.css?v=2026-10-26">
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
+<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/badges.css?v=2026-12-22b">
 <style>
-/* En kolumn på mobil. På dator fem nivåer i rad och fyra badges i rad, som
-   designen. Inga rutor runt badgesen, bara luft. */
-.ab{display:flex;flex-direction:column;gap:40px;padding-top:8px}
-.ab-topp{display:flex;flex-direction:column;gap:14px}
-.ab-ingress{max-width:840px;font-size:17px;line-height:1.5;color:var(--text-2)}
-.ab-nivaer{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--yta-2);border-bottom:1px solid var(--yta-2)}
-.ab-niva{display:flex;align-items:center;gap:16px}
-.ab-niva .bm{width:64px !important;height:64px !important}
+/* Badgesen är ritade för mörk botten, så hela samlingen ligger på vinrött.
+   Inga rutor runt dem, bara luft. Gruppens namn står kvar till vänster medan
+   dess badges rullar förbi. */
+.sidhuvud{margin-bottom:0}
+.sidfot{margin-top:0}
+.ab{display:flex;flex-direction:column;gap:64px;padding-block:44px 72px}
+.ab-nivaer{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.ab-niva{display:flex;align-items:center;gap:18px}
+.ab-niva .bm{width:72px !important;height:72px !important}
 .ab-niva-text,.ab-badge-text{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ab-namn{font-size:18px;font-weight:700;line-height:1.15}
+.ab-namn{font-family:var(--rubrik);font-stretch:90%;font-size:20px;font-weight:850;line-height:1.12}
 .ab-liten{font-size:14px;line-height:1.45;color:var(--text-3)}
-.ab-grupper{display:flex;flex-direction:column;gap:44px}
-.ab-grupp{display:flex;flex-direction:column;gap:22px}
-.ab-grupp-topp{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
-.ab-grupp-topp h2{font-size:30px}
-.ab-lista{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 32px}
-.ab-badge{display:flex;align-items:flex-start;gap:16px}
-.ab-badge .bm{width:60px !important;height:60px !important}
-.ab-text{font-size:15px;line-height:1.45;color:var(--text-2)}
+.ab-grupper{display:flex;flex-direction:column;gap:72px}
+.ab-grupp{display:flex;flex-direction:column;gap:28px}
+.ab-grupp-topp{display:flex;flex-direction:column;gap:8px}
+.ab-grupp-topp h2{font-stretch:104%;font-size:clamp(38px,11vw,54px)}
+.ab-grupp-topp .ab-liten{font-size:16px;color:var(--text-2)}
+.ab-lista{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.ab-badge{display:flex;align-items:flex-start;gap:18px}
+.ab-badge .bm{width:72px !important;height:72px !important}
+.ab-text{font-size:16px;line-height:1.45;color:var(--text-2)}
 
 @media (min-width:860px){
-  .ab{gap:52px;padding-top:24px}
-  .ab-ingress{font-size:20px}
-  .ab-nivaer{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 28px;padding:30px 0}
-  .ab-niva{flex-direction:column;align-items:flex-start;gap:14px}
-  .ab-niva .bm{width:84px !important;height:84px !important}
-  .ab-grupp-topp h2{font-size:34px}
-  .ab-lista{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 32px}
-  .ab-badge{gap:18px}
-  .ab-badge .bm{width:72px !important;height:72px !important}
-  .ab-badge-text{gap:6px;padding-top:4px}
-  .ab-badge .ab-namn{font-size:20px}
+  .ab{gap:130px;padding-block:80px 150px}
+  .ab-nivaer{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+  .ab-niva{flex-direction:column;align-items:flex-start;gap:20px}
+  .ab-niva .bm{width:128px !important;height:128px !important}
+  .ab-namn{font-size:24px}
+  .ab-liten{font-size:15px}
+  .ab-grupper{gap:150px}
+  .ab-grupp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 64px;align-items:start}
+  .ab-grupp-topp{position:sticky;top:36px;gap:16px}
+  .ab-grupp-topp h2{font-stretch:88%;font-size:clamp(48px,4.7vw,76px)}
+  .ab-grupp-topp .ab-liten{font-size:19px;max-width:26ch}
+  .ab-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 40px}
+  .ab-badge{gap:24px}
+  .ab-badge .bm{width:112px !important;height:112px !important}
+  .ab-badge-text{gap:7px;padding-top:8px}
+  .ab-badge .ab-namn{font-size:27px}
+  .ab-text{font-size:17px}
 }
 </style>
 </head>
@@ -83,14 +92,15 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="ab">
+  <div class="sidhuvud" style="--nasta-falt:var(--djup)">
+    <h1 style="--tecken:11">Alla badges</h1>
+    <p class="ingress">39 att börja med. Alla räknas av servern, så ingen kan fuska till sig en. Formen visar hur sällsynt en badge är. De extremt sällsynta tar månader eller ett helt år, och de är de enda som får scenens alla färger.</p>
+  </div>
 
-    <div class="ab-topp">
-      <h1 style="--tecken:11">Alla badges</h1>
-      <p class="ab-ingress">39 att börja med. Alla räknas av servern, så ingen kan fuska till sig en. Formen visar hur sällsynt en badge är. De extremt sällsynta tar månader eller ett helt år, och de är de enda som får scenens alla färger.</p>
-    </div>
+  <div class="ab falt-vin fullt">
 
-    <noscript><p class="ab-ingress">Badgesen ritas med JavaScript. Resten av sajten fungerar utan.</p></noscript>
+
+    <noscript><p class="ingress">Badgesen ritas med JavaScript. Resten av sajten fungerar utan.</p></noscript>
 
     <div class="ab-nivaer" id="ab-nivaer"></div>
     <div class="ab-grupper" id="ab-grupper"></div>

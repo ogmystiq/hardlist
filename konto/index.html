@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv" class="tyst">
+<html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="description" content="Din profil på HARDLIST: badges, rang och poäng från dagens fråga. Logga in med Google, byt bild och namn eller radera kontot när du vill.">
 <link rel="canonical" href="https://hardlist.se/konto/">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#FF4D12">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -27,68 +27,71 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22">
-<script src="/scen.js?v=2026-12-22"></script>
-<link rel="stylesheet" href="/profilstat.css?v=2026-10-12">
-<link rel="stylesheet" href="/badges.css?v=2026-10-26">
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
+<script src="/scen.js?v=2026-12-22b"></script>
+<link rel="stylesheet" href="/profilstat.css?v=2026-12-22b">
+<link rel="stylesheet" href="/badges.css?v=2026-12-22b">
 <style>
-/* Lägena utan profil och inställningslistan. Profilen själv är gemensam
+/* Rubriken är hallen, och när man är inloggad står man själv på scen: bild,
+   namn och rang ligger i det orange fältet. Resten av profilen är gemensam
    stil i stil.css, eftersom den offentliga profilen ser likadan ut. */
-.kt-vy{display:flex;flex-direction:column;gap:12px}
-.kt-vy.pf{gap:22px}
+.k-topp{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.k-topp .pf-ikonknapp{margin-bottom:6px}
+.sida:has(#k-in:not([hidden])) .sidhuvud h1{font-size:clamp(32px,9vw,64px)}
+.sida:has(#k-in[hidden]) #k-huvud{display:none}
+.kt-vy{display:flex;flex-direction:column;gap:14px}
+.kt-vy.pf{gap:var(--glipa)}
 .kt-laddar{color:var(--text-2)}
-.kt-ruta h2{font-size:26px}
-.kt-ruta p{font-size:15px;line-height:1.5;color:var(--text-2);max-width:60ch}
-.kt-installningar{scroll-margin-top:16px}
-.kt-meta{display:flex;flex-direction:column;gap:2px;padding:0 4px;font-size:13px;line-height:1.5;color:var(--text-3);overflow-wrap:anywhere}
+.kt-ruta{max-width:720px}
+.kt-ruta h2{font-size:34px}
+.kt-ruta p{font-size:16px;line-height:1.5;color:var(--text-2);max-width:60ch}
+.kt-installningar{margin-top:44px;scroll-margin-top:16px;font-size:34px}
+.kt-meta{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.5;color:var(--text-2);overflow-wrap:anywhere}
+.kt-smal{max-width:720px}
 
-/* Listan: en yta, tunna avdelare mellan raderna, indragna till texten. */
-.kt-lista{background:var(--yta);border-radius:var(--horn-stor);overflow:hidden;display:flex;flex-direction:column}
+/* Listan: en yta med rader. */
+.kt-lista{background:var(--yta);overflow:hidden;display:flex;flex-direction:column}
 .kt-post{position:relative}
-.kt-post:not([hidden]) ~ .kt-post::before{content:"";position:absolute;top:0;left:50px;right:0;height:1px;background:var(--yta-2)}
 .kt-rad{
-  display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 16px;
-  border:0;background:none;color:var(--text);text-align:left;font-size:16px;font-weight:600;
-  transition:background .15s;
+  position:relative;isolation:isolate;
+  display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0 18px;
+  border:0;background:none;color:var(--text);text-align:left;font-size:17px;font-weight:650;
 }
-.kt-rad:hover{background:var(--yta-hover)}
-.kt-rad:focus-visible{outline-offset:-2px}
-.kt-ikon{flex:none;width:20px;height:20px;color:var(--text-2)}
+.kt-rad::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--ease-ut)}
+@media (hover:hover){.kt-rad:hover::after{transform:none}.kt-rad:hover,.kt-rad:hover svg{color:var(--mork)}}
+.kt-rad:focus-visible{outline-offset:-3px}
+.kt-ikon{flex:none;width:22px;height:22px}
 .kt-rad-text{flex:1}
-.kt-pil{flex:none;width:18px;height:18px;color:var(--text-3);transition:transform .2s}
+.kt-pil{flex:none;width:20px;height:20px;transition:transform .2s}
 .kt-rad[aria-expanded="true"] .kt-pil{transform:rotate(180deg)}
-.kt-fara,.kt-fara .kt-ikon{color:var(--rosa)}
+.kt-fara,.kt-fara .kt-ikon{color:var(--fel-text)}
 /* Raderingen står för sig längst ner, med luft ovanför. */
-.kt-radera-ruta{margin-top:28px}
-/* Mörk med rosa text: det tydliga valet är Avbryt, inte Radera. */
-.kt-knapp-fara{color:var(--rosa)}
-/* Knappens färg ligger i ::before sedan omdesignen, så att fasningen inte
-   klipper fokusringen. Den andra knappen har ingen fasning. */
-.kt-knapp-fara::before,.kt-google::before{background:var(--yta-2);clip-path:none;border-radius:var(--horn)}
-.kt-utfall{padding:0 16px 16px 50px;display:flex;flex-direction:column;gap:12px;animation:kt-in .25s ease-out}
-.kt-utfall p{font-size:15px;line-height:1.5;color:var(--text)}
-@keyframes kt-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.kt-radera-ruta{margin-top:32px}
+/* Ljus med röd text: det tydliga valet är Avbryt, inte Radera. */
+.kt-knapp-fara{color:var(--fel-text)}
+.kt-knapp-fara::before,.kt-google::before{background:var(--yta-2)}
+.kt-utfall{padding:4px 18px 20px 54px;display:flex;flex-direction:column;gap:12px}
+.kt-utfall p{font-size:16px;line-height:1.5;color:var(--text)}
 
 .kt-form{display:flex;flex-direction:column;gap:8px}
-.kt-etikett{font-size:13px;color:var(--text-3)}
-.kt-falt{height:46px;padding:0 14px;border:0;border-radius:var(--horn);background:var(--yta-2);color:var(--text);font-size:16px}
-.kt-falt:focus-visible{outline:2px solid var(--hardstyle);outline-offset:2px}
-/* Fel fält markeras med rosa ring, och meddelandet under säger vad som är fel. */
-.kt-falt[aria-invalid="true"]{outline:2px solid var(--rosa);outline-offset:2px}
-.kt-knappar{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.kt-knappar .knapp{min-height:44px;padding:0 20px;font-size:15px}
-.kt-hint{font-size:14px;line-height:1.5;color:var(--text-3)}
-/* Googles egen logga ska stå på neutral botten, inte på sajtens rosa. */
+.kt-etikett{font-size:14px;color:var(--text-2)}
+.kt-falt{height:52px;padding:0 16px;border:0;border-radius:0;background:var(--vitt);color:var(--text);font-size:17px;font-weight:600}
+.kt-falt:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+/* Fel fält markeras med röd ring, och meddelandet under säger vad som är fel. */
+.kt-falt[aria-invalid="true"]{outline:3px solid var(--fel-text);outline-offset:2px}
+.kt-knappar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kt-knappar .knapp{min-height:52px;padding:0 24px;font-size:17px}
+.kt-hint{font-size:15px;line-height:1.5;color:var(--text-2)}
+/* Googles egen logga ska stå på neutral botten, inte på sajtens orange. */
 .kt-google{color:var(--text)}
-.kt-google svg{width:18px;height:18px;flex:none}
-.kt-besked{font-size:14px;line-height:1.5;color:var(--text-2)}
+.kt-google::before{background:var(--vitt)}
+.kt-google svg{width:20px;height:20px;flex:none}
+.kt-besked{font-size:15px;line-height:1.5;color:var(--text-2)}
 .kt-besked:empty{display:none}
-.kt-besked.fel{color:var(--rosa)}
-
+.kt-besked.fel{color:var(--fel-text)}
 @media (min-width:860px){
-  .kt-rad{padding:0 18px}
-  .kt-post:not([hidden]) ~ .kt-post::before{left:52px}
-  .kt-utfall{padding:0 18px 18px 52px}
+  .kt-installningar,.kt-ruta h2{font-size:48px}
 }
 </style>
 </head>
@@ -109,14 +112,17 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="pf">
-
-    <div class="pf-topp">
-      <h1 class="pf-topp-titel" style="--tecken:10">Din profil</h1>
+  <div class="sidhuvud">
+    <div class="k-topp">
+      <h1 style="--tecken:10">Din profil</h1>
       <a class="pf-ikonknapp" id="k-kugg" href="#installningar" aria-label="Inställningar" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </a>
     </div>
+    <section class="pf-huvud" id="k-huvud" aria-label="Profil"></section>
+  </div>
+
+  <div class="pf">
 
     <p class="kt-laddar" id="k-laddar">Läser in profilen.</p>
 
@@ -163,7 +169,6 @@
 
     <!-- Inloggad med namn: profilen -->
     <div class="kt-vy pf" id="k-in" hidden>
-      <section class="pf-huvud" id="k-huvud" aria-label="Profil"></section>
       <p class="pf-notis" id="k-dold" hidden>Bilden är rapporterad och visas inte för andra förrän den är granskad.</p>
       <p class="kt-besked fel" id="k-profilfel" role="status"></p>
       <div class="pf-nasta" id="k-nasta"></div>
@@ -178,7 +183,7 @@
     </div>
 
     <!-- Listan för alla inloggade. Namnbytet syns bara när det finns ett namn. -->
-    <section class="kt-vy" id="k-alltid" aria-labelledby="installningar" hidden>
+    <section class="kt-vy kt-smal" id="k-alltid" aria-labelledby="installningar" hidden>
       <h2 class="kt-installningar" id="installningar" tabindex="-1">Inställningar</h2>
       <div class="kt-lista">
 
@@ -305,7 +310,7 @@
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js"></script>
 <script src="/badges.js?v=2026-10-26"></script>
-<script src="/profilvy.js"></script>
+<script src="/profilvy.js?v=2026-12-22"></script>
 <script>
 (function(){
   const K = window.hardlistKonto;

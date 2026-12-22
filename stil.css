@@ -5,14 +5,30 @@
    under den tiden kan någon annars få ny markup med gammal stil.
 
    Det som bara en sida använder ligger i den sidans eget <style>-block.
-   Referensen för allt här är hardlist-design.md. */
 
-/* Archivo ligger på hardlist.se, inte hos Google Fonts, så att ingen
-   sidvisning skickar besökarens IP-adress till Google. Variabla filer med
-   både bredd och vikt — rubrikernas smala snitt är bredden 62 %. Licensen
-   (SIL Open Font License) ligger i /typsnitt/OFL.txt. Filerna kommer från
-   Fontsource, @fontsource-variable/archivo 5.3.0. Latin-ext laddas bara när
-   en text faktiskt innehåller sådana tecken. */
+   Sajten ser ut som en screentryckt affisch för en hall dränkt i orange
+   ljus: stora platta färgfält, inga övertoningar, inga skuggor och inget
+   sken. Djupet kommer i stället av att fälten ligger ovanpå varandra och rör
+   sig olika fort när man rullar. */
+
+/* Typsnitten ligger på hardlist.se, inte hos Google Fonts, så att ingen
+   sidvisning skickar besökarens IP-adress till Google. Båda är variabla med
+   både bredd och vikt och har licensen SIL Open Font License, som ligger i
+   /typsnitt/. Filerna kommer från Fontsource: anybody 5.3.1 och archivo
+   5.3.0. Latin-ext laddas bara när en text faktiskt innehåller sådana
+   tecken. */
+@font-face{
+  font-family:'Anybody';font-style:normal;font-display:swap;
+  font-weight:100 900;font-stretch:50% 150%;
+  src:url('/typsnitt/anybody-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Anybody';font-style:normal;font-display:swap;
+  font-weight:100 900;font-stretch:50% 150%;
+  src:url('/typsnitt/anybody-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 @font-face{
   font-family:'Archivo';font-style:normal;font-display:swap;
   font-weight:100 900;font-stretch:62% 125%;
@@ -27,179 +43,163 @@
 }
 
 :root{
-  /* Riktning A, Svart scen. Betydelserna nedan är det sidorna ska använda.
-     De gamla namnen står kvar och pekar på dem, eftersom profilstat.css och
-     sidornas egna stilar läser dem och inte ska ändras för hand. */
-  --bg:#070708;
-  --yta:#111114;
-  --yta-2:#1A1A1F;
-  --yta-hover:#16161A;
-  --linje:rgba(255,255,255,.14);
-  --text:#F4F4F6;
-  --text-2:#B4B4BE;
-  --text-3:#8A8A95;
-  /* Text på rosa och på valt läge. */
-  --mork-text:#0B0B0D;
-  --rosa:#FF3B6B;
+  /* Tryckfärgerna. Orange är hallen, vitt är pappret, och de tre mörka är
+     samma vinröda i olika styrka. Det finns ingen svart på sajten. */
+  --orange:#FF4D12;
+  --tegel:#C92F00;
+  --vin:#7A0E1A;
+  --djup:#4A0812;
+  --mork:#33060C;
+  --vitt:#FFFFFF;
+
+  /* Fältet man står på. Sidorna använder bara betydelserna nedan, aldrig
+     färgerna ovan, så att samma knapp eller rad fungerar på alla fält.
+     .falt-orange och .falt-vin byter ut dem. */
+  --bg:var(--vitt);
+  --yta:#EDF1F2;
+  --yta-2:#DDE4E6;
+  --yta-hover:#E2E8EA;
+  --linje:#CBD4D7;
+  --text:var(--mork);
+  --text-2:#66373D;
+  --text-3:#7A4F55;
+  /* Färgen som sveper in när man pekar på något, och texten på den. */
+  --svep:var(--orange);
+  --pa-svep:var(--mork);
+  --fokus:var(--mork);
+  /* Text på det valda läget, som är fyllt med textfärgen. */
+  --mork-text:var(--bg);
   --natt:var(--bg);
+  /* Text på en genrefärg är alltid mörk. */
+  --pa-farg:var(--mork);
 
-  /* Nästan raka hörn. Huvudknappen fasas i stället, se .knapp. */
-  --horn:3px;
-  --horn-stor:4px;
-  --glipa:2px;
-  --fasning:10px;
+  /* Raka hörn. Bara runda saker är runda. */
+  --horn:0px;
+  --horn-stor:0px;
+  --glipa:6px;
 
-  /* Rörelse. Tiderna och kurvorna kommer ur UI UX Pro Max: kort för svar på
-     tryck, lite längre för det som kommer in, och det som går ut är kortare
-     än det som kommer in. Takten är 150 BPM, som hardstyle: ett slag är
-     0,4 sekunder, och pulser går i den. */
-  --t-snabb:150ms;
-  --t-byt:220ms;
+  /* Rörelse. Tre sätt, och inga andra:
+     - svep: en platt färg skjuter in från vänster (rader, knappar, sidbyten)
+     - kick: något slår till i takten, 150 BPM, alltså 0,4 sekunder per slag
+     - djup: fälten rör sig olika fort när man rullar */
+  --t-snabb:140ms;
+  --t-byt:240ms;
   --t-in:400ms;
   --takt:400ms;
   --ease-ut:cubic-bezier(.16,1,.3,1);
   --ease-mjuk:cubic-bezier(.33,1,.68,1);
-  --ease-studs:cubic-bezier(.34,1.56,.64,1);
+  --ease-studs:cubic-bezier(.34,1.4,.64,1);
 
   /* Färg betyder alltid genre, aldrig dekoration. */
-  --hardstyle:#3DDCF0;
-  --raw:#FF3B6B;
-  --uptempo:#FFB224;
-  --hardcore:#A47BFF;
-  --techno:#A9A9BC;
+  --hardstyle:#2CC8F5;
+  --raw:#FF4F8B;
+  --uptempo:#FFD21F;
+  --hardcore:#35CF6B;
+  --techno:#B9C2C7;
 
+  /* I spelen: rätt och fel som fyllda ytor med mörk text, och samma två
+     färger i mörkare ton när de är text på vitt. */
   --ratt:var(--hardstyle);
-  --fel:var(--rosa);
+  --fel:var(--raw);
+  --ratt-text:#00607F;
+  --fel-text:#C2004A;
+  --rosa:var(--fel-text);
+  /* Sajtens orange som text. På vitt krävs en mörkare ton för att gå att läsa. */
+  --orange-text:#C93500;
 
   /* Titlarna i rankat, ett uttryckligt undantag från färgregeln. Titeln står
      alltid som text bredvid färgen. Gränserna och namnen ligger i
-     latbibliotek.rankat_titel på servern. Valda så att ingen liknar en
-     genrefärg för mycket: grått, sand, brons, grönt, blått, magenta, orange
-     och blekt guld. */
-  --rt-1:#B9AFC9;  /* Intro, under 900 */
-  --rt-2:#D3C2A4;  /* Kick, 900 */
-  --rt-3:#C9915E;  /* Build-up, 1 100 */
-  --rt-4:#5ED08D;  /* Reverse bass, 1 300 */
-  --rt-5:#5B90FF;  /* Screech, 1 500 */
-  --rt-6:#E05CD2;  /* Distortion, 1 700 */
-  --rt-7:#FF7A33;  /* Drop, 1 900 */
-  --rt-8:#F7E38A;  /* Endshow, 2 100 */
+     latbibliotek.rankat_titel på servern. Mörka nog att läsas på vitt. */
+  --rt-1:#5C6870;  /* Intro, under 900 */
+  --rt-2:#7D6230;  /* Kick, 900 */
+  --rt-3:#94501A;  /* Build-up, 1 100 */
+  --rt-4:#13753F;  /* Reverse bass, 1 300 */
+  --rt-5:#1C55CC;  /* Screech, 1 500 */
+  --rt-6:#A81B93;  /* Distortion, 1 700 */
+  --rt-7:#BF3500;  /* Drop, 1 900 */
+  --rt-8:#806000;  /* Endshow, 2 100 */
 
+  --rubrik:'Anybody','Archivo',system-ui,sans-serif;
   --marginal:20px;
-  --bredd:1240px;
+  --bredd:1320px;
+  /* Avståndet från skärmens kant till innehållet, för fält över hela bredden. */
+  --kant:max(var(--marginal),calc(50vw - var(--bredd) / 2 + var(--marginal)));
+  --topp-hojd:64px;
   --meny-hojd:72px;
-  --rubrik-max:124px;
+  --rubrik-max:112px;
+  --publik:104px;
 }
 
-/* Vinkeln registreras så att scen.js får den uträknad och inte som en calc(). */
-@property --vila{syntax:'<angle>';inherits:true;initial-value:0deg}
+/* ---------- Fälten ---------- */
+
+.falt-orange{
+  --bg:var(--orange);--yta:#FF6F3D;--yta-2:#FF8A5F;--yta-hover:#FF8152;--linje:var(--tegel);
+  --text:var(--mork);--text-2:var(--mork);--text-3:var(--mork);
+  --svep:var(--vitt);--pa-svep:var(--mork);--fokus:var(--mork);
+  background:var(--bg);color:var(--text);
+}
+/* Titlarna i rankat i ljusare ton, så att de går att läsa på mörkt. */
+.falt-vin,.pa-mork,.pn{--rt-1:#C3C9CE;--rt-2:#D9C8A6;--rt-3:#D79C66;--rt-4:#5ED08D;--rt-5:#7FAAFF;--rt-6:#F07FE2;--rt-7:#FF8A4A;--rt-8:#F7E38A}
+.falt-vin{
+  --bg:var(--djup);--yta:#5F1220;--yta-2:#771E2E;--yta-hover:#6B1827;--linje:#771E2E;
+  --text:var(--vitt);--text-2:#F6D3C8;--text-3:#E8B3A4;
+  --svep:var(--orange);--pa-svep:var(--mork);--fokus:var(--vitt);
+  --ratt-text:var(--hardstyle);--fel-text:#FF8DB4;--orange-text:var(--orange);
+  background:var(--bg);color:var(--text);
+}
+/* Över hela bredden, med innehållet kvar i sidans spalt. */
+.fullt{margin-inline:calc(50% - 50vw);padding-inline:var(--kant)}
 
 /* ---------- Grund ---------- */
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--vitt)}
 body{
   margin:0;
-  background:var(--natt);
+  background:var(--bg);
   color:var(--text);
   font-family:'Archivo',system-ui,sans-serif;
   font-size:16px;
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
 }
-/* Bakgrunden är svart med ett vitt ljus uppifrån, som en scen man går in i.
-   Ljuset hör till sidans topp och rullar bort med den. Ingen bild laddas
-   för det. Hidden står först för webbläsare utan clip, som äldre iOS. */
+/* Hidden står först för webbläsare utan clip, som äldre iOS. */
 html{overflow-x:hidden}
 html,body{overflow-x:clip}
 body{position:relative}
-body::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:760px;z-index:-1;pointer-events:none;
-  background:radial-gradient(46% 460px at 50% -140px,rgba(255,255,255,.16),transparent 74%);
-}
-/* Fyra vita strålkastare som sveper var för sig, 15 till 23 sekunder per
-   varv, så att mönstret aldrig går igen på samma sätt. scen.js lägger dit
-   dem, och vrider den yttre delen (span) mot det man pekar på. Svepet
-   ligger på den inre, så att de två aldrig slåss om samma transform. De
-   bleknar bort innan sidans listor börjar. */
-.ljus{position:absolute;left:0;right:0;top:0;height:min(820px,96svh);z-index:-1;overflow:hidden;pointer-events:none;
-  -webkit-mask-image:linear-gradient(#000 25%,transparent 96%);mask-image:linear-gradient(#000 25%,transparent 96%)}
-.ljus span{position:absolute;top:-60px;width:0;height:0;transform:rotate(var(--vila))}
-.ljus span:nth-child(1){left:8%;--vila:-24deg;--varv:19s}
-.ljus span:nth-child(2){left:36%;--vila:14deg;--varv:15s}
-.ljus span:nth-child(3){left:64%;--vila:-14deg;--varv:23s}
-.ljus span:nth-child(4){left:92%;--vila:24deg;--varv:17s}
-.ljus i{position:absolute;left:-300px;top:0;width:600px;height:1200px;transform-origin:50% 0;
-  background:conic-gradient(from 171deg at 50% 0,transparent 0,rgba(255,255,255,.035) 4deg,rgba(255,255,255,.12) 9deg,rgba(255,255,255,.035) 14deg,transparent 18deg);
-  animation:panorera var(--varv) infinite}
-/* Riggen är ogenomskinlig, för att siffran på väggen ska kunna tändas av
-   strålarna. Där går strålkastarna framför i stället, som dis i luften. */
-body:has(.rigg:not(.rigg-kompakt)) .ljus{z-index:1;height:clamp(420px,62svh,640px)}
-@keyframes panorera{
-  0%,8%{transform:rotate(-13deg);animation-timing-function:cubic-bezier(.45,0,.25,1)}
-  46%,54%{transform:rotate(13deg);animation-timing-function:cubic-bezier(.45,0,.25,1)}
-  92%,100%{transform:rotate(-13deg)}
-}
-
-/* Dimman driver långsamt längs nederkanten på de tysta sidorna, de med
-   class="tyst" på html, och när en lista är tom eller inte gick att hämta.
-   Den ligger fast i fönstret, under allt innehåll, och är så svag att den
-   bara syns mot det svarta. */
-.tyst::after,html:has(.rigg-fel:not(.rigg-laddar),.tom-lage)::after{
-  content:"";position:fixed;left:-50%;bottom:-20px;width:200%;height:260px;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(22% 60% at 30% 70%,rgba(255,255,255,.08),transparent 70%),
-    radial-gradient(18% 50% at 62% 80%,rgba(255,255,255,.065),transparent 70%),
-    radial-gradient(26% 70% at 85% 75%,rgba(255,255,255,.06),transparent 70%);
-  animation:dimma 34s ease-in-out infinite alternate;
-}
-@keyframes dimma{from{transform:translate3d(-9%,0,0)}to{transform:translate3d(9%,0,0)}}
-
-/* Lasrarna bakom rubriken på /spel/ och /topplista/: två lasrar i
-   scenkanten som slår ut var sin solfjäder i genrefärgerna och drar ihop
-   den igen. Varven är 11 och 14 sekunder, så att mönstret aldrig går igen
-   på samma sätt. scen.js lägger dit strålarna. De står bara bakom rubriken
-   och betyder ingen genre, och de tonar ut innan texten under. */
-.lasrar-ram{position:relative;isolation:isolate}
-.lasrar{position:absolute;left:50%;width:100vw;margin-left:-50vw;top:-150px;bottom:-30px;z-index:-1;overflow:hidden;pointer-events:none;
-  -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 62%,transparent 98%);mask-image:linear-gradient(transparent,#000 22%,#000 62%,transparent 98%)}
-.lasrar span{position:absolute;bottom:4%;width:0;height:0}
-.lasrar span:nth-child(1){left:58%;--mitt:-8deg;--varv:11s}
-.lasrar span:nth-child(2){left:101%;--mitt:-52deg;--varv:14s}
-.lasrar i{position:absolute;left:-1px;bottom:0;width:2px;height:1500px;transform-origin:50% 100%;
-  background:var(--g);box-shadow:0 0 14px 1px var(--g);opacity:.62;animation:laser var(--varv) ease-in-out infinite alternate}
-@keyframes laser{
-  from{transform:rotate(calc(var(--mitt) + var(--j) * 2.4deg))}
-  to{transform:rotate(calc(var(--mitt) + var(--j) * 12deg))}
-}
-
-/* Bakgrunden står still när fliken inte syns. Webbläsaren saktar ner då
-   ändå, men det här gör att inget räknas alls. */
-.flik-dold .ljus i,.flik-dold::after,.flik-dold .lasrar i{animation-play-state:paused}
+::selection{background:var(--orange);color:var(--mork)}
 
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 /* iOS zoomar in på fält under 16 px och zoomar aldrig ut igen. */
 input,select,textarea{font-size:16px}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{-webkit-tap-highlight-color:transparent}
 img,svg{display:block;max-width:100%}
 p{margin:0}
 /* Annars slår varje display:flex ut hidden-attributet, och en dold sektion
    står kvar med sin rubrik. */
 [hidden]{display:none !important}
-:focus-visible{outline:2px solid var(--hardstyle);outline-offset:2px}
+/* Ringen har fältets textfärg. Cyan, som förut, syns inte på vitt. */
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
 
-h1,h2,h3{margin:0;font-stretch:62%;font-weight:900;line-height:.95;letter-spacing:-.01em}
+h1,h2,h3{margin:0;font-family:var(--rubrik);font-weight:900;text-wrap:balance}
 /* Rubriken fyller bredden som på en affisch. Sidan säger hur många tecken
-   den längsta raden har (--tecken i markupen), och storleken räknas ur det,
-   så att den är rätt redan första gången sidan ritas. */
+   den längsta raden har (--tecken) och hur brett snittet är på mobil (--wm)
+   och dator (--w). Storleken räknas ur det, så att den är rätt redan första
+   gången sidan ritas: ett tecken i Anybody är 0,0063 gånger bredden i
+   procent, uppmätt på sajtens egna rubriker. */
 h1{
+  --snitt:var(--wm,72);
   --rad:min(100vw,var(--bredd));
-  font-size:clamp(46px,calc((var(--rad) - 2 * var(--marginal)) / (var(--tecken,12) * .43)),var(--rubrik-max));
-  line-height:.84;letter-spacing:-.015em;font-kerning:none;
+  font-stretch:calc(var(--snitt) * 1%);
+  font-size:clamp(40px,calc((var(--rad) - 2 * var(--marginal)) / (var(--tecken,12) * var(--snitt) * .00655)),var(--rubrik-max));
+  line-height:.96;letter-spacing:-.01em;font-kerning:none;
 }
-h2{font-size:32px;font-weight:900;line-height:.96}
-h3{font-size:22px;font-weight:800;line-height:1}
+/* Två rader behöver mer luft, annars tar j och g i ringen på Å under. */
+h1:has(br){line-height:1.03}
+h2{font-stretch:92%;font-size:30px;line-height:1}
+h3{font-stretch:88%;font-size:21px;font-weight:850;line-height:1.05}
 
 .dold{
   position:absolute;width:1px;height:1px;margin:-1px;padding:0;
@@ -208,37 +208,40 @@ h3{font-size:22px;font-weight:800;line-height:1}
 
 .hoppa{
   position:absolute;left:var(--marginal);top:-100px;z-index:30;
-  padding:12px 20px;border-radius:var(--horn);background:var(--text);color:var(--mork-text);font-weight:700;
+  padding:12px 20px;background:var(--mork);color:var(--vitt);font-weight:700;
 }
 .hoppa:focus{top:12px}
 
 /* ---------- Ram: topp, meny, sidfot ---------- */
 
+/* Toppen är genomskinlig och ligger ovanpå sidans första fält, som börjar
+   vid skärmens överkant (.sida nedan). Då är logga, meny och rubrik samma
+   färg, också när ljudväggen byter till en genre. */
 .topp{
-  max-width:var(--bredd);margin:0 auto;
-  padding:14px var(--marginal) 6px;
-  display:flex;align-items:center;gap:28px;
+  --text:var(--mork);--text-2:var(--mork);--fokus:var(--mork);
+  height:var(--topp-hojd);padding:0 var(--kant);color:var(--text);
+  display:flex;align-items:center;gap:32px;
 }
 .logga{
   display:inline-flex;align-items:center;min-height:44px;
-  font-stretch:62%;font-weight:900;font-size:27px;line-height:1;letter-spacing:-.01em;
-  color:var(--text);
+  font-family:var(--rubrik);font-stretch:120%;font-weight:900;font-size:21px;line-height:1;letter-spacing:-.01em;
+  color:var(--mork);
 }
-.logga span{color:var(--rosa)}
+.logga span{color:var(--vitt)}
 
-.meny{display:flex;gap:4px}
+.meny{display:flex;gap:2px}
 .meny a{
+  position:relative;isolation:isolate;
   display:inline-flex;align-items:center;min-height:44px;padding:0 16px;
-  border-radius:var(--horn);color:var(--text-2);font-weight:650;font-size:15px;
-  transition:color .15s,box-shadow .15s;
+  font-weight:700;font-size:16px;
 }
-.meny a:hover{color:var(--text)}
-/* Var man är: en vit linje under länken. På mobil ligger den över ikonen.
-   Namnet gör att den glider till nästa val när man byter sida (View
-   Transitions), i stället för att släckas och tändas. */
-.meny a{position:relative}
-.meny a[aria-current="page"]{color:var(--text)}
-.meny a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:4px;background:var(--text);view-transition-name:menymarkor}
+/* Var man är: fyllt med mörkt, som allt annat valt på sajten. Fyllningen
+   har ett namn, så att den glider till nästa val när man byter sida (View
+   Transitions) i stället för att släckas och tändas. */
+.meny a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--vitt);transform:scaleX(0);transform-origin:0 50%;transition:transform 260ms var(--ease-ut)}
+@media (hover:hover){.meny a:not([aria-current="page"]):hover::before{transform:none}}
+.meny a[aria-current="page"]{color:var(--vitt)}
+.meny a[aria-current="page"]::before{background:var(--mork);transform:none;view-transition-name:menymarkor}
 .meny svg{display:none;width:24px;height:24px}
 
 /* Kontoknappen fylls av inloggning.js: initialen i bilden, namnet bredvid.
@@ -246,592 +249,735 @@ h3{font-size:22px;font-weight:800;line-height:1}
 .konto{
   margin-left:auto;flex:none;
   display:inline-flex;align-items:center;gap:10px;
-  min-height:44px;padding:0 18px;border-radius:var(--horn);
-  background:var(--yta);font-weight:650;font-size:15px;
-  transition:background .15s;
+  min-height:44px;padding:0 18px;
+  background:var(--mork);color:var(--vitt);font-weight:700;font-size:15px;
+  transition:background-color var(--t-snabb),color var(--t-snabb);
 }
-.konto:hover{background:var(--yta-hover)}
+.konto:hover{background:var(--vitt);color:var(--mork)}
 .konto[aria-busy="true"]{opacity:.6}
 .konto.med-bild{padding:4px 16px 4px 4px}
 .konto-bild{
-  display:flex;flex:none;width:36px;height:36px;border-radius:50%;
-  /* Neutral med flit: färg betyder bara genre, och kontot har ingen. */
-  background:var(--yta-2);color:var(--text);
-  align-items:center;justify-content:center;font-weight:800;font-size:16px;line-height:1;
+  display:flex;flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;
+  background:var(--vitt);color:var(--mork);
+  align-items:center;justify-content:center;font-family:var(--rubrik);font-weight:900;font-size:16px;line-height:1;
 }
 .konto-bild:empty{display:none}
-.konto-bild{overflow:hidden}
 .konto-bild img{display:block;width:100%;height:100%;object-fit:cover}
 
-.sida{max-width:var(--bredd);margin:0 auto;padding:12px var(--marginal) 0}
+.sida{max-width:var(--bredd);margin:calc(-1 * var(--topp-hojd)) auto 0;padding:0 var(--marginal)}
 
-.sidfot{margin-top:88px;background:linear-gradient(#111115,var(--bg) 320px)}
+/* ---------- Publiken ---------- */
+
+/* Tre lager människor framför scenen, utskurna ur var sin färg. Det främsta
+   har samma färg som nästa fält, så att man rullar rakt in i publiken och
+   kommer ut på andra sidan. Bilderna är bara masker, färgen sätts här
+   (scripts/rita-publik.mjs ritar dem). */
+.pub{
+  position:absolute;left:0;right:0;pointer-events:none;
+  height:var(--h);bottom:var(--ned,0px);background:var(--farg);
+  -webkit-mask:var(--bild) 50% 100% / auto 100% repeat-x;mask:var(--bild) 50% 100% / auto 100% repeat-x;
+}
+.pub-bak{--bild:url('/bilder/publik-bak.svg');--farg:var(--tegel);--h:calc(var(--publik) * 3);--ned:calc(var(--publik) * -1.24);z-index:-1}
+.pub-mitt{--bild:url('/bilder/publik-mitt.svg');--farg:var(--vin);--h:calc(var(--publik) * 3);--ned:calc(var(--publik) * -1.42);z-index:1}
+.pub-fram{--bild:url('/bilder/publik-fram.svg');--farg:var(--nasta-falt,var(--vitt));--h:calc(var(--publik) * 2.64);--ned:calc(var(--publik) * -1.62);z-index:2}
+
+/* ---------- Sidhuvudet ---------- */
+
+/* Varje sida börjar i hallen: orange fält, rubriken över hela bredden och
+   publiken framför. scen.js lägger dit publiken, och platsen för den är
+   avsatt här, så att inget hoppar när den kommer. */
+.sidhuvud{
+  --bg:var(--orange);--text:var(--mork);--text-2:var(--mork);--text-3:var(--mork);--yta:#FF6F3D;--yta-2:#FF8A5F;--yta-hover:#FF8152;--svep:var(--vitt);
+  --publik:92px;
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
+  margin:0 calc(50% - 50vw) 28px;
+  padding:calc(var(--topp-hojd) + 14px) var(--kant) calc(var(--publik) * 1.85);
+  background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;gap:16px;
+}
+.sidhuvud.utan-publik{margin-bottom:0;padding-bottom:0}
+.sidhuvud h1{color:var(--vitt)}
+.ingress{max-width:44ch;font-size:17px;line-height:1.42;font-weight:550;color:var(--text)}
+.sidhuvud > *{position:relative}
+.sidhuvud > .pub{position:absolute}
+
+/* Rubriken sjunker och dras ut på höjden medan man rullar, och publiken
+   stiger framför den. Allt följer fingret och ligger på transform, så att
+   det går mjukt också på en billig telefon. Utan stöd står det bara still. */
+@supports (animation-timeline:scroll()){
+  .sidhuvud h1{transform-origin:50% 0;animation:dra-ner linear both;animation-timeline:scroll(root);animation-range:0 520px}
+  .sidhuvud .ingress{animation:sjunk linear both;animation-timeline:scroll(root);animation-range:0 520px}
+  .pub-bak{animation:djup-bak linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  .pub-mitt{animation:djup-mitt linear both;animation-timeline:scroll(root);animation-range:0 700px}
+}
+@keyframes dra-ner{to{transform:translateY(90px) scaleY(1.34)}}
+@keyframes sjunk{to{transform:translateY(150px)}}
+@keyframes djup-bak{to{transform:translateY(17%)}}
+@keyframes djup-mitt{to{transform:translateY(10%)}}
+
+/* Rubrikens bokstäver, var för sig, så att de kan röra sig som en
+   equalizer (scen.js). De växer från grundlinjen. */
+.eq-ord{display:inline-block;white-space:nowrap}
+.eq-b{display:inline-block;font-style:normal;transform-origin:50% 88%;transition:transform 140ms var(--ease-ut);
+  animation:eq-in 380ms var(--ease-ut) calc(var(--i) * var(--eq-steg,20ms)) backwards}
+@keyframes eq-in{0%{transform:scaleY(.25)}45%{transform:scaleY(1.22)}100%{transform:none}}
+
+/* ---------- Sidfoten ---------- */
+
+/* Kvällen slutar som den började: orange hall, namnet över hela bredden och
+   publiken framför, sedd från scenen. */
+.sidfot{
+  --bg:var(--orange);--text:var(--mork);--text-2:var(--mork);--text-3:var(--mork);
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
+  margin-top:88px;background:var(--bg);color:var(--text);
+}
 .sidfot-inre{
   max-width:var(--bredd);margin:0 auto;
-  padding:28px var(--marginal) 24px;
-  display:flex;flex-direction:column;gap:24px;
+  padding:36px var(--marginal) calc(var(--publik) * 1.5);
+  display:flex;flex-direction:column;gap:26px;
 }
 .sidfot-topp{display:flex;flex-direction:column;gap:24px}
-.sidfot-om{display:flex;flex-direction:column;gap:8px}
-/* Namnet över hela bredden som avslutning. Samma uträkning som rubriken. */
-.sidfot-om .logga{align-self:flex-start;white-space:nowrap;font-size:calc((min(100vw,var(--bredd)) - 2 * var(--marginal)) / 3.52);line-height:.8;letter-spacing:-.02em;padding:.05em 0 .03em;margin-left:-.025em}
-.sidfot-om p{max-width:30ch;font-size:15px;line-height:1.45;color:var(--text-2)}
+.sidfot-om{display:flex;flex-direction:column;gap:12px}
+/* Namnet över hela bredden. Åtta tecken i det bredaste snittet. */
+.sidfot-om .logga{align-self:flex-start;white-space:nowrap;font-stretch:150%;font-size:calc((min(100vw,var(--bredd)) - 2 * var(--marginal)) / 8.05);line-height:.9;letter-spacing:0;padding:.06em 0 .02em}
+.sidfot-om p{max-width:32ch;font-size:16px;line-height:1.45;font-weight:550}
 .sidfot-grupper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
 .sidfot nav{display:flex;flex-direction:column;min-width:0}
-.sidfot-rubrik{font-size:14px;font-weight:700;padding-bottom:2px}
+.sidfot-rubrik{font-family:var(--rubrik);font-stretch:100%;font-size:14px;font-weight:850;padding-bottom:2px}
 .sidfot nav a,.sidfot-post{
   display:flex;align-items:center;min-height:44px;
-  font-size:15px;color:var(--text-2);overflow-wrap:anywhere;
+  font-size:15px;font-weight:550;overflow-wrap:anywhere;
 }
-.sidfot nav a:hover,.sidfot-post:hover{color:var(--text)}
-.sidfot-status{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.5;color:var(--text-3)}
+.sidfot nav a:hover,.sidfot-post:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sidfot-status{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.5}
 .sidfot-post{align-self:flex-start}
 /* Adressen står i Bidra på dator, men är för lång för två kolumner på
    mobil och ligger där sist i statusraden i stället. */
 .sidfot nav .bara-dator{display:none}
+.sidfot .pub-bak{--ned:calc(var(--publik) * -1.3)}
+.sidfot .pub-fram{--farg:var(--djup)}
+/* Publiken reser sig medan man rullar de sista bitarna. */
+@supports (animation-timeline:view()){
+  .sidfot{view-timeline:--fot block}
+  .sidfot .pub{--rull:res-bak;animation:var(--rull) linear both;animation-timeline:--fot;animation-range:entry 0% entry 100%}
+  .sidfot .pub-fram{--rull:res-fram}
+}
+@keyframes res-bak{from{transform:translateY(35%)}}
+@keyframes res-fram{from{transform:translateY(50%)}}
 
 /* ---------- Komponenter ---------- */
 
-/* Huvudknappen är rosa med fasade hörn, som en scenkonstruktion. Fasningen
-   ligger på ett lager bakom texten: klipps själva knappen klipps också
-   fokusringen bort, och den måste synas hel. */
+/* Knappen är ett fyllt block i fältets textfärg. När man pekar på den sveper
+   fältets andra färg in från vänster, samma rörelse som i raderna. Färgerna
+   ligger på lager bakom texten, så att en sida kan byta ::before utan att
+   svepet påverkas. */
 .knapp{
-  position:relative;isolation:isolate;
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:48px;padding:0 24px;border:0;border-radius:0;
-  background:none;color:var(--mork-text);
-  font-stretch:82%;font-weight:900;font-size:18px;line-height:1.2;text-align:center;
-  transition:transform .12s,filter .15s;
+  min-height:52px;padding:0 26px;border:0;border-radius:0;
+  background:none;color:var(--bg);
+  font-family:var(--rubrik);font-stretch:100%;font-weight:850;font-size:17px;line-height:1.2;text-align:center;
+  transition:transform 100ms var(--ease-mjuk),color var(--t-snabb);
 }
-.knapp::before{
-  content:"";position:absolute;inset:0;z-index:-1;background:var(--rosa);
-  clip-path:polygon(var(--fasning) 0,100% 0,100% calc(100% - var(--fasning)),calc(100% - var(--fasning)) 100%,0 100%,0 var(--fasning));
+.knapp::before,.knapp::after{content:"";position:absolute;inset:0;z-index:-1}
+.knapp::before{background:var(--text)}
+.knapp::after{background:var(--svep);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--ease-ut)}
+@media (hover:hover){
+  .knapp:not(:disabled):hover{color:var(--pa-svep)}
+  .knapp:not(:disabled):hover::after{transform:none}
 }
-.knapp:hover{filter:brightness(1.08)}
-.knapp:active{transform:scale(.97)}
-/* Den andra knappen är fylld och utan fasning, så att bara huvudknappen har den. */
+.knapp:active{transform:scale(.96)}
+/* Den andra knappen är ljusare, så att bara en i taget drar till sig blicken. */
 .knapp-sek{color:var(--text)}
-.knapp-sek::before{background:var(--yta-2);clip-path:none;border-radius:var(--horn)}
-.knapp:disabled{opacity:.5;cursor:default;filter:none;transform:none}
+.knapp-sek::before{background:var(--yta-2)}
+.knapp:disabled{opacity:.5;cursor:default;transform:none}
 
-/* Rutor är belysta uppifrån, som allt annat på scenen: ljusare överst och
-   nästan svarta nederst. Ingen ram och ingen skugga. */
+/* Rutor är platta fält utan ram och skugga. */
 .ruta{
-  position:relative;overflow:hidden;
-  background:var(--yta) linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,0) 62%);border-radius:var(--horn-stor);padding:22px;
+  position:relative;overflow:hidden;overflow:clip;
+  background:var(--yta);padding:22px;
   display:flex;flex-direction:column;gap:14px;
 }
 .ruta > *{position:relative}
-/* Den stora siffran i sidans viktigaste ruta, som kontur. Den ska synas,
-   men aldrig ligga bakom text, så rutan måste ge den plats. */
+/* Den stora siffran i sidans viktigaste ruta. Den ska synas, men aldrig
+   ligga bakom text, så rutan måste ge den plats. */
 .ruta > .ruta-siffra{
-  position:absolute;right:-10px;top:-26px;
-  font-stretch:62%;font-weight:900;font-size:168px;line-height:1;letter-spacing:-.04em;
-  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3);
-  pointer-events:none;user-select:none;
+  position:absolute;right:-6px;top:-14px;
+  font-family:var(--rubrik);font-stretch:130%;font-weight:900;font-size:120px;line-height:1;letter-spacing:-.03em;
+  color:var(--yta-2);pointer-events:none;user-select:none;
 }
-a.ruta,a.kort{transition:background-color .15s}
+a.ruta,a.kort{transition:background-color var(--t-snabb)}
 a.ruta:hover,a.kort:hover{background-color:var(--yta-hover)}
-/* Ljuset som följer musen över det man kan trycka på. scen.js ger platsen. */
-.lyser{position:relative}
-.lyser-fond{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.lyser-fond::after{
-  content:"";position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;
-  background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.17),transparent);
-  transform:translate(var(--mx,50%),var(--my,50%));opacity:0;transition:opacity var(--t-byt);
-}
-@media (hover:hover){.lyser:hover .lyser-fond::after{opacity:1}}
 
 .kort{
-  background:var(--yta) linear-gradient(180deg,rgba(255,255,255,.06),transparent 70%);border-radius:var(--horn-stor);padding:16px;
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
+  background:var(--yta);padding:16px;
   display:flex;flex-direction:column;gap:4px;min-height:96px;
 }
-.kort-titel{font-weight:700;font-size:16px}
-.kort-text{font-size:14px;line-height:1.35;color:var(--text-2)}
-
+/* Kort man kan trycka på fylls nerifrån med svepets färg. */
+a.kort::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--svep);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--ease-ut)}
+@media (hover:hover){a.kort:hover::after{transform:none}a.kort:hover .kort-text{color:var(--pa-svep)}}
+a.kort:is(:focus-visible,:active)::after{transform:none}
+.kort-titel{font-family:var(--rubrik);font-stretch:92%;font-weight:850;font-size:17px;line-height:1.15}
+.kort-text{font-size:15px;line-height:1.35;color:var(--text-2);transition:color var(--t-snabb)}
 .kort.med-ikon{gap:14px;min-height:132px;justify-content:space-between}
 .kort-ikon{
   display:flex;flex:none;width:44px;height:44px;border-radius:50%;
-  background:var(--text);color:var(--mork-text);align-items:center;justify-content:center;
+  background:var(--text);color:var(--bg);align-items:center;justify-content:center;
 }
 .kort-ikon svg{width:18px;height:18px}
 .kort-delar{display:flex;flex-direction:column;gap:3px}
 
-.ingress{max-width:42ch;font-size:17px;line-height:1.45;color:var(--text-2)}
-
-.sidhuvud{display:flex;flex-direction:column;gap:14px;margin:18px 0 26px}
-/* Rubrikens bokstäver, var för sig, så att de kan röra sig som en
-   equalizer (scen.js). De växer från grundlinjen. */
-.eq-ord{display:inline-block;white-space:nowrap}
-.eq-b{display:inline-block;font-style:normal;transform-origin:50% 86%;transition:transform 140ms var(--ease-ut);
-  animation:eq-in 380ms var(--ease-ut) calc(var(--i) * var(--eq-steg,20ms)) backwards}
-@keyframes eq-in{0%{transform:scaleY(.35)}45%{transform:scaleY(1.28)}100%{transform:none}}
-
-/* Huvudrutan med två mindre kort bredvid på dator och under på mobil,
-   som "Dagens fråga" på startsidan. */
+/* Huvudrutan med två mindre kort bredvid på dator och under på mobil. */
 .delad{display:flex;flex-direction:column;gap:var(--glipa)}
 .delad > .ruta .knapp{align-self:flex-start}
 .delad-sida{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--glipa)}
 
 /* Filterknappar och flikar. Ovalda är fyllda med ytan, aldrig en ram. Valt
-   läge är ett och samma överallt: vit fyllning med mörk text. */
+   läge är ett och samma överallt: fyllt med textfärgen. */
 .chip{
   flex:none;display:inline-flex;align-items:center;gap:8px;
-  min-height:44px;padding:0 16px;border:0;border-radius:var(--horn);
-  background:var(--yta);color:var(--text-2);font-size:15px;font-weight:650;
-  transition:background .18s,color .18s;
+  min-height:44px;padding:0 16px;border:0;border-radius:0;
+  background:var(--yta);color:var(--text);font-size:15px;font-weight:700;
+  transition:background-color var(--t-snabb),color var(--t-snabb);
 }
-.chip:hover{background:var(--yta-2);color:var(--text)}
-.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--text);color:var(--mork-text)}
+.chip:hover{background:var(--yta-2)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--text);color:var(--bg)}
 
-/* Den lilla etiketten ovanför ett val, som Genre och Svårighet. Archivo i
-   det breda snittet, så att den skiljer sig från rubrikerna utan versaler. */
-.val-etikett{margin:0 0 10px;font-stretch:118%;font-size:13px;font-weight:650;line-height:1.3;color:var(--text-2)}
+/* Den lilla etiketten ovanför ett val, som Genre och Svårighet. I rubrikens
+   snitt, så att den skiljer sig från brödtexten utan versaler. */
+.val-etikett{margin:0 0 10px;font-family:var(--rubrik);font-stretch:112%;font-size:13px;font-weight:800;line-height:1.3;color:var(--text)}
 
-/* Sektionens huvud: en tjock vit linje över rubriken, och en länk till höger.
-   Bara över sidans sektioner, aldrig inne i en ruta. */
+/* Sektionens rubrik, och en länk till höger. Rubriken glider in från sidan
+   medan man rullar fram till den. */
 .sektionshuvud{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-  margin-bottom:16px;padding-top:16px;position:relative;
+  display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;
+  margin-bottom:18px;
 }
-.sektionshuvud::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--text);transform-origin:0 50%}
-.sektionshuvud h2{font-size:clamp(46px,8.6vw,112px);line-height:.86;letter-spacing:-.02em}
-/* Linjen dras ut och rubriken glider på plats medan man rullar fram till
-   dem. Rörelsen följer fingret och kan inte missas eller spelas i förväg,
-   och texten är läsbar hela tiden. Utan stöd står de bara still. */
+.sektionshuvud h2{font-stretch:92%;font-size:clamp(36px,8.4vw,116px);line-height:1;letter-spacing:-.015em}
 @supports (animation-timeline:view()){
-  .sektionshuvud::before{animation:dra-ut linear both;animation-timeline:view();animation-range:entry 0% entry 260px}
-  .sektionshuvud h2{animation:glid-in linear both;animation-timeline:view();animation-range:entry 0% entry 280px}
+  .sektionshuvud h2{animation:glid-in linear both;animation-timeline:view();animation-range:entry 0% entry 300px}
 }
-@keyframes dra-ut{from{transform:scaleX(.06)}}
-@keyframes glid-in{from{transform:translateX(min(16vw,180px))}}
-.prick{flex:none;width:8px;height:8px;border-radius:50%;background:var(--g)}
+@keyframes glid-in{from{transform:translateX(min(22vw,300px))}}
+.sektionslank{
+  position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;
+  font-family:var(--rubrik);font-stretch:96%;font-size:16px;font-weight:850;color:var(--text);
+}
+/* Strecket under länken fylls när man pekar på den. */
+.sektionslank::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:4px;background:currentColor;transform:scaleX(.3);transform-origin:0 50%;transition:transform 260ms var(--ease-ut)}
+.sektionslank:is(:hover,:focus-visible)::after{transform:none}
 
+.prick{flex:none;width:12px;height:12px;background:var(--g)}
 .g-hardstyle{--g:var(--hardstyle)}
 .g-raw{--g:var(--raw)}
 .g-uptempo{--g:var(--uptempo)}
 .g-hardcore{--g:var(--hardcore)}
 .g-techno{--g:var(--techno)}
 
-/* Releaserad. Mobil: omslag, titel och artister, genre till höger. Dator:
-   titel, genre och en lyssna-knapp som syns vid hovring. Samma markup i
-   båda, så att listan bara behöver ritas på ett sätt.
-   .med-datum på listan lägger till datumet, där raderna inte står under en
-   dagrubrik: kommande släpp och startsidans lista. */
+/* Genrens namn på en platta i genrens färg. Används i raderna, kalendern och
+   på affischen, så att en genre alltid ser likadan ut. */
+.genre-platta{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;background:var(--g);color:var(--pa-farg);font-family:var(--rubrik);font-stretch:92%;font-size:13px;font-weight:800;line-height:1.15;white-space:nowrap}
+
+/* ---------- Releaseraden ---------- */
+
+/* Mobil: omslag, titel och artister över hela bredden, och under dem genren
+   och datumet. Dator: titel, genre och en lyssna-knapp som syns vid
+   hovring. Samma markup i båda, så att listan bara behöver ritas på ett
+   sätt. .med-datum på listan lägger till datumet, där raderna inte står
+   under en dagrubrik. */
 .rader{display:flex;flex-direction:column}
 .rad-huvud{display:none}
 .rad{
   position:relative;isolation:isolate;
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;
-  padding:9px 10px;margin:0 -10px;min-height:76px;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:5px 14px;
+  padding:10px;margin:0 -10px;min-height:96px;
 }
-/* Raden tänds: genrens färg skjuter in från vänster med en snedskuren kant,
-   och texten blir mörk. Färgen är alltid radens genre. Omslaget står
-   orört ovanpå. */
+/* Raden tänds: genrens färg sveper in från vänster. Färgen är alltid radens
+   genre. Omslaget står orört ovanpå. */
 a.rad::after{
   content:"";position:absolute;inset:0;z-index:-1;background:var(--g);
-  clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);
-  transform:scaleX(0);transform-origin:0 50%;transition:transform 260ms var(--ease-ut);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease-ut);
 }
-.rad-titel,.rad-under,.rad-genre,.rad-datum,.rad-typ{transition:color 120ms,background-color 120ms}
 @media (hover:hover){a.rad:hover::after{transform:none}}
-a.rad:focus-visible::after,a.rad:active::after{transform:none}
-@media (hover:hover){
-  a.rad:hover :is(.rad-titel,.rad-under,.rad-genre,.rad-datum){color:var(--mork-text)}
-  a.rad:hover .prick{background:var(--mork-text)}
-  a.rad:hover .rad-typ{background:var(--mork-text);color:var(--g)}
-}
-a.rad:is(:focus-visible,:active) :is(.rad-titel,.rad-under,.rad-genre,.rad-datum){color:var(--mork-text)}
-a.rad:is(:focus-visible,:active) .prick{background:var(--mork-text)}
-a.rad:is(:focus-visible,:active) .rad-typ{background:var(--mork-text);color:var(--g)}
-.rad-vanster{display:flex;align-items:center;gap:14px;min-width:0}
+a.rad:is(:focus-visible,:active)::after{transform:none}
+.rad-under,.rad-datum{transition:color var(--t-snabb)}
+@media (hover:hover){a.rad:hover :is(.rad-under,.rad-datum){color:var(--pa-farg)}}
+a.rad:is(:focus-visible,:active) :is(.rad-under,.rad-datum){color:var(--pa-farg)}
+.rad-vanster{display:contents}
+.rad-vanster > :is(.omslag,.omslag-bild){grid-row:1 / 3}
 .omslag{
-  flex:none;width:58px;height:58px;border-radius:var(--horn);background:var(--g);color:var(--mork-text);
-  display:flex;align-items:flex-end;padding:0 0 4px 7px;
-  font-stretch:62%;font-weight:900;font-size:34px;line-height:.8;
+  flex:none;width:76px;height:76px;background:var(--g);color:var(--pa-farg);
+  display:flex;align-items:flex-end;padding:0 0 5px 7px;
+  font-family:var(--rubrik);font-stretch:120%;font-weight:900;font-size:30px;line-height:.8;
 }
 /* Spotifys omslag: aldrig beskuret och inget ovanpå, högst 4 px rundning.
    Det är villkoren för att få visa dem. Bokstavsrutan ovan, som tar över
    när ett omslag inte laddar, har samma storlek och hörn. */
-.omslag-bild{
-  flex:none;display:block;width:58px;height:58px;border-radius:var(--horn);
-  object-fit:contain;background:var(--yta-2);
-}
-.rad-mitt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.omslag-bild{flex:none;display:block;width:76px;height:76px;object-fit:contain;background:var(--yta-2)}
+.rad-mitt{grid-column:2 / 4;align-self:end;min-width:0;display:flex;flex-direction:column;gap:1px}
 .rad-titel,.rad-under{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rad-titel{font-stretch:62%;font-weight:850;font-size:25px;line-height:1.12;letter-spacing:.002em}
+.rad-titel{font-family:var(--rubrik);font-stretch:74%;font-weight:850;font-size:22px;line-height:1.12}
+@media (max-width:859px){.rad-titel{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}
 .rad-under{font-size:14px;color:var(--text-2)}
-.rad-typ{margin-left:8px;padding:2px 8px;border-radius:var(--horn);background:var(--yta-2);font-size:12px;font-weight:600;color:var(--text-2);vertical-align:4px;font-stretch:100%;letter-spacing:0}
-.rad-genre{justify-self:end;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--g)}
+.rad-typ{margin-left:8px;padding:2px 8px;background:var(--yta-2);font-family:'Archivo',sans-serif;font-size:12px;font-weight:650;color:var(--text);vertical-align:4px;font-stretch:100%}
+/* Plattan bakom genrens namn. Den sveper ut medan raden rullar in, och
+   namnet är läsbart hela tiden. */
+.rad-genre{position:relative;isolation:isolate;grid-column:2;align-self:start;justify-self:start;display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;font-family:var(--rubrik);font-stretch:78%;font-size:13px;font-weight:800;line-height:1.1;color:var(--pa-farg);white-space:nowrap}
+.rad-genre::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--g);transform-origin:0 50%}
+.falt-vin .rad-genre{color:var(--pa-farg)}
+@supports (animation-timeline:view()){
+  .rad-genre::before{animation:svep-ut linear both;animation-timeline:view();animation-range:entry 0% entry 190px}
+}
+@keyframes svep-ut{from{transform:scaleX(0)}}
 .rad-genre .prick{display:none}
 .rad-datum{display:none}
 .rad-spela{display:none}
+.med-datum .rad-datum{display:block;align-self:start;justify-self:end;font-size:14px;line-height:22px;color:var(--text-2)}
 
-.med-datum .rad-vanster{grid-row:span 2}
-.med-datum .rad-genre{align-self:end}
-.med-datum .rad-datum{display:block;align-self:start;justify-self:end;font-size:13px;color:var(--text-3)}
-
-/* Källraden vid Spotifys innehåll. Ikonen hålls vit och oförändrad i form,
-   minst 21 px, som Spotifys riktlinjer kräver. */
+/* Källraden vid Spotifys innehåll. Ikonen hålls enfärgad och oförändrad i
+   form, minst 21 px, som Spotifys riktlinjer kräver. */
 .kalla{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;font-size:14px;color:var(--text-2)}
 .spotify-ikon{flex:none;width:21px;height:21px;color:var(--text)}
 /* Deezers villkor kräver loggan, inte bara namnet. Den visas i sina egna
    färger och med bevarade proportioner, därför ingen filter eller beskärning. */
 .kalla-lank{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-left:12px;color:inherit}
 .deezer-ikon{flex:none;width:21px;height:21px;object-fit:contain}
-.kalla-lank span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--text-3)}
-.kalla-lank:hover span{text-decoration-color:currentColor}
+.kalla-lank span{text-decoration:underline;text-underline-offset:3px}
 
 /* Sökfältet är en label med ikon och fält. Fokusringen sitter på hela
-   pillret, eftersom fältet självt saknar egen kant. */
-.sok{
-  display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;
-  border-radius:var(--horn);background:var(--yta);color:var(--text-3);
-}
-.sok svg{flex:none;width:18px;height:18px}
-.sok input{flex:1;min-width:0;height:46px;border:0;background:none;color:var(--text);font-size:16px;outline:none}
-.sok input::placeholder{color:var(--text-3)}
-.sok:focus-within{outline:2px solid var(--hardstyle);outline-offset:2px}
+   fältet, eftersom inmatningen själv saknar egen kant. */
+.sok{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 18px;background:var(--yta);color:var(--text-2)}
+.sok svg{flex:none;width:20px;height:20px}
+.sok input{flex:1;min-width:0;height:50px;border:0;background:none;color:var(--text);font-size:16px;font-weight:600;outline:none}
+.sok input::placeholder{color:var(--text-3);opacity:1}
+.sok:focus-within{outline:3px solid var(--fokus);outline-offset:3px}
 
 /* Rad som går att svepa i sidled på mobil, utan synlig rullist. */
-.rull{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--marginal));padding:2px var(--marginal)}
+.rull{display:flex;gap:var(--glipa);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--marginal));padding:3px var(--marginal)}
 .rull::-webkit-scrollbar{display:none}
+
+/* ---------- Löptext ---------- */
 
 /* Längre löptext, som integritetssidan och guiderna. En smal spalt läses
    lättare än en som går över hela skärmen. */
-.prosa{max-width:68ch;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.6;color:var(--text-2)}
-.prosa h2{margin-top:22px;font-size:26px;color:var(--text)}
-.prosa h3{margin-top:12px;font-stretch:100%;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:0;color:var(--text)}
+.prosa{max-width:68ch;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.6;color:var(--text-2)}
+.prosa h2{margin-top:26px;font-size:27px;color:var(--text)}
+.prosa h3{margin-top:12px;font-size:20px;line-height:1.2;color:var(--text)}
 .prosa ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.prosa li::marker{color:var(--orange)}
 .prosa strong{color:var(--text)}
 .prosa > :first-child{margin-top:0}
-.prosa h4{margin:10px 0 -4px;font-size:17px;font-weight:700;line-height:1.3;color:var(--text)}
+.prosa h4{margin:10px 0 -4px;font-size:18px;font-weight:750;line-height:1.3;color:var(--text)}
 .prosa ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
 /* Rubrikernas andra rad var kursiv i den gamla designen. Orden står kvar,
    kursiven gör det inte. */
 h1 em{font-style:normal}
 
 /* Textsidor på dator: rubriken i en egen kolumn till vänster, i höjd med
-   sin första textrad, och texten i en läsbar spalt bredvid. Annars stod
-   texten smalt till vänster och halva skärmen var tom. Rubriken står kvar
-   först i markupen, så att ordningen är densamma för skärmläsare. */
+   sin första textrad, och texten i en läsbar spalt bredvid. Rubriken står
+   kvar först i markupen, så att ordningen är densamma för skärmläsare. */
 @media (min-width:900px){
-  .prosa.med-spalt{display:grid;grid-template-columns:240px minmax(0,68ch);column-gap:56px;row-gap:14px;max-width:none;align-items:start}
+  .prosa.med-spalt{display:grid;grid-template-columns:320px minmax(0,68ch);column-gap:64px;row-gap:14px;max-width:none;align-items:start}
   .prosa.med-spalt > *{grid-column:2}
   .prosa.med-spalt > h2{grid-column:1;margin-top:0;position:sticky;top:24px}
-  .prosa.med-spalt > h2 ~ h2{margin-top:32px}
+  .prosa.med-spalt > h2 ~ h2{margin-top:40px}
 }
 
 /* Sektioner i guiderna, och faktarutor som står för sig själva. Inuti en
    ruta används .not aldrig — högst en nivå yta. */
-.avsnitt{display:flex;flex-direction:column;gap:12px;margin-top:36px;scroll-margin-top:16px}
-.not{background:var(--yta);border-radius:var(--horn-stor);padding:16px 18px;font-size:15px;line-height:1.55;color:var(--text-2)}
-.not b:first-child{display:block;margin-bottom:4px;font-size:16px;color:var(--text)}
+.avsnitt{display:flex;flex-direction:column;gap:12px;margin-top:44px;scroll-margin-top:16px}
+.not{background:var(--yta);padding:18px 20px;font-size:16px;line-height:1.55;color:var(--text-2)}
+.not b:first-child{display:block;margin-bottom:4px;font-size:17px;color:var(--text)}
 .not strong{color:var(--text)}
 
-.etikett-chip{align-self:flex-start;padding:7px 12px;border-radius:var(--horn);background:var(--yta-2);font-size:14px;color:var(--text-2)}
+.etikett-chip{align-self:flex-start;padding:7px 12px;background:var(--mork);font-size:14px;font-weight:650;color:var(--vitt)}
 
 /* Länkar i löptext måste synas som länkar även utan färg. */
-.text a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--text-3)}
-.text a:hover{text-decoration-color:var(--text)}
+.text a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--orange)}
+.text a:hover{background:var(--orange);color:var(--mork)}
 
 /* ---------- Spelen: quizet och låtspelet ---------- */
 
 .q-siffror{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--glipa)}
-.q-ruta{background:var(--yta);border-radius:var(--horn-stor);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.q-ruta span{font-size:13px;color:var(--text-3)}
-.q-ruta b{font-stretch:62%;font-weight:900;font-size:28px;line-height:1;overflow-wrap:anywhere}
-.q-ruta b.q-niva{font-size:22px;line-height:1.27}
+.q-ruta{background:var(--yta);padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.q-ruta > span{font-size:14px;color:var(--text-2)}
+/* Nivån är ett ord och får den bredaste rutan. */
+.q-siffror:has(.q-niva){grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr)}
+.q-ruta b{font-family:var(--rubrik);font-stretch:90%;font-weight:900;font-size:26px;line-height:1;overflow-wrap:anywhere}
+.q-ruta b.q-niva{font-stretch:70%;font-size:21px;line-height:1.24}
 .q-datumrad{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.q-datum{font-size:15px;color:var(--text-3)}
-.q-chip{padding:4px 10px;border-radius:var(--horn);background:var(--yta-2);font-size:13px}
+.q-datum{font-size:15px;color:var(--text-2)}
+.q-chip{padding:4px 10px;background:var(--yta-2);font-size:13px;font-weight:650;color:var(--text)}
 .bricka{
-  flex:none;display:flex;width:36px;height:36px;border-radius:50%;
-  align-items:center;justify-content:center;background:var(--yta-2);color:var(--text-2);
-  font-size:15px;font-weight:800;
+  flex:none;display:flex;width:36px;height:36px;
+  align-items:center;justify-content:center;background:var(--mork);color:var(--vitt);
+  font-family:var(--rubrik);font-stretch:100%;font-size:15px;font-weight:850;
 }
 .bricka svg{width:18px;height:18px}
-.q-utfall,.q-plus{font-stretch:62%;font-weight:900;font-size:34px;line-height:1}
-.q-utfall{display:inline-flex;align-items:center;gap:8px}
+.q-utfall,.q-plus{font-family:var(--rubrik);font-stretch:80%;font-weight:900;font-size:28px;line-height:1}
+.q-plus{flex:none}
+/* Utfallet står på sin färg, rätt alltid cyan och fel alltid rosa. Som ren
+   text hade färgerna inte gått att läsa på vitt. */
+.q-utfall{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 9px 10px;color:var(--pa-farg)}
 .q-utfall svg{width:24px;height:24px}
-.q-utfall.ja,.q-plus{color:var(--ratt)}
-.q-utfall.nej{color:var(--fel)}
-.q-nasta{font-size:14px;color:var(--text-3)}
-.q-spelare{display:flex;align-items:center;gap:14px;background:var(--yta);border-radius:var(--horn-stor);padding:14px 16px}
-.q-play{flex:none;display:flex;width:52px;height:52px;border:0;border-radius:50%;background:var(--text);color:var(--mork-text);align-items:center;justify-content:center}
-.q-play svg{width:18px;height:18px;fill:currentColor}
-.q-spelare .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.q-spelare-rubrik{font-weight:700;font-size:15px}
-.q-bar{height:6px;border-radius:1px;background:var(--yta-2);overflow:hidden}
-.q-bar i{display:block;height:6px;width:0;border-radius:1px;background:var(--text)}
-.q-tid{font-size:13px;color:var(--text-3)}
-.q-volym{display:flex;align-items:center;gap:10px;min-height:44px}
-.q-volym svg{flex:none;width:16px;height:16px;fill:var(--text-2)}
-.q-volym input{flex:1;min-width:0;accent-color:var(--text);height:44px;font-size:16px}
-.q-volnivå{flex:none;width:40px;text-align:right;font-size:13px;color:var(--text-2)}
-.q-volym-not{font-size:13px;color:var(--text-3)}
+.q-utfall.ja{background:var(--ratt)}
+.q-utfall.nej{background:var(--fel)}
+.q-plus{color:var(--text)}
+.q-nasta{font-size:16px;font-weight:600;color:var(--text-2)}
 /* Raden om iTunes står direkt under spelaren, som Apples villkor kräver. */
 .q-spelare-ruta{display:flex;flex-direction:column;gap:8px}
-.itunes-kalla{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:13px;line-height:1.5;color:var(--text-3)}
+.itunes-kalla{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:13px;line-height:1.5;color:var(--text-2)}
 /* Märket visas i sin egen storlek och färg. Apple tillåter inte att det
    ändras, så det står utanför sajtens färgregler. */
 .apple-marke{display:inline-flex;flex:none;border-radius:6px}
 .apple-marke img{display:block;width:141px;height:41px}
 
-/* En stor rad med mörk text på vitt när man pekar på den: eventen på
-   startsidan och länkarna på /spel/. Samma snedskurna kant som
-   releaseraden, men vit, eftersom raden inte hör till en enda genre. */
-.storrad{position:relative;isolation:isolate;display:flex;align-items:center;gap:18px;min-height:86px;padding:8px 10px;margin:0 -10px;transition:color 120ms}
-.storrad::after{
-  content:"";position:absolute;inset:0;z-index:-1;background:var(--text);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);
-  transform:scaleX(0);transform-origin:0 50%;transition:transform 260ms var(--ease-ut);
+/* Svaren med ett tryck, i quizet, Dagens låt och rankat. Rätt alltid cyan
+   med bock, fel alltid rosa med kryss. Färgen står aldrig ensam. */
+.alt{
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
+  display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 18px 10px 12px;
+  border:0;background:var(--yta);color:var(--text);
+  text-align:left;font-size:18px;font-weight:700;line-height:1.3;
+  transition:opacity .25s,transform .1s var(--ease-mjuk);
 }
-.storrad-mitt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.storrad-namn{font-stretch:62%;font-weight:850;font-size:30px;line-height:1.02}
-.storrad-under{font-size:15px;color:var(--text-2);transition:color 120ms}
+.alt::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform 260ms var(--ease-ut)}
+@media (hover:hover){.alt:hover:not(:disabled)::after{transform:none}}
+.alt:active:not(:disabled){transform:scale(.98)}
+.alt:disabled{cursor:default}
+.alt-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.alt-ratt::after{background:var(--ratt);transform:none}
+.alt-fel::after{background:var(--fel);transform:none}
+.alt-ratt,.alt-fel{color:var(--pa-farg)}
+.alt-dov{opacity:.45}
+
+/* Spelsidorna har låg publik i sidhuvudet, så att spelet syns direkt. */
+.spelhall{--publik:64px;padding-bottom:calc(var(--publik) * 1.9)}
+/* Ett mörkt fält direkt under hallen ligger dikt an mot publiken. */
+.sidhuvud:has(+ .fullt){margin-bottom:0}
+
+/* Klippet som en ljudvåg. Det mörka är hela längden, det ljusare vad man får
+   höra nu, och färgen sveper fram medan det spelar. Strecken visar var nästa
+   klipp slutar. */
+:is(.l-bar,.fs-bar){
+  position:relative;height:52px;background:var(--vag-spar,var(--yta-2));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 48' preserveAspectRatio='none'%3E%3Cpath d='M1 7V41M3 7V41M5 14V34M7 16V32M9 16V32M11 15V33M13 17V31M15 19V29M17 6V42M19 10V38M21 10V38M23 16V32M25 15V33M27 19V29M29 17V31M31 18V30M33 3V45M35 9V39M37 14V34M39 15V33M41 16V32M43 15V33M45 18V30M47 18V30M49 7V41M51 8V40M53 13V35M55 13V35M57 17V31M59 18V30M61 17V31M63 17V31M65 3V45M67 10V38M69 14V34M71 16V32M73 14V34M75 19V29M77 16V32M79 20V28M81 5V43M83 9V39M85 11V37M87 14V34M89 17V31M91 18V30M93 18V30M95 15V33M97 6V42M99 9V39M101 14V34M103 13V35M105 16V32M107 15V33M109 18V30M111 20V28M113 5V43M115 9V39M117 10V38M119 16V32M121 17V31M123 19V29M125 15V33M127 19V29' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 48' preserveAspectRatio='none'%3E%3Cpath d='M1 7V41M3 7V41M5 14V34M7 16V32M9 16V32M11 15V33M13 17V31M15 19V29M17 6V42M19 10V38M21 10V38M23 16V32M25 15V33M27 19V29M29 17V31M31 18V30M33 3V45M35 9V39M37 14V34M39 15V33M41 16V32M43 15V33M45 18V30M47 18V30M49 7V41M51 8V40M53 13V35M55 13V35M57 17V31M59 18V30M61 17V31M63 17V31M65 3V45M67 10V38M69 14V34M71 16V32M73 14V34M75 19V29M77 16V32M79 20V28M81 5V43M83 9V39M85 11V37M87 14V34M89 17V31M91 18V30M93 18V30M95 15V33M97 6V42M99 9V39M101 14V34M103 13V35M105 16V32M107 15V33M109 18V30M111 20V28M113 5V43M115 9V39M117 10V38M119 16V32M121 17V31M123 19V29M125 15V33M127 19V29' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+:is(.l-bar,.fs-bar) .upplast{position:absolute;inset:0 auto 0 0;background:var(--vag-upplast,var(--text-3))}
+:is(.l-bar,.fs-bar) .spelat{position:absolute;inset:0 auto 0 0;width:0;background:var(--vag-spelat,var(--orange))}
+:is(.l-bar,.fs-bar) .streck{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--bg)}
+
+/* Spelaren är en mörk platta med publik i botten. Medan klippet låter hoppar
+   publiken i takten, och den står still så fort det tystnar. */
+.q-spelare{
+  --bg:var(--djup);--yta-2:#771E2E;--text:var(--vitt);--text-2:#F6D3C8;--text-3:#D9A79A;--fokus:var(--vitt);
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 18px;
+  padding:20px 20px 74px;background:var(--bg);color:var(--text);
+}
+.q-spelare > .info{display:contents}
+.q-spelare .info > *{grid-column:1 / -1}
+.q-spelare .info > .q-spelare-rubrik{grid-column:2;font-family:var(--rubrik);font-stretch:78%;font-weight:900;font-size:23px;line-height:1.1}
+.q-spelare::after,.fs-scen::after{
+  content:"";position:absolute;left:0;right:0;bottom:-62px;height:150px;z-index:-1;pointer-events:none;background:#771E2E;
+  -webkit-mask:url('/bilder/publik-fram.svg') 50% 100% / auto 100% repeat-x;mask:url('/bilder/publik-fram.svg') 50% 100% / auto 100% repeat-x;
+}
+.ljud-spelar .q-spelare::after,.ljud-spelar .fs-scen::after{animation:hopp var(--takt) var(--ease-mjuk) infinite}
+.q-play{flex:none;display:flex;width:92px;height:92px;border:0;border-radius:50%;background:var(--orange);color:var(--mork);align-items:center;justify-content:center;transition:background-color var(--t-snabb),color var(--t-snabb)}
+.q-play:hover{background:var(--vitt)}
+.q-play svg{width:32px;height:32px;fill:currentColor}
+.q-bar{height:20px;background:var(--yta-2);overflow:hidden}
+.q-bar i{display:block;height:100%;width:0;background:var(--orange)}
+.q-tid{font-size:15px;color:var(--text-2)}
+.q-volym{display:flex;align-items:center;gap:10px;min-height:44px}
+.q-volym svg{flex:none;width:18px;height:18px;fill:var(--text-2)}
+.q-volym input{flex:1;min-width:0;max-width:320px;accent-color:var(--orange);height:44px;font-size:16px}
+.q-volnivå{flex:none;width:44px;text-align:right;font-size:14px;color:var(--text-2)}
+.q-volym-not{font-size:14px;color:var(--text-2)}
+
+/* Försöken: en trappa där varje steg är längre, som klippen. Ett svar fyller
+   sitt steg med färg. */
+:is(.l-forsok,.fs-forsok){list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+:is(.l-forsok,.fs-forsok) li{display:flex;align-items:center;gap:12px;min-height:46px;padding:5px 14px 5px 5px;background:var(--yta);font-size:16px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+:is(.l-forsok,.fs-forsok) .bricka{background:none;color:var(--text)}
+:is(.l-forsok,.fs-forsok) .tom{min-height:34px;padding-block:0}
+:is(.l-forsok,.fs-forsok) .tom:nth-child(1){width:24%}
+:is(.l-forsok,.fs-forsok) .tom:nth-child(2){width:36%}
+:is(.l-forsok,.fs-forsok) .tom:nth-child(3){width:50%}
+:is(.l-forsok,.fs-forsok) .tom:nth-child(4){width:66%}
+:is(.l-forsok,.fs-forsok) .tom:nth-child(5){width:82%}
+:is(.l-forsok,.fs-forsok) .hopp{background:var(--yta-2);color:var(--text-2)}
+:is(.l-forsok,.fs-forsok) .ratt{background:var(--ratt);color:var(--pa-farg)}
+:is(.l-forsok,.fs-forsok) .fel{background:var(--fel);color:var(--pa-farg)}
+:is(.l-forsok,.fs-forsok) :is(.ratt,.fel) .bricka{color:var(--pa-farg)}
+
+/* Gissningen: ett stort fält, och förslagen direkt under. */
+:is(.l-gissa,.fs-gissa){display:flex;flex-direction:column;gap:8px}
+:is(.l-gissa,.fs-gissa)[hidden]{display:none}
+:is(.l-sok,.fs-sok){width:100%;min-height:68px;padding:0 18px;border:0;border-radius:0;background:var(--yta);color:var(--text);font-family:var(--rubrik);font-stretch:84%;font-weight:800;font-size:21px}
+:is(.l-sok,.fs-sok)::placeholder{color:var(--text-3);opacity:1}
+:is(.l-sok,.fs-sok):focus-visible{outline:3px solid var(--fokus);outline-offset:0}
+:is(.l-forslag,.fs-forslag){list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--yta)}
+:is(.l-forslag,.fs-forslag):empty{display:none}
+:is(.l-forslag,.fs-forslag) button{display:block;width:100%;min-height:54px;padding:12px 18px;border:0;background:none;color:var(--text-2);text-align:left;font-size:16px;line-height:1.35}
+:is(.l-forslag,.fs-forslag) button b{color:var(--text);font-weight:750}
+:is(.l-forslag,.fs-forslag) button:is(:hover,[aria-selected="true"]){background:var(--orange);color:var(--mork)}
+:is(.l-forslag,.fs-forslag) button:is(:hover,[aria-selected="true"]) b{color:var(--mork)}
+
+/* Facit: låten stort, som på en skiva. */
+:is(.l-facit,.fs-facit-lat){display:flex;flex-direction:column;gap:4px}
+:is(.l-facit,.fs-facit-lat) b{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:clamp(30px,8.6vw,42px);line-height:1.04;letter-spacing:-.01em;overflow-wrap:anywhere}
+:is(.l-facit,.fs-facit-lat) span{font-size:19px;font-weight:600;color:var(--text-2)}
+:is(.l-knappar,.q-knappar){display:flex;flex-wrap:wrap;gap:6px}
+/* Delningsknappen är lika stor som knappen för att gå vidare. */
+:is(.l-knappar.lika,.q-knappar) .knapp{flex:1 1 180px;min-height:58px;padding:0 16px;white-space:nowrap}
+.dela-knapp svg{flex:none;width:19px;height:19px}
+.q-felrad{font-size:15px;font-weight:600;color:var(--fel-text)}
+.q-felrad:empty{display:none}
+
+/* ---------- Topplistorna: /topplista/ och /quiz/ ---------- */
+
+/* Perioden och spelet är två olika val och ska se olika ut. Perioden är en
+   lägesväljare, två lika breda knappar som sitter ihop. Spelet är fyllda
+   filterknappar under, som bryter till ny rad i stället för att tryckas ihop. */
+.q-flikar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--yta)}
+.q-flikar .chip{justify-content:center;min-height:52px;font-family:var(--rubrik);font-stretch:92%;font-weight:850;font-size:17px}
+.q-spel{display:flex;flex-wrap:wrap;gap:4px}
+/* Raden: plats, bild, namn med rang under, poäng. Allt på en rad. */
+.q-rader{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.q-rad{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 10px;margin:0 -10px;color:inherit}
+.q-rad::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease-ut)}
+.q-rad:is(:focus-visible,:active)::after{transform:none}
+.q-rad:is(:focus-visible,:active),.q-rad:is(:focus-visible,:active) :is(.plats,.namn,.rang,.rt-titel){color:var(--mork)}
+@media (hover:hover){
+  .q-rad:hover::after{transform:none}
+  .q-rad:hover,.q-rad:hover :is(.plats,.namn,.rang,.rt-titel){color:var(--mork)}
+}
+.q-rad:focus-visible{outline-offset:-3px}
+.q-rader .plats{flex:none;width:44px;font-family:var(--rubrik);font-stretch:84%;font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.q-rader .bild{flex:none;display:flex;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--orange);color:var(--mork);align-items:center;justify-content:center;font-family:var(--rubrik);font-weight:900;font-size:19px}
+.q-rad:hover .bild{background:var(--mork);color:var(--vitt)}
+.q-rader .bild img{display:block;width:100%;height:100%;object-fit:cover}
+.q-rader .namn-del{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.q-rader .namn-rad{display:flex;align-items:center;gap:6px;min-width:0}
+.q-rader .namn-rad .bm{flex:none}
+.q-rader .namn{min-width:0;font-family:var(--rubrik);font-stretch:74%;font-weight:850;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-rader .du{flex:none;padding:2px 8px;background:var(--text);color:var(--bg);font-size:13px;font-weight:750}
+.q-rader .rang{font-size:14px;line-height:1.25;color:var(--text-2)}
+.q-rader .poang{flex:none;text-align:right;font-family:var(--rubrik);font-stretch:80%;font-size:18px;font-weight:850;font-variant-numeric:tabular-nums}
+.q-rader li.jag .q-rad{background:var(--yta-2)}
+
+/* Plats 1 till 3: större rader, och siffran i guld, silver och brons på
+   mörk platta. Siffran står alltid med, så färgen är aldrig ensam. */
+.q-rader :is(.p1,.p2,.p3) .q-rad{min-height:92px}
+.q-rader :is(.p1,.p2,.p3) .plats{align-self:stretch;display:flex;align-items:center;justify-content:center;width:56px;margin:-8px 0 -8px -10px;background:var(--topp3,#33060C);font-stretch:112%;font-size:42px}
+.q-rader :is(.p1,.p2,.p3) .namn{font-size:24px}
+.q-rader .p1 .plats,.q-rader .p1 .q-rad:hover .plats{color:#F2C14E}
+.q-rader .p2 .plats,.q-rader .p2 .q-rad:hover .plats{color:#CDD3DE}
+.q-rader .p3 .plats,.q-rader .p3 .q-rad:hover .plats{color:#DB9A62}
+.q-jag-etikett{font-size:14px;font-weight:650;color:var(--text-2)}
+/* Din rad lyser upp en gång, i två slag, när listan laddats. */
+.q-rader li.jag{position:relative;isolation:isolate}
+.q-rader li.jag.lyser::after{content:"";position:absolute;inset:0;z-index:1;background:var(--orange);opacity:0;pointer-events:none;animation:lyser calc(var(--takt) * 2) var(--ease-mjuk) 1}
+@keyframes lyser{0%{opacity:0}25%{opacity:.5}100%{opacity:0}}
+.q-flytt{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-weight:750;color:var(--text)}
+.q-flytt svg{width:13px;height:13px}
+/* Titeln från rankat bredvid namnet, efter fem matcher. Färgen ligger på
+   namnet, och titeln står alltid som text. */
+.q-rader .rang .rt-titel{margin-left:8px}
+
+.q-tom{padding:14px 0;color:var(--text-2);font-size:16px}
+.q-jag{padding-top:16px;font-size:16px;line-height:1.5;color:var(--text-2);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.q-jag:empty{display:none}
+.q-jag .q-rader{align-self:stretch}
+.q-jag.fast{position:sticky;bottom:calc(var(--meny-hojd) + env(safe-area-inset-bottom));z-index:2;margin:0 -10px;padding:10px;background:var(--yta)}
+
+/* ---------- Den stora raden ---------- */
+
+/* Eventen på startsidan och länkarna på /spel/. Samma svep som i
+   releaseraden, men i fältets färg, eftersom raden inte hör till en enda
+   genre. */
+.storrad{position:relative;isolation:isolate;display:flex;align-items:center;gap:18px;min-height:88px;padding:10px;margin:0 -10px}
+.storrad::after{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--svep);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease-ut);
+}
+.storrad-mitt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.storrad-namn{font-family:var(--rubrik);font-stretch:88%;font-weight:900;font-size:27px;line-height:1.06}
+.storrad-under{font-size:15px;color:var(--text-2);transition:color var(--t-snabb)}
 .storrad:is(:focus-visible,:active)::after{transform:none}
-.storrad:is(:focus-visible,:active),.storrad:is(:focus-visible,:active) .storrad-under{color:var(--mork-text)}
+.storrad:is(:focus-visible,:active),.storrad:is(:focus-visible,:active) .storrad-under{color:var(--pa-svep)}
 @media (hover:hover){
   .storrad:hover::after{transform:none}
-  .storrad:hover,.storrad:hover .storrad-under{color:var(--mork-text)}
+  .storrad:hover,.storrad:hover .storrad-under{color:var(--pa-svep)}
 }
 
-/* ---------- Spelens banor ---------- */
+/* ---------- Plattorna ---------- */
 
-/* De tre spelen som snedskurna fält över hela bredden, på startsidan och på
-   /spel/. Hela fältet är länken. Fonden är ett eget lager som klipps snett,
-   så att fokusringen runt länken syns hel. Motivet säger vad spelet går ut
-   på: trettio sekunder, en kick, och sex klipp som blir längre. scen.js
-   ritar dem, och de spelas en gång när de syns och när man hovrar. */
-.banor{display:grid;gap:var(--glipa);margin-inline:calc(50% - 50vw)}
+/* Spelen, och valen på /scenen/, som hela fält som läggs ovanpå varandra
+   när man rullar: varje platta stannar i överkanten tills nästa har täckt
+   den. Hela plattan är länken. Motivet säger vad spelet går ut på: trettio
+   sekunder, en kick, och sex klipp som blir längre. scen.js ritar dem. */
+.banor{position:relative;margin-inline:calc(50% - 50vw)}
 .bana{
-  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;min-height:128px;
-  padding:16px 124px 16px var(--marginal);color:var(--text);
+  position:sticky;top:var(--stopp,0px);isolation:isolate;overflow:hidden;overflow:clip;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
+  min-height:min(62svh,470px);padding:calc(44px + min(46vw,190px)) var(--kant) 30px;
+  background:var(--bg);color:var(--text);
 }
-.bana .lyser-fond{background:var(--yta) linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,0) 80%);transition:background-color .15s}
-.bana:hover .lyser-fond{background-color:var(--yta-hover)}
-.bana:focus-visible{outline-offset:-4px;z-index:1}
-.bana h2{font-size:38px;line-height:.9}
-.bana-text{max-width:34ch;font-size:15px;line-height:1.35;color:var(--text-2)}
-.bana-lank{font-stretch:82%;font-size:16px;font-weight:850;color:var(--text)}
-.bana-lank::after{content:"";display:block;width:100%;height:3px;margin-top:2px;background:currentColor;transform:scaleX(.22);transform-origin:0 50%;transition:transform 260ms var(--ease-ut)}
-.bana-lank{align-self:flex-start}
-.bana:hover .bana-lank::after,.bana:focus-visible .bana-lank::after{transform:none}
+.bana:nth-child(1){--bg:var(--djup);--text:var(--vitt);--text-2:#F6D3C8;--yta-2:#771E2E;--motiv:var(--orange);--fokus:var(--vitt)}
+.bana:nth-child(2){--bg:var(--orange);--text:var(--mork);--text-2:var(--mork);--yta-2:#FF8A5F;--motiv:var(--vitt);--fokus:var(--mork)}
+.bana:nth-child(3){--bg:#DDE4E6;--text:var(--mork);--text-2:#5C2F35;--motiv:var(--orange);--fokus:var(--mork)}
+.bana:focus-visible{outline-offset:-8px}
+.bana h2{font-stretch:112%;font-size:clamp(38px,11.6vw,58px);line-height:1.06;letter-spacing:-.015em}
+.bana-text{max-width:34ch;font-size:17px;line-height:1.4;font-weight:550;color:var(--text-2)}
+.bana-lank{position:relative;isolation:isolate;align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;margin-top:6px;padding:0 20px;background:var(--text);color:var(--bg);font-family:var(--rubrik);font-stretch:100%;font-size:17px;font-weight:850}
+.bana-lank::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--motiv);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--ease-ut)}
+@media (hover:hover){.bana:hover .bana-lank{color:var(--mork)}.bana:hover .bana-lank::before{transform:none}}
 .bana-status{display:flex;flex-wrap:wrap;gap:4px}
 .bana-status:not(:has(:not([hidden]))){display:none}
-.motiv{position:absolute;right:var(--marginal);top:50%;width:92px;height:92px;margin-top:-46px;pointer-events:none}
+.motiv{position:absolute;right:var(--kant);top:26px;width:min(46vw,190px);aspect-ratio:1;color:var(--motiv);pointer-events:none}
 .motiv svg{width:100%;height:100%;overflow:visible}
-.motiv [style*="--i"]{fill:#fff;opacity:.3;transform-box:fill-box}
-.motiv text{font-stretch:62%;font-weight:900;fill:#fff}
-.m-klocka [style*="--i"]{animation-name:m-tick}
-.m-kick [style*="--i"]{transform-origin:50% 50%;opacity:.85}
-.m-trappa [style*="--i"]{transform-origin:0 50%;opacity:.85}
+.motiv [style*="--i"]{fill:currentColor;transform-box:fill-box}
+.motiv text{font-family:var(--rubrik);font-stretch:110%;font-weight:900;fill:var(--text)}
+.m-kick [style*="--i"]{transform-origin:50% 50%}
+.m-trappa [style*="--i"]{transform-origin:0 50%}
 .bana:hover .m-klocka [style*="--i"],.bana:focus-visible .m-klocka [style*="--i"],.spelas .m-klocka [style*="--i"]{animation:m-tick 1300ms linear calc(var(--i) * 34ms) 1 both}
-.bana:hover .m-kick [style*="--i"],.bana:focus-visible .m-kick [style*="--i"],.spelas .m-kick [style*="--i"]{animation:m-kick var(--takt) var(--ease-ut) calc(var(--i) * 7ms) 3}
+.bana:hover .m-kick [style*="--i"],.bana:focus-visible .m-kick [style*="--i"],.spelas .m-kick [style*="--i"]{animation:m-kick var(--takt) var(--ease-ut) calc(var(--i) * 7ms) 4}
 .bana:hover .m-trappa [style*="--i"],.bana:focus-visible .m-trappa [style*="--i"],.spelas .m-trappa [style*="--i"]{animation:m-trappa 420ms var(--ease-ut) calc(var(--i) * 130ms) 1 both}
-@keyframes m-tick{0%{opacity:.3}4%{opacity:1}100%{opacity:1}}
-@keyframes m-kick{0%{transform:scaleY(.25)}30%{transform:scaleY(1.25)}100%{transform:none}}
+@keyframes m-tick{0%{opacity:.25}4%{opacity:1}100%{opacity:1}}
+@keyframes m-kick{0%{transform:scaleY(.2)}30%{transform:scaleY(1.2)}100%{transform:none}}
 @keyframes m-trappa{from{transform:scaleX(0)}}
+/* Plattan som blir täckt sjunker undan, så att den nya känns ligga ovanpå.
+   Varje platta följer nästa plattas väg upp genom fönstret. */
+.bana-inre{display:flex;flex-direction:column;gap:inherit;align-items:flex-start}
+@supports (timeline-scope:none){
+  .banor{timeline-scope:--platta-2,--platta-3}
+  .bana:nth-child(2){view-timeline:--platta-2 block}
+  .bana:nth-child(3){view-timeline:--platta-3 block}
+  .bana:nth-child(1):not(:last-child){--nasta:--platta-2}
+  .bana:nth-child(2):not(:last-child){--nasta:--platta-3}
+  .bana:not(:last-child) :is(.bana-inre,.motiv svg){animation:tackt linear both;animation-timeline:var(--nasta);animation-range:entry 0% exit 0%}
+}
+@keyframes tackt{to{transform:translateY(16vh) scale(.94)}}
 
-/* ---------- Genreriggen ---------- */
+/* ---------- Ljudväggen ---------- */
 
-/* Veckans släpp som en hel scen: en truss över hela bredden, fem moving
-   heads i fast ordning och publiken framför. Varje strimma i en stråle är
-   ett släpp, så längden är antalet och går att räkna. Ritas av rigg.js, och
-   scen.js riktar lamporna. Varje lampa har namn och antal i text, så färgen
-   står aldrig ensam.
+/* Veckans släpp som en vägg av högtalare: fem staplar i fast ordning, och
+   varje högtalare är ett släpp, så att veckan går att räkna. Ritas av
+   rigg.js. Varje stapel har namn och antal i text ovanpå, så färgen står
+   aldrig ensam. Väljer man en genre dränks hallen i genrens färg.
 
-   Lagren nerifrån: ljuset på golvet (0), strålarna (1), siffran på väggen
-   (2), publiken (3), skyltarna (4). Knapparna får inget eget z-index,
-   annars gick det inte att lägga publiken mellan strålen och skylten. */
+   Lagren bakifrån: hallen (fonden), bakre publiken, väggen, publiken
+   framför. */
 .rigg{
-  --skylt:82px;--fot:92px;--bom:20px;--vidd:104px;--publik:92px;--luta:.62;
-  position:relative;isolation:isolate;overflow:hidden;
-  height:clamp(470px,calc(100svh - 236px),620px);
-  margin-inline:calc(50% - 50vw);background:var(--bg);
+  --publik:118px;--golv:calc(var(--publik) * 1.12);
+  /* En stapels bredd och höjd. Högtalarens sida räknas ur dem, så att
+     veckans högsta stapel alltid får plats. */
+  --kolumn:calc((100vw - 2 * var(--marginal) - 4 * var(--mellan)) / 5);--mellan:6px;--vagg:250px;
+  --k:var(--km);--r:var(--rm);
+  --sida:min(var(--kolumn) / var(--k),var(--vagg) / var(--r));
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
+  margin-inline:calc(50% - 50vw);
+  padding:calc(var(--topp-hojd) + 6px) var(--kant) var(--golv);
+  min-height:min(calc(100svh - var(--meny-hojd)),760px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  background:var(--forra,var(--orange));color:var(--mork);
 }
-.rigg-ram{position:absolute;inset:0 0 var(--fot)}
-/* Trussen: två rör med fackverk emellan. */
-.rigg-bom{
-  position:absolute;left:0;right:0;top:0;height:var(--bom);z-index:2;
-  background:
-    linear-gradient(#54545F 0 3px,transparent 3px calc(100% - 3px),#3C3C46 calc(100% - 3px)),
-    repeating-linear-gradient(52deg,#33333C 0 2.5px,transparent 2.5px 17px),
-    repeating-linear-gradient(-52deg,#33333C 0 2.5px,transparent 2.5px 17px);
+/* Färgen slår ut från stapeln man tryckte på. */
+.rigg-fond{position:absolute;inset:0;z-index:-2;background:var(--vald,var(--orange))}
+.rigg.slag .rigg-fond{
+  inset:auto;left:calc(var(--kant) + (var(--fran,2) + .5) * (100% - 2 * var(--kant)) / 5);bottom:var(--golv);
+  width:300vmax;height:300vmax;margin:0 0 -150vmax -150vmax;border-radius:50%;
+  animation:drank 620ms cubic-bezier(.3,.1,.2,1) both;
 }
-.rigg-lampor{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.rigg-lampa{position:relative;min-width:0;padding:0;border:0;background:none;color:var(--text);text-align:center}
-.rigg-lampa:nth-child(1){--vila:calc(-24deg * var(--luta))}
-.rigg-lampa:nth-child(2){--vila:calc(-13deg * var(--luta))}
-.rigg-lampa:nth-child(3){--vila:0deg}
-.rigg-lampa:nth-child(4){--vila:calc(13deg * var(--luta))}
-.rigg-lampa:nth-child(5){--vila:calc(24deg * var(--luta))}
-/* Skenet på golvet bakom publiken. Det är det som gör att siluetterna syns. */
-.rigg-lampa::before{
-  content:"";position:absolute;left:-60%;right:-60%;bottom:calc(var(--skylt) - 14px);height:calc(var(--publik) * 1.7);z-index:0;
-  background:radial-gradient(50% 78% at 50% 100%,color-mix(in srgb,var(--g) 62%,transparent),transparent);
-  opacity:calc(.25 + .75 * var(--l));transition:opacity var(--t-byt);
-}
-.rigg-bygel,.rigg-huvud{position:absolute;width:30px;height:32px;left:50%;margin-left:-15px}
-.rigg-bygel{top:calc(var(--bom) - 3px);z-index:2}
-/* Armen vrider sig kring sitt fäste i bygeln. */
-.rigg-arm{
-  position:absolute;left:50%;top:calc(var(--bom) - 3px);width:0;height:calc(100% - var(--bom) - var(--skylt) + 6px);z-index:1;
-  transform-origin:0 14px;transform:rotate(var(--vila));mix-blend-mode:screen;will-change:transform;
-}
-.rigg-huvud{top:0}
-.rigg-lins{fill:var(--g)}
-.rigg-kagla{position:absolute;left:calc(var(--vidd) / -2);width:var(--vidd);top:22px;bottom:0;transform-origin:50% 0;transition:opacity var(--t-byt)}
-.rigg-kagla i{position:absolute;inset:0}
-/* Diset: hela strålen ner till golvet, starkare ju fler släpp. */
-.k-dis{
-  background:linear-gradient(180deg,color-mix(in srgb,var(--g) 62%,transparent),color-mix(in srgb,var(--g) 20%,transparent) 55%,transparent);
-  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:calc(.3 + .7 * var(--l));
-}
-/* Strimmorna: en per släpp, lika höga i alla fem lampor. */
-.k-ljus{
-  --k:calc(var(--n) / var(--tak));
-  background:repeating-linear-gradient(180deg,var(--g) 0 calc(100% / var(--tak) - 3px),transparent calc(100% / var(--tak) - 3px) calc(100% / var(--tak)));
-  clip-path:polygon(45% 0,55% 0,calc(55% + 29% * var(--k)) calc(100% * var(--k)),calc(45% - 29% * var(--k)) calc(100% * var(--k)));
-  -webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.5));mask-image:linear-gradient(#000,rgba(0,0,0,.5));
-}
-/* Ljuspunkten i linsen. */
-.rigg-kagla::before{
-  content:"";position:absolute;left:50%;top:-22px;width:48px;height:48px;margin-left:-24px;
-  background:radial-gradient(50% 50% at 50% 50%,#fff 6%,color-mix(in srgb,var(--g) 62%,transparent) 24%,transparent 72%);
-}
+@keyframes drank{from{transform:scale(0)}}
 
-/* Siffran på väggen. Den svaga syns alltid, och den andra bränns fram bara
-   där en stråle träffar: color-dodge på svart är svart. */
-.rigg-vagg{
-  position:absolute;left:0;right:0;top:var(--bom);bottom:calc(var(--fot) + var(--skylt) + var(--publik) * .3);z-index:2;
-  display:grid;place-items:center;pointer-events:none;user-select:none;
-  font-stretch:62%;font-weight:900;font-size:min(62vw,300px);line-height:.8;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.085);
-}
-.vagg-ljus{color:#9C9CA6;mix-blend-mode:color-dodge}
-
-/* Publiken, i två lager. Den främre har sidans egen svärta och går ihop
-   med golvet där skyltarna står. */
-.rigg-publik{position:absolute;left:0;right:0;bottom:calc(var(--fot) + var(--skylt) - 6px);height:var(--publik);z-index:3;pointer-events:none}
-.rigg-publik::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:400px;background:var(--bg)}
-.rigg-publik svg{position:absolute;left:0;bottom:0;width:100%;height:100%;max-width:none}
-.publik-bak{color:#0E0E13}
-.publik-fram{color:var(--bg)}
-
-.rigg-skylt{position:absolute;left:2px;right:2px;bottom:0;height:var(--skylt);z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:4px}
-.rigg-skylt b{font-stretch:62%;font-weight:900;font-size:44px;line-height:.95;font-variant-numeric:tabular-nums}
-.rigg-namn{position:relative;padding-bottom:9px;font-stretch:80%;font-size:13px;font-weight:700;line-height:1.15;color:var(--text-2);white-space:nowrap}
-/* Strecket i lampans färg binder ihop namnet med strålen ovanför. */
-.rigg-namn::after{content:"";position:absolute;left:50%;bottom:0;width:26px;height:4px;margin-left:-13px;background:var(--g);transition:transform var(--t-byt) var(--ease-ut)}
-.rigg-lampa:hover .rigg-namn{color:var(--text)}
-.rigg-lampa:hover .rigg-namn::after{transform:scaleX(1.7)}
-/* Släckt lampa: inget ljus, och siffran 0 i den svagare tonen. */
-.rigg-lampa[data-av] .rigg-kagla,.rigg-lampa[data-av]::before{display:none}
-.rigg-lampa[data-av] .rigg-lins{fill:#26262C}
-.rigg-lampa[data-av] .rigg-skylt b{color:var(--text-3)}
-.rigg-lampa[data-av] .rigg-namn::after{background:#3A3A42}
-/* Vald lampa: en vit ring runt linsen och understruket namn. Strålen
-   behåller sin längd, så att den alltid visar antalet, och de andra dämpas. */
-.rigg-lampa[aria-pressed="true"] .rigg-lins{stroke:#fff;stroke-width:4}
-.rigg-lampa[aria-pressed="true"] .rigg-namn{color:var(--text)}
-.rigg-lampa[aria-pressed="true"] .rigg-namn::after{transform:scaleX(2.4);background:var(--text)}
-.har-val .rigg-lampa[aria-pressed="false"] .rigg-kagla{opacity:.2}
-.har-val .rigg-lampa[aria-pressed="false"]::before{opacity:.12}
-.har-val .rigg-lampa[aria-pressed="false"] .rigg-skylt b{color:var(--text-3)}
-.rigg-lampa:focus-visible{outline-offset:-4px}
-
-/* Foten: det man ska läsa. */
-.rigg-fot{
-  position:absolute;left:0;right:0;bottom:0;height:var(--fot);z-index:4;
-  display:flex;flex-direction:column;justify-content:center;gap:6px;
-  width:100%;max-width:var(--bredd);margin:0 auto;padding:0 var(--marginal);
-}
-.rigg-topp{display:flex;align-items:center;gap:9px;min-height:44px}
-.rigg-antal{font-stretch:62%;font-weight:900;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
-.rigg-text{font-size:15px;font-weight:700;line-height:1.2}
-.rigg-alla{margin-left:auto;padding:0 14px;font-size:14px;background:var(--text);color:var(--mork-text)}
-.rigg-alla:hover{background:#fff;color:var(--mork-text)}
-.rigg-lever{display:grid;gap:2px;min-width:0;font-size:14px;color:var(--text-2)}
+.rigg-fot{display:flex;flex-direction:column;gap:10px}
+.rigg-topp{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:4px 12px}
+.rigg-antal{font-family:var(--rubrik);font-stretch:135%;font-weight:900;font-size:min(32vw,136px);line-height:.74;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--vitt)}
+.har-val .rigg-antal{color:var(--mork)}
+.rigg-text{font-family:var(--rubrik);font-stretch:86%;font-size:min(5.4vw,24px);font-weight:900;line-height:1}
+.rigg-alla{grid-column:1 / -1;justify-self:start;margin-top:6px;background:var(--mork);color:var(--vitt)}
+.rigg-alla:hover{background:var(--vitt);color:var(--mork)}
+.rigg-lever{display:grid;gap:2px;min-width:0;font-size:14px;font-weight:550}
 .rigg-lever span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rigg-lever b{font-weight:650;color:var(--text)}
-.rigg-puls{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--text);vertical-align:1px}
+.rigg-lever b{font-weight:750}
+.rigg-puls{display:none}
 
-/* Släckt rigg: hämtningen gick inte. Bara trussen och beskedet. */
-.rigg-fel{height:auto;padding:calc(var(--bom) + 18px) max(var(--marginal),calc(50vw - var(--bredd) / 2 + var(--marginal))) 8px}
-.rigg-besked{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:16px;color:var(--text-2)}
-.rigg-forsok{background:var(--yta-2);color:var(--text)}
-
-/* Showen börjar: lamporna tänds en i taget, slår ut från sidan och möts i
-   sitt viloläge. Bara första gången riggen ritas på startsidan (rigg.js
-   sätter .intro). Namn och antal syns hela tiden, så att inget innehåll
-   väntar. Allt tänds utan flimmer, så att inget blinkar. */
-.rigg.intro .rigg-lampa{--d:calc(var(--i) * 70ms)}
-.rigg.intro .rigg-kagla{animation:slar-ut 900ms var(--ease-ut) var(--d) both}
-.rigg.intro .k-ljus{transform-origin:50% 0;animation:kagla-in 620ms var(--ease-ut) var(--d) both}
-.rigg.intro .rigg-lampa::before{animation:tona-in 500ms var(--ease-mjuk) var(--d) both}
-.rigg.intro .publik-bak{animation:upp 700ms var(--ease-ut) both}
-.rigg.intro .publik-fram{animation:upp 500ms var(--ease-ut) both}
-@keyframes slar-ut{from{opacity:0;transform:rotate(calc((2 - var(--i)) * 21deg))}}
-@keyframes kagla-in{from{transform:scaleY(0)}}
-@keyframes tona-in{from{opacity:0}}
-@keyframes upp{from{transform:translateY(46%)}}
-/* Ett tryck på en lampa: strålen slår till, siffran likaså, och publiken
-   hoppar två slag i takten. */
-.rigg-lampa.tands .rigg-kagla{animation:strale var(--takt) var(--ease-ut) 1}
-.rigg-lampa.tands .rigg-skylt b{animation:puls var(--takt) var(--ease-studs) 1}
-@keyframes strale{0%{transform:scaleX(2.1);opacity:.4}100%{transform:none}}
-.slag .publik-fram{animation:hopp var(--takt) var(--ease-mjuk) 2}
-.slag .publik-bak{animation:hopp var(--takt) var(--ease-mjuk) 60ms 2}
-.slag .vagg-bas,.slag .vagg-ljus span{animation:slag-in var(--takt) var(--ease-ut) 1}
-@keyframes hopp{0%,100%{transform:none}40%{transform:translateY(-13px)}}
-@keyframes slag-in{from{transform:scale(1.16)}}
-
-/* Den lägre riggen på releasesidan: ingen siffra på väggen, för där står
-   rubriken redan. Första släppet ska hinna synas på mobilens första skärm. */
-.rigg-kompakt{--publik:44px;--fot:48px;--skylt:76px;height:246px}
-.rigg-kompakt .rigg-antal{font-size:32px}
-.rigg-kompakt .rigg-vagg,.rigg-kompakt .rigg-lever{display:none}
-.rigg-kompakt.rigg-fel{height:auto}
-
-@media (min-width:860px){
-  .rigg{--skylt:132px;--fot:84px;--bom:30px;--vidd:clamp(210px,23vw,360px);--publik:170px;--luta:1;height:clamp(600px,calc(100svh - 150px),900px)}
-  .rigg-bygel,.rigg-huvud{width:60px;height:64px;margin-left:-30px}
-  .rigg-arm{transform-origin:0 28px}
-  .rigg-kagla{top:46px}
-  .rigg-kagla::before{top:-52px;width:112px;height:112px;margin-left:-56px}
-  .rigg-vagg{font-size:min(46vw,72svh,640px)}
-  .rigg-skylt b{font-size:84px}
-  .rigg-namn{padding-bottom:12px;font-stretch:104%;font-size:16px}
-  .rigg-namn::after{width:40px;height:5px;margin-left:-20px}
-  .rigg-fot{flex-direction:row;align-items:center;justify-content:space-between;gap:32px}
-  .rigg-antal{font-size:60px}
-  .rigg-text{font-size:20px}
-  .rigg-alla{margin-left:12px;font-size:15px}
-  .rigg-lever{font-size:15px;text-align:right}
-  .rigg-kompakt{--publik:80px;--fot:72px;--skylt:112px;height:430px}
-  .rigg-kompakt .rigg-antal{font-size:60px}
-  .rigg-kompakt .rigg-skylt b{font-size:64px}
-
-  .storrad{min-height:128px;gap:40px;padding:12px 40px 12px 12px;margin:0}
-  .storrad-namn{font-size:56px;font-weight:900;line-height:1}
-  .storrad-under{font-size:18px}
-
-  .banor{--sned:64px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-  .bana{min-height:366px;padding:28px 40px 38px 84px;justify-content:flex-end;gap:10px}
-  .bana + .bana{margin-left:calc(var(--sned) * -1 + 5px)}
-  .bana:first-child{padding-left:max(var(--marginal),calc(50vw - var(--bredd) / 2 + var(--marginal)));}
-  .bana .lyser-fond{clip-path:polygon(var(--sned) 0,100% 0,calc(100% - var(--sned)) 100%,0 100%)}
-  .bana:first-child .lyser-fond{clip-path:polygon(0 0,100% 0,calc(100% - var(--sned)) 100%,0 100%)}
-  .bana:last-child .lyser-fond{clip-path:polygon(var(--sned) 0,100% 0,100% 100%,0 100%)}
-  .banor-hoga .bana{min-height:600px}
-  .banor-hoga .motiv{top:52px;width:180px;height:180px}
-  .banor-tva{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bana h2{font-size:clamp(42px,4.3vw,68px);line-height:.86;white-space:nowrap}
-  .bana-text{font-size:17px;max-width:30ch}
-  .bana-lank{margin-top:6px;font-size:20px}
-  .motiv{right:auto;left:auto;top:38px;width:148px;height:148px;margin:0;right:104px}
-  .bana:last-child .motiv{right:max(var(--marginal),calc(50vw - var(--bredd) / 2 + var(--marginal)))}
+.rigg-lampor{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--mellan);align-items:end}
+.rigg-lampa{
+  min-width:0;min-height:120px;padding:0;border:0;background:none;color:var(--mork);text-align:center;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;
 }
+.rigg-skylt{display:flex;flex-direction:column;align-items:center;gap:3px}
+.rigg-skylt b{font-family:var(--rubrik);font-stretch:100%;font-weight:900;font-size:30px;line-height:.9;font-variant-numeric:tabular-nums}
+.rigg-namn{font-family:var(--rubrik);font-stretch:66%;font-size:13px;font-weight:800;line-height:1.1;white-space:nowrap}
+/* Staplarna fylls nerifrån, så att en ofull rad hamnar överst. */
+.rigg-stapel{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;width:calc(var(--sida) * var(--k))}
+.rigg-stapel i{
+  display:block;width:var(--sida);height:var(--sida);padding:9%;
+  border:solid var(--mork);border-width:0 0 2px 2px;background:var(--g);transition:background-color var(--t-byt);
+}
+/* Högtalarens kon: en mörk skiva, en ring och en kåpa i mitten. */
+.rigg-stapel b{
+  display:block;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle closest-side,var(--g) 0 24%,var(--mork) 25% 62%,var(--g) 63% 70%,var(--mork) 71%);
+}
+.rigg-lampa[data-av] .rigg-stapel{width:100%;height:4px;background:var(--mork)}
+@media (hover:hover){.rigg-lampa:hover .rigg-stapel b{animation:pumpa var(--takt) var(--ease-ut) calc(var(--rad) * 24ms) 2}}
+@keyframes pumpa{0%{transform:scale(.78)}30%{transform:scale(1.08)}100%{transform:none}}
+/* Med ett val står den valda stapeln kvar i vitt mot sin egen färg, och de
+   andra blir mörka konturer. Namnen och antalen syns som förut. */
+.har-val .rigg-lampa[aria-pressed="true"] .rigg-stapel{--g:var(--vitt)}
+.har-val .rigg-lampa[aria-pressed="false"] .rigg-stapel{opacity:.22}
+.rigg-lampa[aria-pressed="true"] .rigg-skylt{padding:5px 8px 6px;background:var(--mork);color:var(--vitt)}
+.rigg-lampa:focus-visible{outline-offset:4px}
+
+/* Väggen byggs när sidan laddas: högtalarna faller på plats rad för rad.
+   Namn och antal syns hela tiden, så att inget innehåll väntar. */
+.rigg.intro .rigg-stapel i{animation:falla 420ms cubic-bezier(.5,0,.3,1) calc(var(--rad) * 45ms + var(--i) * 38ms) backwards}
+.rigg.intro .rigg-stapel b{animation:pumpa var(--takt) var(--ease-ut) calc(520ms + var(--rad) * 45ms + var(--i) * 38ms) 2}
+@keyframes falla{from{transform:translateY(-110vh)}}
+.rigg-lampa.tands .rigg-stapel b{animation:pumpa var(--takt) var(--ease-ut) calc(var(--rad) * 24ms) 3}
+.rigg-lampa.tands .rigg-skylt{animation:puls var(--takt) var(--ease-studs) 1}
+/* Publiken hoppar i takten. translate och inte transform, så att hoppet och
+   djupet i rullningen kan pågå samtidigt. */
+.pub.hoppar{animation:hopp var(--takt) var(--ease-mjuk) var(--efter,0ms) 4}
+.pub-mitt{--efter:70ms}
+.pub-bak{--efter:130ms}
+@keyframes hopp{0%,100%{translate:none}40%{translate:0 -14px}}
+
+/* När man rullar sjunker väggen och publiken kommer emot en. */
+@supports (animation-timeline:scroll()){
+  .rigg:not(.rigg-kompakt) .rigg-fot{animation:sjunk linear both;animation-timeline:scroll(root);animation-range:0 80svh}
+  .rigg:not(.rigg-kompakt) .rigg-lampor{animation:vagg-ner linear both;animation-timeline:scroll(root);animation-range:0 80svh}
+  .rigg:not(.rigg-kompakt) .pub-fram{transform-origin:50% 100%;animation:in-i linear both;animation-timeline:scroll(root);animation-range:0 90svh}
+  /* Båda på en gång: hoppet efter klockan och djupet efter rullningen. */
+  .pub.hoppar{animation:var(--rull,ingen) linear both,hopp var(--takt) var(--ease-mjuk) var(--efter,0ms) 4;animation-timeline:scroll(root),auto;animation-range:0 700px,normal}
+  .pub-bak{--rull:djup-bak}
+  .pub-mitt{--rull:djup-mitt}
+  .rigg:not(.rigg-kompakt) .pub-fram.hoppar{--rull:in-i;animation-range:0 90svh,normal}
+}
+@keyframes ingen{to{opacity:1}}
+@keyframes vagg-ner{to{transform:translateY(110px)}}
+@keyframes in-i{to{transform:scale(1.7)}}
+
+/* Hämtningen gick inte: bara beskedet, aldrig nollor. */
+.rigg .pub-bak{--ned:calc(var(--publik) * -1.42)}
+.rigg-fel{min-height:0;justify-content:flex-start;padding-bottom:calc(var(--golv) + 30px)}
+.rigg-besked{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:22px;font-size:18px;font-weight:650}
+.rigg-forsok{background:var(--mork);color:var(--vitt)}
+.rigg-forsok:hover{background:var(--vitt);color:var(--mork)}
+
+/* Den lägre väggen på releasesidan, direkt under rubriken i samma fält.
+   Första släppet ska hinna synas på mobilens första skärm. */
+.rigg-kompakt{--publik:62px;--vagg:120px;min-height:0;padding-top:16px;gap:12px}
+.rigg-kompakt .rigg-antal{font-size:52px;line-height:.8;letter-spacing:-.03em}
+.rigg-kompakt .rigg-text{font-size:17px}
+.rigg-kompakt .rigg-lever{display:none}
+.rigg-kompakt .rigg-lampa{min-height:96px}
+.rigg-kompakt.rigg-fel{padding-top:0}
 
 /* ---------- Titlarna i rankat ---------- */
 
@@ -840,9 +986,150 @@ h1 em{font-style:normal}
 .rt-1{--rt:var(--rt-1)} .rt-2{--rt:var(--rt-2)} .rt-3{--rt:var(--rt-3)} .rt-4{--rt:var(--rt-4)}
 .rt-5{--rt:var(--rt-5)} .rt-6{--rt:var(--rt-6)} .rt-7{--rt:var(--rt-7)} .rt-8{--rt:var(--rt-8)}
 .rt-namn{color:var(--rt,inherit)}
-.rt-titel{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--rt,var(--text-2));white-space:nowrap}
-.rt-titel::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
-.rt-8.rt-namn,.rt-8 .rt-namn,.rt-titel.rt-8{text-shadow:0 0 12px rgba(247,227,138,.35)}
+.rt-titel{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:750;color:var(--rt,var(--text-2));white-space:nowrap}
+.rt-titel::before{content:"";flex:none;width:8px;height:8px;background:currentColor;transform:rotate(45deg)}
+
+/* ---------- Profiler: /konto/ och /profil/ ---------- */
+
+.pf{display:flex;flex-direction:column;gap:var(--glipa)}
+.pf-topp{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pf-topp-titel{font-family:var(--rubrik);font-stretch:100%;font-weight:900;font-size:21px}
+.pf-ikonknapp{
+  display:flex;flex:none;width:48px;height:48px;padding:0;border:0;
+  align-items:center;justify-content:center;background:var(--mork);color:var(--vitt);
+  transition:background-color var(--t-snabb),color var(--t-snabb);
+}
+.pf-ikonknapp:hover{background:var(--vitt);color:var(--mork)}
+.pf-ikonknapp svg{width:22px;height:22px}
+
+/* Huvudet står i det orange fältet: bilden stor, namnet bredvid. */
+.pf-huvud{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 18px}
+.pf-huvud:empty{display:none}
+.pf-huvud > *{grid-column:1 / -1}
+.pf-bild{grid-column:1;grid-row:1;position:relative;display:block;width:104px;height:104px;padding:0;border:0;border-radius:50%;background:none;color:var(--vitt)}
+.pf-bild-inre{
+  display:flex;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--mork);
+  align-items:center;justify-content:center;font-family:var(--rubrik);font-stretch:110%;font-weight:900;font-size:46px;line-height:1;
+}
+.pf-bild-inre img{display:block;width:100%;height:100%;object-fit:cover}
+.pf-kamera{
+  position:absolute;right:-4px;bottom:-2px;display:flex;width:40px;height:40px;border-radius:50%;
+  background:var(--vitt);color:var(--mork);align-items:center;justify-content:center;
+}
+.pf-kamera svg{width:18px;height:18px}
+.pf-namnrad{grid-row:2;display:flex;margin-top:8px;align-items:center;gap:8px;max-width:100%}
+/* Namnet är vitt i fältet. Titelns färg från rankat står i titeln under, på
+   en ljus platta, för på orange går färgerna inte att läsa. */
+.pf-namn{margin:0;font-family:var(--rubrik);font-stretch:84%;font-weight:900;font-size:clamp(24px,calc((100vw - 2 * var(--kant) - 52px) / (var(--tecken,12) * .6)),68px);line-height:1;letter-spacing:-.005em;color:var(--vitt);overflow-wrap:anywhere}
+.pf-badgeknapp{
+  flex:none;display:flex;width:44px;height:44px;padding:0;border:0;border-radius:50%;
+  align-items:center;justify-content:center;background:var(--djup);
+}
+.pf-huvud > .pf-rang{grid-column:2;grid-row:1}
+.pf-rang{font-size:19px;line-height:1.3;font-weight:650;color:var(--text)}
+.pf-huvud > :is(.pf-chips,.pf-knappar){grid-column:1 / -1}
+.pf-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.pf-chip{padding:7px 12px;background:var(--vitt);color:var(--mork);font-size:14px;font-weight:650}
+.pf-knappar{display:flex;gap:4px;flex-wrap:wrap}
+.pf-pill{
+  min-height:44px;padding:0 18px;border:0;background:var(--mork);color:var(--vitt);
+  font-weight:750;font-size:15px;transition:background-color var(--t-snabb),color var(--t-snabb);
+}
+.pf-pill:hover{background:var(--vitt);color:var(--mork)}
+/* Raden som bara ägaren ser när bilden är rapporterad. */
+.pf-notis{max-width:40ch;font-size:14px;line-height:1.5;color:var(--text-2)}
+
+.pf-nasta{background:var(--yta);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.pf-nasta-topp{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pf-nasta-namn{display:flex;flex-direction:column;gap:2px}
+.pf-nasta-kvar{font-size:14px;color:var(--text-2);text-align:right}
+.pf-etikett{font-size:13px;color:var(--text-2)}
+.pf-stor{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:26px;line-height:1}
+.pf-stapel{height:12px;background:var(--yta-2);overflow:hidden}
+.pf-stapel i{display:block;height:12px;background:var(--orange)}
+.pf-siffror{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--glipa)}
+.pf-siffra{background:var(--yta);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+
+.pf-avsnitt{display:flex;flex-direction:column;gap:14px;margin-top:40px}
+.pf-avsnitt h2{font-size:34px}
+.pf-avsnitt-topp{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pf-avsnitt-topp h2{margin:0}
+.pf-avsnitt-topp a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--orange)}
+.pf-antal{font-size:15px;color:var(--text-2)}
+/* Badgesen är ritade för mörk botten och ligger därför alltid på vinrött. */
+.pf-rutnat{
+  --text:var(--vitt);--text-2:#F6D3C8;--text-3:#E8B3A4;--yta:#5F1220;--fokus:var(--vitt);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px;padding:14px 10px;background:var(--djup);color:var(--text);
+}
+.pf-badge{
+  display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:8px 2px 10px;
+  border:0;background:none;color:var(--text);transition:background-color var(--t-snabb);
+}
+.pf-badge:hover{background:var(--yta)}
+.pf-badge-namn{font-size:12px;font-weight:600;line-height:1.2;text-align:center;color:var(--text-2);hyphens:auto;overflow-wrap:break-word;max-width:100%}
+/* Fyra kolumner på en 360 px-skärm ger inte plats åt Fredagsfeber i 12 px. */
+@media (max-width:379px){.pf-badge-namn{font-size:11px;font-stretch:70%;font-weight:650}.pf-rutnat{padding-inline:4px}}
+.pf-badge.tagen .pf-badge-namn{color:var(--text)}
+.pf-badge-under{margin-top:-3px;font-size:11px;color:var(--text-3)}
+
+/* ---------- Arket som glider upp nerifrån ---------- */
+
+html.ark-last{overflow:hidden}
+.ark-lager{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.ark-fond{position:absolute;inset:0;width:100%;border:0;background:rgba(74,8,18,.72)}
+.ark{
+  position:relative;width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
+  padding:14px 20px calc(26px + env(safe-area-inset-bottom));
+  background:var(--bg);display:flex;flex-direction:column;gap:14px;
+  animation:ark-in 320ms var(--ease-ut);
+}
+@keyframes ark-in{from{transform:translateY(100%)}}
+.ark-greppe{align-self:center;width:44px;height:5px;background:var(--linje)}
+.ark-rubrik{font-family:var(--rubrik);font-stretch:96%;font-weight:900;font-size:27px;line-height:1.02}
+.ark-text{font-size:16px;line-height:1.5;color:var(--text)}
+.ark-liten{font-size:14px;line-height:1.5;color:var(--text-2)}
+.ark-knapp{width:100%;min-height:52px}
+.ark-avbryt{min-height:44px;border:0;background:none;color:var(--text);font-weight:700;font-size:16px}
+.ark-avbryt:hover{background:var(--yta)}
+/* Badgen i arket ligger också på vinrött. */
+.ark-badge{--text-2:#F6D3C8;display:flex;align-items:center;gap:16px;padding:16px;background:var(--djup);color:var(--vitt)}
+.ark-badge-namn{display:flex;flex-direction:column;gap:4px}
+.ark-niva{font-size:14px;color:var(--text-2)}
+.ark-fakta{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text-2)}
+.pf-stapel-rad{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-2)}
+.ark-besked{font-size:14px;line-height:1.5;color:var(--text-2)}
+.ark-besked:empty{display:none}
+.ark-besked.fel{color:var(--fel-text)}
+
+/* Valet av badge vid namnet: en radioknapp per rad. */
+.ark-val{display:flex;flex-direction:column}
+.ark-rad{
+  display:flex;align-items:center;gap:14px;min-height:60px;padding:0 10px;border:0;
+  background:none;color:var(--text);text-align:left;font-size:16px;font-weight:650;
+}
+.ark-rad:hover{background:var(--yta)}
+.ark-rad .bm{background:var(--djup);outline:6px solid var(--djup)}
+.ark-rad-text{flex:1}
+.ark-radio{
+  flex:none;display:flex;width:24px;height:24px;border-radius:50%;border:3px solid var(--text-3);
+  align-items:center;justify-content:center;
+}
+.ark-rad[aria-checked="true"] .ark-radio{border-color:var(--text)}
+.ark-rad[aria-checked="true"] .ark-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.ark-meny-rad{
+  display:flex;align-items:center;gap:14px;min-height:56px;padding:0 14px;border:0;
+  background:none;color:var(--text);text-align:left;font-size:16px;font-weight:650;
+}
+.ark-meny-rad:hover{background:var(--yta)}
+.ark-meny-rad svg{flex:none;width:22px;height:22px}
+.ark-meny-text{display:flex;flex-direction:column;gap:2px}
+.ark-meny-text small{font-size:14px;font-weight:400;color:var(--text-2)}
+
+@media (min-width:860px){
+  .ark-lager{align-items:center;padding:24px}
+  .ark{max-width:500px;padding:26px;animation-name:ark-in-dator}
+}
+@keyframes ark-in-dator{from{transform:translateY(60px);opacity:0}}
 
 /* ---------- Mobil ---------- */
 
@@ -852,19 +1139,18 @@ h1 em{font-style:normal}
   .meny{
     position:fixed;left:0;right:0;bottom:0;z-index:10;
     display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
-    padding:6px 6px calc(8px + env(safe-area-inset-bottom));
-    background:var(--bg);border-top:1px solid var(--linje);
+    padding:0 0 env(safe-area-inset-bottom);
+    background:var(--mork);
   }
   .meny a{
-    flex-direction:column;justify-content:center;gap:4px;
-    min-height:56px;padding:0;border-radius:0;
-    font-size:12px;font-weight:600;color:var(--text-3);
+    flex-direction:column;justify-content:center;gap:5px;
+    min-height:var(--meny-hojd);padding:0;
+    font-size:12px;font-weight:700;color:var(--vitt);
   }
-  .meny a:hover,.meny a[aria-current="page"]{background:none;color:var(--text)}
-  .meny a[aria-current="page"]::after{left:50%;right:auto;top:-7px;bottom:auto;width:34px;margin-left:-17px}
-  /* Lampan ovanför ikonen lyser ner på den. */
-  .meny a[aria-current="page"]::before{content:"";position:absolute;left:50%;top:-6px;width:74px;height:58px;margin-left:-37px;z-index:-1;
-    background:linear-gradient(rgba(255,255,255,.24),transparent);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)}
+  .meny a[aria-current="page"]{color:var(--mork)}
+  .meny a[aria-current="page"]::before{background:var(--orange)}
+  .meny a:focus-visible{outline-color:var(--vitt);outline-offset:-5px}
+  .meny a[aria-current="page"]:focus-visible{outline-color:var(--mork)}
   .meny svg{display:block}
 
   /* Sidfoten var nästan en hel skärm på mobil. Varje grupp blir en rad med
@@ -878,249 +1164,193 @@ h1 em{font-style:normal}
 
   /* På mobil räcker den runda bilden, namnet läses bara upp. */
   .konto.med-bild{padding:4px;background:none}
+  .konto.med-bild .konto-bild{background:var(--mork);color:var(--vitt)}
   .konto.med-bild .konto-namn{
     position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
   }
 }
 
-/* ---------- Profiler: /konto/ och /profil/ ---------- */
-
-/* Som designen i mobilen, och lika smal på dator: en profil är en kolumn.
-   Rubriken står som på andra sidor, stor och till vänster, och ikonen för
-   inställningar eller mer till höger. Den gamla bakåtpilen är borta:
-   menyn och webbläsarens egen bakåtknapp räcker. */
-.pf{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-.pf-topp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
-.pf-topp-titel{margin:0;font-family:inherit;font-stretch:62%;font-weight:900;font-size:50px;line-height:.95;letter-spacing:-.01em}
-.pf-ikonknapp{
-  display:flex;width:44px;height:44px;padding:0;border:0;border-radius:50%;
-  align-items:center;justify-content:center;background:none;color:var(--text);
-}
-.pf-ikonknapp:hover{background:var(--yta)}
-.pf-ikonknapp svg{width:22px;height:22px}
-
-.pf-huvud{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.pf-bild{position:relative;display:block;width:104px;height:104px;padding:0;border:0;border-radius:50%;background:none;color:var(--text)}
-.pf-bild-inre{
-  display:flex;width:104px;height:104px;border-radius:50%;overflow:hidden;background:var(--yta-2);
-  align-items:center;justify-content:center;font-stretch:62%;font-weight:900;font-size:46px;line-height:1;
-}
-.pf-bild-inre img{display:block;width:100%;height:100%;object-fit:cover}
-.pf-kamera{
-  position:absolute;right:-4px;bottom:-2px;display:flex;width:38px;height:38px;border-radius:50%;
-  border:3px solid var(--natt);background:var(--text);color:var(--natt);align-items:center;justify-content:center;
-}
-.pf-kamera svg{width:18px;height:18px}
-.pf-namnrad{display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%}
-.pf-namn{margin:0;font-stretch:62%;font-weight:900;font-size:38px;line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
-.pf-badgeknapp{
-  flex:none;display:flex;width:44px;height:44px;padding:0;border:0;border-radius:50%;
-  align-items:center;justify-content:center;background:none;
-}
-.pf-rang{font-size:16px;color:var(--text-2)}
-.pf-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.pf-chip{padding:7px 12px;border-radius:var(--horn);background:var(--yta);font-size:14px}
-.pf-chip-svag{color:var(--text-2)}
-.pf-knappar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-.pf-pill{
-  min-height:44px;padding:0 18px;border:0;border-radius:var(--horn);background:var(--yta);color:var(--text);
-  font-weight:700;font-size:15px;transition:background .15s;
-}
-.pf-pill:hover{background:var(--yta-hover)}
-/* Raden som bara ägaren ser när bilden är rapporterad. */
-.pf-notis{max-width:40ch;font-size:14px;line-height:1.5;color:var(--text-2)}
-
-.pf-nasta{background:var(--yta);border-radius:var(--horn-stor);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.pf-nasta-topp{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.pf-nasta-namn{display:flex;flex-direction:column;gap:2px}
-.pf-nasta-kvar{font-size:14px;color:var(--text-2);text-align:right}
-.pf-etikett{font-size:13px;color:var(--text-3)}
-.pf-stor{font-stretch:62%;font-weight:900;font-size:28px;line-height:1}
-.pf-stapel{height:8px;border-radius:1px;background:var(--yta-2);overflow:hidden}
-.pf-stapel i{display:block;height:8px;border-radius:1px;background:var(--text)}
-.pf-siffror{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pf-siffra{background:var(--yta);border-radius:var(--horn-stor);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
-
-.pf-avsnitt{display:flex;flex-direction:column;gap:12px}
-.pf-avsnitt-topp{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.pf-avsnitt-topp h2{margin:0}
-.pf-avsnitt-topp a{text-decoration:none}
-.pf-avsnitt-topp a:hover{text-decoration:underline;text-underline-offset:3px}
-.pf-antal{font-size:15px;color:var(--text-2)}
-.pf-rutnat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px}
-.pf-badge{
-  display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:8px 2px 10px;
-  border:0;border-radius:var(--horn);background:none;color:var(--text);transition:background .15s;
-}
-.pf-badge:hover{background:var(--yta)}
-.pf-badge-namn{font-size:12px;font-weight:600;line-height:1.2;text-align:center;color:var(--text-2);hyphens:auto;overflow-wrap:break-word;max-width:100%}
-/* Fyra kolumner på en 360 px-skärm ger inte plats åt Fredagsfeber i 12 px. */
-@media (max-width:379px){.pf-badge-namn{font-size:11px}}
-.pf-badge.tagen .pf-badge-namn{color:var(--text)}
-.pf-badge-under{margin-top:-3px;font-size:11px;color:var(--text-3)}
-
-/* ---------- Arket som glider upp nerifrån ---------- */
-
-html.ark-last{overflow:hidden}
-.ark-lager{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
-.ark-fond{position:absolute;inset:0;width:100%;border:0;background:rgba(0,0,0,.72)}
-.ark{
-  position:relative;width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
-  padding:12px 20px calc(26px + env(safe-area-inset-bottom));border-radius:var(--horn-stor) var(--horn-stor) 0 0;
-  background:var(--yta);display:flex;flex-direction:column;gap:14px;
-  animation:ark-in .22s ease-out;
-}
-@keyframes ark-in{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.ark-greppe{align-self:center;width:40px;height:4px;border-radius:2px;background:#3A3A42}
-.ark-rubrik{font-stretch:62%;font-weight:900;font-size:30px;line-height:1;word-spacing:.05em}
-.ark-text{font-size:16px;line-height:1.5;color:var(--text)}
-.ark-liten{font-size:14px;line-height:1.5;color:var(--text-3)}
-.ark-knapp{width:100%;min-height:50px}
-.ark-avbryt{min-height:44px;border:0;border-radius:var(--horn);background:none;color:var(--text-2);font-weight:700;font-size:16px}
-.ark-badge{display:flex;align-items:center;gap:16px}
-.ark-badge-namn{display:flex;flex-direction:column;gap:4px}
-.ark-niva{font-size:14px;color:var(--text-2)}
-.ark-fakta{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text-3)}
-.pf-stapel-rad{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-2)}
-.ark-besked{font-size:14px;line-height:1.5;color:var(--text-2)}
-.ark-besked:empty{display:none}
-.ark-besked.fel{color:var(--rosa)}
-
-/* Valet av badge vid namnet: en radioknapp per rad. */
-.ark-val{display:flex;flex-direction:column}
-.ark-rad{
-  display:flex;align-items:center;gap:14px;min-height:60px;padding:0 10px;border:0;border-radius:var(--horn);
-  background:none;color:var(--text);text-align:left;font-size:16px;font-weight:600;
-}
-.ark-rad:hover{background:var(--yta-hover)}
-.ark-rad-text{flex:1}
-.ark-radio{
-  flex:none;display:flex;width:22px;height:22px;border-radius:50%;border:2px solid #3A3A42;
-  align-items:center;justify-content:center;
-}
-.ark-rad[aria-checked="true"] .ark-radio{border-color:var(--text)}
-.ark-rad[aria-checked="true"] .ark-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--text)}
-.ark-meny-rad{
-  display:flex;align-items:center;gap:14px;min-height:56px;padding:0 14px;border:0;border-radius:var(--horn);
-  background:none;color:var(--text);text-align:left;font-size:16px;font-weight:600;
-}
-.ark-meny-rad:hover{background:var(--yta-hover)}
-.ark-meny-rad svg{flex:none;width:22px;height:22px}
-.ark-meny-text{display:flex;flex-direction:column;gap:2px}
-.ark-meny-text small{font-size:14px;font-weight:400;color:var(--text-2)}
-
-@media (min-width:860px){
-  .ark-lager{align-items:center;padding:24px}
-  .ark{max-width:480px;border-radius:var(--horn-stor);padding-bottom:26px}
-}
-
 /* ---------- Dator ---------- */
 
 @media (min-width:860px){
-  :root{--marginal:32px;--rubrik-max:248px}
-  .topp{padding-top:22px;padding-bottom:22px}
-  .logga{font-size:30px}
+  :root{--marginal:32px;--rubrik-max:264px;--topp-hojd:88px;--publik:190px;--glipa:8px}
+  .logga{font-size:27px}
+  h1{--snitt:var(--w,120)}
+  h2{font-size:42px}
+  h3{font-size:25px}
 
-  .pf-topp-titel{font-size:96px}
-  h2{font-size:44px}
-  h3{font-size:26px}
-
-  .ruta{padding:32px;gap:16px}
-  .ruta > .ruta-siffra{right:-18px;top:-44px;font-size:300px;letter-spacing:-.05em}
-  .kort{padding:22px}
-  .kort-titel{font-size:18px}
-  .kort-text{font-size:15px;line-height:1.4}
-  .kort.med-ikon{min-height:142px;gap:18px}
-  .kort-ikon{width:48px;height:48px}
-  .kort-ikon svg{width:20px;height:20px}
-  .ingress{font-size:20px;line-height:1.45}
   /* Ingressen står bredvid rubriken när den får plats, annars under. */
-  .sidhuvud{flex-direction:row;flex-wrap:wrap;align-items:flex-end;margin:52px 0 56px;gap:26px 56px}
-  .sidhuvud > *{flex:0 1 auto}
-  .sidhuvud > .ingress{flex:1 1 320px;padding-bottom:.6em}
-  .sidhuvud > .etikett-chip{flex:0 0 auto;margin-right:60%}
-  .prosa{font-size:17px}
-  .avsnitt{margin-top:56px;gap:16px}
-  .not{padding:20px 24px}
-  .prosa h2{margin-top:32px;font-size:32px}
-  .prosa h3{font-size:21px}
+  .sidhuvud{margin-bottom:64px;padding-top:calc(var(--topp-hojd) + 34px);gap:26px;--publik:164px}
+  .ingress{font-size:21px;line-height:1.4}
 
-  .delad{flex-direction:row;flex-wrap:wrap;gap:var(--glipa)}
+  .ruta{padding:34px;gap:16px}
+  .ruta > .ruta-siffra{right:-10px;top:-30px;font-size:240px}
+  .kort{padding:24px}
+  .kort-titel{font-size:21px}
+  .kort-text{font-size:16px;line-height:1.4}
+  .kort.med-ikon{min-height:160px;gap:18px}
+  .kort-ikon{width:52px;height:52px}
+  .kort-ikon svg{width:22px;height:22px}
+  .prosa{font-size:18px}
+  .avsnitt{margin-top:72px;gap:18px}
+  .not{padding:22px 26px;font-size:17px}
+  .prosa h2{margin-top:36px;font-size:36px}
+  .prosa h3{font-size:23px}
+
+  .delad{flex-direction:row;flex-wrap:wrap}
   .delad > .ruta{flex:2 1 420px;min-height:300px;justify-content:flex-end}
-  .delad-sida{flex:1 1 240px;display:flex;flex-direction:column;gap:var(--glipa)}
+  .delad-sida{flex:1 1 240px;display:flex;flex-direction:column}
   .delad-sida > .kort{flex:1}
 
-  .rad{grid-template-columns:minmax(0,1fr) 170px 56px;column-gap:24px;margin:0;padding:10px 40px 10px 12px;min-height:96px}
-  .rad-vanster{gap:22px}
-  .omslag,.omslag-bild{width:76px;height:76px}
-  .rad-titel{font-size:38px;line-height:1.06}
-  .rad-under{font-size:16px}
-  .rad-genre{justify-self:start;font-size:16px;font-weight:600;color:var(--text)}
-  .rad-genre .prick{display:block}
-  .med-datum .rad-huvud,.med-datum .rad{grid-template-columns:minmax(0,1fr) 140px 80px 56px;column-gap:24px}
+  .sektionshuvud{margin-bottom:36px;flex-wrap:nowrap}
+  .sektionshuvud h2{font-stretch:104%}
+  .sektionslank{font-size:20px}
+
+  .rad{grid-template-columns:minmax(0,1fr) 170px 60px;grid-template-rows:auto;gap:0 28px;margin:0;padding:10px 16px 10px 12px;min-height:104px}
+  .rad-vanster{display:flex;align-items:center;gap:24px;min-width:0}
+  .rad-mitt{align-self:auto;gap:3px}
+  .omslag,.omslag-bild{width:84px;height:84px}
+  .omslag{font-size:40px;padding:0 0 7px 9px}
+  .rad-titel{font-stretch:88%;font-size:36px;font-weight:900;line-height:1.1}
+  .rad-under{font-size:17px}
+  .rad-genre{grid-column:auto;align-self:center;min-height:34px;padding:4px 14px;font-stretch:92%;font-size:16px}
+  .med-datum .rad-huvud,.med-datum .rad{grid-template-columns:minmax(0,1fr) 150px 80px 60px}
   /* Kolumnrubrikerna behövs inte: titel, genre och datum säger själva vad
      de är när raderna är så här stora. */
   .med-datum .rad-huvud{display:none}
-  .med-datum .rad-vanster{grid-row:auto}
-  .med-datum .rad-genre,.med-datum .rad-datum{align-self:center;justify-self:start;font-size:16px}
+  .med-datum .rad-datum{align-self:center;justify-self:start;font-size:17px;font-weight:650}
   .rad-spela{
-    display:flex;width:56px;height:56px;border-radius:50%;
-    background:var(--mork-text);color:var(--g);align-items:center;justify-content:center;
-    opacity:0;transform:scale(.4);transition:opacity .15s,transform 260ms var(--ease-studs);
+    display:flex;width:60px;height:60px;border-radius:50%;
+    background:var(--mork);color:var(--vitt);align-items:center;justify-content:center;
+    opacity:0;transform:scale(.3);transition:opacity .15s,transform 300ms var(--ease-studs);
   }
-  .rad-spela svg{width:22px;height:22px}
+  .rad-spela svg{width:24px;height:24px}
   a.rad:hover .rad-spela,a.rad:focus-visible .rad-spela{opacity:1;transform:none}
   .rull{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
-  .knapp{min-height:60px;padding:0 34px;font-size:21px}
+  .knapp{min-height:60px;padding:0 34px;font-size:20px}
 
-  .q-siffror{gap:var(--glipa)}
-  .q-ruta{padding:14px 18px}
-  .q-ruta b{font-size:32px}
-  .sidfot{margin-top:150px}
-  .sidfot-inre{padding:48px var(--marginal) 36px;gap:36px}
-  .sidfot-topp{flex-direction:row;flex-wrap:wrap;gap:28px 48px}
-  .sidfot-om{flex:1 1 100%;gap:22px}
-  .sidfot-om p{max-width:32ch;font-size:16px;line-height:1.5}
+  .spelhall{--publik:96px;margin-bottom:0;padding-bottom:calc(var(--publik) * 1.7)}
+  .spelhall h1{--snitt:var(--w,112);--rubrik-max:140px}
+  .spelhall h1:has(br){--rubrik-max:104px}
+  .q-ruta{padding:16px 20px}
+  .q-ruta b{font-size:34px}
+  .q-ruta b.q-niva{font-size:28px;line-height:1.2}
+
+  .q-rad{min-height:92px;gap:22px;padding:10px 20px;margin:0}
+  .q-rader .plats{width:70px;font-size:38px}
+  .q-rader .bild{width:60px;height:60px;font-size:26px}
+  .q-rader .namn{font-stretch:92%;font-size:30px;font-weight:900}
+  .q-rader .rang{font-size:16px}
+  .q-rader .poang{font-stretch:92%;font-size:28px}
+  .q-rader :is(.p1,.p2,.p3) .plats{width:130px;margin:-10px 0 -10px -20px;font-size:76px}
+  .q-rader :is(.p1,.p2,.p3) .bild{width:78px;height:78px;font-size:34px}
+  .q-rader .p1 .q-rad{min-height:150px}
+  .q-rader .p2 .q-rad{min-height:130px}
+  .q-rader .p3 .q-rad{min-height:116px}
+  .q-rader .p1 .plats{font-size:112px}
+  .q-rader .p1 .namn{font-size:52px}
+  .q-rader .p2 .namn{font-size:42px}
+  .q-rader .p3 .namn{font-size:36px}
+  .q-jag.fast{bottom:0;margin:0}
+  .alt{min-height:104px;padding:14px 26px 14px 20px;gap:22px;font-family:var(--rubrik);font-stretch:88%;font-weight:850;font-size:25px;line-height:1.14}
+  .alt .bricka{width:52px;height:52px;font-size:20px}
+  .alt .bricka svg{width:26px;height:26px}
+  .q-spelare{grid-template-columns:auto minmax(0,1fr);gap:16px 40px;padding:44px 48px 120px}
+  .q-spelare::after,.fs-scen::after{height:210px;bottom:-86px}
+  .q-play{width:150px;height:150px;grid-row:1 / 3}
+  .q-play svg{width:50px;height:50px}
+  .q-spelare .info > *{grid-column:2}
+  .q-spelare .info > .q-spelare-rubrik{align-self:end;font-stretch:108%;font-size:46px}
+  :is(.l-bar,.fs-bar){height:88px}
+  .q-bar{height:34px}
+  .q-tid{font-size:17px}
+  :is(.l-sok,.fs-sok){min-height:92px;padding:0 28px;font-stretch:96%;font-size:32px}
+  :is(.l-forslag,.fs-forslag) button{min-height:62px;padding:14px 28px;font-size:19px}
+  :is(.l-forsok,.fs-forsok) li{min-height:60px;padding:8px 18px 8px 10px;font-size:18px}
+  :is(.l-forsok,.fs-forsok) .tom{min-height:44px}
+  :is(.l-facit,.fs-facit-lat) b{font-stretch:104%;font-size:clamp(46px,4.8vw,76px)}
+  :is(.l-facit,.fs-facit-lat) span{font-size:24px}
+  .q-utfall,.q-plus{font-stretch:92%;font-size:42px}
+  .q-ruta > span{font-size:16px}
+  .q-nasta{font-size:18px}
+  .val-etikett{font-size:16px}
+  .storrad{min-height:136px;gap:44px;padding:14px 32px 14px 16px;margin:0}
+  .storrad-namn{font-stretch:104%;font-size:52px;line-height:1}
+  .storrad-under{font-size:18px}
+
+  .bana{min-height:min(78svh,720px);padding:60px var(--kant) 60px;gap:18px}
+  .bana h2{max-width:calc(100% - min(30vw,440px));font-stretch:140%;font-size:clamp(64px,min(9vw,17svh),160px);line-height:1}
+  .bana-text{font-size:22px;max-width:32ch}
+  .bana-lank{min-height:64px;padding:0 32px;font-size:22px;margin-top:12px}
+  .motiv{top:50%;translate:0 -50%;width:min(27vw,56svh,400px)}
+
+  .rigg{
+    --publik:clamp(150px,24svh,230px);--golv:calc(var(--publik) * 1.02);--mellan:18px;--vagg:clamp(200px,36svh,420px);
+    --kolumn:calc((min(100vw,var(--bredd)) - 2 * var(--marginal) - 4 * var(--mellan)) / 5);
+    --k:var(--kd);--r:var(--rd);
+    min-height:max(640px,100svh);padding-top:calc(var(--topp-hojd) + 20px);
+  }
+  .rigg:not(.rigg-kompakt):not(.rigg-fel) .rigg-fot{position:absolute;left:var(--kant);right:var(--kant);top:calc(var(--topp-hojd) + 22px);flex-direction:row;justify-content:space-between;align-items:flex-start}
+  .rigg:not(.rigg-kompakt) .rigg-lampor{margin-top:auto}
+  .rigg-topp{gap:10px 26px;align-items:end}
+  .rigg-antal{font-size:clamp(150px,min(18vw,27svh),300px)}
+  .rigg-text{max-width:9ch;font-stretch:112%;font-size:clamp(24px,min(2.6vw,4.4svh),42px);line-height:.96}
+  .rigg-lever{font-size:16px;text-align:right;max-width:340px}
+  .rigg-alla{min-height:52px;padding:0 24px;font-size:17px}
+  .rigg-lampa{gap:14px}
+  .rigg-skylt{flex-direction:row;align-items:baseline;gap:10px}
+  .rigg-skylt b{font-size:40px}
+  .rigg-namn{font-stretch:92%;font-size:19px}
+  .rigg-stapel i{border-width:0 0 3px 3px}
+  .rigg-kompakt{--publik:150px;--vagg:190px;min-height:0;padding-top:8px;gap:22px}
+  .rigg-kompakt .rigg-topp{grid-template-columns:auto auto 1fr;justify-content:start}
+  .rigg-kompakt .rigg-antal{font-size:96px}
+  .rigg-kompakt .rigg-text{max-width:none;font-size:26px}
+  .rigg-kompakt .rigg-alla{grid-column:auto;justify-self:end;margin:0}
+  .rigg-fel{min-height:0}
+  .rigg-besked{font-size:24px}
+
+  .pf-huvud{gap:10px 36px}
+  .pf-huvud > *{grid-column:2}
+  .pf-bild{width:210px;height:210px;grid-column:1;grid-row:1 / 5}
+  .pf-namnrad{grid-row:1;margin:0;align-self:end}
+  .pf-huvud > .pf-rang{grid-row:2}
+  .pf-bild-inre{font-size:96px}
+  .pf-kamera{width:52px;height:52px;right:6px;bottom:6px}
+  .pf-namn{font-stretch:108%;font-size:clamp(40px,calc((min(100vw,1440px) - 2 * var(--kant) - 330px) / (var(--tecken,12) * .74)),116px)}
+  .pf-rang{font-size:22px}
+  .pf-huvud > .pf-chips{grid-column:2;margin:0}
+  .pf-huvud > .pf-knappar{grid-column:2;margin-top:6px}
+  .pf-chip{font-size:16px}
+
+  .sidfot{margin-top:160px}
+  .sidfot-inre{padding:64px var(--marginal) calc(var(--publik) * 1.5);gap:44px}
+  .sidfot-topp{flex-direction:row;flex-wrap:wrap;gap:36px 48px}
+  .sidfot-om{flex:1 1 100%;gap:26px}
+  .sidfot-om p{max-width:34ch;font-size:20px;line-height:1.4}
   .sidfot-grupper{display:contents}
   .sidfot nav{flex:1 1 140px}
-  .sidfot-rubrik{font-size:15px;padding-bottom:4px}
-  .sidfot nav a{min-height:40px}
-  .sidfot nav .bara-dator{display:flex}
-  .sidfot-status{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+  .sidfot-rubrik{font-size:17px;padding-bottom:6px}
+  .sidfot nav a{min-height:40px;font-size:17px}
+  .sidfot nav .bara-dator{display:flex;font-size:15px}
+  .sidfot-status{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px}
   .sidfot-status .sidfot-post{display:none}
 }
 
 /* ---------- Rörelse ---------- */
 
-/* Byte mellan sidor: en kort övertoning där webbläsaren stöder View
-   Transitions. Toppen och menyn står still, så att bara innehållet byts.
-   Det som går ut är kortare än det som kommer in. */
+/* Byte mellan sidor: den nya sidan läggs ovanpå den gamla nerifrån, som en
+   platta till i stapeln. Toppen och menyn står still och menyns markering
+   glider till sitt nya val. */
 @view-transition{navigation:auto}
 /* Namnet gör toppen till en egen lagernivå. Utan z-index hamnade då
    mobilmenyn, som ligger i toppen, under releaseraderna. */
 .topp{view-transition-name:topp;position:relative;z-index:20}
-/* Riggen följer med mellan startsidan och releasesidan: den stora krymper
-   till den lägre och tillbaka, i stället för att tonas över. */
-.rigg{view-transition-name:rigg}
-::view-transition-group(rigg){animation-duration:320ms;animation-timing-function:var(--ease-ut)}
-::view-transition-old(root){animation:sida-ut 140ms var(--ease-mjuk) both}
-::view-transition-new(root){animation:sida-in var(--t-byt) var(--ease-ut) both}
-@keyframes sida-ut{to{opacity:0}}
-@keyframes sida-in{from{opacity:0;transform:translateY(6px)}}
-
-/* Loggan: LIST tänds som en neonskylt första gången sidan laddas i ett
-   besök (ram.js sätter klassen). Två korta flimmer, sedan står den. */
-.neon .topp .logga span{animation:neon 600ms linear both}
-/* Två dippar från tänt läge, så att det inte blir ett extra blink om
-   loggan hunnit ritas innan ram.js satt klassen. Det håller sig under tre
-   blink per sekund. */
-@keyframes neon{
-  0%{opacity:1}
-  18%{opacity:.25}
-  38%{opacity:1}
-  52%{opacity:.45}
-  72%,100%{opacity:1}
-}
+::view-transition-old(root){animation:sida-ut 360ms var(--ease-ut) both}
+::view-transition-new(root){animation:sida-in 360ms var(--ease-ut) both}
+::view-transition-group(menymarkor){animation-duration:320ms;animation-timing-function:var(--ease-ut)}
+@keyframes sida-ut{to{transform:translateY(-14vh)}}
+@keyframes sida-in{from{transform:translateY(100vh)}}
 
 /* En puls i takten, en eller två gånger. Aldrig som loop. */
 .puls{animation:puls var(--takt) var(--ease-studs) 2}
@@ -1130,70 +1360,59 @@ html.ark-last{overflow:hidden}
 /* Medan ett klipp spelar pulsar spelknappen i takten, 150 BPM. Det är den
    enda pulsen som går i loop, och bara så länge det låter (rorelse.js). */
 .ljud-spelar .fs-play,.ljud-spelar .q-play{animation:slag var(--takt) var(--ease-mjuk) infinite}
-@keyframes slag{0%,100%{transform:none}25%{transform:scale(1.06)}}
+@keyframes slag{0%,100%{transform:none}25%{transform:scale(1.08)}}
 
-/* Rätt svar: en ljusblixt i genrens färg över rutan, och utfallet pulsar.
-   Fel svar: en liten skakning. Ett tryck, ett svar. */
+/* Rätt svar: en platta i genrens färg slår ut bakom facit. Fel svar: en
+   liten skakning. Ett tryck, ett svar. */
 .blixt{position:relative;isolation:isolate}
 .blixt::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
-  background:radial-gradient(70% 90% at 50% 40%,var(--blixt,var(--ratt)),transparent 70%);
-  opacity:0;animation:blixt var(--takt) var(--ease-mjuk) 1;
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--blixt,var(--ratt));transform-origin:50% 100%;
+  animation:blixt calc(var(--takt) * 1.5) var(--ease-ut) 1 both;
 }
-@keyframes blixt{0%{opacity:0}20%{opacity:.45}100%{opacity:0}}
+@keyframes blixt{0%{transform:scaleY(0)}45%{transform:none;opacity:1}100%{opacity:0}}
 .skak{animation:skak 320ms var(--ease-mjuk) 1}
-@keyframes skak{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+@keyframes skak{0%,100%{transform:none}20%{transform:translateX(-8px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
 /* "+x till rangen" flyger upp på plats. */
 .flyg-upp{display:inline-block;animation:flyg-upp var(--t-in) var(--ease-ut) both}
-@keyframes flyg-upp{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes flyg-upp{from{opacity:0;transform:translateY(18px)}}
 /* Flamman vid sviten slår upp när sviten växer. */
-.svit-flamma{display:inline-block;width:.8em;height:.8em;margin-right:4px;vertical-align:-.05em;color:var(--uptempo)}
+.svit-flamma{display:inline-block;width:.8em;height:.8em;margin-right:5px;vertical-align:-.05em;color:var(--orange)}
 .svit-flamma svg{width:100%;height:100%;fill:currentColor}
 .svit-flamma.slar-upp{transform-origin:50% 100%;animation:slar-upp calc(var(--takt) * 2) var(--ease-studs) 1}
 @keyframes slar-upp{0%{transform:scale(.6);opacity:.4}25%{transform:scale(1.35)}50%{transform:scale(.95)}75%{transform:scale(1.12)}100%{transform:none}}
 
-/* Huvudknappen: ett ljussvep vid hovring och en tydlig tryckrespons.
-   Svepet ligger i knappens eget färglager, som redan är klippt efter de
-   fasade hörnen, så det kan aldrig synas utanför dem. Ett lager som flyttas
-   med transform tar klippet med sig, därför flyttas här bakgrunden. Det är
-   undantaget från regeln om bara transform och opacity: hovring finns bara
-   med mus, alltså aldrig på mobilen, och lagret är litet. */
-/* Bara bilden sätts här, inte färgen, så att andra knappar behåller sin
-   egen bakgrund. Svepet står utanför knappen tills man hovrar. */
-.knapp::before{
-  background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.42) 50%,transparent 58%);
-  background-repeat:no-repeat;background-size:260% 100%;background-position:160% 0;
-}
-@media (hover:hover){
-  .knapp:not(.knapp-sek):hover::before{animation:svep 700ms var(--ease-mjuk) 1}
-}
-@keyframes svep{from{background-position:160% 0}to{background-position:-60% 0}}
-.knapp{transition:transform 100ms var(--ease-mjuk),filter var(--t-snabb)}
-.knapp:active{transform:scale(.95)}
+/* Konfettin när något går bra (scen.js). */
+.gnistor{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.gnistor i{position:absolute;display:block;will-change:transform}
 
-/* Omslaget lutar till när raden tänds. */
-.omslag,.omslag-bild{transition:transform 260ms var(--ease-studs)}
+/* Omslaget växer när raden tänds. Hela omslaget, aldrig beskuret. */
+.omslag,.omslag-bild{transition:transform 300ms var(--ease-studs)}
 @media (hover:hover) and (min-width:860px){
-  a.rad:hover .omslag,a.rad:hover .omslag-bild{transform:scale(1.1) rotate(-3deg)}
+  a.rad:hover .omslag,a.rad:hover .omslag-bild{transform:scale(1.12)}
 }
 
-/* Ny rang: ett kort firande över hela skärmen, i samma stil som firandet för
-   en ny badge. Ritas av rorelse.js. Strålarna sveper en gång och står sedan. */
+/* Ny rang: ett kort firande över hela skärmen. Ritas av rorelse.js. */
 html.rang-last{overflow:hidden}
-.rang-fira{position:fixed;z-index:1001;inset:0;overflow:hidden;background:var(--bg);color:var(--text);animation:sida-in var(--t-byt) var(--ease-ut) both}
-.rang-fira-inne{box-sizing:border-box;position:relative;height:100%;max-width:440px;margin:0 auto;padding:clamp(40px,14vh,120px) 28px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;text-align:center}
-.rang-fira-over{font-stretch:118%;font-size:13px;font-weight:650;color:var(--text-2)}
+.rang-fira{
+  --bg:var(--orange);--text:var(--mork);--text-2:var(--mork);--svep:var(--vitt);
+  position:fixed;z-index:1001;inset:0;overflow:hidden;background:var(--bg);color:var(--text);animation:ark-in 420ms var(--ease-ut) both;
+}
+.rang-fira-inne{position:relative;height:100%;max-width:520px;margin:0 auto;padding:clamp(40px,14vh,120px) 28px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;text-align:center}
+.rang-fira-over{font-family:var(--rubrik);font-stretch:112%;font-size:16px;font-weight:850}
 .rang-fira-scen{position:relative;width:100%;height:150px;margin-top:10px}
-.rang-fira-stral{position:absolute;left:50%;top:0;width:3px;height:520px;margin-left:-1.5px;transform-origin:50% 0;background:linear-gradient(var(--text),transparent 75%);opacity:.35;transform:rotate(var(--v));animation:rang-stral calc(var(--takt) * 3) var(--ease-ut) both}
-@keyframes rang-stral{from{opacity:0;transform:rotate(calc(var(--v) * 2.4))}}
-.rang-fira-blixt{position:absolute;left:50%;top:10px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--text);opacity:0;animation:rang-blixt calc(var(--takt) * 2) var(--ease-ut) both}
+.rang-fira-stral{position:absolute;left:50%;top:0;width:26px;height:520px;margin-left:-13px;transform-origin:50% 0;background:#FF6F3D;transform:rotate(var(--v));animation:rang-stral calc(var(--takt) * 3) var(--ease-ut) both}
+@keyframes rang-stral{from{transform:rotate(calc(var(--v) * 2.4)) scaleY(0)}}
+.rang-fira-blixt{position:absolute;left:50%;top:10px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--vitt);opacity:0;animation:rang-blixt calc(var(--takt) * 2) var(--ease-ut) both}
 @keyframes rang-blixt{0%{transform:scale(.2);opacity:.9}100%{transform:scale(18);opacity:0}}
-.rang-fira-namn{margin:0;font-stretch:62%;font-weight:900;font-size:72px;line-height:.9;letter-spacing:-.01em;animation:rang-namn var(--t-in) var(--ease-studs) 120ms both}
-@keyframes rang-namn{from{opacity:0;transform:translateY(16px) scale(.92)}}
-.rang-fira-text{margin:14px 0 0;max-width:30ch;font-size:16px;line-height:1.5;color:var(--text-2)}
+.rang-fira-namn{position:relative;margin:0;font-stretch:104%;font-weight:900;font-size:clamp(46px,14vw,76px);line-height:.9;color:var(--vitt);animation:rang-namn var(--t-in) var(--ease-studs) 120ms both}
+@keyframes rang-namn{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.rang-fira-text{position:relative;margin:16px 0 0;max-width:32ch;font-size:17px;line-height:1.45;font-weight:600}
 .rang-fira-knapp{margin-top:auto;width:100%}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
+  /* Plattorna som läggs ovanpå varandra ligger då efter varandra i stället. */
+  .bana,.gkort{position:relative !important;top:0 !important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
 }

@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://hardlist.se/anthems/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#FF4D12">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -33,29 +33,45 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22">
-<script src="/scen.js?v=2026-12-22"></script>
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
+<script src="/scen.js?v=2026-12-22b"></script>
 <style>
-.flikar .chip[aria-selected="true"]{background:var(--text);color:var(--mork-text)}
-.arkiv{gap:14px}
-.anthem-huvud{display:flex;flex-direction:column;gap:10px}
-.anthem-huvud h2{font-size:34px}
-.anthem-ort{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.anthem-ort li{padding:7px 12px;border-radius:var(--horn);background:var(--yta-2);font-size:14px}
-.anthem-intro{max-width:68ch;font-size:15px;line-height:1.55;color:var(--text-2)}
-/* Ett år per rad, med tunna avdelare. Raderna ligger i arkivets ruta. */
-.anthems{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
-.anthems li{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--yta-2)}
-.anthems li:first-child{border-top:0}
-.ar{font-stretch:62%;font-weight:900;font-size:26px;line-height:1;color:var(--text-2)}
-.anthem-lat{display:flex;flex-direction:column;gap:2px;min-width:0}
-.anthem-lat b{font-weight:700}
-.anthem-lat span{font-size:14px;color:var(--text-2)}
-.anthem-not{max-width:68ch;font-size:14px;line-height:1.5;color:var(--text-3)}
+/* Arkivet är ett eget mörkt fält. Åren är det man letar efter och står
+   störst, låten bredvid. */
+.arkiv-falt{padding-block:34px 56px;margin-top:-28px}
+.arkiv{background:none;padding:0;margin-top:34px;gap:16px;overflow:visible}
+.anthem-huvud{display:flex;flex-direction:column;gap:12px}
+.anthem-huvud h2{font-stretch:108%;font-size:clamp(38px,11vw,56px);line-height:1}
+.anthem-ort{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
+.anthem-ort li{padding:7px 12px;background:var(--yta-2);font-size:14px;font-weight:600}
+.anthem-intro{max-width:62ch;font-size:17px;line-height:1.5;color:var(--text-2)}
+.anthems{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
+.anthems li{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:16px}
+.ar{font-family:var(--rubrik);font-stretch:66%;font-weight:900;font-size:46px;line-height:1;color:var(--orange)}
+.anthem-lat{display:flex;flex-direction:column;gap:3px;min-width:0}
+.anthem-lat b{font-family:var(--rubrik);font-stretch:84%;font-weight:850;font-size:21px;line-height:1.12}
+.anthem-lat span{font-size:15px;color:var(--text-2)}
+.anthem-not{max-width:68ch;font-size:15px;line-height:1.5;color:var(--text-3)}
+.arkiv-noter{display:grid;gap:var(--glipa);margin-top:36px}
+/* Årtalet växer fram till sin bredd medan raden rullar in. */
+@supports (animation-timeline:view()){
+  .ar{transform-origin:0 50%;animation:ar-in linear both;animation-timeline:view();animation-range:entry 0% entry 260px}
+}
+@keyframes ar-in{from{transform:scaleX(.3)}}
 @media (min-width:860px){
-  .anthem-huvud h2{font-size:48px}
-  .anthems li{grid-template-columns:80px minmax(0,1fr);padding:12px 0}
-  .ar{font-size:30px}
+  .arkiv-falt{padding-block:72px 120px;margin-top:-64px}
+  .arkiv{margin-top:64px;gap:24px}
+  .anthem-huvud h2{font-stretch:124%;font-size:clamp(80px,9vw,150px)}
+  .anthem-ort li{font-size:16px;padding:9px 16px}
+  .anthem-intro{font-size:20px}
+  .anthems{margin-top:48px;gap:34px}
+  .anthems li{grid-template-columns:minmax(230px,24%) minmax(0,1fr);gap:40px}
+  .ar{font-stretch:96%;font-size:104px;line-height:.9}
+  .anthem-lat{gap:6px}
+  .anthem-lat b{font-stretch:96%;font-weight:900;font-size:44px;line-height:1.05}
+  .anthem-lat span{font-size:20px}
+  .arkiv-noter{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:72px}
 }
 </style>
 </head>
@@ -76,16 +92,17 @@
 </header>
 
 <main class="sida" id="innehall">
-  <div class="sidhuvud">
-    <span class="etikett-chip">Arkivet</span>
+  <div class="sidhuvud" style="--nasta-falt:var(--djup)">
     <h1 style="--tecken:13">Varje anthem.<br><em>År för år.</em></h1>
     <p class="ingress">Festivalens officiella låt är det enda spåret hela fältet garanterat kan. Här ligger alla, från 2003 och framåt.</p>
   </div>
 
-  <section class="avsnitt">
+  <section class="arkiv-falt falt-vin fullt">
       <div class="rull flikar" id="valjare" role="tablist" aria-label="Välj festival"></div>
       <div class="ruta arkiv" id="arkiv"></div>
+  </section>
 
+  <div class="arkiv-noter">
       <div class="not text">
         <b>Snabbaste sättet att fatta hur stilen förändrats</b>
         Lyssna på tre Defqon-anthems i ordning — 2006, 2015 och 2026. Du hör hela resan från tidig hardstyle via euphoric till dagens hårdare ljud på en kvart.
@@ -96,7 +113,7 @@
         Dominator, Intents, Rebirth och Reverze har egna anthemtraditioner som inte ligger inne än, och Decibels lista har hål. Jag lägger bara in år jag kan verifiera mot en ordentlig källa — hellre rätt än fullständigt.
         <a href="mailto:hardlisthelp@gmail.com">Sitter du på uppgifterna?</a>
       </div>
-    </section>
+    </div>
 </main>
 
 <footer class="sidfot">

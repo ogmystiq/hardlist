@@ -1,21 +1,3 @@
-/* Loggan tänds som en neonskylt första gången sidan laddas i ett besök,
-   och sedan inte igen förrän nästa besök. Går sessionStorage inte att
-   använda tänds den inte alls, hellre det än ett flimmer vid varje sida. */
-(function(){
-  try {
-    if (sessionStorage.getItem('hardlist_neon')) return;
-    sessionStorage.setItem('hardlist_neon', '1');
-    document.documentElement.classList.add('neon');
-  } catch(e){}
-})();
-
-/* Bakgrundens loopar står still när fliken inte syns (stil.css, .flik-dold). */
-(function(){
-  const satt = () => document.documentElement.classList.toggle('flik-dold', document.hidden);
-  document.addEventListener('visibilitychange', satt);
-  satt();
-})();
-
 /* Statusraden i sidfoten, gemensam för alla sidor.
 
    Siffrorna läses ur data/status.json i stället för att stå i markupen,

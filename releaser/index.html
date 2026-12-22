@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/releaser/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#FF4D12">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -31,48 +31,56 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22">
-<script src="/scen.js?v=2026-12-22"></script>
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
+<script src="/scen.js?v=2026-12-22b"></script>
 <style>
 .tom{padding:20px 0;color:var(--text-2)}
-.sektionstext{font-size:15px;color:var(--text-2)}
+.sektionstext{font-size:16px;color:var(--text-2)}
 
-/* Veckan överst: genreriggen i sin lägre form, som också är filtret. */
-.vecka{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+/* Rubriken och ljudväggen är ett enda fält. Väljer man en genre dränks
+   båda i genrens färg, så att det syns i hela toppen vad listan visar. */
+.sidhuvud{transition:background-color 420ms var(--ease-ut)}
+.sidhuvud h1{transition:color var(--t-byt)}
+.sida:has(.har-val) .sidhuvud h1{color:var(--mork)}
+.sida:has(.rigg-lampa[data-genre="hardstyle"][aria-pressed="true"]) .sidhuvud{--bg:var(--hardstyle)}
+.sida:has(.rigg-lampa[data-genre="raw"][aria-pressed="true"]) .sidhuvud{--bg:var(--raw)}
+.sida:has(.rigg-lampa[data-genre="uptempo"][aria-pressed="true"]) .sidhuvud{--bg:var(--uptempo)}
+.sida:has(.rigg-lampa[data-genre="hardcore"][aria-pressed="true"]) .sidhuvud{--bg:var(--hardcore)}
+.sida:has(.rigg-lampa[data-genre="techno"][aria-pressed="true"]) .sidhuvud{--bg:var(--techno)}
+
 /* Fredagsraden står efter listan, som en förklaring till den. */
-.vecka-not{margin-top:24px;font-size:14px;line-height:1.45;color:var(--text-2)}
-
-.kommande{display:flex;flex-direction:column;gap:8px;margin-top:28px}
-.verktyg{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.vecka .rigg{padding-top:34px}
+.vecka-not{margin-top:28px;font-size:15px;line-height:1.45;color:var(--text-2)}
+.kommande{display:flex;flex-direction:column;gap:8px;margin-top:36px}
+.verktyg{margin-top:26px}
+.verktyg .sok{min-height:64px}
+.verktyg .sok input{height:62px;font-family:var(--rubrik);font-stretch:80%;font-weight:800;font-size:21px}
 /* Källraden står sist, efter listan, så att första släppet syns direkt. */
 .kalla{margin-top:20px}
 
 /* Dagen ligger kvar överst medan man rullar genom den. Datumet är stort,
    för det är det man letar efter. */
-.dag{display:flex;flex-direction:column}
+.dag{display:flex;flex-direction:column;margin-top:28px}
 .dag-huvud{
   position:sticky;top:0;z-index:2;
   display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-  padding:16px 0 6px;background:var(--bg);
+  padding:14px 0 8px;background:var(--bg);
 }
-.dag-huvud h2{font-size:34px}
-.dag-antal{font-size:14px;color:var(--text-2)}
+.dag-huvud h2{font-stretch:72%;font-size:clamp(22px,6.8vw,36px);line-height:1.1;letter-spacing:-.005em}
+.dag-antal{flex:none;font-size:15px;font-weight:600;color:var(--text-2)}
 .kommande .dag-huvud{position:static;padding-top:0}
 
 @media (min-width:860px){
-  .vecka{gap:14px}
-  .kommande{margin-top:40px}
-  .verktyg{flex-direction:row;align-items:center;gap:12px 24px;margin-top:20px}
-  .verktyg .sok{flex:1 1 auto;min-height:72px;padding:0 26px}
-  .verktyg .sok svg{width:26px;height:26px}
-  /* Fältet är sidans näst viktigaste verktyg och får rubrikens snitt. */
-  .verktyg .sok input{height:70px;font-stretch:62%;font-weight:850;font-size:34px}
-
-  .dag{margin-top:44px}
-  .dag-huvud{justify-content:space-between;align-items:flex-end;padding:18px 0 12px}
-  .dag-huvud h2{font-size:80px;line-height:.86;letter-spacing:-.015em}
-  .dag-antal{font-size:18px;font-weight:650}
-  .kommande .dag-huvud{padding-top:0}
+  .kommande{margin-top:72px}
+  .verktyg{margin-top:44px}
+  .verktyg .sok{min-height:92px;padding:0 32px;gap:22px}
+  .verktyg .sok svg{width:32px;height:32px}
+  .verktyg .sok input{height:88px;font-stretch:96%;font-weight:850;font-size:38px}
+  .dag{margin-top:84px}
+  .dag-huvud{align-items:flex-end;padding:20px 0 16px}
+  .dag-huvud h2{font-stretch:104%;font-size:min(6vw,82px);line-height:1;letter-spacing:-.02em}
+  .dag-antal{font-size:19px}
 }
 </style>
 <!-- Riggen ska finnas när sidan ritas första gången, så att den kan följa med
@@ -97,7 +105,7 @@
 
 <main class="sida" id="innehall">
 
-  <div class="sidhuvud">
+  <div class="sidhuvud utan-publik">
     <h1 style="--tecken:8">Releaser</h1>
     <p class="ingress">Varje nytt släpp inom hardstyle, raw, uptempo, hardcore och hard techno. Uppdateras varje morgon.</p>
   </div>
@@ -178,7 +186,7 @@
 </footer>
 
 <script src="/rader.js"></script>
-<script src="/rigg.js?v=2026-12-22"></script>
+<script src="/rigg.js?v=2026-12-22b"></script>
 <script>
 /* "Senaste sju dagarna" är idag och de sex dagarna före. */
 const VECKA = 6;

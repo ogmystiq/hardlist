@@ -1,13 +1,14 @@
-/* Genreriggen: veckans släpp som en ljusrigg i genrefärgerna, HARDLIST:s
-   kännetecken överst på startsidan och, lägre, på releasesidan.
+/* Genreriggen: veckans släpp som en vägg av högtalare i genrefärgerna,
+   HARDLIST:s kännetecken överst på startsidan och, lägre, på releasesidan.
 
    Laddas efter rader.js och använder dess GENRER, GENRE_NAMN, normGenre,
-   dagarFran och esc. Allt ligger i en funktion och bara window.hardlistRigg
-   blir globalt, eftersom rader.js och sidornas skript delar namnrymd.
+   dagarFran och esc, och publiken från scen.js. Allt ligger i en funktion
+   och bara window.hardlistRigg blir globalt, eftersom rader.js och sidornas
+   skript delar namnrymd.
 
-   Riggen är en hel scen: en truss över hela bredden, fem lampor och publiken
-   framför. Varje strimma ljus i en stråle är ett släpp, så att veckan går
-   att räkna och inte bara att ana.
+   Fem staplar, en per genre, och varje högtalare är ett släpp, så att
+   veckan går att räkna och inte bara att ana. Väljer man en genre dränks
+   hallen i genrens färg.
 
    Siffrorna ska alltid vara sanna. Räkningen finns bara här, så att
    startsidan och releasesidans "Senaste sju dagarna" aldrig kan visa olika,
@@ -17,10 +18,9 @@
      album lika. Listans egna regler, där album syns i 30 dagar, gäller bara
      listan. */
   const VECKA = 6;
-  /* En lugn vecka ska se lugn ut: ljuset delas med veckans största antal,
-     men aldrig med mindre än sex. Ett enda släpp syns alltid lite. */
+  /* En lugn vecka ska se lugn ut: högtalarna blir aldrig större än om
+     veckans högsta stapel hade sex släpp. */
   const MINSTA_TAK = 6;
-  const MINSTA_LJUS = 0.12;
   const ZON = 'Europe/Stockholm';
 
   function rakna(releaser){
@@ -37,56 +37,26 @@
     return { summa, antal };
   }
 
-  function langd(n, antal){
-    if (!n) return 0;
-    const storst = Math.max(MINSTA_TAK, ...GENRER.map(g => (antal && antal[g]) || 0));
-    return Math.max(MINSTA_LJUS, n / storst);
-  }
-
-  /* Så många strimmor får plats i den längsta strålen. Alla strålar delar
-     mått, annars gick de inte att jämföra. */
   function tak(antal){
     return Math.max(MINSTA_TAK, ...GENRER.map(g => (antal && antal[g]) || 0));
   }
 
-  /* Publiken ritas i kod, så att ingen bild laddas. Slumpen har ett fast frö:
-     samma publik varje gång, annars byttes den ut vid varje tryck. */
-  function publik(){
-    let fro = 7;
-    const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647;
-    const lager = (steg, skala, bas) => {
-      /* Golvet under axlarna fylls, annars lyser det mellan kropparna. */
-      let huvud = 'M-20 ' + (bas + 58) + 'H2020V200H-20z', armar = '';
-      for (let x = -20; x < 2020; x += steg * (.72 + slump() * .5)){
-        const s = skala * (.88 + slump() * .26), y = bas + slump() * 16, r = 10 * s;
-        const t = n => n.toFixed(1);
-        huvud += 'M' + t(x - r) + ' ' + t(y) + 'a' + t(r) + ' ' + t(r * 1.16) + ' 0 1 1 ' + t(2 * r) + ' 0a' + t(r) + ' ' + t(r * 1.16) + ' 0 1 1 ' + t(-2 * r) + ' 0z' +
-          'M' + t(x - 24 * s) + ' 200V' + t(y + 30 * s) + 'q2 ' + t(-14 * s) + ' ' + t(18 * s) + ' ' + t(-17 * s) + 'h' + t(12 * s) + 'q' + t(16 * s) + ' 3 ' + t(18 * s) + ' ' + t(17 * s) + 'V200z';
-        const val = slump();
-        const arm = (sida, hog) => {
-          const ax = x + sida * 19 * s, ay = y + 22 * s, ex = ax + sida * (6 + slump() * 8) * s, ey = ay - (20 + slump() * 8) * s;
-          const hx = ex - sida * (2 + slump() * 12) * s, hy = ey - hog * s;
-          armar += 'M' + t(ax) + ' ' + t(ay) + 'L' + t(ex) + ' ' + t(ey) + 'L' + t(hx) + ' ' + t(hy);
-          huvud += 'M' + t(hx - 5 * s) + ' ' + t(hy) + 'a' + t(5 * s) + ' ' + t(6 * s) + ' 0 1 1 ' + t(10 * s) + ' 0a' + t(5 * s) + ' ' + t(6 * s) + ' 0 1 1 ' + t(-10 * s) + ' 0z';
-        };
-        if (val < .5) arm(val < .25 ? 1 : -1, 26 + slump() * 12);
-        if (val < .16 || val > .9){ arm(-1, 24 + slump() * 14); arm(1, 24 + slump() * 14); }
-      }
-      return '<path d="' + huvud + '" fill="currentColor"/><path d="' + armar + '" fill="none" stroke="currentColor" stroke-width="' + (7.5 * skala).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>';
-    };
-    const svg = (klass, inre) => '<svg class="' + klass + '" viewBox="0 0 2000 200" preserveAspectRatio="xMidYMax slice">' + inre + '</svg>';
-    return '<div class="rigg-publik" aria-hidden="true">' + svg('publik-bak', lager(40, .8, 92)) + svg('publik-fram', lager(54, 1.12, 118)) + '</div>';
+  /* Hur många högtalare i bredd staplarna ska ha för att högtalarna ska bli
+     så stora som möjligt, när den högsta stapeln har så här många släpp.
+     Alla staplar delar mått, annars gick de inte att jämföra. */
+  function kolumner(hogst, bredd, hojd){
+    let bast = 1, storst = 0;
+    for (let k = 1; k <= 8; k++){
+      const sida = Math.min(bredd / k, hojd / Math.ceil(hogst / k));
+      if (sida > storst + .5){ bast = k; storst = sida; }
+    }
+    return bast;
   }
-  const PUBLIK = publik();
+  /* En stapels mått på en vanlig mobil och en vanlig dator. Bara till för
+     att välja antalet i bredd, den exakta storleken räknar stil.css ut. */
+  const MOBIL = [60, 250], DATOR = [235, 380], KOMPAKT_MOBIL = [60, 120], KOMPAKT_DATOR = [235, 190];
 
-  /* En moving head: bygeln sitter fast i trussen, huvudet och ljuset vrider
-     sig tillsammans. scen.js riktar armen (data-arm). */
-  const BYGEL = '<svg class="rigg-bygel" viewBox="0 0 60 64" aria-hidden="true">' +
-    '<path d="M22 0h16v9H22z" fill="#3C3C47"/><path d="M8 9h44v6H8z" fill="#50505C"/>' +
-    '<path d="M8 14h7v24H8zM45 14h7v24h-7z" fill="#3C3C47"/></svg>';
-  const HUVUD = '<svg class="rigg-huvud" viewBox="0 0 60 64" aria-hidden="true">' +
-    '<path d="M18 10h24l5 36q-17 10-34 0z" fill="#50505C"/><path d="M18 10h24l1 7H17z" fill="#77778A"/><path d="M15 32h30l1 6H14z" fill="#34343D"/>' +
-    '<ellipse class="rigg-lins" cx="30" cy="48" rx="15" ry="5"/></svg>';
+  const publik = hoppar => window.hardlistScen ? window.hardlistScen.publik(null, hoppar) : '';
 
   /* Samma regel som sidfotens statusrad i ram.js, så att de två aldrig
      säger olika. Ett avbrott i status.json ändrar den inte: det betyder att
@@ -114,41 +84,38 @@
     return basta;
   }
 
-  /* Siffran på väggen i två lager: ett svagt som alltid syns, och ett som
-     bara tänds där en stråle går. */
-  function vagg(n){
-    return '<div class="rigg-vagg" aria-hidden="true"><span class="vagg-bas" data-tal="' + n + '">' + n + '</span></div>' +
-      '<div class="rigg-vagg vagg-ljus" aria-hidden="true"><span data-tal="' + n + '">' + n + '</span></div>';
-  }
-
   function markup(o){
     o = o || {};
-    const bom = '<div class="rigg-bom" aria-hidden="true"></div>';
+    const klass = 'rigg' + (o.kompakt ? ' rigg-kompakt' : '');
+    const fond = '<span class="rigg-fond" aria-hidden="true"></span>';
     /* Medan Försök igen hämtar syns det att något händer. Raden kan ta
        fokus, så att den som tryckte inte tappar sin plats på sidan. */
     if (o.laddar){
-      return '<div class="rigg rigg-fel rigg-laddar' + (o.kompakt ? ' rigg-kompakt' : '') + '">' + bom +
+      return '<div class="' + klass + ' rigg-fel rigg-laddar">' + fond + publik() +
         '<p class="rigg-besked" role="status" tabindex="-1" data-fokus="laddar">Hämtar releaserna.</p></div>';
     }
     if (o.fel){
-      return '<div class="rigg rigg-fel' + (o.kompakt ? ' rigg-kompakt' : '') + '">' + bom +
+      return '<div class="' + klass + ' rigg-fel">' + fond + publik() +
         '<p class="rigg-besked">Releaserna gick inte att hämta. ' +
         '<button class="chip rigg-forsok" type="button" data-genre="forsok">Försök igen</button></p></div>';
     }
     const { summa, antal } = rakna(o.releaser);
     const vald = GENRER.includes(o.vald) ? o.vald : null;
+    const forra = GENRER.includes(o.forra) ? o.forra : null;
+    const byte = o.tands || (forra && !vald);
     const hogst = tak(antal);
-    const lampor = GENRER.map((g, i) => {
+    const km = kolumner(hogst, ...(o.kompakt ? KOMPAKT_MOBIL : MOBIL)), kd = kolumner(hogst, ...(o.kompakt ? KOMPAKT_DATOR : DATOR));
+    const staplar = GENRER.map((g, i) => {
       const n = antal[g];
       return '<button class="rigg-lampa' + (o.tands === g ? ' tands' : '') + '" type="button" data-genre="' + g + '"' + (n ? '' : ' data-av') +
-        ' style="--g:var(--' + g + ');--l:' + langd(n, antal).toFixed(3) + ';--n:' + n + ';--tak:' + hogst + ';--i:' + i + '"' +
-        ' aria-pressed="' + (vald === g) + '" aria-label="' + GENRE_NAMN[g] + ', ' + n + ' släpp">' + BYGEL +
-        '<span class="rigg-arm" data-arm="' + g + '" aria-hidden="true">' +
-          '<span class="rigg-kagla"><i class="k-dis"></i><i class="k-ljus"></i></span>' + HUVUD +
-        '</span>' +
+        ' style="--g:var(--' + g + ');--i:' + i + '"' +
+        ' aria-pressed="' + (vald === g) + '" aria-label="' + GENRE_NAMN[g] + ', ' + n + ' släpp">' +
         '<span class="rigg-skylt" aria-hidden="true">' +
           '<b data-tal="' + n + '">' + n + '</b>' +
           '<span class="rigg-namn">' + GENRE_NAMN[g] + '</span>' +
+        '</span>' +
+        '<span class="rigg-stapel" aria-hidden="true">' +
+          [...Array(n)].map((_, j) => '<i style="--rad:' + Math.floor(j / kd) + '"><b></b></i>').join('') +
         '</span>' +
         '</button>';
     }).join('');
@@ -156,19 +123,15 @@
     const upp = uppdateradText(o.status);
     const lever = summa
       ? '<p class="rigg-lever">' +
-          (upp ? '<span><i class="rigg-puls" aria-hidden="true"></i><b>' + upp + '</b></span>' : '') +
+          (upp ? '<span><b>' + upp + '</b></span>' : '') +
           (nytt ? '<span>Senast in: ' + esc(nytt.title || nytt.titel || '') + ', ' + esc(artister(nytt.artist)) + '</span>' : '') +
         '</p>'
       : '<p class="rigg-lever"><span>Inga släpp de senaste sju dagarna.</span></p>';
-    /* Den stora siffran på väggen bakom är dekor: den syns bara där ljuset
-       träffar den. Siffran man ska läsa står i texten under lamporna. */
-    return '<div class="rigg' + (vald ? ' har-val' : '') + (o.kompakt ? ' rigg-kompakt' : '') + (o.intro ? ' intro' : '') + (o.tands ? ' slag' : '') + '"' +
-      (vald ? ' style="--vald:var(--' + vald + ')"' : '') + '>' +
-      '<div class="rigg-ram">' + bom +
-        '<div class="rigg-lampor" role="group" aria-label="Visa genre">' + lampor + '</div>' +
-      '</div>' +
-      vagg(vald ? antal[vald] : summa) +
-      PUBLIK +
+    const stil = '--km:' + km + ';--rm:' + Math.ceil(hogst / km) + ';--kd:' + kd + ';--rd:' + Math.ceil(hogst / kd) +
+      (vald ? ';--vald:var(--' + vald + ')' : '') +
+      (byte ? ';--forra:var(--' + (forra || 'orange') + ');--fran:' + GENRER.indexOf(vald || forra) : '');
+    return '<div class="' + klass + (vald ? ' har-val' : '') + (o.intro ? ' intro' : '') + (byte ? ' slag' : '') + '" style="' + stil + '">' +
+      fond + publik(o.intro || byte) +
       '<div class="rigg-fot">' +
         '<div class="rigg-topp">' +
           '<span class="rigg-antal" data-tal="' + summa + '">' + summa + '</span>' +
@@ -177,6 +140,7 @@
         '</div>' +
         lever +
       '</div>' +
+      '<div class="rigg-lampor" role="group" aria-label="Visa genre">' + staplar + '</div>' +
     '</div>';
   }
 
@@ -205,16 +169,14 @@
     o = o || {};
     const aktiv = document.activeElement;
     const nyckel = aktiv && el.contains(aktiv) ? (aktiv.dataset.genre || aktiv.dataset.fokus || null) : null;
-    /* Showen börjar bara första gången riggen ritas med intro, och lampan
-       som just valts tänds på nytt. Övriga omritningar står still. */
+    /* Väggen byggs bara första gången riggen ritas med intro, och hallen
+       byter färg bara när valet ändrats. Övriga omritningar står still. */
     const forsta = !el.dataset.ritad;
-    const tands = o.vald && o.vald !== el.dataset.vald ? o.vald : null;
-    el.innerHTML = markup(Object.assign({}, o, { intro: o.intro && forsta && !o.fel && !o.laddar, tands }));
+    const forra = forsta ? '' : el.dataset.vald;
+    const tands = o.vald && !forsta && o.vald !== forra ? o.vald : null;
+    el.innerHTML = markup(Object.assign({}, o, { intro: o.intro && forsta && !o.fel && !o.laddar, tands, forra: o.vald === forra ? '' : forra }));
     if (!o.fel && !o.laddar){ el.dataset.ritad = '1'; el.dataset.vald = o.vald || ''; }
     if (o.intro && forsta && !o.fel && !o.laddar) raknaUpp(el);
-    /* Lamporna är nya element efter varje omritning. scen.js ger dem samma
-       vinkel som de hade, så att de inte hoppar tillbaka vid ett tryck. */
-    if (window.hardlistScen) window.hardlistScen.samla();
     if (nyckel){
       const mal = el.querySelector('[data-genre="' + nyckel + '"]:not([hidden])') ||
         el.querySelector('.rigg-lampa, .rigg-forsok, [data-fokus]');
@@ -241,5 +203,5 @@
     } catch(e){ return null; }
   }
 
-  window.hardlistRigg = { rakna, langd, markup, rita, uppdateradText, spara, sparad };
+  window.hardlistRigg = { rakna, kolumner, markup, rita, uppdateradText, spara, sparad };
 })();

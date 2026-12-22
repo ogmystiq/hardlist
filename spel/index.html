@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hardlist.se/spel/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#FF4D12">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HARDLIST">
@@ -31,19 +31,21 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-22">
-<script src="/scen.js?v=2026-12-22"></script>
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-22b">
+<script src="/scen.js?v=2026-12-22b"></script>
 <style>
-/* Samma tre banor som på startsidan, men högre och med reglerna i text.
-   Under dem topplistan och badgesen som stora rader. */
-.sp{display:flex;flex-direction:column;gap:30px}
-.sp .bana{padding-top:26px;padding-bottom:24px;gap:9px}
-.sp .bana-text{font-size:15px}
-.sp-rader{display:flex;flex-direction:column}
+/* Samma tre plattor som på startsidan, men med reglerna i text. Under dem
+   topplistan och badgesen som stora rader. */
+.sidhuvud{margin-bottom:0}
+.sp-rader{display:flex;flex-direction:column;padding-top:40px}
+.sp-rader .storrad-namn{font-stretch:104%;font-size:40px}
+.bana-text{max-width:44ch}
 @media (min-width:860px){
-  .sp{gap:64px}
-  .sp .bana{padding-bottom:44px}
-  .sp .bana-text{font-size:17px;max-width:34ch}
+  .sp-rader{padding-top:110px}
+  .sp-rader .storrad{min-height:190px}
+  .sp-rader .storrad-namn{font-stretch:124%;font-size:clamp(70px,8vw,124px)}
+  .sp-rader .storrad-under{font-size:21px}
 }
 </style>
 </head>
@@ -65,34 +67,36 @@
 
 <main class="sida" id="innehall">
 
-  <div class="sidhuvud lasrar-ram">
-    <div class="lasrar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sidhuvud" style="--nasta-falt:var(--djup)">
     <h1 style="--tecken:4">Spel</h1>
     <p class="ingress">En fråga och en låt om dagen, samma för alla, och fritt spel med tusentals låtar.</p>
   </div>
 
   <div class="sp">
-    <div class="banor banor-hoga">
-      <a class="bana lyser" href="/quiz/" aria-labelledby="fragaRubrik fragaLank">
-        <span class="lyser-fond" aria-hidden="true"></span>
+    <div class="banor">
+      <a class="bana" href="/quiz/" aria-labelledby="fragaRubrik fragaLank">
         <span data-motiv="klocka" aria-hidden="true"></span>
-        <h2 id="fragaRubrik">Dagens fråga</h2>
-        <p class="bana-text">En fråga om scenen varje dag. Med konto har du 30 sekunder på dig och samlar poäng till topplistan. På fredagar är frågan en låt, och den ger dubbla poäng.</p>
-        <span class="bana-lank" id="fragaLank">Öppna frågan</span>
+        <div class="bana-inre">
+          <h2 id="fragaRubrik">Dagens fråga</h2>
+          <p class="bana-text">En fråga om scenen varje dag. Med konto har du 30 sekunder på dig och samlar poäng till topplistan. På fredagar är frågan en låt, och den ger dubbla poäng.</p>
+          <span class="bana-lank" id="fragaLank">Öppna frågan</span>
+        </div>
       </a>
-      <a class="bana lyser" href="/latspel/" aria-labelledby="latRubrik latLank">
-        <span class="lyser-fond" aria-hidden="true"></span>
+      <a class="bana" href="/latspel/" aria-labelledby="latRubrik latLank">
         <span data-motiv="kick" aria-hidden="true"></span>
-        <h2 id="latRubrik">Dagens låt</h2>
-        <p class="bana-text">En låt om dagen, samma för alla. Första klippet är en halv sekund, och fyra alternativ att välja på. Ju kortare klipp, desto fler poäng.</p>
-        <span class="bana-lank" id="latLank">Gissa låten</span>
+        <div class="bana-inre">
+          <h2 id="latRubrik">Dagens låt</h2>
+          <p class="bana-text">En låt om dagen, samma för alla. Första klippet är en halv sekund, och fyra alternativ att välja på. Ju kortare klipp, desto fler poäng.</p>
+          <span class="bana-lank" id="latLank">Gissa låten</span>
+        </div>
       </a>
-      <a class="bana lyser" href="/fritt-spel/" aria-labelledby="frittRubrik frittLank">
-        <span class="lyser-fond" aria-hidden="true"></span>
+      <a class="bana" href="/fritt-spel/" aria-labelledby="frittRubrik frittLank">
         <span data-motiv="trappa" aria-hidden="true"></span>
-        <h2 id="frittRubrik">Fritt spel</h2>
-        <p class="bana-text">Känn igen låten på en halv sekund, med sex försök. Spela fritt, eller rankat mot andra.</p>
-        <span class="bana-lank" id="frittLank">Spela fritt</span>
+        <div class="bana-inre">
+          <h2 id="frittRubrik">Fritt spel</h2>
+          <p class="bana-text">Känn igen låten på en halv sekund, med sex försök. Spela fritt, eller rankat mot andra.</p>
+          <span class="bana-lank" id="frittLank">Spela fritt</span>
+        </div>
       </a>
     </div>
 

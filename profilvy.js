@@ -205,7 +205,7 @@
         ? '<button class="pf-bild" type="button" data-bild aria-label="Byt profilbild">' + bildDel +
           '<span class="pf-kamera" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>'
         : '<span class="pf-bild">' + bildDel + '</span>') +
-      '<div class="pf-namnrad"><' + namnTagg + ' class="pf-namn' + rankatKlass(p) + '">' + esc(p.namn) + '</' + namnTagg + '>' +
+      '<div class="pf-namnrad"><' + namnTagg + ' class="pf-namn' + rankatKlass(p) + '" style="--tecken:' + Math.max(8, String(p.namn).length) + '">' + esc(p.namn) + '</' + namnTagg + '>' +
         (b ? '<button class="pf-badgeknapp bm-yta" type="button" data-namnbadge aria-label="Badge vid namnet: ' + esc(b.namn) + '">' + B.medaljHtml(b, true, 32) + '</button>' : '') +
       '</div>' +
       '<span class="pf-rang">' + esc(p.rang) + ', ' + tal(p.poang) + ' poäng</span>' +
