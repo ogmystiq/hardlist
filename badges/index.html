@@ -53,6 +53,7 @@
 .ab-badge{display:flex;align-items:flex-start;gap:18px}
 .ab-badge .bm{width:72px !important;height:72px !important}
 .ab-text{font-size:16px;line-height:1.45;color:var(--text-2)}
+.ab-senare{font-weight:700;color:var(--text)}
 
 @media (min-width:860px){
   .ab{gap:130px;padding-block:80px 150px}
@@ -168,7 +169,15 @@
   /* Hemliga visas som ett frågetecken för alla som inte har tagit dem.
      Inloggade som har tagit en ser den öppet. Utgångna syns bara för den som
      har dem. */
-  function rita(egna){
+  let mina = {};
+  /* Duellanten och Obesegrad vinns i rankat. Så länge rankat är gömt i
+     data/installningar.json går de inte att ta, och då ska det stå. */
+  let rankatPa = true;
+  function senare(b){
+    return !mina[b.id] && (b.kommer || (!rankatPa && (b.id === 'duell' || b.id === 'obesegrad')));
+  }
+  function rita(){
+    const egna = mina;
     $('ab-grupper').innerHTML = B.GRUPPER.map(function(g){
       const lista = B.BADGES.filter(function(b){ return b.grupp === g.id && (!b.utgatt || egna[b.id]); });
       return '<section class="ab-grupp" aria-labelledby="ab-' + g.id + '">' +
@@ -179,19 +188,22 @@
           return '<div class="ab-badge bm-yta">' + B.medaljHtml(b, oppen, 72) +
             '<span class="ab-badge-text"><span class="ab-namn">' + esc(u.namn) + '</span>' +
             '<span class="ab-text">' + esc(u.text) + '</span>' +
-            '<span class="ab-liten">' + esc(b.niva) + '</span></span></div>';
+            '<span class="ab-liten">' + esc(b.niva) + (senare(b) ? '. <span class="ab-senare">Kommer senare.</span>' : '') + '</span></span></div>';
         }).join('') + '</div></section>';
     }).join('');
   }
-  rita({});
+  rita();
+
+  fetch('/data/installningar.json', { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    .then(function(d){ rankatPa = !!(d && d.rankat === true); if (!rankatPa) rita(); });
 
   const K = window.hardlistKonto;
   if (K && K.inloggad()){
     K.rpc('profil_min').then(function(p){
       if (!p || !p.badges) return;
-      const egna = {};
-      p.badges.forEach(function(x){ egna[x.id] = true; });
-      if (B.BADGES.some(function(b){ return (b.hemlig || b.utgatt) && egna[b.id]; })) rita(egna);
+      p.badges.forEach(function(x){ mina[x.id] = true; });
+      if (B.BADGES.some(function(b){ return (b.hemlig || b.utgatt || b.kommer || b.id === 'duell' || b.id === 'obesegrad') && mina[b.id]; })) rita();
     }).catch(function(){});
   }
 })();

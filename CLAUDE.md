@@ -290,6 +290,9 @@ längre. Det Jonte sagt, och som gäller:
   - Facit står alltid överst under hallen, med Nästa låt direkt efter, och
     sidan rullas upp till hallen.
   - Reglerna är högst två korta meningar före start. Resten ligger längst ner.
+  - I fritt spel ska högtalaren, genrerna, svårigheten och Börja spela synas
+    ovanför menyn på en mobil från 640 px höjd. Startläget krymper med skärmens
+    höjd (`svh`), spelet gör det inte.
   - Plattorna på startsidan och `/spel/` visar samma klocka och högtalare
     (`MOTIV` i `scen.js`), så att man känner igen sig. Ändras det ena ändras
     det andra.
@@ -359,8 +362,9 @@ och det kräver att flera är inne samtidigt. Koden och databasen är orörda. N
 det finns spelare: ändra `"rankat": false` till `"rankat": true` i samma fil.
 Då kommer valet i fritt spel, knappen och listan på topplistan och raden i
 reglerna tillbaka av sig själva. Allt annat än exakt `true` räknas som av.
-Duellanten och Obesegrad går inte att ta medan rankat är gömt, men de syns
-bland badgesen.
+Duellanten och Obesegrad går inte att ta medan rankat är gömt. De syns bland
+badgesen med texten Kommer senare, som försvinner av sig själv när rankat slås
+på.
 
 Quizfrågorna ligger i databasen, inte i repot. Se **Quizet** nedan.
 

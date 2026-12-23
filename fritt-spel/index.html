@@ -215,6 +215,18 @@
 .rk-latar .m{text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums}
 .rk-latar .huvud{min-height:32px;font-size:14px;color:var(--text-2)}
 
+/* Innan man börjat ska högtalaren, valen och knappen rymmas ovanför menyn.
+   Måtten följer skärmens höjd: fulla från 820 px, minst vid 640. Med svh står
+   de still när webbläsarens egna rader fälls in. Bara startläget krymper, så
+   att högtalaren är lika stor som förut när man spelar. */
+@media (max-width:859px){
+  .fs:not(.spelar,.slut,.fs-lage-rankat) .fs-topp{--hog:clamp(122px,calc(50svh - 198px),min(55vw,220px));--publik:clamp(44px,calc(4.4svh + 16px),52px)}
+  .fs-val{gap:clamp(6px,calc(5.6svh - 30px),16px);padding-top:clamp(6px,calc(5.6svh - 30px),14px)}
+  .fs-val .fs-genre{min-height:clamp(50px,7.8svh,64px)}
+  .fs-val .fs-niva{min-height:clamp(46px,calc(5.6svh + 10px),56px);row-gap:clamp(3px,calc(1.7svh - 8px),6px);padding-block:clamp(3px,calc(1.7svh - 8px),6px)}
+  .fs-val .fs-borja{min-height:clamp(52px,calc(8.9svh - 5px),68px)}
+}
+
 @media (min-width:860px){
   .fs-lagen{margin-top:28px}
   .fs-lagen button{min-height:76px;font-stretch:108%;font-size:27px}
@@ -328,8 +340,8 @@
         <button class="fs-niva" type="button" role="radio" data-niva="svar" aria-checked="false"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Svår</button>
         <button class="fs-niva" type="button" role="radio" data-niva="expert" aria-checked="false"><span class="fs-staplar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Expert</button>
       </div>
-      <p class="fs-liten"><b id="fsNivaText" aria-live="polite"></b> Du hör först en halv sekund. Vet du inte får du höra mer, men då är låten värd mindre.</p>
       <button class="knapp fs-borja" id="fsBorja" type="button">Börja spela</button>
+      <p class="fs-liten"><b id="fsNivaText" aria-live="polite"></b> Du hör först en halv sekund. Vet du inte får du höra mer, men då är låten värd mindre.</p>
       <p class="q-volym-not" id="fsVolym" hidden>Volymen styr du med knapparna på sidan av telefonen.</p>
       <p class="fs-liten" id="fsKonto"></p>
     </section>
@@ -823,7 +835,11 @@
     nyRunda();
   }
 
-  $('fsNasta').addEventListener('click', nyRunda);
+  /* Knappen sitter under facit, så på en telefon har man rullat ner till den. */
+  $('fsNasta').addEventListener('click', function(){
+    if (scrollY > 30) scrollTo({ top: 0 });
+    nyRunda();
+  });
   $('fsByt').addEventListener('click', function(){ visaVal(); scrollTo({ top: 0 }); });
   $('fsBorja').addEventListener('click', borja);
 

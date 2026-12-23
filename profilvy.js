@@ -131,6 +131,13 @@
     return a.andel + ' % av spelarna har den.';
   }
 
+  /* Duellanten och Obesegrad vinns i rankat och går inte att ta så länge
+     rankat är gömt i data/installningar.json. */
+  let rankatPa = true;
+  fetch('/data/installningar.json', { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    .then(function(d){ rankatPa = !!(d && d.rankat === true); });
+
   function badgeArk(p, id){
     const b = B.hitta(id);
     if (!b) return;
@@ -140,6 +147,7 @@
     let status;
     if (tagen) status = 'Tagen ' + datum(tagen) + '.';
     else if (b.kommer) status = 'Kommer med nya låtspelet och fritt spel.';
+    else if (!rankatPa && (id === 'duell' || id === 'obesegrad')) status = 'Kommer senare.';
     else if (b.hemlig) status = 'Hemlig. Visas när du har tagit den.';
     else status = 'Inte tagen än.';
     const andel = andelText(p, b, !!tagen);
