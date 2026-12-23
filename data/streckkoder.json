@@ -623,45 +623,21 @@
       "datum": "2026-12-22",
       "spotify": "https://open.spotify.com/album/5M3fTE5uXL33iSqqO9hTQ4",
       "kollad": "2026-12-22"
+    },
+    "8721569931667": {
+      "titel": "Plugged Up My Beats",
+      "datum": "2026-12-23",
+      "spotify": "https://open.spotify.com/album/7xmOepPtOKtfKktwFElAG6",
+      "kollad": "2026-12-23"
+    },
+    "5404027354569": {
+      "titel": "Limitless",
+      "datum": "2026-12-23",
+      "spotify": "https://open.spotify.com/album/2cUxIq5Gyof3V4QNJH7pFM",
+      "kollad": "2026-12-23"
     }
   },
   "avvisade": {
-    "700074248192": {
-      "titel": "MOONFALL",
-      "fran": [
-        "Ghost Stories"
-      ],
-      "datum": "2026-11-22",
-      "skal": "UPC-träff med fel artist: Ghost Stories (0f6IdRPXns48vq9xYvhUW1)",
-      "kollad": "2026-11-23"
-    },
-    "700074255688": {
-      "titel": "closer",
-      "fran": [
-        "Ghost Stories"
-      ],
-      "datum": "2026-11-22",
-      "skal": "UPC-träff med fel artist: Ghost Stories (0f6IdRPXns48vq9xYvhUW1)",
-      "kollad": "2026-11-23"
-    },
-    "700074113742": {
-      "titel": "Sentry",
-      "fran": [
-        "Level One"
-      ],
-      "datum": "2026-11-22",
-      "skal": "UPC-träff med fel artist: LEVEL ONE (24pY1WS32uD2TlsdTG9IeG)",
-      "kollad": "2026-11-23"
-    },
-    "5064159030023": {
-      "titel": "Dóciles Medidas",
-      "fran": [
-        "Requiem"
-      ],
-      "datum": "2026-11-22",
-      "skal": "UPC-träff med fel artist: Kali Kamaq (1JUbbld2PcQwS8RG94mIDo), Requiem. (3XqEkct0CvX9kxClpflmBO)",
-      "kollad": "2026-11-23"
-    },
     "711641408406": {
       "titel": "NENA YO QUIERO",
       "fran": [
@@ -1300,6 +1276,24 @@
       "datum": "2026-12-21",
       "skal": "UPC-träff med fel artist: CAELUM (3pmcV50p5PlJI3eVcKIaFj)",
       "kollad": "2026-12-22"
+    },
+    "722159422358": {
+      "titel": "Niña de ibiza (Remix)",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-22",
+      "skal": "UPC-träff med fel artist: fénix (3JwyFK2lKymiOo0vPtSe4i)",
+      "kollad": "2026-12-23"
+    },
+    "722110372159": {
+      "titel": "THINGS YOU DO",
+      "fran": [
+        "The Vision"
+      ],
+      "datum": "2026-12-18",
+      "skal": "ingen UPC-träff, och titeln saknas bland The Visions senaste på Spotify",
+      "kollad": "2026-12-23"
     }
   }
 }

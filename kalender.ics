@@ -6,7 +6,7 @@ X-WR-CALDESC:Bekräftade hard dance-event. Uppdateras automatiskt.
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:2026-10-17-timetwister@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20261017
 DTEND;VALUE=DATE:20261018
 SUMMARY:Timetwister
@@ -18,19 +18,8 @@ URL:https://www.tickster.com/se/sv/events/m2627u9wlmnzwup/2026-10-17/time
  twister-17-oktober
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-06-monday-bar-halloween-cruise@hardlist.se
-DTSTAMP:20261222T051352Z
-DTSTART;VALUE=DATE:20261106
-DTEND;VALUE=DATE:20261108
-SUMMARY:Monday Bar Halloween Cruise
-LOCATION:Birka Gotland\, Stockholm\, SE
-DESCRIPTION:6–7 november. Egen black floor för de hårdare stilarna.\n
- https://www.mondaybar.com/
-URL:https://www.mondaybar.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-11-14-rebellion-indoor-break-the-system@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
 SUMMARY:REBELLiON Indoor — Break The System
@@ -41,7 +30,7 @@ URL:https://www.jointherebellion.nl/en/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-21-deztination@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:Deztination
@@ -52,109 +41,177 @@ URL:https://www.tickster.com/se/sv/events/3xagkl1jkl1dh98/2026-11-21/dezt
  ination-presents-wolf-city
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-11-thunderdome@hardlist.se
-DTSTAMP:20261222T051352Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261213
-SUMMARY:Thunderdome
-LOCATION:AFAS Dome\, Antwerpen\, BE
-DESCRIPTION:11–12 december. Hardcore-varumärket som startade 1992 och 
- byggde hela gabberkulturen. Hela scenen samlas\, från early till terror.
- \nhttps://www.thunderdome.com/
-URL:https://www.thunderdome.com/
+UID:2027-01-01-gearbox-the-grand-tour-finland@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Gearbox – The Grand Tour Finland
+LOCATION:Vanha Ylioppilastalo\, Helsingfors\, FI
+DESCRIPTION:Lil Texas\, So Juice\, Anderex\, Deezl\, BMBERJCK\, Miia Sola
+ r\, Hardravers\, Yugimas\, Sasha F\, Bionator Project\, Arkestra och Emti
+ ty. 20.00 till 04.00. 18 år.\nhttps://biletti.fi/e/ravespace-presents-ge
+ arbox-the-grand-tour-finland-helsinki
+URL:https://biletti.fi/e/ravespace-presents-gearbox-the-grand-tour-finlan
+ d-helsinki
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-08-elusion-festival-whispers-of-valhalla@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270110
+SUMMARY:Elusion Festival – Whispers of Valhalla
+LOCATION:SJF Bank Arena\, Odense\, DK
+DESCRIPTION:Två kvällar med bland andra D-Sturb på fredagen och Angerf
+ ist\, Gunz For Hire\, Dimitri K och MC Robs.\nhttps://elusionevents.com/t
+ ickets
+URL:https://elusionevents.com/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-hard-musikk-bass-cave@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Hard Musikk: Bass Cave
+LOCATION:Labyrinth\, Oslo\, NO
+DESCRIPTION:Killswitch\, Hyprdrve\, Refelct b2b Svane\, Markz\, Fade och 
+ MC Ruud. 21.00 till 03.00. 20 år.\nhttps://billet.to/2104289-clubbingno
+URL:https://billet.to/2104289-clubbingno
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-16-supremacy-return-to-the-classics@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Supremacy – Return to the Classics
 LOCATION:Jaarbeurs\, Utrecht\, NL
-DESCRIPTION:\nhttps://www.mastersofhardcore.com/events/supremacy-2027-ret
- urn-to-the-classics/
-URL:https://www.mastersofhardcore.com/events/supremacy-2027-return-to-the
- -classics/
+DESCRIPTION:Raw från åren då stilen tog form\, som liveset.\nhttps://w
+ ww.supremacyclassics.nl/
+URL:https://www.supremacyclassics.nl/
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-30-sana-duri@hardlist.se
-DTSTAMP:20261222T051352Z
+UID:2027-01-30-sana-duri-the-great-alignment@hardlist.se
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
-SUMMARY:Sana Duri
+SUMMARY:Sana Duri – The Great Alignment
 LOCATION:Åby Arena\, Mölndal\, SE
-DESCRIPTION:Lineup är inte annonserad ännu.\nhttps://sanaduri.se/
-URL:https://sanaduri.se/
+DESCRIPTION:Headhunterz\, Da Tweekaz\, Audiotricz\, Sound Rush\, D-Block 
+ & S-te-Fan\, Ran-D\, Act of Rage vs D-Sturb\, Regain vs Rejecta vs Unreso
+ lved\, Evil Activities vs Korsakoff\, Max Enforcer\, Kemal\, Mish och MC 
+ Villain. Fyra scener\, 12.00 till 01.00. 18 år.\nhttps://secure.tickster
+ .com/sv/47kznw2g1bzjdv6
+URL:https://secure.tickster.com/sv/47kznw2g1bzjdv6
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-06-zaandam@hardlist.se
-DTSTAMP:20261222T051352Z
+UID:2027-02-06-zaandam-the-fortress-of-faith@hardlist.se
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
-SUMMARY:Zaandam
+SUMMARY:Zaandam – The Fortress of Faith
 LOCATION:Gasklockorna\, Stora Retorten\, Gävle\, SE
-DESCRIPTION:Hardstyle\, rawstyle och uptempo i Gävle. Uppkallad efter de
- n nederländska orten där den första hardstylefesten hölls år 2000.\n
- https://www.tickster.com/se/sv/events/cekbbrwuphb01c7/2027-02-06/zaandam-
- the-fortress-of-faith
+DESCRIPTION:Radera\, Wiqtory\, Freddz\, MC LilaLW och fler. 19.00 till ru
+ nt 01.00. 18 år.\nhttps://www.tickster.com/se/sv/events/cekbbrwuphb01c7/
+ 2027-02-06/zaandam-the-fortress-of-faith
 URL:https://www.tickster.com/se/sv/events/cekbbrwuphb01c7/2027-02-06/zaan
  dam-the-fortress-of-faith
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-13-nektra@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Nektra
 LOCATION:Nöjesfabriken\, Karlstad\, SE
-DESCRIPTION:\nhttps://www.tickster.com/se/sv/events/pw1tgn4jx6b8byn/2027-
- 02-13/nektra-february-13-2027
+DESCRIPTION:Lekkerfaces\, Satirized\, Adjuzt\, So Juice\, Testarossa\, Mi
+ ia Solar och Markz. 18 år.\nhttps://www.tickster.com/se/sv/events/pw1tgn
+ 4jx6b8byn/2027-02-13/nektra-february-13-2027
 URL:https://www.tickster.com/se/sv/events/pw1tgn4jx6b8byn/2027-02-13/nekt
  ra-february-13-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-26-reverze@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270228
 SUMMARY:Reverze
 LOCATION:AFAS Dome + Lotto Arena\, Antwerpen\, BE
-DESCRIPTION:26–27 februari\, AFAS Dome + Lotto Arena. Säsongsöppnaren
- . Biljetterna är inte släppta än — förhandsanmälan ger första til
- lgång.\nhttps://www.reverze.be/pre-registration
-URL:https://www.reverze.be/pre-registration
+DESCRIPTION:Temat är Disruption. Två arenor\, två kvällar.\nhttps://w
+ ww.reverze.be/tickets
+URL:https://www.reverze.be/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-12-hard-paradise@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Hard Paradise
+LOCATION:Serena Waterpark\, Esbo\, FI
+DESCRIPTION:Rave i ett äventyrsbad. Dual Damage\, Darren Styles\, Da Twe
+ ekaz\, Lekkerfaces\, OKO\, 99PRBLMZ\, Devin Wild\, Ikkhi\, Hyperverb\, BO
+ BB\, MC Robs\, Miia Solar\, MXY vs Zhaipaa och No Hero. 18.00 till 01.30.
+ \nhttps://hardparadise.fi/
+URL:https://hardparadise.fi/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-27-masters-of-hardcore@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:Masters of Hardcore
 LOCATION:Brabanthallen\, 's-Hertogenbosch\, NL
-DESCRIPTION:\nhttps://www.mastersofhardcore.com/
+DESCRIPTION:Temat är The Masterplan.\nhttps://www.mastersofhardcore.com/
 URL:https://www.mastersofhardcore.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-03-nektra-pres-overkill@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Nektra pres. Overkill
+LOCATION:A75 Event\, Johanneshov\, Stockholm\, SE
+DESCRIPTION:Kili\, Akimbo\, Missy\, Double Trouble och Fade. Värd är No
+ lz. Bara uptempo\, 22.00 till 03.00. 18 år.\nhttps://nektra.tickivo.app/
+ 890370/nektra-pres-overkill-april-3-2027
+URL:https://nektra.tickivo.app/890370/nektra-pres-overkill-april-3-2027
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-09-rebirth-festival@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270412
 SUMMARY:REBiRTH Festival
 LOCATION:Helvoirt\, NL
-DESCRIPTION:\nhttps://www.rebirth-festival.nl/
+DESCRIPTION:Över 300 artister och 20 scener\, bland dem en egen yta för
+  zaag och krach. Temat är A Neverending Story.\nhttps://www.rebirth-fest
+ ival.nl/
 URL:https://www.rebirth-festival.nl/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-09-restricted-moments-tour@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Restricted – Moments Tour
+LOCATION:Trädgår'n\, Göteborg\, SE
+DESCRIPTION:Restricted. Kvällen håller på till 04.00. 18 år.\nhttps:/
+ /www.noje.se/goteborg/evenemang/restricted-gothenburg-april-9-40645
+URL:https://www.noje.se/goteborg/evenemang/restricted-gothenburg-april-9-
+ 40645
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-05-15-harmony-of-hardcore@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:Harmony of Hardcore
-LOCATION:Erp\, NL
-DESCRIPTION:
+LOCATION:De Roost\, Erp\, NL
+DESCRIPTION:Festivalen fyller 20 år. Lineup och biljetter släpps 27 jan
+ uari.\nhttps://www.harmonyofhardcore.nl/
+URL:https://www.harmonyofhardcore.nl/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-21-soundvault-festival@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270523
 SUMMARY:Soundvault Festival
@@ -162,53 +219,94 @@ LOCATION:Hanasaaren Voimalaitos\, Helsingfors\, FI
 DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-05-21-solbrent-festival@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270523
+SUMMARY:Solbrent Festival
+LOCATION:Odderøya\, Kristiansand\, NO
+DESCRIPTION:Två scener\, en av dem för hardstyle. 18 år.\nhttps://tikk
+ io.com/events/65823-solbrent-2027
+URL:https://tikkio.com/events/65823-solbrent-2027
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-06-04-intents-festival@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270607
 SUMMARY:Intents Festival
 LOCATION:Sportpark d'n Donk\, Oisterwijk\, NL
-DESCRIPTION:\nhttps://www.intentsfestival.nl/
+DESCRIPTION:Tre dagar med camping. Temat är Gate 27.\nhttps://www.intent
+ sfestival.nl/
 URL:https://www.intentsfestival.nl/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-24-defqon-1@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270624
 DTEND;VALUE=DATE:20270628
 SUMMARY:Defqon.1
 LOCATION:Walibi Holland\, Biddinghuizen\, NL
-DESCRIPTION:24–27 juni\, fyra dagar på Holy Grounds. Temat för 2027 
- är The Deepening. Efter att 2026 ställdes in fick alla biljettinnehavar
- e välja mellan återbetalning och att behålla biljetten till 2027 — v
- alet stängde i juli. Många behöll\, så en stor del av platserna är r
- edan tagna innan försäljningen öppnar. Biljettsläpp 27 oktober för m
- edlemmar\, 31 oktober för alla.\nhttps://www.defqon1.com/
+DESCRIPTION:Fyra dagar\, temat The Deepening. Slutsålt. Q-dance har en v
+ äntelista. Många behöll sina biljetter när 2026 avbröts efter först
+ a dagen.\nhttps://www.defqon1.com/
 URL:https://www.defqon1.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-07-15-dominator@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270718
+SUMMARY:Dominator
+LOCATION:E3 Strand\, Eersel\, NL
+DESCRIPTION:Över 200 artister. Campingen öppnar på torsdagen. Biljette
+ rna släpps 25 januari klockan 19.\nhttps://www.dominatorfestival.com/
+URL:https://www.dominatorfestival.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-29-one-vision-festival@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270802
+SUMMARY:One Vision Festival
+LOCATION:Kristianstad\, SE
+DESCRIPTION:Tre festivaldagar\, 29 till 31 juli\, och camping till sönda
+ gen. Lineup är inte annonserad ännu.\nhttps://secure.tickster.com/yznlw
+ vhdn6d56gm
+URL:https://secure.tickster.com/yznlwvhdn6d56gm
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-08-27-decibel-outdoor@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270830
 SUMMARY:Decibel Outdoor
 LOCATION:Beekse Bergen\, Hilvarenbeek\, NL
-DESCRIPTION:30+ scener över hela hard dance-spektrumet.\nhttps://www.dec
- ibeloutdoor.com/
-URL:https://www.decibeloutdoor.com/
+DESCRIPTION:Festivalen fyller 25 år. Över 30 scener med alla hårda sti
+ lar.\nhttps://www.decibeloutdoor.com/tickets
+URL:https://www.decibeloutdoor.com/tickets
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-02-syndicate@hardlist.se
-DTSTAMP:20261222T051352Z
+DTSTAMP:20261223T051350Z
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
 SUMMARY:Syndicate
 LOCATION:Westfalenhallen\, Dortmund\, DE
-DESCRIPTION:Tysklands största inomhusevent för de hårdare stilarna sed
- an 2006. Fyra floors — mainstage\, hardstyle\, uptempo och early hardco
- re — med 40+ artister och upp till 20 000 besökare. Åldersgräns 16 
- år\, till skillnad från nästan allt annat i genren.\nhttps://www.syndi
- cate-festival.de/en
-URL:https://www.syndicate-festival.de/en
+DESCRIPTION:Festivalen fyller 20 år. Fyra scener: mainstage\, hardstyle\
+ , uptempo och early hardcore. Åldersgränsen är 16 år.\nhttps://www.sy
+ ndicate-festival.de/en/tickets
+URL:https://www.syndicate-festival.de/en/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-13-tr-nderdome@hardlist.se
+DTSTAMP:20261223T051350Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Trønderdome
+LOCATION:Lager11\, Trondheim\, NO
+DESCRIPTION:Lineup är inte annonserad ännu. 18 år.\nhttps://tikkio.com
+ /club-wonderland
+URL:https://tikkio.com/club-wonderland
 END:VEVENT
 END:VCALENDAR
