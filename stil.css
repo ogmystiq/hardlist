@@ -813,6 +813,9 @@ h1 em{font-style:normal}
 .hog-tal b{font-family:var(--rubrik);font-stretch:74%;font-weight:900;font-size:35px;line-height:.9;font-variant-numeric:tabular-nums}
 .hog-tal span{font-stretch:88%;font-size:14px;font-weight:650;line-height:1.1}
 .hog-text{position:relative;z-index:3;grid-column:1 / -1;min-height:26px;font-family:var(--rubrik);font-stretch:92%;font-size:19px;font-weight:850;line-height:26px;text-align:center}
+/* Dansarnas skor är lika ljusa som texten. En platta bakom gör att den går
+   att läsa när en fot svänger förbi. */
+.hog-ratt .hog-text:not(:empty){padding:3px 12px;background:var(--bg)}
 .hog.vantar .hog-ikon{opacity:.35}
 /* Utan konto räknas inga poäng, så då står det inga. */
 .hog.utan-poang .hog-poang{visibility:hidden}
@@ -1062,7 +1065,7 @@ a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-
 .tl-leder .tl-bild{width:46px;height:46px;font-size:20px}
 
 /* Din plats direkt efter ett svar: du och de närmaste i listan. */
-.tl-efter{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px;padding-top:18px;border-top:3px solid var(--yta-2);font-size:16px;line-height:1.45;color:var(--text-2)}
+.tl-efter{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-block:14px 8px;padding-top:18px;border-top:3px solid var(--yta-2);font-size:16px;line-height:1.45;color:var(--text-2)}
 .tl-efter-rubrik{font-family:var(--rubrik);font-stretch:84%;font-weight:850;font-size:21px;line-height:1.2;color:var(--text);text-wrap:balance}
 .tl-efter .q-rader{align-self:stretch}
 .tl-efter .q-rader .q-rad{min-height:62px}
@@ -1556,7 +1559,7 @@ html.ark-last{overflow:hidden}
   .tl-leder{font-size:20px}
   .tl-leder b{font-size:27px}
   .tl-leder .tl-bild{width:56px;height:56px;font-size:24px}
-  .tl-efter{margin-top:20px;padding-top:26px;font-size:18px}
+  .tl-efter{margin-block:20px 10px;padding-top:26px;font-size:18px}
   .tl-efter-rubrik{font-size:30px}
   .tl-efter .q-rader .q-rad{min-height:84px;padding-inline:12px}
   .tl-efter .q-rader .plats{width:60px}

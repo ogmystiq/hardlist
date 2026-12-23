@@ -173,6 +173,8 @@
       '<span class="rang">' + esc(r.rang) + '</span></span><span class="poang">' + tal(r.poang) + ' p</span></a></li>';
   }
 
+  const lank = '<a class="sektionslank" href="/topplista/">Hela listan</a>';
+
   /* Var svaret placerar dig. Med konto: din rad och de närmaste runt dig, för
      det är dem du kan gå om. Utan konto: vad poängen hade räckt till.
      o.poang är vad svaret gav, eller hade gett med konto. o.ny betyder att
@@ -181,33 +183,42 @@
     if (!el) return;
     const K = window.hardlistKonto, inne = !!(K && K.inloggad());
     if (!inne && !(o.ratt && o.poang > 0)){ el.innerHTML = ''; return; }
+    const ruta = (rubrik, text, knapp, vid) => {
+      el.innerHTML = '<div class="tl-efter">' + (rubrik ? '<p class="tl-efter-rubrik">' + rubrik + '</p>' : '') + '<p>' + text + '</p>' +
+        '<button class="knapp knapp-sek" type="button">' + knapp + '</button></div>';
+      el.querySelector('button').addEventListener('click', vid);
+    };
+    const loggaIn = rubrik => ruta(rubrik, 'Svaret var värt ' + poangText(o.poang) + '. Logga in, så räknas nästa och ditt namn syns på listan.', 'Logga in',
+      () => K.loggaIn().catch(() => { location.href = '/konto/'; }));
     const mala = t => {
       const lista = t.manad.lista, jag = t.manad.jag, m = manaden(t);
-      if (!inne){
-        const p = platsFor(lista, o.poang);
-        el.innerHTML = '<div class="tl-efter"><p class="tl-efter-rubrik">Med konto hade du fått ' + platsText(p) + ' i ' + m + '</p>' +
-          '<p>Svaret var värt ' + poangText(o.poang) + '. Logga in, så räknas nästa och ditt namn syns på listan.</p>' +
-          '<button class="knapp knapp-sek" type="button" data-tl-in>Logga in</button></div>';
-        el.querySelector('[data-tl-in]').addEventListener('click', () => K.loggaIn().catch(() => { location.href = '/konto/'; }));
-        return;
-      }
+      if (!inne) return loggaIn('Med konto hade du fått ' + platsText(platsFor(lista, o.poang)) + ' i ' + m);
       if (!jag){
-        el.innerHTML = '<div class="tl-efter"><p>Du syns på topplistan i ' + m + ' efter ditt första rätta svar.</p></div>';
+        /* Rätt svar men ingen plats: kontot saknar visningsnamn. */
+        if (o.ratt) ruta('', 'Välj ett visningsnamn, så samlar du poäng och syns på topplistan.', 'Välj namn', () => K.valjNamn());
+        else el.innerHTML = '<div class="tl-efter"><p>Du syns på topplistan i ' + m + ' efter ditt första rätta svar.</p>' + lank + '</div>';
         return;
       }
       const i = lista.findIndex(r => r.namn === jag.namn);
       const start = Math.max(0, Math.min(i - 1, lista.length - 3));
       const runt = i < 0 ? [jag] : lista.slice(start, start + 3);
       el.innerHTML = '<div class="tl-efter"><p class="tl-efter-rubrik">' + avstand(lista, jag, m) + '</p>' +
-        '<ol class="q-rader">' + runt.map(r => granne(r, r.namn === jag.namn)).join('') + '</ol></div>';
+        '<ol class="q-rader">' + runt.map(r => granne(r, r.namn === jag.namn)).join('') + '</ol>' + lank + '</div>';
       if (o.ny && window.hardlistRorelse){
         const min = el.querySelector('li.jag');
         if (min) hardlistRorelse.spela(min, 'lyser');
       }
       medBadges(runt, () => { o.ny = false; mala(t); });
     };
-    hamta(o.ny).then(mala).catch(() => { el.innerHTML = ''; });
+    hamta(o.ny && inne).then(mala).catch(() => { if (inne) el.innerHTML = ''; else loggaIn(''); });
   }
 
-  window.hardlistTopp = { hamta, hall, rita, efter, avstand, platsFor, platsText, snitt, manaden };
+  /* Samma sak på en enda rad, för fritt spel, där man svarar ofta. */
+  function kort(el){
+    if (!el) return;
+    hamta(true).then(t => { if (t.manad.jag) el.textContent = tolkText(avstand(t.manad.lista, t.manad.jag, manaden(t))); }).catch(() => {});
+  }
+  const tolkText = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; };
+
+  window.hardlistTopp = { hamta, hall, rita, efter, kort, avstand, platsFor, platsText, snitt, manaden };
 })();

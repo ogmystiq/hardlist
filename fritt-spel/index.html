@@ -28,7 +28,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23b">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23c">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Högtalaren i hallen är spelet: ett tryck på den startar en låt med det man
@@ -347,6 +347,7 @@
         <p class="fs-facit-lat" id="fsFacitLat"></p>
         <button class="knapp spel-nasta" id="fsNasta" type="button">Nästa låt</button>
         <p class="fs-rang" id="fsRang"></p>
+        <p class="fs-liten" id="fsPlats"></p>
         <p class="fs-liten" id="fsFacitInfo"></p>
       </div>
 
@@ -470,6 +471,7 @@
 <script src="/ram.js" defer></script>
 <script src="/ljud.js"></script>
 <script src="/spel.js?v=2026-12-23"></script>
+<script src="/topplista.js?v=2026-12-23b"></script>
 <script src="/inloggning.js"></script>
 <script>
 /* Fritt spel med sökning. Servern väljer låten, rättar gissningarna och tar
@@ -741,6 +743,8 @@
     const o = svar.konto;
     $('fsFacitInfo').textContent = o && ORAT[o.genre] && o.ratt_genre < 50 ? ORAT[o.genre] + ': ' + o.ratt_genre + ' av 50 rätt.' : '';
     $('fsRang').innerHTML = rangHtml(svar);
+    $('fsPlats').textContent = '';
+    if (svar.rang_plus > 0) hardlistTopp.kort($('fsPlats'));
     kalla(svar.lat.apple);
     ritaSumma();
     $('fsFacit').hidden = false;

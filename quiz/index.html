@@ -34,7 +34,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23b">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23c">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Klockan står i hallen och frågan direkt under. När man svarat står
@@ -72,12 +72,6 @@
 .q-fredag b{color:var(--text)}
 
 .q{display:flex;flex-direction:column;gap:30px;padding-top:34px}
-/* Topplistan. */
-.q-lista{scroll-margin-top:16px;padding-top:20px}
-.q-lista-topp{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 24px;margin-bottom:16px}
-.q-lista-topp h2{font-stretch:104%;font-size:clamp(38px,11vw,56px)}
-.q-lista-topp .q-flikar{margin-top:10px}
-
 .q-om{display:flex;flex-direction:column;gap:14px;padding-top:26px;font-size:17px;line-height:1.55;color:var(--text-2)}
 .q-om h2{font-size:34px;color:var(--text)}
 
@@ -97,10 +91,6 @@
   .q-uppmaning p{font-size:18px}
   .q-uppmaning .knapp{flex:none;align-self:center}
   .q{gap:56px;padding-top:56px}
-  .q-lista{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 72px;align-items:start}
-  .q-lista > *{grid-column:2}
-  .q-lista-topp{grid-column:1;grid-row:1 / 3;position:sticky;top:36px;margin:0}
-  .q-lista-topp h2{font-stretch:88%;font-size:clamp(46px,4.6vw,72px)}
   .q-om{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);max-width:none;gap:16px 72px;padding-top:40px;font-size:19px}
   .q-om > *{grid-column:2}
   .q-om h2{grid-column:1;grid-row:1 / 3;font-size:clamp(46px,4.6vw,72px)}
@@ -148,17 +138,12 @@
       </span>
     </a>
 
-    <section class="q-lista" id="topplistan" aria-labelledby="qListaRubrik">
-      <div class="q-lista-topp">
-        <h2 id="qListaRubrik">Topplistan</h2>
-        <a class="sektionslank" href="/topplista/">Alla spel och hela listan</a>
-        <div class="q-flikar" id="qFlikar">
-          <button class="chip" type="button" data-period="manad" aria-selected="true" id="qFlikManad">Månaden</button>
-          <button class="chip" type="button" data-period="total" aria-selected="false">Totalt</button>
-        </div>
+    <section class="lineup" id="topplistan" aria-labelledby="qListaRubrik">
+      <div class="sektionshuvud">
+        <h2 id="qListaRubrik" data-tl-rubrik>Topplistan</h2>
+        <a class="sektionslank" href="/topplista/">Hela listan</a>
       </div>
-      <ol class="q-rader" id="qRader"><li class="q-tom">Hämtar topplistan.</li></ol>
-      <div class="q-jag" id="qJag"></div>
+      <div id="lineup"><p class="tl-not">Hämtar topplistan.</p></div>
     </section>
 
     <section class="q-om text" aria-labelledby="qOmRubrik">
@@ -298,6 +283,9 @@ function ritaTopp(){
   if (!dag || dag.fel){ box.className = ''; box.innerHTML = ''; return; }
 
   if (!dag.inloggad){
+    /* Rätt svar visar redan vad poängen hade räckt till, med samma knapp. */
+    const s = dagensSvar();
+    if (s && s.ratt){ box.className = ''; box.innerHTML = ''; return; }
     box.className = 'ruta q-uppmaning';
     box.innerHTML =
       '<p><b>Inga poäng utan konto.</b> Du kan svara och se facit, men poäng, ' +
@@ -450,6 +438,9 @@ function ritaFraga(){
   if (medLjud) kopplaSpelare(dag.ljud);
   if (svar){
     kopplaDela(svar);
+    /* Utan konto räknas vad svaret hade varit värt: 10 poäng, och dubbelt på
+       låtfrågan. */
+    hardlistTopp.efter(document.getElementById('qPlats'), { ratt: svar.ratt, poang: dag.latquiz ? 20 : 10, ny: !!anim });
     /* Vid en omladdning står dansarna där, men inget smäller. */
     const svit = dag.inloggad && konto ? konto.svit : 0, lugnt = !anim;
     if (ur && svar.tid_ute) ur.tid(0);
@@ -558,13 +549,14 @@ async function svara(plats){
   if (dag.inloggad){
     dag.svar = res.svar;
     if (res.konto) konto = res.konto;
-    laddaTopplista();
   } else {
     sparaSvar({ datum: dag.datum, valde: res.svar.valde, ratt: res.svar.ratt,
                 rattPlats: res.svar.ratt_plats, facit: res.svar.facit, apple: res.svar.apple });
   }
   ritaTopp();
   ritaFraga();
+  /* Efter ritaFraga, som hämtar listan på nytt när poängen räknats. */
+  ritaListan();
 
   /* Nya badges visas direkt. Servern har redan markerat dem som sedda. */
   if (res.nya_badges && res.nya_badges.length){
@@ -691,8 +683,9 @@ function svarRuta(svar, anim){
       '<p class="q-nasta">' +
         (k ? 'Svit ' + k.svit + (k.svit === 1 ? ' dag' : ' dagar') + '. ' : '') +
         'Ny fråga ' + imorgon.getDate() + ' ' + MANADER[imorgon.getMonth()] + '.</p>' +
+    '<div id="qPlats"></div>' +
     '<div class="q-knappar">' +
-      '<a class="knapp" href="/topplista/">Topplistan</a>' +
+      '<a class="knapp" href="/latspel/">Spela dagens låt</a>' +
       '<button class="knapp knapp-sek dela-knapp" id="qDela" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span aria-live="polite">Dela resultatet</span></button>' +
     '</div>' +
     '</div>';
@@ -740,93 +733,10 @@ function kopplaDela(svar){
   if (b) b.addEventListener('click', function(){ delaResultat(b, delaText(svar)); });
 }
 
-/* ---------- topplistan ---------- */
-let topplista = null;
-let period = 'manad';
-
-async function laddaTopplista(){
-  try {
-    topplista = await hardlistKonto.rpc('quiz_topplista');
-  } catch(e){
-    topplista = null;
-  }
-  ritaTopplista();
-  const medBadge = topplista && ['manad', 'total'].some(p => topplista[p] &&
-    (topplista[p].lista.some(r => r.badge) || (topplista[p].jag && topplista[p].jag.badge)));
-  if (medBadge && !badgesKlara){
-    hardlistKonto.badges().then(B => { badgesKlara = B; ritaTopplista(); }).catch(() => {});
-  }
-}
-
-function ritaTopplista(){
-  const rader = document.getElementById('qRader');
-  const jag = document.getElementById('qJag');
-  document.querySelectorAll('#qFlikar button').forEach(b =>
-    b.setAttribute('aria-selected', String(b.dataset.period === period)));
-
-  if (!topplista){
-    rader.innerHTML = '<li class="q-tom">Topplistan kunde inte hämtas just nu.</li>';
-    jag.innerHTML = '';
-    return;
-  }
-
-  /* Fliken heter som månaden, till exempel November. */
-  if (topplista.manad_datum){
-    const m = new Date(topplista.manad_datum + 'T12:00:00Z').toLocaleDateString('sv-SE', { month: 'long', timeZone: 'Europe/Stockholm' });
-    document.getElementById('qFlikManad').textContent = m.charAt(0).toUpperCase() + m.slice(1);
-  }
-  const lista = topplista[period].lista;
-  const min = topplista[period].jag;
-  jag.classList.toggle('fast', !!(min && !min.listad));
-  rader.innerHTML = lista.length
-    ? lista.map(r => rad(r, min && min.listad && r.namn === min.namn)).join('')
-    : '<li class="q-tom">' + (period === 'manad' ? 'Ingen har tagit poäng den här månaden än.' : 'Ingen har tagit poäng än.') + '</li>';
-
-  /* Raden under listan: egen placering utanför topp 50, annars vad som krävs
-     för att komma med. */
-  if (min && !min.listad){
-    jag.innerHTML = '<span class="q-jag-etikett">Din placering</span><ol class="q-rader">' + rad(min, true) + '</ol>';
-  } else if (min){
-    jag.innerHTML = '';
-  } else if (dag && dag.inloggad && konto && !konto.har_namn){
-    jag.innerHTML = 'Välj ett visningsnamn för att synas i topplistan.' +
-      '<a class="knapp knapp-sek" href="/konto/" id="qValjNamnLista">Välj namn</a>';
-    document.getElementById('qValjNamnLista').addEventListener('click', function(e){
-      e.preventDefault();
-      hardlistKonto.valjNamn();
-    });
-  } else if (dag && dag.inloggad){
-    jag.innerHTML = 'Du syns här när du tagit poäng' + (period === 'manad' ? ' den här månaden.' : '.');
-  } else {
-    /* Knappen för att logga in står överst, där poängen annars syns. */
-    jag.innerHTML = 'Bara inloggade samlar poäng och syns i topplistan.';
-  }
-}
-
-/* Badgen vid namnet ritas när badges.js har laddats. Den laddas bara när
-   någon i listan har en. */
 /* Poäng kan ha en decimal. */
 function tal(n){ return Number(n || 0).toLocaleString('sv-SE', { maximumFractionDigits: 1 }); }
 
-let badgesKlara = null;
-function rad(r, arJag){
-  const b = r.badge && badgesKlara && badgesKlara.hitta(r.badge);
-  return '<li' + (arJag ? ' class="jag"' : '') + '>' +
-    '<a class="q-rad" href="/profil/?namn=' + encodeURIComponent(r.namn) + '">' +
-    '<span class="plats">' + r.plats + '</span>' +
-    '<span class="bild" aria-hidden="true">' + (r.bild ? '<img src="' + esc(r.bild) + '" alt="" loading="lazy" width="32" height="32">' : esc(String(r.namn).charAt(0).toUpperCase())) + '</span>' +
-    '<span class="namn-del"><span class="namn-rad"><span class="namn">' + esc(r.namn) + '</span>' +
-    (b ? badgesKlara.medaljHtml(b, true, 24) : '') + (arJag ? '<span class="du">Du</span>' : '') + '</span>' +
-    '<span class="rang">' + esc(r.rang) + '</span></span>' +
-    '<span class="poang">' + tal(r.poang) + ' p</span></a></li>';
-}
-
-document.getElementById('qFlikar').addEventListener('click', function(e){
-  const b = e.target.closest('button');
-  if (!b) return;
-  period = b.dataset.period;
-  ritaTopplista();
-});
+function ritaListan(){ hardlistTopp.rita(document.getElementById('lineup')); }
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -842,7 +752,7 @@ async function start(){
   }
   ritaTopp();
   ritaFraga();
-  laddaTopplista();
+  ritaListan();
 }
 
 /* inloggning.js laddas med defer och finns först när sidan tolkats klart. */
@@ -850,6 +760,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else start();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/topplista.js?v=2026-12-23b"></script>
 <script src="/dans.js?v=2026-12-23" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/ljud.js" defer></script>
