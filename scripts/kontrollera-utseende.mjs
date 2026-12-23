@@ -205,6 +205,10 @@ try {
   /* Mobil och dator granskas samtidigt, var sin flik. */
   await Promise.all(BREDDER.map(async b => {
     const ctx = await webblasare.newContext({ viewport: { width: b.bredd, height: b.hojd } });
+    /* Spelen skapar en runda på servern så fort de öppnas. En kontroll ska
+       aldrig lämna något i den riktiga databasen, så sidorna granskas som när
+       den inte svarar. */
+    await ctx.route(u => u.hostname.endsWith('.supabase.co'), r => r.abort());
     const sida = await ctx.newPage();
     for (const adress of sidor){
       const namn = adress.startsWith('/finns-inte') ? '/404' : adress;

@@ -998,6 +998,76 @@ h1 em{font-style:normal}
   .storrad:hover,.storrad:hover .storrad-under{color:var(--pa-svep)}
 }
 
+/* ---------- Topplistan som line-up ---------- */
+
+/* Namnen i fallande storlek, som på en festivalaffisch. topplista.js räknar
+   ut snittet: korta namn dras ut och långa trycks ihop (font-stretch), och
+   --em är namnets bredd, så att varje namn fyller sin rad utan att mätas.
+   Guld, silver och brons bara på siffran. */
+.lineup{padding-block:60px 56px;display:flex;flex-direction:column}
+.tl,.tl-fler{list-style:none;margin:0;padding:0}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;padding-top:6px}
+.lineup:not(:has(.tl)){min-height:420px}
+.tl-rad{min-width:0;container-type:inline-size}
+.tl-p1{--tl-tak:92px}
+/* Den som står ensam på sin rad får hela bredden. */
+.tl-p1,.tl-p1 + .tl-rad:last-child{grid-column:1 / -1}
+.tl-rad a{display:flex;flex-direction:column;gap:12px;min-height:44px;color:inherit}
+.tl-namn{
+  display:block;max-width:100%;overflow:hidden;overflow:clip;overflow-clip-margin:12px;white-space:nowrap;
+  font-family:var(--rubrik);font-weight:900;letter-spacing:-.01em;line-height:1.04;
+  font-size:min(var(--tl-tak,46px),calc(100cqi / (var(--em) * 1.04)));
+}
+.tl-rad a:hover .tl-namn{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.tl-meta{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.tl-plats{font-family:var(--rubrik);font-stretch:112%;font-weight:900;font-size:40px;line-height:.8;font-variant-numeric:tabular-nums}
+.tl-p1 .tl-plats{font-size:54px;color:#E3BC62}
+.tl-p2 .tl-plats{color:#C6CFD0}
+.tl-p3 .tl-plats{color:#CB8F60}
+.tl-bild{flex:none;display:flex;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--eld);color:var(--mork);align-items:center;justify-content:center;font-family:var(--rubrik);font-stretch:110%;font-weight:900;font-size:18px}
+.tl-p1 .tl-bild{width:54px;height:54px;font-size:24px}
+.tl-bild img{display:block;width:100%;height:100%;object-fit:cover}
+.tl-under{min-width:0;display:flex;flex-direction:column;gap:1px;font-size:14px;line-height:1.3;color:var(--text-2)}
+.tl-under b{font-size:16px;font-weight:750;color:var(--text);font-variant-numeric:tabular-nums}
+.tl-meta .bm{flex:none}
+.tl .du,.tl-efter .du{flex:none;padding:2px 8px;background:var(--text);color:var(--bg);font-size:13px;font-weight:750}
+/* En ledig plats är dov, men går att läsa och trycka på. */
+.tl-ledig .tl-namn{color:var(--text-3)}
+/* Plats fyra och neråt i löpande rader, som längst ner på affischen. */
+.tl-fler{display:flex;flex-wrap:wrap;gap:0 22px;padding-top:18px}
+.tl-fler a{display:inline-flex;align-items:baseline;gap:7px;min-height:44px;padding-block:10px;color:inherit;font-size:15px;line-height:1.5}
+.tl-fler b{font-family:var(--rubrik);font-stretch:80%;font-weight:850;font-size:20px;line-height:1.2}
+.tl-fler a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.tl-fler span{color:var(--text-2);font-variant-numeric:tabular-nums}
+.tl-fler .tl-nr{font-family:var(--rubrik);font-weight:850}
+.tl-fler .tl-jag b{padding:0 8px;background:var(--text);color:var(--bg)}
+.tl-not{max-width:52ch;margin-top:22px;font-size:17px;line-height:1.45;font-weight:550}
+.tl-totalt{margin-top:26px}
+.tl-totalt h3{font-family:var(--rubrik);font-stretch:96%;font-size:16px;font-weight:850;line-height:1.3}
+.tl-totalt .tl-fler{padding-top:0}
+@supports (animation-timeline:view()){
+  .tl-namn{animation:tl-in linear both;animation-timeline:view();animation-range:entry 0% entry 220px}
+  .tl-rad:nth-child(even) .tl-namn{--fran:24px}
+}
+@keyframes tl-in{from{transform:translateX(var(--fran,-24px))}}
+
+/* Ledaren i hallen, på /spel/ och /topplista/. Höjden är avsatt, så att
+   dansarna inte hoppar när namnet kommer. */
+.tl-hall{min-height:52px;display:flex}
+.tl-leder{display:flex;align-items:center;gap:12px;min-height:52px;font-size:17px;line-height:1.3;font-weight:550;color:var(--text)}
+.tl-leder b{font-family:var(--rubrik);font-stretch:88%;font-weight:900;font-size:21px}
+a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.tl-bilder{flex:none;display:flex}
+.tl-bilder .tl-bild + .tl-bild{margin-left:-12px}
+.tl-leder .tl-bild{width:46px;height:46px;font-size:20px}
+
+/* Din plats direkt efter ett svar: du och de närmaste i listan. */
+.tl-efter{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px;padding-top:18px;border-top:3px solid var(--yta-2);font-size:16px;line-height:1.45;color:var(--text-2)}
+.tl-efter-rubrik{font-family:var(--rubrik);font-stretch:84%;font-weight:850;font-size:21px;line-height:1.2;color:var(--text);text-wrap:balance}
+.tl-efter .q-rader{align-self:stretch}
+.tl-efter .q-rader .q-rad{min-height:62px}
+.tl-efter .q-rader .plats{width:34px;margin:0}
+
 /* ---------- Plattorna ---------- */
 
 /* Spelen, och valen på /scenen/, som hela fält som läggs ovanpå varandra
@@ -1461,6 +1531,36 @@ html.ark-last{overflow:hidden}
   .storrad{min-height:136px;gap:44px;padding:14px 32px 14px 16px;margin:0}
   .storrad-namn{font-stretch:104%;font-size:52px;line-height:1}
   .storrad-under{font-size:18px}
+
+  .lineup{padding-block:130px 120px}
+  .tl{gap:64px 70px;padding-top:0}
+  .lineup:not(:has(.tl)){min-height:860px}
+  .tl-p1{--tl-tak:230px}
+  .tl-rad{--tl-tak:120px}
+  .tl-rad.tl-p1{--tl-tak:230px}
+  .tl-rad a{gap:20px}
+  .tl-meta{gap:18px}
+  .tl-plats{font-size:64px}
+  .tl-p1 .tl-plats{font-size:96px}
+  .tl-bild{width:64px;height:64px;font-size:28px}
+  .tl-p1 .tl-bild{width:92px;height:92px;font-size:40px}
+  .tl-under{font-size:17px}
+  .tl-under b{font-size:21px}
+  .tl-p1 .tl-under b{font-size:26px}
+  .tl-fler{gap:6px 44px;padding-top:44px}
+  .tl-fler a{font-size:17px}
+  .tl-fler b{font-stretch:92%;font-size:28px}
+  .tl-not{margin-top:36px;font-size:21px}
+  .tl-totalt{margin-top:48px}
+  .tl-totalt h3{font-size:21px}
+  .tl-leder{font-size:20px}
+  .tl-leder b{font-size:27px}
+  .tl-leder .tl-bild{width:56px;height:56px;font-size:24px}
+  .tl-efter{margin-top:20px;padding-top:26px;font-size:18px}
+  .tl-efter-rubrik{font-size:30px}
+  .tl-efter .q-rader .q-rad{min-height:84px;padding-inline:12px}
+  .tl-efter .q-rader .plats{width:60px}
+  .tl-efter .q-rader .plats,.tl-efter .q-rader :is(.p1,.p2,.p3) .plats{font-size:34px}
 
   .bana{min-height:min(78svh,720px);padding:60px var(--kant) 60px;gap:18px}
   .bana h2{max-width:calc(100% - min(30vw,440px));font-stretch:140%;font-size:clamp(64px,min(9vw,17svh),160px);line-height:1}

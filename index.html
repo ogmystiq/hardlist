@@ -34,64 +34,23 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23b">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Startsidan är en kväll uppifrån och ner. Man står framför ljudväggen,
-   rullar in i publiken, går förbi de tre spelen, som ligger ovanpå varandra,
-   och kommer ut till veckans släpp, pallen och affischen för nästa event.
+   rullar in i publiken, går förbi dagens två spel, som ligger ovanpå varandra,
+   och kommer till topplistan som line-up, veckans släpp och affischen för
+   nästa event.
    Varje fält har en egen färg och går kant i kant med nästa. */
 .hem{display:flex;flex-direction:column}
 .idag{display:flex;flex-direction:column}
 .idag .rigg{--nasta-falt:var(--gran)}
 .tom{padding:12px 0;color:var(--text-2)}
-.nytt,.snart,.topp3{display:flex;flex-direction:column;min-width:0}
+.nytt,.snart{display:flex;flex-direction:column;min-width:0}
 .nytt{padding-block:72px 76px}
 .nytt-val{margin:-6px 0 14px;font-size:16px;color:var(--text-2)}
 .nytt-val a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .nytt .kalla{margin-top:18px}
-
-/* Pallen: etta i mitten och högst, tvåan till vänster, trean till höger.
-   Guld, silver och brons bara på siffran, aldrig som bakgrund, och siffran
-   står alltid med. Pelarna reser sig medan man rullar fram till dem. */
-.topp3{padding-block:68px 0;overflow:hidden;overflow:clip}
-.topplista-rader{order:2;list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--glipa);align-items:end}
-.topplista-rader li{min-width:0}
-.topplista-rader .p1{order:2;--pelare:230px}
-.topplista-rader .p2{order:1;--pelare:160px}
-.topplista-rader .p3{order:3;--pelare:110px}
-.tp-rad{display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-align:center}
-.tp-bild{order:1;flex:none;display:flex;width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--eld);color:var(--mork);align-items:center;justify-content:center;font-family:var(--rubrik);font-stretch:110%;font-weight:900;font-size:24px}
-.p1 .tp-bild{width:78px;height:78px;font-size:34px}
-.tp-bild img{display:block;width:100%;height:100%;object-fit:cover}
-.tp-namnrad{order:2;max-width:100%;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
-.tp-namnrad .bm{flex:none}
-.tp-namn{min-width:0;font-family:var(--rubrik);font-stretch:80%;font-weight:850;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tp-poang{order:3;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
-.tp-plats{
-  order:4;align-self:stretch;display:flex;justify-content:center;align-items:flex-start;height:var(--pelare,60px);margin-top:8px;padding-top:16px;
-  background:var(--yta);
-  font-family:var(--rubrik);font-stretch:120%;font-weight:900;font-size:60px;line-height:.86;letter-spacing:-.03em;transition:background-color var(--t-snabb);
-}
-.p1 .tp-plats{background:var(--yta-2);font-size:86px;color:#E3BC62}
-.p2 .tp-plats{color:#C6CFD0}
-.p3 .tp-plats{color:#CB8F60}
-.tp-rad:hover .tp-namn{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
-/* Din egen rad när du är längre ner: en rad under pallen, inte en pelare. */
-.topplista-rader li:not(.p1,.p2,.p3){order:4;grid-column:1 / -1;background:var(--yta)}
-.topplista-rader li:not(.p1,.p2,.p3) .tp-rad{flex-direction:row;gap:14px;min-height:68px;padding:8px 16px;text-align:left}
-.topplista-rader li:not(.p1,.p2,.p3) .tp-plats{order:0;height:auto;margin:0;padding:0;background:none;font-size:28px;align-self:center}
-.topplista-rader li:not(.p1,.p2,.p3) .tp-bild{width:40px;height:40px;font-size:18px}
-.topplista-rader li:not(.p1,.p2,.p3) .tp-namnrad{flex:1;justify-content:flex-start}
-@supports (animation-timeline:view()){
-  .topplista-rader{view-timeline:--pall block}
-  .topplista-rader :is(.p1,.p2,.p3){animation:res linear both;animation-timeline:--pall;animation-range:entry 0% cover 40%}
-  .topplista-rader .p2{animation-range:entry 0% cover 35%}
-  .topplista-rader .p3{animation-range:entry 0% cover 30%}
-}
-@keyframes res{from{transform:translateY(calc(var(--pelare) + 20px))}}
-.topplista-not{order:1;margin-top:-6px;font-size:16px;line-height:1.45;color:var(--text-2)}
-.topplista-not:empty{display:none}
 
 /* Nästa event som en affisch: datumet i eldens färg och en dansare för
    varje genre på kvällen, i genrens färg. Affischen växer fram till full
@@ -161,18 +120,6 @@
 @media (min-width:860px){
   .nytt{padding-block:150px 160px}
   .nytt-val{font-size:18px}
-  .topp3{padding-block:140px 0}
-  .topplista-rader{margin-top:40px}
-  .topplista-rader .p1{--pelare:400px}
-  .topplista-rader .p2{--pelare:280px}
-  .topplista-rader .p3{--pelare:190px}
-  .tp-bild{width:96px;height:96px;font-size:42px}
-  .p1 .tp-bild{width:132px;height:132px;font-size:60px}
-  .tp-namn{font-stretch:96%;font-weight:900;font-size:32px;line-height:1.15}
-  .p1 .tp-namn{font-size:46px}
-  .tp-poang{font-size:18px}
-  .tp-plats{font-size:150px;padding-top:34px}
-  .p1 .tp-plats{font-size:240px}
 
   .nasta{padding-block:96px 88px;gap:34px}
   .nasta > :not(.nasta-dans){max-width:62%}
@@ -977,15 +924,15 @@
             <span class="bana-lank" id="latLank">Gissa låten</span>
           </div>
         </a>
-        <a class="bana" href="/fritt-spel/" aria-labelledby="frittRubrik frittText frittLank">
-          <span data-motiv="genrer" aria-hidden="true"></span>
-          <div class="bana-inre">
-            <h2 id="frittRubrik">Fritt spel</h2>
-            <span class="bana-text" id="frittText">Välj genre och gissa hur många låtar du vill.</span>
-            <span class="bana-lank" id="frittLank">Spela fritt</span>
-          </div>
-        </a>
       </div>
+    </section>
+
+    <section class="lineup falt-djup fullt" aria-labelledby="toppRubrik">
+      <div class="sektionshuvud">
+        <h2 id="toppRubrik" data-tl-rubrik>Topplistan</h2>
+        <a class="sektionslank" href="/topplista/">Hela listan</a>
+      </div>
+      <div id="lineup"><p class="tl-not">Hämtar topplistan.</p></div>
     </section>
 
     <section class="nytt" aria-labelledby="nyttRubrik">
@@ -1005,15 +952,6 @@
     </section>
 
     <aside class="hem-sida">
-      <section class="topp3 falt-djup fullt" aria-labelledby="toppRubrik">
-        <div class="sektionshuvud">
-          <h2 id="toppRubrik">Topplistan</h2>
-          <a class="sektionslank" href="/topplista/">Hela listan</a>
-        </div>
-        <ol class="topplista-rader" id="toppRader"></ol>
-        <p class="topplista-not" id="toppNot">Hämtar topplistan.</p>
-      </section>
-
       <section class="snart" aria-labelledby="snartRubrik">
         <div class="sektionshuvud">
           <h2 id="snartRubrik">Nästa event</h2>
@@ -1083,6 +1021,7 @@
 <script src="/rigg.js?v=2026-12-23"></script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
 <script src="/dagens.js?v=2026-12-23"></script>
+<script src="/topplista.js?v=2026-12-23"></script>
 <script>
 /* Reservkopia av data/events.json, så att "Snart" visar något även när
    filen inte går att hämta. Fylls av scripts/bygg-metadata.mjs mellan
@@ -1612,7 +1551,6 @@ const VECKODAGAR_HELA = ['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag
 const NYTT_ANTAL = 6;
 /* Nästa event som stort kort, och de tre efter det som rader. */
 const SNART_ANTAL = 4;
-const TOPP_ANTAL = 3;
 const $ = id => document.getElementById(id);
 
 /* Quizets dygn går efter svensk tid, oavsett var besökaren är. */
@@ -1826,55 +1764,6 @@ async function laddaSnart(){
   ritaSnart(events);
 }
 
-/* ---------- Topplistan ---------- */
-
-/* Poäng kan ha en decimal. */
-function tal(n){ return Number(n || 0).toLocaleString('sv-SE', { maximumFractionDigits: 1 }); }
-
-function toppRad(r, arJag){
-  const b = r.badge && toppBadges && toppBadges.hitta(r.badge);
-  const klass = [r.plats <= 3 ? 'p' + r.plats : '', arJag ? 'jag' : ''].filter(Boolean).join(' ');
-  return '<li' + (klass ? ' class="' + klass + '"' : '') + '>' +
-    '<a class="tp-rad" href="/profil/?namn=' + encodeURIComponent(r.namn) + '">' +
-    '<span class="tp-plats">' + r.plats + '</span>' +
-    '<span class="tp-bild" aria-hidden="true">' + (r.bild ? '<img src="' + esc(r.bild) + '" alt="" loading="lazy" width="36" height="36">' : esc(String(r.namn).charAt(0).toUpperCase())) + '</span>' +
-    '<span class="tp-namnrad"><span class="tp-namn">' + esc(r.namn) + '</span>' + (b ? toppBadges.medaljHtml(b, true, 24) : '') + '</span>' +
-    '<span class="tp-poang">' + tal(r.poang) + ' p</span></a></li>';
-}
-
-/* Badgen vid namnet ritas när badges.js har laddats, och den laddas bara
-   när någon i listan har en. */
-let toppBadges = null;
-
-async function ritaTopplista(K){
-  const manad = MANADER_HELA[Number(svenskIdag().slice(5, 7)) - 1];
-  $('toppRubrik').textContent = 'Topplistan i ' + manad;
-  let t;
-  try { t = await K.rpc('quiz_topplista'); }
-  catch(e){
-    $('toppNot').textContent = 'Topplistan gick inte att hämta just nu.';
-    return;
-  }
-  const lista = (t && t.manad && t.manad.lista) || [];
-  const jag = t && t.manad && t.manad.jag;
-
-  /* De tre första, och din egen rad under om du är med längre ner. */
-  const visas = lista.slice(0, TOPP_ANTAL);
-  const rita = () => {
-    $('toppRader').innerHTML = visas.map(r => toppRad(r, jag && jag.listad && r.namn === jag.namn)).join('') +
-      (jag && !visas.some(r => r.namn === jag.namn) ? toppRad(jag, true) : '');
-  };
-  rita();
-  if (!toppBadges && K.badges && (visas.some(r => r.badge) || (jag && jag.badge))){
-    K.badges().then(B => { toppBadges = B; rita(); }).catch(() => {});
-  }
-  $('toppNot').textContent =
-    !lista.length ? 'Ingen har tagit poäng i ' + manad + ' än.'
-    : jag ? ''
-    : K.inloggad() ? 'Du syns här när du tagit poäng den här månaden.'
-    : 'Logga in och spela för att komma med.';
-}
-
 /* Har riggen ritats tidigare i besöket ritas den direkt ur den sparade
    datan, utan intro, så att den kan följa med från releasesidan. Showen
    hör till första gången. */
@@ -1894,8 +1783,7 @@ hardlistDagens.lat();
 document.addEventListener('DOMContentLoaded', () => {
   const K = window.hardlistKonto;
   hardlistDagens.fraga(K);
-  if (K) ritaTopplista(K);
-  else $('toppNot').textContent = 'Topplistan gick inte att hämta just nu.';
+  hardlistTopp.rita($('lineup'));
 });
 </script>
 <span id="riggklar" hidden></span>

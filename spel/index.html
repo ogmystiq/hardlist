@@ -32,16 +32,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23b">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
-/* Samma tre plattor som på startsidan. Under dem rankat, topplistan och
-   badgesen som stora rader. */
+/* Dagens två plattor som på startsidan, och fritt spel. Under dem
+   topplistan med namnen, och sist duellen och badgesen som stora rader.
+   Rankat har ingen egen rad: det är ett val inne i fritt spel. */
 .sidhuvud{margin-bottom:0}
-.sp-rader{display:flex;flex-direction:column;padding-top:40px}
+.sp-rader{display:flex;flex-direction:column}
 .sp-rader .storrad-namn{font-stretch:104%;font-size:40px}
 @media (min-width:860px){
-  .sp-rader{padding-top:70px}
   .sp-rader .storrad{min-height:150px}
   .sp-rader .storrad-namn{font-stretch:124%;font-size:clamp(60px,6.4vw,100px)}
   .sp-rader .storrad-under{font-size:21px}
@@ -68,7 +68,8 @@
 
   <div class="sidhuvud med-dans" style="--nasta-falt:var(--djup)">
     <h1 style="--tecken:4">Spel</h1>
-    <p class="ingress">En fråga och en låt om dagen, samma för alla, och fritt spel med tusentals låtar.</p>
+    <p class="ingress">En fråga och en låt om dagen, samma för alla. Rätt svar ger poäng till topplistan.</p>
+    <div class="tl-hall" id="ledaren"></div>
     <canvas class="dans" aria-hidden="true" data-dans="hakken,reverse" data-klader="E,D" data-antal="2" data-vand="1,0" data-avst=".8" data-hojd="1.13" data-fas="6,1"></canvas>
   </div>
 
@@ -98,18 +99,23 @@
         <span data-motiv="genrer" aria-hidden="true"></span>
         <div class="bana-inre">
           <h2 id="frittRubrik">Fritt spel</h2>
-          <span class="bana-text">Välj genre och gissa hur många låtar du vill.</span>
+          <span class="bana-text">Välj genre och gissa hur många låtar du vill. Rankat finns här också.</span>
           <span class="bana-lank" id="frittLank">Spela fritt</span>
         </div>
       </a>
     </div>
 
+    <section class="lineup" aria-labelledby="toppRubrik">
+      <div class="sektionshuvud">
+        <h2 id="toppRubrik" data-tl-rubrik>Topplistan</h2>
+        <a class="sektionslank" href="/topplista/">Hela listan</a>
+      </div>
+      <div id="lineup"><p class="tl-not">Hämtar topplistan.</p></div>
+    </section>
+
     <div class="sp-rader">
-      <a class="storrad" href="/fritt-spel/#rankat">
-        <span class="storrad-mitt"><b class="storrad-namn">Rankat</b><span class="storrad-under">Tio låtar mot någon annan, live om någon är inne</span></span>
-      </a>
-      <a class="storrad" href="/topplista/">
-        <span class="storrad-mitt"><b class="storrad-namn">Topplistan</b><span class="storrad-under">Totalt och den här månaden</span></span>
+      <a class="storrad" href="/latspel/#duell">
+        <span class="storrad-mitt"><b class="storrad-namn">Utmana en kompis</b><span class="storrad-under">Fem låtar, samma för er båda. Du skickar en länk, och inget konto behövs</span></span>
       </a>
       <a class="storrad" href="/badges/">
         <span class="storrad-mitt"><b class="storrad-namn">Badges</b><span class="storrad-under">Alla 39, och vad som krävs</span></span>
@@ -164,10 +170,13 @@
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script src="/dagens.js?v=2026-12-23"></script>
+<script src="/topplista.js?v=2026-12-23"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
   hardlistDagens.lat();
   hardlistDagens.fraga(window.hardlistKonto);
+  hardlistTopp.hall(document.getElementById('ledaren'));
+  hardlistTopp.rita(document.getElementById('lineup'));
 });
 </script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
