@@ -117,7 +117,7 @@
         <button class="chip" type="button" data-spel="fraga" aria-pressed="false">Dagens fråga</button>
         <button class="chip" type="button" data-spel="lat" aria-pressed="false">Dagens låt</button>
         <button class="chip" type="button" data-spel="fritt" aria-pressed="false">Fritt spel</button>
-        <button class="chip" type="button" data-spel="rankat" aria-pressed="false">Rankat</button>
+        <button class="chip" type="button" data-spel="rankat" aria-pressed="false" hidden>Rankat</button>
       </div>
       </div>
       </div>
@@ -154,7 +154,7 @@
         <li><strong>Dagens fråga.</strong> 10 poäng för rätt svar, och mer för varje dag i rad. Låtfrågan på fredagar ger dubbelt.</li>
         <li><strong>Dagens låt.</strong> 20, 15, 10, 7 eller 5 poäng beroende på vilket klipp du klarar låten på. Fel svar ger 0.</li>
         <li><strong>Fritt spel.</strong> 0,2 poäng per rätt låt på Lätt, 0,4 på Medel, 0,7 på Svår och 1 på Expert. Högst 10 poäng per dygn från fritt spel.</li>
-        <li><strong>Rankat.</strong> 8 poäng för vinst, 4 för oavgjort och 2 för förlust. Högst 20 poäng per dygn från rankat. En uppgiven match ger inget.</li>
+        <li id="omRankat" hidden><strong>Rankat.</strong> 8 poäng för vinst, 4 för oavgjort och 2 för förlust. Högst 20 poäng per dygn från rankat. En uppgiven match ger inget.</li>
       </ul>
       <p>Rangerna är Nybörjare, Raver från 100 poäng, Frontrow från 400, Hardhead från 1 000, Hakker från 2 400, Gabber från 5 000, Oldschool från 10 000 och Legend från 20 000.</p>
       <p>Bara konton med visningsnamn samlar poäng och syns i listan.</p>
@@ -422,9 +422,11 @@ function ritaRankat(){
   }
 }
 
-/* Rankat kräver andra spelare. Så länge ingen har spelat fem matcher visas
-   delen bara för den som börjat, eller som kom hit via en länk från rankat.
-   En tom lista säger inget till någon annan. */
+/* Rankat kräver andra spelare och är gömt tills det slås på i
+   data/installningar.json. Då visas delen när någon har spelat fem matcher,
+   för den som börjat och för den som kom hit via en länk från rankat. En tom
+   lista säger inget till någon annan. */
+let rankatPa = false;
 const villSeRankat = fraga.get('lista') === 'rankat' || fraga.has('rgenre');
 function visaRankat(){
   const t = rkListor.alla;
@@ -500,8 +502,16 @@ async function start(){
   } catch(e){}
   hardlistTopp.hall(document.getElementById('ledaren'));
   hardlistTopp.rita(document.getElementById('lineup'));
-  visaRankat();
+  try {
+    const r = await fetch('/data/installningar.json', { cache: 'no-store' });
+    rankatPa = r.ok && (await r.json()).rankat === true;
+  } catch(e){}
+  if (!rankatPa && spel === 'rankat') spel = 'alla';
+  document.querySelector('#qSpel [data-spel="rankat"]').hidden = !rankatPa;
+  document.getElementById('omRankat').hidden = !rankatPa;
   ladda();
+  if (!rankatPa) return;
+  visaRankat();
   laddaRankat();
   // Länkarna från rankat i fritt spel går direkt till rankat-listan.
   if (fraga.get('lista') === 'rankat') document.getElementById('rankat').scrollIntoView({ block: 'start' });

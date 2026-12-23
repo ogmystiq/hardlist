@@ -282,7 +282,7 @@ Exakt fyra:
 data/events.json        kalender och bevakningslista
 data/anthems.json       anthem-arkivet
 data/kommande.json      kommande släpp, pre-save-länkar
-data/installningar.json avstängningen av ljud från iTunes, se nedan
+data/installningar.json av och på: ljudet från iTunes och rankat, se nedan
 ```
 
 ### Stänga av ljudet från iTunes
@@ -296,7 +296,8 @@ och om Apple hör av sig ska ljudet kunna stängas av på en minut.
 
 ```json
 {
-  "itunesLjud": false
+  "itunesLjud": false,
+  "rankat": false
 }
 ```
 
@@ -314,6 +315,16 @@ Vid varje förlyssning står "Förhandslyssning från iTunes" med en länk till
 Apple Music, som Apples villkor kräver (`ljud.js`). Före svaret går länken
 till Apple Music i allmänhet, efter svaret till låten — annars hade länken
 avslöjat svaret. Apples officiella märke ska in bredvid när filen finns.
+
+### Slå på rankat
+
+Rankat är gömt sedan december 2026 (Jontes beslut), eftersom ingen spelade det
+och det kräver att flera är inne samtidigt. Koden och databasen är orörda. När
+det finns spelare: ändra `"rankat": false` till `"rankat": true` i samma fil.
+Då kommer valet i fritt spel, knappen och listan på topplistan och raden i
+reglerna tillbaka av sig själva. Allt annat än exakt `true` räknas som av.
+Duellanten och Obesegrad går inte att ta medan rankat är gömt, men de syns
+bland badgesen.
 
 Quizfrågorna ligger i databasen, inte i repot. Se **Quizet** nedan.
 
@@ -657,6 +668,8 @@ tyst ljudsnutt i samma spelare, och då får den spela klippen sedan. Klippet
 stoppas efter ljudets egen position, så att laddtiden inte äter av klippet.
 
 ### Rankat
+
+**Gömt just nu**, se *Slå på rankat* ovan.
 
 Rankat är ett val inne i fritt spel, "Spela fritt" eller "Rankat", aldrig en
 egen sida. `/fritt-spel/#rankat` öppnar rankat direkt. Vanligt fritt spel är

@@ -352,10 +352,11 @@
   }
 
   /* Rankat: totalratingen med titel, matcherna och ratingen per genre. Under
-     fem matcher står placeringen i stället för titeln. */
+     fem matcher står placeringen i stället för titeln. Kortet visas bara för
+     den som har spelat, eftersom rankat kan vara gömt. */
   function rankatKort(p){
     const r = p.rankat;
-    if (!r || !r.alla) return kort('rankat', 'Rankat', p.poang_rankat || 0, '', true);
+    if (!r || !r.alla || !r.alla.matcher) return '';
     const a = r.alla;
     const siffra = function(etikett, varde){ return '<div class="ps-siffra"><b>' + tal(varde) + '</b><span>' + etikett + '</span></div>'; };
     const genrer = Object.keys(GENRENAMN).filter(function(g){ return r.genrer && r.genrer[g]; });

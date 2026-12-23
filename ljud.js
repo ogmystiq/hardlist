@@ -8,10 +8,12 @@
 (function(){
   const ALLMAN_LANK = 'https://music.apple.com/se/';
 
-  const tillatet = fetch('/data/installningar.json', { cache: 'no-store' })
+  const val = fetch('/data/installningar.json', { cache: 'no-store' })
     .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){ return !!(d && d.itunesLjud === true); })
-    .catch(function(){ return false; });
+    .catch(function(){ return null; });
+  const tillatet = val.then(function(d){ return !!(d && d.itunesLjud === true); });
+  /* Rankat är gömt tills det finns tillräckligt många som spelar. */
+  const rankat = val.then(function(d){ return !!(d && d.rankat === true); });
 
   /* Apples villkor kräver att förlyssningar står intill deras märke och
      säger varifrån de kommer. Före svaret länkar raden till Apple Music i
@@ -33,5 +35,5 @@
   let telefonVolym = false;
   try { const a = new Audio(); a.volume = 0.5; telefonVolym = Math.abs(a.volume - 0.5) > 0.01; } catch(e){}
 
-  window.hardlistLjud = { tillatet: tillatet, kalla: kalla, telefonVolym: telefonVolym };
+  window.hardlistLjud = { tillatet: tillatet, rankat: rankat, kalla: kalla, telefonVolym: telefonVolym };
 })();

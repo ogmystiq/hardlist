@@ -831,15 +831,17 @@
   window.hardlistFritt = { visa: visaVal, genre: function(){ return val; } };
 
   /* Allt annat än ett uttryckligt ja från installningar.json räknas som av. */
-  hardlistLjud.tillatet.then(function(ok){
+  Promise.all([hardlistLjud.tillatet, hardlistLjud.rankat]).then(function(svar){
+    const ok = svar[0], rankat = svar[1];
     if (!ok){
       $('fsPaus').hidden = false;
       hog.knapp.disabled = true;
       return;
     }
-    $('fsLagen').hidden = false;
+    // Är rankat gömt i installningar.json finns inget att välja mellan.
+    $('fsLagen').hidden = !rankat;
     // Rankat öppnas direkt från en länk till /fritt-spel/#rankat.
-    if (location.hash === '#rankat' && window.hardlistRankat) window.hardlistRankat.visa();
+    if (rankat && location.hash === '#rankat' && window.hardlistRankat) window.hardlistRankat.visa();
     else visaVal();
   });
 })();

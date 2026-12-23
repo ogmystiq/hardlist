@@ -37,7 +37,8 @@
 <style>
 /* Dagens två plattor som på startsidan, och fritt spel. Under dem
    topplistan med namnen, och sist duellen och badgesen som stora rader.
-   Rankat har ingen egen rad: det är ett val inne i fritt spel. */
+   Rankat har ingen egen rad: det är ett val inne i fritt spel, och gömt tills
+   fler spelar, se data/installningar.json. */
 .sidhuvud{margin-bottom:0}
 .sp-rader{display:flex;flex-direction:column}
 .sp-rader .storrad-namn{font-stretch:104%;font-size:40px}
@@ -99,7 +100,7 @@
         <span data-motiv="genrer" aria-hidden="true"></span>
         <div class="bana-inre">
           <h2 id="frittRubrik">Fritt spel</h2>
-          <span class="bana-text">Välj genre och gissa hur många låtar du vill. Rankat finns här också.</span>
+          <span class="bana-text">Välj genre och gissa hur många låtar du vill.</span>
           <span class="bana-lank" id="frittLank">Spela fritt</span>
         </div>
       </a>
