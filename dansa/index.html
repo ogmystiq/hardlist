@@ -522,10 +522,13 @@ button.ds-ruta[aria-current]::before{background:var(--text)}
     Object.keys(DANSER).forEach(k => { DANSER[k].del.hidden = k !== vald; });
     if (takt) visaTakt(); else visaSteg();
   }
-  /* Den som trycker på Nästa långt ner ska se dansaren göra steget. */
-  function visaFiguren(){
-    const r = figur.getBoundingClientRect();
-    if (r.top < -20 || r.bottom > innerHeight - 60) figur.scrollIntoView({ block: 'start', behavior: D() && D().still ? 'auto' : 'smooth' });
+  /* Den som trycker på Nästa långt ner ska se dansaren göra steget, och den
+     som väljer takten ska se knappen för kicken. Menyn ligger över det
+     nedersta på mobil. */
+  function visaFiguren(medKnapp){
+    const r = figur.getBoundingClientRect(), nere = innerHeight - (innerWidth < 860 ? 76 : 0);
+    const knapp = medKnapp && innerWidth < 860 ? $(lage === 'takt' ? 'dsLjud' : 'dsNasta').getBoundingClientRect().bottom : 0;
+    if (r.top < -20 || r.bottom > nere || knapp > nere) figur.scrollIntoView({ block: 'start', behavior: D() && D().still ? 'auto' : 'smooth' });
   }
   function byt(ny){
     lage = ny;
@@ -557,7 +560,7 @@ button.ds-ruta[aria-current]::before{background:var(--text)}
     /* Öka själv börjar lugnt och lägger på fem var sextonde slag. */
     else if (b.id === 'dsOka'){ oka = !oka; if (oka){ tempo(75); borjaOm(); } else visaTempo(); }
     else if ('danspaus' in b.dataset) setTimeout(visaNot, 0);
-    if (b.closest('.ds-hall') && !['dsLjud', 'dsOka', 'dsVand'].includes(b.id) && !b.dataset.bpm) visaFiguren();
+    if (b.closest('.ds-hall') && !['dsLjud', 'dsOka', 'dsVand'].includes(b.id) && !b.dataset.bpm) visaFiguren(!b.dataset.val);
   });
   window.addEventListener('hashchange', () => valj(location.hash.slice(1)));
   document.addEventListener('visibilitychange', () => { if (document.hidden) slaAv(); else hallVaken(); });
