@@ -588,6 +588,31 @@ a.rad:is(:focus-visible,:active) :is(.rad-under,.rad-datum){color:var(--pa-farg)
    inte läsbar förrän plattan är framme. */
 .rad-genre{background:var(--g);grid-column:2;align-self:start;justify-self:start;display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;font-family:var(--rubrik);font-stretch:78%;font-size:13px;font-weight:800;line-height:1.1;color:var(--pa-farg);white-space:nowrap}
 .rad-genre .prick{display:none}
+/* Nytt sedan man var här sist. */
+.rad-ny{margin-left:8px;padding:2px 8px;background:var(--mint);font-family:'Archivo',sans-serif;font-size:12px;font-weight:750;font-stretch:100%;color:var(--mork);vertical-align:4px}
+
+/* Skivorna: de nyaste släppen med omslaget stort, två i bredd på mobil. */
+.skivor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 0;margin:0 -10px}
+.skivor > .tom{grid-column:1 / -1;padding:20px 10px}
+/* En ensam skiva får hela bredden på mobil. */
+@media (max-width:859px){.skivor > .skiva:only-child{grid-column:1 / -1}}
+.skiva{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;padding:10px 10px 14px;color:inherit}
+a.skiva::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease-ut)}
+a.skiva:is(:focus-visible,:active)::after{transform:none}
+a.skiva:is(:focus-visible,:active),a.skiva:is(:focus-visible,:active) :is(.rad-under,.skiva-datum){color:var(--pa-farg)}
+@media (hover:hover){
+  a.skiva:hover::after{transform:none}
+  a.skiva:hover,a.skiva:hover :is(.rad-under,.skiva-datum){color:var(--pa-farg)}
+}
+.skiva :is(.omslag,.omslag-bild){width:100%;height:auto;aspect-ratio:1}
+.skiva .omslag{font-size:88px;padding:0 0 14px 16px}
+.skiva-genre{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding-top:10px}
+.skiva-genre :is(.rad-typ,.rad-ny){margin:0;line-height:18px}
+@media (max-width:859px){.skiva-genre{gap:3px}.skiva-genre > *{padding-inline:6px}}
+.skiva-under{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:2px}
+.skiva-under .rad-under{min-width:0}
+.skiva-datum{flex:none;font-size:14px;color:var(--text-2);transition:color var(--t-snabb)}
+.skiva-titel{padding-top:7px;font-family:var(--rubrik);font-stretch:74%;font-weight:850;font-size:20px;line-height:1.12;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .rad-datum{display:none}
 .rad-spela{display:none}
 .med-datum .rad-datum{display:block;align-self:start;justify-self:end;font-size:14px;line-height:22px;color:var(--text-2)}
@@ -1495,6 +1520,18 @@ html.ark-last{overflow:hidden}
     opacity:0;transform:scale(.3);transition:opacity .15s,transform 300ms var(--ease-studs);
   }
   .rad-spela svg{width:24px;height:24px}
+  .skivor{gap:22px 0;margin:0 -16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .skiva{padding:16px 16px 22px}
+  .skiva-genre{padding-top:16px;gap:6px}
+  .skiva-titel{padding-top:12px;font-stretch:88%;font-size:29px;font-weight:900}
+  .skiva-datum{font-size:16px;font-weight:650}
+  @media (min-width:1100px){
+    .skivor{grid-template-columns:repeat(4,minmax(0,1fr))}
+    /* Fler än fyra ligger på en enda rad, som i en skivback. */
+    .skivor:has(> :nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+    .skivor:has(> :nth-child(5)) .skiva-titel{font-stretch:78%;font-size:23px}
+    .skivor:has(> :nth-child(5)) .skiva-datum{font-size:15px}
+  }
   a.rad:hover .rad-spela,a.rad:focus-visible .rad-spela{opacity:1;transform:none}
   .rull{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
   .knapp{min-height:60px;padding:0 34px;font-size:20px}

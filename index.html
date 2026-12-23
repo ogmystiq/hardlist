@@ -34,7 +34,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23c">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23d">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Startsidan är en kväll uppifrån och ner. Man står framför ljudväggen,
@@ -51,6 +51,8 @@
 .nytt-val{margin:-6px 0 14px;font-size:16px;color:var(--text-2)}
 .nytt-val a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .nytt .kalla{margin-top:18px}
+/* Fyra räcker på mobil, annars blir det långt ner till eventen. */
+@media (max-width:859px){.nytt .skiva:nth-child(n+5){display:none}}
 
 /* Nästa event som en affisch: datumet i eldens färg och en dansare för
    varje genre på kvällen, i genrens färg. Affischen växer fram till full
@@ -941,7 +943,7 @@
         <a class="sektionslank" href="/releaser/">Alla releaser</a>
       </div>
       <p class="nytt-val" id="nyttVal" aria-live="polite" hidden></p>
-      <div class="rader med-datum" id="nyttLista">
+      <div class="skivor" id="nyttLista">
         <p class="tom">Hämtar releaserna.</p>
       </div>
       <p class="kalla">
@@ -1015,7 +1017,7 @@
   </div>
 </footer>
 
-<script src="/rader.js"></script>
+<script src="/rader.js?v=2026-12-23"></script>
 <script src="/dans.js?v=2026-12-23"></script>
 <script src="/kick.js?v=2026-12-23"></script>
 <script src="/rigg.js?v=2026-12-23"></script>
@@ -1590,7 +1592,7 @@ function ritaNytt(){
     val.hidden = true;
   } else {
     /* Listan följer sina egna regler, där album syns i 30 dagar och bara
-       sex rader står här, så raden säger vad riggens siffra betyder. */
+       sex släpp står här, så raden säger vad riggens siffra betyder. */
     const n = window.hardlistRigg.rakna(releaser).antal[filter];
     val.innerHTML = (n ? GENRE_NAMN[filter] + ', ' + n + ' släpp de senaste sju dagarna. '
                        : 'Inga släpp i ' + GENRE_NAMN[filter] + ' den här veckan. ') +
@@ -1606,9 +1608,7 @@ function ritaNytt(){
     lista.innerHTML = '<p class="tom">Inget släppt i den här genren på sistone.</p>';
     return;
   }
-  lista.innerHTML =
-    '<div class="rad-huvud" aria-hidden="true"><span>Titel</span><span>Genre</span><span>Släppt</span><span></span></div>' +
-    synliga.map(r => rad(r, kortDatum(r.date))).join('');
+  lista.innerHTML = synliga.map(r => skiva(r, kortDatum(r.date))).join('');
 }
 
 async function laddaReleaser(){

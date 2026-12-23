@@ -32,7 +32,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23c">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23d">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 .tom{padding:20px 0;color:var(--text-2)}
@@ -63,6 +63,10 @@
 .verktyg{margin-top:26px}
 .verktyg .sok{min-height:64px}
 .verktyg .sok input{height:62px;font-family:var(--rubrik);font-stretch:80%;font-weight:800;font-size:21px}
+.nya{margin-top:8px}
+.nya-knapp{min-height:52px;font-size:16px}
+.nya-knapp{gap:.35em}
+.nya-knapp b{font-weight:800}
 /* Källraden står sist, efter listan, så att första släppet syns direkt. */
 .kalla{margin-top:20px}
 
@@ -129,6 +133,8 @@
     </label>
   </div>
 
+  <div class="nya" id="nya" hidden></div>
+
   <section class="kommande" id="kommande" aria-labelledby="komRubrik" hidden>
     <div class="dag-huvud">
       <h2 id="komRubrik">Kommande</h2>
@@ -192,7 +198,7 @@
   </div>
 </footer>
 
-<script src="/rader.js"></script>
+<script src="/rader.js?v=2026-12-23"></script>
 <script src="/dans.js?v=2026-12-23"></script>
 <script src="/rigg.js?v=2026-12-23"></script>
 <script>
@@ -207,6 +213,42 @@ function dagRubrik(s){
   return VECKODAGAR[d.getDay()] + ' ' + d.getDate() + ' ' + MANADER[d.getMonth()] +
     (d.getFullYear() !== idag().getFullYear() ? ' ' + d.getFullYear() : '');
 }
+/* Vad som är nytt sedan sist. Webbläsaren minns vilka släpp som fanns och när
+   man var här, och jämförelsen ligger kvar hela besöket, så att märkena inte
+   försvinner när sidan laddas om. Första gången märks inget. */
+const SETTNYCKEL = 'hardlist_releaser_sett';
+let sedan = null, baraNya = false;
+const idFor = r => r.url || r.artist + r.title;
+function lasSett(lager){ try { const v = JSON.parse(lager.getItem(SETTNYCKEL) || 'null'); return v && Array.isArray(v.sett) && v.tid ? v : null; } catch(e){ return null; } }
+function minnsSett(){
+  sedan = lasSett(sessionStorage) || lasSett(localStorage);
+  try {
+    if (sedan) sessionStorage.setItem(SETTNYCKEL, JSON.stringify(sedan));
+    localStorage.setItem(SETTNYCKEL, JSON.stringify({ sett: releaser.map(idFor), tid: Date.now() }));
+  } catch(e){}
+}
+const arNy = r => !!sedan && !sedan.sett.includes(idFor(r));
+function narSist(tid){
+  const d = new Date(tid); d.setHours(0,0,0,0);
+  const n = Math.round((idag() - d) / 86400000);
+  if (n <= 0) return 'tidigare i dag';
+  if (n === 1) return 'i går';
+  if (n < 7) return 'i ' + VECKODAGAR[d.getDay()].toLowerCase() + 's';
+  return 'den ' + d.getDate() + ' ' + MANADER[d.getMonth()];
+}
+/* Knappen visar bara de nya. Finns inget nytt står det ingenting. */
+function ritaNya(){
+  const ruta = document.getElementById('nya');
+  const antal = releaser.filter(r => dagarFran(r.date) <= 0 && lasDatum(r.date) >= gransFor(r) && arNy(r)).length;
+  ruta.hidden = !antal;
+  if (!antal){ baraNya = false; return; }
+  ruta.innerHTML = '<button class="chip nya-knapp" type="button" aria-pressed="' + baraNya + '"><b>' + antal + (antal === 1 ? ' nytt' : ' nya') + '</b> sedan du var här ' + narSist(sedan.tid) + '</button>';
+}
+
+/* Den senaste dagens släpp visas som skivor med stora omslag. Fler än sex
+   blir för långt på en telefon, så resten står som rader. Albumen går först. */
+const SKIVOR = 6;
+
 let releaser = [], kommande = [], filter = 'alla', sok = '', riggStatus = null, hamtningFel = false, hamtar = false;
 
 /* Veckans antal räknas i rigg.js, samma som på startsidan. Riggen är också
@@ -250,6 +292,7 @@ function ritaLista(){
   const synliga = releaser
     .filter(r => dagarFran(r.date) <= 0 && lasDatum(r.date) >= gransFor(r))
     .filter(r => filter === 'alla' || normGenre(r.genre) === filter)
+    .filter(r => !baraNya || arNy(r))
     .filter(r => !q || (r.artist + ' ' + r.title).toLowerCase().includes(q));
 
   if (!synliga.length){
@@ -264,12 +307,15 @@ function ritaLista(){
     if (!perDag.has(r.date)) perDag.set(r.date, []);
     perDag.get(r.date).push(r);
   });
-  ruta.innerHTML = [...perDag.keys()].sort((a, b) => a < b ? 1 : -1).map(datum => {
+  ruta.innerHTML = [...perDag.keys()].sort((a, b) => a < b ? 1 : -1).map((datum, i) => {
     const rader = perDag.get(datum);
+    const stora = i || q ? [] : [...rader].sort((a, b) => (b.typ === 'album') - (a.typ === 'album')).slice(0, SKIVOR);
+    const resten = rader.filter(r => !stora.includes(r));
     return '<section class="dag">' +
       '<div class="dag-huvud"><h2>' + dagRubrik(datum) + '</h2>' +
       '<span class="dag-antal">' + rader.length + ' släpp</span></div>' +
-      '<div class="rader">' + rader.map(r => rad(r)).join('') + '</div>' +
+      (stora.length ? '<div class="skivor">' + stora.map(r => skiva(r, '', arNy(r))).join('') + '</div>' : '') +
+      (resten.length ? '<div class="rader">' + resten.map(r => rad(r, '', arNy(r))).join('') + '</div>' : '') +
       '</section>';
   }).join('');
 }
@@ -308,10 +354,18 @@ async function ladda(){
     const k = await r.json();
     kommande = Array.isArray(k) ? k : [];
   } catch(e){ kommande = []; }
-  ritaVecka(); ritaKommande(); ritaLista();
+  if (!sedan) minnsSett();
+  ritaVecka(); ritaKommande(); ritaNya(); ritaLista();
 }
 
 
+document.getElementById('nya').addEventListener('click', e => {
+  if (!e.target.closest('button')) return;
+  baraNya = !baraNya;
+  ritaNya(); ritaLista();
+  document.querySelector('#nya button').focus({ preventScroll: true });
+  window.hardlistRorelse && hardlistRorelse.byt(document.getElementById('dagar'));
+});
 document.getElementById('sok').addEventListener('input', e => { sok = e.target.value; ritaLista(); });
 
 /* Riggen ritas direkt ur besökets sparade data, så att den kan följa med
