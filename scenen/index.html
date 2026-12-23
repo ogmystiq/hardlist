@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hardstylescenen: nybörjarguide och anthems – HARDLIST</title>
-<meta name="description" content="Stilarna, artisterna och låtarna som byggt scenen, slangen du hör på festival, och anthems från Defqon.1, Qlimax och Decibel år för år.">
+<meta name="description" content="Stilarna, artisterna och låtarna som byggt scenen, hur man dansar hakken, slangen, och anthems från Defqon.1, Qlimax och Decibel år för år.">
 <link rel="canonical" href="https://hardlist.se/scenen/">
 <link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
 <meta name="robots" content="index, follow">
@@ -15,14 +15,14 @@
 <meta property="og:locale" content="sv_SE">
 <meta property="og:url" content="https://hardlist.se/scenen/">
 <meta property="og:title" content="Hardstylescenen: nybörjarguide och anthems">
-<meta property="og:description" content="Stilarna, artisterna och låtarna som byggt scenen, slangen du hör på festival, och anthems från Defqon.1, Qlimax och Decibel år för år.">
+<meta property="og:description" content="Stilarna, artisterna och låtarna som byggt scenen, hur man dansar hakken, slangen, och anthems från Defqon.1, Qlimax och Decibel år för år.">
 <meta property="og:image" content="https://hardlist.se/bilder/dela/scenen.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lär dig scenen. Defqon.1-anthems från 2023 till 2026.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hardstylescenen: nybörjarguide och anthems">
-<meta name="twitter:description" content="Stilarna, artisterna och låtarna som byggt scenen, slangen du hör på festival, och anthems från Defqon.1, Qlimax och Decibel år för år.">
+<meta name="twitter:description" content="Stilarna, artisterna och låtarna som byggt scenen, hur man dansar hakken, slangen, och anthems från Defqon.1, Qlimax och Decibel år för år.">
 <meta name="twitter:image" content="https://hardlist.se/bilder/dela/scenen.png">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -32,7 +32,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23d">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23e">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Två plattor: stilarna och festivalerna, med namnen som motiv. Stilarna är
@@ -53,6 +53,8 @@
 @supports (animation-timeline:view()){
   .sc .bana{view-timeline:--ord block}
   .sc-ord span{animation:ord-in linear both;animation-timeline:--ord;animation-range:entry 0% cover 50%}
+  /* Ord utan platta ser avhuggna ut om de fortfarande är på väg in när man läser. */
+  .sc-ord span:not([class]){animation-range:entry 0% entry 70%}
 }
 @keyframes ord-in{from{transform:translateX(calc(-18% - var(--i) * 11%))}}
 @media (hover:hover){.bana:hover .sc-ord span[class]{padding-right:calc(40px + var(--i) * 14px)}}
@@ -90,11 +92,25 @@
 
   <div class="sidhuvud med-dans" style="--nasta-falt:var(--glod)">
     <h1 style="--tecken:6.8">Scenen</h1>
-    <p class="ingress">Hur det låter, var det kommer ifrån och låtarna alla kan.</p>
+    <p class="ingress">Hur det låter, hur man dansar och låtarna alla kan.</p>
     <canvas class="dans" aria-hidden="true" data-dans="reverse,hakken,reverse" data-klader="B,A,E" data-antal="3" data-vand="1,0,0" data-avst=".66" data-hojd="1.13" data-fas="0,8,4"></canvas>
   </div>
 
   <div class="banor sc">
+    <a class="bana" href="/dansa/" aria-labelledby="danRubrik danLank">
+      <span class="sc-ord" aria-hidden="true">
+        <span style="--i:0">Hakken</span>
+        <span style="--i:1">Reverse</span>
+        <span style="--i:2">Jumpstyle</span>
+        <span style="--i:3">Shuffle</span>
+      </span>
+      <canvas class="dans sc-dans" aria-hidden="true" data-dans="reverse" data-klader="A" data-hojd="1.13" data-at=".6" data-fas="4" data-bak="--bg" data-ljus="eld"></canvas>
+      <div class="bana-inre">
+        <h2 id="danRubrik">Lär dig dansa</h2>
+        <p class="bana-text">Hakken steg för steg, och sedan i takt med kicken i det tempo du klarar.</p>
+        <span class="bana-lank" id="danLank">Börja öva</span>
+      </div>
+    </a>
     <a class="bana" href="/stilar/" aria-labelledby="stiRubrik stiLank">
       <span class="sc-ord" aria-hidden="true">
         <span class="g-hardstyle" style="--i:0">Hardstyle</span>
@@ -103,7 +119,7 @@
         <span class="g-hardcore" style="--i:3">Hardcore</span>
         <span class="g-frenchcore" style="--i:4">Frenchcore</span>
       </span>
-      <canvas class="dans sc-dans" aria-hidden="true" data-dans="hakken" data-klader="A" data-hojd="1.13" data-at=".6" data-fas="2" data-bak="--bg" data-ljus="eld"></canvas>
+      <canvas class="dans sc-dans" aria-hidden="true" data-dans="hakken" data-klader="D" data-hojd="1.13" data-at=".6" data-fas="2" data-bak="--bg"></canvas>
       <div class="bana-inre">
         <h2 id="stiRubrik">Hör skillnaden</h2>
         <p class="bana-text">Sju kickar att trycka på, vad som skiljer stilarna åt och varför folk älskar zaag.</p>
@@ -182,7 +198,7 @@
   </div>
 </footer>
 
-<script src="/dans.js?v=2026-12-23" defer></script>
+<script src="/dans.js?v=2026-12-23b" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

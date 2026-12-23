@@ -1112,6 +1112,7 @@ a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-
 .bana:nth-child(1){--bg:var(--glod);--text:#F6E9DA;--text-2:#EBD2BC;--yta-2:#8C563A;--motiv:var(--eld);--svep:var(--eld-ljus);--fokus:var(--eld-ljus)}
 .bana:nth-child(2){--bg:var(--mossa);--text-2:#C3D3C3;--yta-2:#426454;--motiv:var(--mint)}
 .bana:nth-child(3){--bg:var(--mork);--yta-2:#2A4037;--motiv:var(--eld)}
+.bana:nth-child(4){--bg:#2A3F36;--text-2:#C1D1C1;--yta-2:#3B5A4C;--motiv:var(--mint)}
 .bana:focus-visible{outline-offset:-8px}
 .bana h2{font-stretch:112%;font-size:clamp(38px,11.6vw,58px);line-height:1.06;letter-spacing:-.015em}
 .bana-text{max-width:34ch;text-wrap:pretty;font-size:17px;line-height:1.4;font-weight:550;color:var(--text-2)}
@@ -1148,11 +1149,13 @@ a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-
    Varje platta följer nästa plattas väg upp genom fönstret. */
 .bana-inre{display:flex;flex-direction:column;gap:inherit;align-items:flex-start}
 @supports (timeline-scope:none){
-  .banor{timeline-scope:--platta-2,--platta-3}
+  .banor{timeline-scope:--platta-2,--platta-3,--platta-4}
   .bana:nth-child(2){view-timeline:--platta-2 block}
   .bana:nth-child(3){view-timeline:--platta-3 block}
+  .bana:nth-child(4){view-timeline:--platta-4 block}
   .bana:nth-child(1):not(:last-child){--nasta:--platta-2}
   .bana:nth-child(2):not(:last-child){--nasta:--platta-3}
+  .bana:nth-child(3):not(:last-child){--nasta:--platta-4}
   .bana:not(:last-child) :is(.bana-inre,.motiv svg){animation:tackt linear both;animation-timeline:var(--nasta);animation-range:entry 0% exit 0%}
 }
 @keyframes tackt{to{transform:translateY(16vh) scale(.94)}}

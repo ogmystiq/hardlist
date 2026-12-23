@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://hardlist.se/dansa/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://hardlist.se/nyborjare/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>

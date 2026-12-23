@@ -4,7 +4,8 @@
    riktig hakken, sparad som tal i dans.json, och figuren ritas här i ren 2D. Attributen:
 
    data-dans    hakken eller reverse, flera med komma när data-antal är fler
-   data-klader  A, B, C, D, E eller N, en per dansare
+   data-klader  A, B, C, D, E eller N, en per dansare. T är träningskläderna på
+                /dansa/: närmaste benet orange, det andra grönt
    data-genre   genren som ger kläderna färg, en per dansare
    data-vand    1 speglar dansaren, 0 låter den vara, en per dansare
    data-antal   hur många som dansar bredvid varandra
@@ -15,6 +16,8 @@
    data-fas     slag in i dansen, en per dansare
    data-bpm     takten, aldrig fortare än TAK
    data-ljus    eld ger dansaren eldsken i kanten
+   data-ovningar  laddar även övningarna, jumpstyle och shuffle (dansa.json).
+                De finns bara på /dansa/, så att ingen annan sida blir tyngre
 
    Scenbygget är en <canvas class="scenljus"> som scen.js lägger i hallen:
    ringar av plattor som vrider sig ett hack på varje kick, strålkastare och
@@ -27,7 +30,7 @@
    Dansarna målas på en egen tråd (arbetaren nedan), så att sidan aldrig väntar
    på dem. */
 (function(){
-  const VERSION = '2026-12-23';
+  const VERSION = '2026-12-23b';
   const NYCKEL = 'hardlist_dans';
   /* Hakken går att följa med ögonen upp till ungefär så här fort. Snabbare
      låtar dansas i samma takt, annars ser det ut som ett fel. */
@@ -96,7 +99,7 @@
     for(let n=ark.length-1;n>=0;n--){const a=ark[n],hojd=a.y+a.rad;if(!hojd)continue;if(a.e.height<hojd)a.e.height=Math.ceil(hojd/256)*256;
       c=a.c;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,a.e.width,a.e.height);c.lineJoin='round';for(const l of a.lager)mala1(a,n,l,l.rot)}
     c=tavla;for(const f of ordning)f()}
-  function rita(K,b,st){const{P,S,Y,T}=lage(K,b),p=k=>P[I[k]],s=k=>S[I[k]],F=st.f,ut={};
+  function rita(K,b,st,tyg=1){const{P,S,Y,T}=lage(K,b),p=k=>P[I[k]],s=k=>S[I[k]],F=st.f,ut={};if(tyg<1)for(const k in T)T[k]=[T[k][0]*tyg,T[k][1]*tyg];
    /* Ytan får en skuggsida, en ljus kant och en mörk söm mot det som ligger bakom.
       Skuggan och ytan är samma form, förskjuten, och kanten är det som blir kvar av formen under dem. Då blir en böjd arm en enda yta även där den täcker sig själv. */
    const form=(q,bas,sk,lj,o={})=>{if(o.som!==0)sen(()=>{c.save();c.globalCompositeOperation='source-atop';c.strokeStyle=F.som;c.lineWidth=o.som??9;c.lineJoin='round';c.stroke(q);c.restore()});
@@ -193,7 +196,7 @@
     c.restore()};
    const krage=()=>{const X=st.troja;if(!X.krage)return;const R3=p('r3'),nk=p('nk'),k=s('nk'),d=no(mi(nk,R3)),q_=fr(d),b0=pl(nk,d,-.085*k);form(yta([pl(b0,q_,.088*k),pl(pl(b0,q_,.094*k),d,.108*k),pl(pl(b0,q_,-.01*k),d,.092*k),pl(pl(b0,q_,-.088*k),d,.128*k),pl(b0,q_,-.108*k)],[0,1,3,4]),X.krage[0],X.krage[1],X.krage[2],{sb:.03*k,sh:0})};
    c.save();c.lineJoin='round';if(!st.benBara)arm('F',false);ben('F',false);
-   /* sätet binder ihop benen */{const h=le(p('hN'),p('hF'),.5),k=s('hN'),X=st.byx.n,d=no(mi(p('r1'),p('bak'))),q_=fr(d);form(yta([pl(pl(h,q_,.095*k),d,.09*k),pl(h,q_,.084*k),pl(pl(h,q_,.02*k),d,-.085*k),pl(pl(h,q_,-.09*k),d,-.09*k),pl(pl(h,q_,-.140*k),d,-.01*k),pl(pl(h,q_,-.120*k),d,.09*k)]),X[0],X[1],null,{sb:.05*k,sh:0,som:0})}
+   /* sätet binder ihop benen */{const h=le(p('hN'),p('hF'),.5),k=s('hN'),X=st.byx.sate||st.byx.n,d=no(mi(p('r1'),p('bak'))),q_=fr(d);form(yta([pl(pl(h,q_,.095*k),d,.09*k),pl(h,q_,.084*k),pl(pl(h,q_,.02*k),d,-.085*k),pl(pl(h,q_,-.09*k),d,-.09*k),pl(pl(h,q_,-.140*k),d,-.01*k),pl(pl(h,q_,-.120*k),d,.09*k)]),X[0],X[1],null,{sb:.05*k,sh:0,som:0})}
    ben('N',true);bal();huvud();krage();if(!st.benBara)arm('N',true);c.restore();return ut}
 
   /* ---------- Kläderna ---------- */
@@ -223,6 +226,19 @@
   const G={hardstyle:'#5FA3BE',raw:'#C96F86',uptempo:'#CFA64C',hardcore:'#79B84A',frenchcore:'#5283D8'};
   function genre(g,bas,ljusare){const f=G[g],d=bl(f,'#0E1512',.80);return Object.assign({},PLAGG[bas],{byx:ljusare?bl(f,'#F2F1E0',.62):bl(f,'#1B2A25',.12),troja:ljusare?bl(f,'#1B2A25',.45):bl(f,'#16221E',.66),falt:ljusare?bl(f,'#F2F1E0',.15):bl(f,'#F2F1E0',.70),accent:bl(f,'#FFFFFF',.10),rand:ljusare?bl(f,'#16221E',.6):bl(f,'#F2F1E0',.80),rand2:null,huva:ljusare?bl(f,'#1B2A25',.45):bl(f,'#F2F1E0',.70),sko:'#E3E1C9',glas:f,djup:d})}
 
+  /* Träningskläderna: orange ben och arm närmast, grönt ben och grön arm längst
+     bort. Armen har samma färg som benet på andra sidan kroppen, eftersom de
+     går fram tillsammans. */
+  function traning(djup){
+    const O='#CE7A43',M='#93BE9F',H='#DDDFC6',J='#2C4A3E',bas=Object.assign({},PLAGG.A,{byx:O,troja:J,falt:H,accent:'#22372F',rand:'#F3E3C8',huva:H,peka:0,djup}),st=skapa(bas),gron=skapa(Object.assign({},bas,{byx:M,troja:M}));
+    st.byx.f=[bl(M,djup,.08),bl(M,djup,.42),'#D3E9D6'];
+    st.byx.sate=[bl(J,djup,.25),bl(J,djup,.55)];
+    st.arm.n=gron.arm.n;
+    st.arm.f=[bl(O,djup,.10),bl(O,djup,.44),'#EDC096'];
+    st.arm.band=[[.0,.17,J],[.20,.235,H]];st.arm.bandf=bl(J,djup,.3);st.arm.mudd=H;st.arm.muddf=bl(H,djup,.3);
+    return st;
+  }
+
   /* ---------- Tavlorna ---------- */
 
   const lista = (v, reserv) => (v || reserv).split(',').map(x => x.trim());
@@ -230,11 +246,11 @@
     const v = getComputedStyle(el).getPropertyValue(namn).trim();
     return /^#[0-9a-f]{6}$/i.test(v) ? v : null;
   };
-  const BASER = ['A', 'B', 'C', 'E', 'D'], DANSER = ['hakken', 'reverse'];
+  const BASER = ['A', 'B', 'C', 'E', 'D'], DANSER = ['hakken', 'reverse'], OVNINGAR = ['h-ett', 'h-ben', 'h-arm', 'r-bas', 'jump', 'shuffle'];
 
   /* Målar en tavla. o är beställningen från Tavla nedan, bara tal och text, så
      att den går att skicka till arbetaren. */
-  function mala(tavla, b, h, o, slag){
+  function mala(tavla, b, h, o, slag, tyg){
     c = tavla; ordning = []; ordning.lager = [];
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, b, h);
@@ -246,13 +262,16 @@
       /* Foten som dansaren står på ligger mitt under tavlan, kroppen strax
          bakom den, så figuren skjuts åt det håll den tittar ifrån. */
       c.setTransform(f.vand ? -k : k, 0, 0, k, x + (f.vand ? -.03 : .03) * m, golv);
-      rita(data[f.namn], slag * o.takt + f.fas, f.stil);
+      rita(data[f.namn], slag * o.takt + f.fas, f.stil, tyg);
     });
     klartArk();
   }
-  const lasDanser = () => fetch('/dans.json?v=' + VERSION).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(j => {
+  let medOvningar = false;
+  const lasFil = namn => fetch('/' + namn + '.json?v=' + VERSION).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+  const lasDanser = () => Promise.all([lasFil('dans'), medOvningar ? lasFil('dansa') : null]).then(([j, o]) => {
     const ny = {};
-    DANSER.forEach(k => {
+    Object.assign(j, o);
+    DANSER.concat(o ? OVNINGAR : []).forEach(k => {
       const s = atob(j[k].d), u = new Uint8Array(s.length);
       for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
       ny[k] = forbered({ slag: j[k].slag, per: j[k].per, d: new Int16Array(u.buffer) });
@@ -267,6 +286,7 @@
   if (typeof document === 'undefined'){
     const order = new Map();
     let duk = null, k = null;
+    medOvningar = self.location.search.includes('ovningar');
     self.onmessage = e => {
       const bilder = [];
       try {
@@ -275,7 +295,7 @@
           if (!m.b){ order.delete(m.id); return; }
           if (!duk){ duk = new OffscreenCanvas(m.b, m.h); k = duk.getContext('2d'); }
           if (duk.width !== m.b || duk.height !== m.h){ duk.width = m.b; duk.height = m.h; }
-          mala(k, m.b, m.h, order.get(m.id), m.slag);
+          mala(k, m.b, m.h, order.get(m.id), m.slag, m.tyg);
           bilder.push({ id: m.id, bild: duk.transferToImageBitmap() });
         });
         if (bilder.length) self.postMessage(bilder, bilder.map(x => x.bild));
@@ -298,8 +318,8 @@
      att dansen alltid är i takt. */
   function skicka(){
     if (vantar || !ko.size) return;
-    arbetare.postMessage([...ko].map(([t, slag]) => {
-      const m = { id: t.id, b: t.b, h: t.h, slag, o: t.nytt ? t.o : null };
+    arbetare.postMessage([...ko].map(([t, [slag, tyg]]) => {
+      const m = { id: t.id, b: t.b, h: t.h, slag, tyg, o: t.nytt ? t.o : null };
       t.nytt = false;
       return m;
     }));
@@ -310,7 +330,7 @@
   function Tavla(el){
     const d = el.dataset;
     return {
-      el, id: ++nummer, c: el.getContext('2d'), syns: false, b: 0, h: 0, kostar: 4, o: null, nytt: false,
+      el, id: ++nummer, c: el.getContext('2d'), syns: false, b: 0, h: 0, kostar: 4, o: null, nytt: false, egen: null,
       las(){ this.o = null; },
       matt(){
         const s = Math.min(2, devicePixelRatio || 1), b = Math.round(el.clientWidth * s), h = Math.round(el.clientHeight * s);
@@ -327,9 +347,10 @@
           const bas = klader[i % klader.length] in PLAGG ? klader[i % klader.length] : 'A';
           const g = genrer && genrer[i % genrer.length];
           const o = g in G ? genre(g, bas, d.ton === 'ljus') : Object.assign({ djup }, PLAGG[bas]);
+          const dans = danser[i % danser.length];
           return {
-            namn: DANSER.includes(danser[i % danser.length]) ? danser[i % danser.length] : 'hakken',
-            stil: skapa(Object.assign(o, d.ljus === 'eld' ? { ljus: 'eld' } : null)),
+            namn: DANSER.includes(dans) || (medOvningar && OVNINGAR.includes(dans)) ? dans : 'hakken',
+            stil: klader[i % klader.length] === 'T' ? traning(djup) : skapa(Object.assign(o, d.ljus === 'eld' ? { ljus: 'eld' } : null)),
             vand: vand[i % vand.length] === '1', fas: Number(fas[i % fas.length]) || 0
           };
         });
@@ -341,11 +362,15 @@
       },
       rita(slag){
         if (!redo || !this.b) return;
+        let tyg = 1;
+        /* En tavla med egen klocka bestämmer själv var i dansen den är. Rör den
+           sig långsamt ska tyget inte släpa efter som i full fart. */
+        if (this.egen) [slag, tyg] = this.egen();
         if (!this.o) this.klad();
-        if (arbetare){ ko.set(this, slag); return; }
+        if (arbetare){ ko.set(this, [slag, tyg]); return; }
         const t0 = performance.now();
         if (this.b !== el.width || this.h !== el.height){ el.width = this.b; el.height = this.h; }
-        mala(this.c, this.b, this.h, this.o, slag);
+        mala(this.c, this.b, this.h, this.o, slag, tyg);
         this.kostar += (performance.now() - t0 - this.kostar) * .1;
       },
       visa(bild){
@@ -726,8 +751,9 @@ void main(){float x=k.x,v=k.y,z=8./j.z,f=.575*(.25+v);
   function hamta(){
     if (hamtad) return;
     hamtad = true;
+    medOvningar = !!document.querySelector('canvas[data-ovningar]');
     if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined' || !OffscreenCanvas.prototype.transferToImageBitmap){ sjalv(); return; }
-    try { arbetare = new Worker('/dans.js?v=' + VERSION); } catch(e){ sjalv(); return; }
+    try { arbetare = new Worker('/dans.js?v=' + VERSION + (medOvningar ? '&ovningar' : '')); } catch(e){ sjalv(); return; }
     const a = arbetare;
     a.onerror = () => { if (a === arbetare) sjalv(); };
     a.onmessage = e => {
@@ -825,6 +851,14 @@ void main(){float x=k.x,v=k.y,z=8./j.z,f=.575*(.25+v);
   /* Läser om hallens ljus när sidan ändrat det. */
   function las(){ alla.forEach(t => { if (t.ljus){ t.las(); if (!gar()) stillbild(t); } }); }
 
-  window.hardlistDans = { satt, byt, eld, las, get still(){ return !gar(); } };
+  /* Ger en tavla en egen klocka: f svarar med slaget och hur mycket tyget
+     släpar, 0 till 1. /dansa/ använder den för att stanna, stega och välja
+     tempo. */
+  function klocka(el, f){
+    const t = el.hardlistTavla;
+    if (t && !t.ljus){ t.egen = f; if (!gar()) stillbild(t); }
+  }
+
+  window.hardlistDans = { satt, byt, eld, las, klocka, get still(){ return !gar(); } };
   document.addEventListener('DOMContentLoaded', () => satt());
 })();

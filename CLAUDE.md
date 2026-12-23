@@ -23,11 +23,11 @@ Menyn har fem val, och varje sida hör till ett av dem:
 
 | Meny | Sidor |
 |---|---|
-| Hem | `/` — idag-vyn: dagens fråga, dagens låt, månadens line-up, nytt, snart |
+| Hem | `/` — idag-vyn: dagens fråga, dagens låt, Lär dig hakken, månadens line-up, nytt, snart |
 | Releaser | `/releaser/` |
 | Event | `/events/` (kalendern och festivalguiderna), `/guider/` (camping) |
 | Spel | `/spel/`, `/quiz/`, `/latspel/`, `/fritt-spel/`, `/topplista/`, `/badges/` |
-| Scenen | `/scenen/`, `/stilar/`, `/nyborjare/`, `/anthems/` |
+| Scenen | `/scenen/`, `/dansa/`, `/stilar/`, `/nyborjare/`, `/anthems/` |
 
 Konto (`/konto/`, Din profil), den offentliga profilen (`/profil/`), integritet och 404 hör inte till något menyval.
 
@@ -47,6 +47,7 @@ quiz/index.html         →  hardlist.se/quiz/
 fritt-spel/index.html   →  hardlist.se/fritt-spel/     låtspelet, fritt spel
 latspel/index.html      →  hardlist.se/latspel/        dagens låt, det gamla låtspelet
 scenen/index.html       →  hardlist.se/scenen/
+dansa/index.html        →  hardlist.se/dansa/          träna hakken och de andra danserna, se nedan
 stilar/index.html       →  hardlist.se/stilar/         stilarna, kickarna och zaag
 nyborjare/index.html    →  hardlist.se/nyborjare/
 anthems/index.html      →  hardlist.se/anthems/
@@ -68,6 +69,7 @@ rigg.js                 →  genreriggen, scenen av veckans släpp, se nedan
 scen.js                 →  hallen: rubrikens bokstäver, publiken, plattornas motiv, konfettin
 dans.js                 →  allt som rör sig hela tiden: dansarna, scenljuset och elden, se nedan
 dans.json               →  dansarnas rörelser, packade tal, aldrig för hand
+dansa.json              →  övningarna på /dansa/, samma format, aldrig för hand
 kick.js                 →  kicklabbet: räknar fram kickljuden i webbläsaren, se nedan
 bilder/publik-*.svg     →  publiken i tre lager, aldrig för hand
 bilder/hogtalare.svg    →  högtalaren som scenen under dansarna är byggd av
@@ -223,6 +225,27 @@ längre. Det Jonte sagt, och som gäller:
     tråden blir kanterna hackiga. Formerna målas i lager i stället.
   - **Aldrig en dansare eller scenljus på felsidan.** Det hade gett en falsk
     ledtråd till Påskägget.
+- **Danssidan (`/dansa/`)** lär ut hakken, reverse hakken, jumpstyle och
+  shuffle. Den har två lägen: ett steg i taget, där dansaren går långsamt till
+  läget, står still och går tillbaka, och i takt, i 75 till 150 slag i minuten
+  med eller utan kick. Att veta:
+  - Stegen och texterna står i sidans HTML, en `<section class="ds-dans">` per
+    dans. Skriptet läser dem därifrån. `data-dans`, `data-fran` och `data-till`
+    säger vilken rörelse och vilka slag steget visar, `data-fart` spelar hela
+    rörelsen långsamt.
+  - Hakken och reverse hakken kommer från en riktig dansare. Jumpstyle och
+    shuffle är byggda efter hur lärare beskriver och visar stegen. Får vi en
+    riktig inspelning av dem byts de mot den.
+  - Benen har varsin färg, orange närmast och grönt längst bort (klädseln `T` i
+    `dans.js`), och armen har samma färg som benet den går fram med. Texterna
+    säger orange och grönt, aldrig höger och vänster, eftersom figuren går att
+    spegelvända.
+  - `dansa.json` laddas bara där (`data-ovningar` på tavlan), så att ingen annan
+    sida blir tyngre.
+  - När kicken är på är det ljudets klocka som styr dansaren
+    (`hardlistDans.klocka`). Annars glider de isär.
+  - Dansaren, texten och knapparna ska få plats på samma skärm på mobil.
+  - Inget om den som övar sparas.
 - **Scenljuset** är en `<canvas class="scenljus">` som `scen.js` lägger i varje
   hall och `dans.js` ritar med WebGL: ringarna av plattor, strålkastarna och
   lågorna. Mitten, storleken, styrkan och lågorna styrs med `--ljus-…` och
@@ -1053,7 +1076,7 @@ plugins. Var de kommer ifrån, vilken commit och vilken licens står i
 
 **Kör kontrollskriptet:** `node scripts/kontrollera.mjs`
 
-Det går igenom alla sidor (18 just nu, nya mappar med `index.html` räknas av sig själva) och larmar för:
+Det går igenom alla sidor (19 just nu, nya mappar med `index.html` räknas av sig själva) och larmar för:
 
 - obalanserade taggar, JavaScript som inte parsar, och mer än ett eget
   `<style>`-block

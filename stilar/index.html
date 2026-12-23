@@ -34,7 +34,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23d">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23e">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Fem dansare, en per stil, och var och en dansar i sin stils tempo. Raden
@@ -129,6 +129,7 @@
 .st-danser{display:grid;gap:26px;margin:0}
 .st-danser dt{font-family:var(--rubrik);font-stretch:112%;font-weight:900;font-size:30px;line-height:1}
 .st-danser dd{margin:8px 0 0;max-width:46ch;font-size:17px;line-height:1.5;color:var(--text-2)}
+.st-ova{align-self:flex-start}
 .st-ledrad{width:calc(100% + var(--kant) * 2);margin-inline:calc(var(--kant) * -1);height:min(62vw,280px)}
 
 .st-kallor{padding-block:56px 64px;display:flex;flex-direction:column;gap:14px}
@@ -407,6 +408,7 @@
       <div><dt>Shuffle</dt><dd>Fötterna glider i stället för att stampa. Kommer från raven i Melbourne runt 1990.</dd></div>
     </dl>
     <p class="st-under">Till zaag finns ingen egen dans. De flesta följer kickrullarna med hela kroppen, och ingen bryr sig om hur det ser ut.</p>
+    <a class="knapp st-ova" href="/dansa/">Lär dig stegen</a>
     <canvas class="dans st-ledrad" aria-hidden="true" data-dans="hakken,reverse,hakken" data-klader="A,D,B" data-antal="3" data-avst=".9" data-vand="1,0,0" data-fas="4,0,14" data-hojd="1.13"></canvas>
   </section>
 
@@ -466,8 +468,8 @@
   </div>
 </footer>
 
-<script src="/dans.js?v=2026-12-23" defer></script>
-<script src="/kick.js?v=2026-12-23" defer></script>
+<script src="/dans.js?v=2026-12-23b" defer></script>
+<script src="/kick.js?v=2026-12-23b" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

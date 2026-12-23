@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lär dig hakken, jumpstyle och shuffle – HARDLIST</title>
+<meta name="description" content="Lär dig hakken, reverse hakken, jumpstyle och shuffle steg för steg. Se varje rörelse långsamt och dansa sedan i takt, från 75 till 150 slag i minuten.">
+<meta name="keywords" content="lär dig hakken, hakken steg för steg, reverse hakken, how to hakken, jumpstyle steg, shuffle running man, gabber dans">
+<link rel="canonical" href="https://hardlist.se/dansa/">
+<link rel="alternate" type="application/rss+xml" title="HARDLIST — nya releaser" href="https://hardlist.se/releaser.xml">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1C2C26">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HARDLIST">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:url" content="https://hardlist.se/dansa/">
+<meta property="og:title" content="Lär dig hakken, jumpstyle och shuffle">
+<meta property="og:description" content="Lär dig hakken, reverse hakken, jumpstyle och shuffle steg för steg. Se varje rörelse långsamt och dansa sedan i takt, från 75 till 150 slag i minuten.">
+<meta property="og:image" content="https://hardlist.se/bilder/dela/nyborjare.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ny i hardstyle? Euphoric, raw, uptempo, hardcore och frenchcore förklarade.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lär dig hakken, jumpstyle och shuffle">
+<meta name="twitter:description" content="Lär dig hakken, reverse hakken, jumpstyle och shuffle steg för steg. Se varje rörelse långsamt och dansa sedan i takt, från 75 till 150 slag i minuten.">
+<meta name="twitter:image" content="https://hardlist.se/bilder/dela/nyborjare.png">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=2026-12-23e">
+<script src="/scen.js?v=2026-12-23"></script>
+<style>
+/* Dansaren är sidan. Rubriken, valen och texten håller sig runt den, och
+   allt man trycker på ligger direkt under fötterna, så att man ser figuren
+   medan man byter steg. */
+.ds-hall{--ljus-y:44;--ljus-r:44;--ljus-styrka:.5;--dans-h:clamp(230px,38svh,400px);gap:12px}
+.ds-hall h1{--rubrik-max:128px}
+.ds-val{display:grid;grid-template-columns:repeat(4,auto);gap:4px}
+.ds-val .chip{justify-content:center;min-height:48px;padding:0 4px;font-family:var(--rubrik);font-stretch:74%;font-weight:850;font-size:clamp(15px,4.3vw,18px)}
+.ds-scen{position:relative;margin-inline:calc(var(--kant) * -1)}
+.ds-scen .dans{width:100%;height:var(--dans-h)}
+.ds-vand{position:absolute;right:var(--kant);top:4px;z-index:1}
+
+/* Golvet är en ruta per steg eller per slag. När man dansar i takt tänds
+   rutan i samma färg som benet som ska röra sig. */
+.ds-golv{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:0;margin:0;list-style:none;background:var(--mork)}
+.ds-ruta{
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:58px;border:0;padding:6px 2px 0;background:var(--yta);color:var(--text);
+  font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:19px;line-height:1;
+}
+.ds-ruta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ben,var(--hall-ljus));transform:scaleY(.1);transform-origin:50% 0;transition:transform 120ms var(--ease-ut)}
+.ds-ruta[data-ben="orange"]{--ben:var(--eld)}
+.ds-ruta[data-ben="gront"]{--ben:#93BE9F}
+.ds-ruta[data-ben="bada"]{--ben:var(--mint)}
+.ds-ruta.pa{color:var(--mork)}
+.ds-ruta.pa::before{transform:none}
+button.ds-ruta[aria-current]{background:var(--text);color:var(--bg)}
+button.ds-ruta[aria-current]::before{background:var(--text)}
+@media (hover:hover){button.ds-ruta:not([aria-current]):hover{background:var(--yta-2)}}
+.ds-ruta:focus-visible{outline-offset:-6px}
+
+.ds-panel{display:flex;flex-direction:column;gap:14px;padding-block:4px 34px}
+.ds-lagen{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ds-lagen .chip{justify-content:center;min-height:48px;padding:0 8px;font-family:var(--rubrik);font-stretch:88%;font-weight:850;font-size:17px}
+.ds-steg-text{min-height:122px;display:flex;flex-direction:column;gap:8px}
+.ds-topprad{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.ds-steg-text h2{font-stretch:96%;font-size:clamp(28px,7.8vw,56px);line-height:1.02;color:var(--hall-rubrik)}
+.ds-steg-text p{max-width:40ch;font-size:17px;line-height:1.4;font-weight:550}
+.ds-steg-text .ds-rakna{flex:none;font-size:15px;font-weight:700;color:var(--text-2)}
+.ds-knappar{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+.ds-knappar .knapp{min-height:58px;padding-inline:12px}
+.ds-knappar .knapp[hidden] + .knapp{grid-column:1 / -1}
+.ds-takt{display:flex;flex-direction:column;gap:16px}
+.ds-tempo{display:flex;align-items:baseline;gap:12px;font-size:17px;font-weight:650}
+.ds-tempo b{font-family:var(--rubrik);font-stretch:118%;font-weight:900;font-size:clamp(52px,15vw,96px);line-height:.86;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--hall-rubrik)}
+.ds-rad{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.ds-rad .chip{justify-content:center;min-height:52px;padding:0 6px;font-variant-numeric:tabular-nums}
+.ds-takt .knapp{min-height:58px}
+.ds-takt p:not(.ds-tempo){max-width:44ch;font-size:17px;line-height:1.42;font-weight:550}
+.ds-takt .ds-liten{font-size:15px !important;color:var(--text-2)}
+
+.ds-dans{padding-block:56px 60px;display:flex;flex-direction:column;gap:26px;scroll-margin-top:0}
+.ds-stor{font-stretch:92%;font-size:clamp(38px,11vw,104px);line-height:1;letter-spacing:-.015em}
+.ds-lista{display:grid;gap:26px;margin:0}
+.ds-lista dt{font-family:var(--rubrik);font-stretch:96%;font-weight:900;font-size:24px;line-height:1.08}
+.ds-lista dd{margin:8px 0 0;max-width:44ch;font-size:17px;line-height:1.5;color:var(--text-2)}
+.ds-steg{margin:0;padding-left:1.3em;display:grid;gap:10px;font-size:17px;line-height:1.5}
+.ds-orka{padding-block:60px 64px;display:flex;flex-direction:column;gap:28px}
+.ds-mer{padding-block:52px 24px;display:flex;flex-direction:column;gap:14px}
+.ds-mer ul{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:17px;line-height:1.4}
+.ds-mer a{display:inline-block;padding:11px 0;font-weight:650;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+@media (min-width:860px){
+  .ds-hall{
+    --ljus-x:71;--ljus-y:50;--ljus-r:46;--ljus-styrka:.6;--dans-h:clamp(380px,calc(100svh - var(--topp-hojd) - 112px),820px);
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);grid-template-rows:auto auto auto 1fr;column-gap:56px;row-gap:22px;
+  }
+  .ds-hall h1{--rad:calc(min(100vw,var(--bredd)) * .47);--snitt:86;align-self:start}
+  .ds-hall > :is(h1,.ds-val,.ds-lagen,.ds-panel){grid-column:1}
+  .ds-scen{grid-column:2;grid-row:1 / -1;align-self:end;margin-left:0}
+  .ds-val .chip{min-height:56px;font-stretch:80%;font-size:clamp(16px,1.35vw,20px)}
+  .ds-ruta{min-height:84px;font-size:30px}
+  .ds-panel{gap:26px;padding-block:4px 44px}
+  .ds-lagen .chip{min-height:60px;font-size:20px}
+  .ds-steg-text{min-height:200px;gap:14px}
+  .ds-steg-text p{font-size:21px}
+  .ds-knappar .knapp,.ds-takt .knapp{min-height:66px;font-size:20px}
+  .ds-dans{padding-block:110px 116px;gap:44px}
+  .ds-lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
+  .ds-lista dt{font-size:32px}
+  .ds-lista dd{font-size:18px}
+  .ds-orka{padding-block:110px 120px;gap:48px}
+  .ds-orka .ds-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 72px}
+  .ds-mer{padding-block:90px 40px}
+}
+</style>
+</head>
+<body>
+
+<a class="hoppa" href="#innehall">Till innehållet</a>
+
+<header class="topp">
+  <a class="logga" href="/" aria-label="HARDLIST, till startsidan">HARD<span>LIST</span></a>
+  <nav class="meny" aria-label="Huvudmeny">
+    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Hem</a>
+    <a href="/releaser/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Releaser</a>
+    <a href="/events/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Event</a>
+    <a href="/spel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>Spel</a>
+    <a href="/scenen/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Scenen</a>
+  </nav>
+  <a class="konto" id="konto-knapp" href="/konto/"><span class="konto-bild" aria-hidden="true"></span><span class="konto-namn">Logga in</span></a>
+</header>
+
+<main class="sida" id="innehall">
+  <div class="sidhuvud utan-publik ds-hall">
+    <h1 style="--tecken:13.4">Lär dig dansa</h1>
+    <div class="ds-val" role="group" aria-label="Välj dans">
+      <button class="chip" type="button" data-val="hakken" aria-pressed="true">Hakken</button>
+      <button class="chip" type="button" data-val="reverse" aria-pressed="false">Reverse<span class="dold"> hakken</span></button>
+      <button class="chip" type="button" data-val="jumpstyle" aria-pressed="false">Jumpstyle</button>
+      <button class="chip" type="button" data-val="shuffle" aria-pressed="false">Shuffle</button>
+    </div>
+    <div class="ds-lagen" role="group" aria-label="Hur du vill öva">
+      <button class="chip" type="button" data-lage="steg" aria-pressed="true">Steg för steg</button>
+      <button class="chip" type="button" data-lage="takt" aria-pressed="false">Dansa i takt</button>
+    </div>
+    <div class="ds-scen">
+      <canvas class="dans" id="dsFigur" aria-hidden="true" data-ovningar data-dans="h-ett" data-klader="T" data-hojd="1.13"></canvas>
+      <button class="chip ds-vand" id="dsVand" type="button" aria-pressed="false">Spegelvänd</button>
+      <ol class="ds-golv" id="dsGolv"></ol>
+    </div>
+    <div class="ds-panel">
+      <div class="ds-stegvy" id="dsSteg" style="display:contents">
+        <div class="ds-steg-text" aria-live="polite">
+          <div class="ds-topprad"><h2 id="dsRubrik">Hälen upp</h2><p class="ds-rakna" id="dsRakna"></p></div>
+          <p id="dsText"></p>
+        </div>
+        <div class="ds-knappar">
+          <button class="knapp knapp-sek" id="dsForra" type="button">Förra</button>
+          <button class="knapp" id="dsNasta" type="button">Nästa steg</button>
+        </div>
+      </div>
+      <div class="ds-takt" id="dsTakt" hidden>
+        <p id="dsTaktText"></p>
+        <p class="ds-tempo"><b id="dsBpm">100</b> slag i minuten</p>
+        <div class="ds-rad" role="group" aria-label="Tempo">
+          <button class="chip" type="button" data-bpm="75" aria-pressed="false">75</button>
+          <button class="chip" type="button" data-bpm="100" aria-pressed="true">100</button>
+          <button class="chip" type="button" data-bpm="125" aria-pressed="false">125</button>
+          <button class="chip" type="button" data-bpm="150" aria-pressed="false">150</button>
+        </div>
+        <button class="knapp" id="dsLjud" type="button">Slå på kicken</button>
+        <div class="ds-rad" id="dsExtra">
+          <button class="chip" id="dsOka" type="button" aria-pressed="false">Öka farten åt mig</button>
+          <button class="chip" id="dsHela" type="button" aria-pressed="false">Hela dansen</button>
+        </div>
+        <p class="ds-liten" id="dsNot"></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="ds-dans falt-djup fullt" id="om-hakken" data-dansnamn="hakken" data-grund="h-arm" data-hela="hakken" data-slag="orange:Häl,gront:Häl,orange:Häl,gront:Häl" data-rakna="Orange häl på ettan, grön på tvåan. Armen i samma färg går fram samtidigt." aria-labelledby="fel-hakken">
+    <div class="ds-text">
+      <h2 class="ds-stor">Hakken steg för steg</h2>
+      <ol class="ds-steg">
+        <li data-dans="h-ett" data-fran=".68" data-till="1"><b>Hälen upp</b> Stå på det gröna benet. Lyft hälen på det orange, med tårna kvar i golvet.</li>
+        <li data-dans="h-ett" data-fran="1.3" data-till="2"><b>Knät upp</b> Dra upp knät tills låret nästan är vågrätt. Tårna pekar ner.</li>
+        <li data-dans="h-ett" data-fran="2.4" data-till="3"><b>Sparka ut</b> Sparka ut underbenet. Låret står still, det är bara knät som öppnar sig.</li>
+        <li data-dans="h-ett" data-fran="3.4" data-till="4"><b>Landa på hälen</b> Sätt i hälen först, en bit framför dig. Det är hälen som ska träffa kicken.</li>
+        <li data-dans="h-ben" data-fran="0" data-fart=".8"><b>Byt ben</b> När den ena hälen går ner går det andra knät upp. Det är alltid bara en fot i golvet.</li>
+        <li data-dans="h-arm" data-fran="0" data-fart=".8"><b>Armarna</b> Knyt nävarna. Orange arm går fram med orange ben, och grön arm med grönt ben.</li>
+      </ol>
+    </div>
+    <h2 class="ds-stor" id="fel-hakken">Vanliga fel i hakken</h2>
+    <dl class="ds-lista">
+      <div><dt>Du stampar med hela foten</dt><dd>Sätt i hälen först och längre fram än du tror. Då blir det ett steg och inte ett stamp.</dd></div>
+      <div><dt>Du sparkar med rakt ben</dt><dd>Upp med knät först, sedan ut med underbenet. Hoppar du över knät ser det ut som en fotbollsspark.</dd></div>
+      <div><dt>Du vandrar framåt</dt><dd>Dra in foten under dig direkt efter hälen, så börjar varje steg på samma ställe.</dd></div>
+    </dl>
+  </section>
+
+  <section class="ds-dans falt-djup fullt" id="om-reverse" data-dansnamn="reverse" data-grund="r-bas" data-hela="reverse" data-slag="gront:Upp,orange:Upp,gront:Upp,orange:Upp" data-rakna="Grönt knä upp på ettan, orange på tvåan. Foten går bakåt däremellan." aria-labelledby="fel-reverse">
+    <div class="ds-text">
+      <h2 class="ds-stor">Reverse hakken steg för steg</h2>
+      <ol class="ds-steg">
+        <li data-dans="reverse" data-fran="3.5" data-till="4"><b>Knät upp</b> Stå på det orange benet, nästan rakt. Dra upp det gröna knät framför dig.</li>
+        <li data-dans="reverse" data-fran="4" data-till="4.27"><b>Hälen bak</b> Fäll ner knät och låt hälen svänga bakåt, upp mot rumpan.</li>
+        <li data-dans="reverse" data-fran="4.27" data-till="4.55"><b>Tårna ner</b> Sätt ner tårna strax bakom dig. Det är här det skiljer sig från vanlig hakken.</li>
+        <li data-dans="reverse" data-fran="4.55" data-till="5"><b>Byt ben</b> Så fort tårna tar i golvet drar du upp det andra knät.</li>
+        <li data-dans="r-bas" data-fran="0" data-fart=".7"><b>Armarna</b> Nävarna går ner mot knät när det kommer upp, och upp mot bröstet när foten går bak.</li>
+      </ol>
+    </div>
+    <h2 class="ds-stor" id="fel-reverse">Vanliga fel i reverse hakken</h2>
+    <dl class="ds-lista">
+      <div><dt>Du vandrar bakåt</dt><dd>Sätt ner tårna nära det andra benet, inte så långt bak du når.</dd></div>
+      <div><dt>Benen korsas</dt><dd>Håll fötterna lika långt isär som höfterna, också när det går fort.</dd></div>
+      <div><dt>Benet du står på viker sig</dt><dd>Håll det nästan rakt och stå på framfoten. Då hinner det andra knät upp.</dd></div>
+    </dl>
+  </section>
+
+  <section class="ds-dans falt-djup fullt" id="om-jumpstyle" data-dansnamn="jumpstyle" data-grund="jump" data-slag="orange:Bak,orange:Fram,orange:Fram,gront:Byt,gront:Bak" data-rakna="Fem hopp, sedan om igen. Säg det högt: bak, fram, fram, byt, bak." aria-labelledby="fel-jumpstyle">
+    <div class="ds-text">
+      <h2 class="ds-stor">Jumpstyle steg för steg</h2>
+      <ol class="ds-steg">
+        <li data-dans="jump" data-fran="4.5" data-till="5"><b>Bak</b> Hoppa på det gröna benet och skjut det orange bakåt.</li>
+        <li data-dans="jump" data-fran="5.4" data-till="6"><b>Fram</b> Hoppa på samma ben igen. Nu sparkar det orange fram.</li>
+        <li data-dans="jump" data-fran="6.4" data-till="7"><b>Fram igen</b> Samma sak igen. Dra in foten och sparka fram den på nytt.</li>
+        <li data-dans="jump" data-fran="7.4" data-till="8"><b>Byt</b> Hoppa över till det orange benet och sparka fram det gröna.</li>
+        <li data-dans="jump" data-fran="8.4" data-till="9"><b>Bak igen</b> Stanna på det orange benet och skjut det gröna bakåt.</li>
+        <li data-dans="jump" data-fran="0" data-fart=".8"><b>Hela rundan</b> Bak, fram, fram, byt, bak. Armarna går som när du går, tvärtemot benen.</li>
+      </ol>
+    </div>
+    <h2 class="ds-stor" id="fel-jumpstyle">Vanliga fel i jumpstyle</h2>
+    <dl class="ds-lista">
+      <div><dt>Du landar tungt</dt><dd>Landa på främre delen av foten, med böjda knän. Hoppen ska knappt höras.</dd></div>
+      <div><dt>Du tappar räkningen</dt><dd>Räkna högt och sakta tills du slipper tänka på vilket ben det är.</dd></div>
+      <div><dt>Du sparkar högt direkt</dt><dd>Håll sparkarna låga tills mönstret sitter. Höjden kommer av sig själv.</dd></div>
+    </dl>
+  </section>
+
+  <section class="ds-dans falt-djup fullt" id="om-shuffle" data-dansnamn="shuffle" data-grund="shuffle" data-slag="orange:Fram,gront:Fram,orange:Fram,gront:Fram" data-rakna="Steget heter running man. En fot fram på varje slag, medan den andra glider bakåt." aria-labelledby="fel-shuffle">
+    <div class="ds-text">
+      <h2 class="ds-stor">Shuffle steg för steg</h2>
+      <ol class="ds-steg">
+        <li data-dans="shuffle" data-fran=".1" data-till=".62"><b>Knät upp</b> Dra in den orange foten under dig och lyft det gröna knät.</li>
+        <li data-dans="shuffle" data-fran=".62" data-till="1.1"><b>Ner och glid</b> Sätt ner den gröna foten framför dig. Samtidigt glider den orange bakåt.</li>
+        <li data-dans="shuffle" data-fran="1.1" data-till="1.62"><b>Andra knät upp</b> Nu tvärtom. Dra in den gröna foten och lyft det orange knät.</li>
+        <li data-dans="shuffle" data-fran="1.62" data-till="2.1"><b>Glid igen</b> Orange ner framför dig, grön bakåt. Då är du tillbaka där du började.</li>
+        <li data-dans="shuffle" data-fran="0" data-fart=".7"><b>Utan stopp</b> Håll huvudet på samma höjd hela tiden. Det är fötterna som jobbar.</li>
+      </ol>
+    </div>
+    <h2 class="ds-stor" id="fel-shuffle">Vanliga fel i shuffle</h2>
+    <dl class="ds-lista">
+      <div><dt>Foten fastnar i golvet</dt><dd>Glid på främre delen av foten. Ligger hela sulan mot golvet tar det stopp.</dd></div>
+      <div><dt>Du lutar dig bakåt</dt><dd>Håll vikten i mitten, mellan fötterna.</dd></div>
+      <div><dt>Fötterna landar var för sig</dt><dd>Den ena går ner i samma stund som den andra glider. Öva på 75 tills det blir en enda rörelse.</dd></div>
+    </dl>
+  </section>
+
+  <section class="ds-orka falt-mossa fullt" aria-labelledby="orkaRubrik">
+    <h2 class="ds-stor" id="orkaRubrik">Orka en hel låt</h2>
+    <dl class="ds-lista">
+      <div><dt>Glöm inte att andas</dt><dd>Många håller andan när de tänker på fötterna. Andas i takt i stället, in på fyra slag och ut på fyra.</dd></div>
+      <div><dt>Gör stegen små</dt><dd>Låga steg kostar mindre kraft och ser ändå rätt ut så länge de träffar kicken. Spara de höga till droppet.</dd></div>
+      <div><dt>Vila när låten vilar</dt><dd>I melodin räcker det att gunga. Kör igen när kicken kommer tillbaka.</dd></div>
+      <div><dt>Höj tempot sist</dt><dd>Börja på 75 och gå upp först när du klarar en minut utan att tänka. I full fart går de flesta hardstylelåtar i 150.</dd></div>
+    </dl>
+  </section>
+
+  <section class="ds-mer text" aria-labelledby="merRubrik">
+    <h2 id="merRubrik">Öva vidare</h2>
+    <ul>
+      <li><a href="/stilar/">Hör kickarna du ska träffa</a></li>
+      <li><a href="/nyborjare/">Ny i scenen? Läs nybörjarguiden</a></li>
+      <li><a href="https://www.youtube.com/watch?v=_tqdP7U5BuY" target="_blank" rel="noopener">Genomgång av reverse hakken på YouTube</a></li>
+      <li><a href="https://www.youtube.com/watch?v=K-v4WukyU0o" target="_blank" rel="noopener">Genomgång av jumpstyle på YouTube</a></li>
+      <li><a href="https://www.youtube.com/watch?v=7g9PH1Qa4LM" target="_blank" rel="noopener">Genomgång av running man på YouTube</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="sidfot">
+  <div class="sidfot-inre">
+    <div class="sidfot-topp">
+      <div class="sidfot-om">
+        <a class="logga" href="/" aria-label="HARDLIST, till startsidan">HARD<span>LIST</span></a>
+        <p>Releaser, event och spel för den hårda scenen i Norden.</p>
+      </div>
+      <div class="sidfot-grupper">
+        <nav aria-labelledby="sf-sajten">
+          <span class="sidfot-rubrik" id="sf-sajten">Sajten</span>
+          <a href="/releaser/">Releaser</a>
+          <a href="/events/">Event</a>
+          <a href="/spel/">Spel</a>
+          <a href="/scenen/">Scenen</a>
+        </nav>
+        <nav aria-labelledby="sf-prenumerera">
+          <span class="sidfot-rubrik" id="sf-prenumerera">Prenumerera</span>
+          <a href="webcal://hardlist.se/kalender.ics">Kalendern i mobilen</a>
+          <a href="/releaser.xml">Releaser som RSS</a>
+        </nav>
+        <nav aria-labelledby="sf-bidra">
+          <span class="sidfot-rubrik" id="sf-bidra">Bidra</span>
+          <a href="mailto:hardlisthelp@gmail.com?subject=Tips%20om%20event">Tipsa om ett event</a>
+          <a href="mailto:hardlisthelp@gmail.com?subject=R%C3%A4ttelse">Rätta en uppgift</a>
+          <a class="bara-dator" href="mailto:hardlisthelp@gmail.com">hardlisthelp@gmail.com</a>
+        </nav>
+        <nav aria-labelledby="sf-om">
+          <span class="sidfot-rubrik" id="sf-om">Om sajten</span>
+          <a href="/integritet/">Integritet</a>
+          <a href="/konto/">Ditt konto</a>
+        </nav>
+      </div>
+    </div>
+    <div class="sidfot-status">
+      <span id="sidfotStatus">Releaserna uppdateras varje morgon.</span>
+      <span>Inga annonser och inga cookies.</span>
+      <a class="sidfot-post" href="mailto:hardlisthelp@gmail.com">hardlisthelp@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/dans.js?v=2026-12-23" defer></script>
+<script src="/kick.js?v=2026-12-23" defer></script>
+<script>
+/* Texterna och stegen står i sidan, en del per dans, så att allt går att läsa
+   utan skript. Här blir de en dansare som visar ett steg i taget, eller som
+   dansar i den takt man väljer. */
+(() => {
+  const $ = id => document.getElementById(id), alla = q => [...document.querySelectorAll(q)];
+  const figur = $('dsFigur'), golv = $('dsGolv');
+  const DANSER = {};
+  alla('.ds-dans').forEach(s => {
+    DANSER[s.dataset.dansnamn] = {
+      del: s, grund: s.dataset.grund, hela: s.dataset.hela || '', rakna: s.dataset.rakna,
+      slag: s.dataset.slag.split(',').map(x => x.split(':')),
+      steg: [...s.querySelectorAll('.ds-steg li')].map(li => {
+        const b = li.querySelector('b'), d = li.dataset;
+        return { rubrik: b.textContent, text: li.textContent.replace(b.textContent, '').trim(), dans: d.dans, fran: +d.fran, till: d.till ? +d.till : null, fart: +d.fart || 0 };
+      })
+    };
+    s.querySelector('.ds-text').hidden = true;
+  });
+
+  let vald = 'hakken', lage = 'steg', nr = 0, hela = false, vand = false;
+  const D = () => window.hardlistDans, dans = () => DANSER[vald];
+
+  /* ---------- Ett steg i taget ---------- */
+
+  /* Figuren går långsamt till läget, står still så att man hinner härma, och
+     går tillbaka samma väg. De sista stegen är hela rörelsen, långsamt. */
+  const mjuk = x => x * x * (3 - 2 * x);
+  function stegklocka(s){
+    const start = performance.now(), dit = Math.max(750, (s.till - s.fran) * 1500), VANTA = 450, HALL = 1500, hem = dit * .8;
+    return () => {
+      if (s.fart) return [D().still ? s.fran : s.fran + (performance.now() - start) / 1000 * s.fart, .3];
+      if (D().still) return [s.till, .3];
+      let t = (performance.now() - start) % (VANTA + dit + HALL + hem);
+      if ((t -= VANTA) < 0) return [s.fran, .3];
+      if (t < dit) return [s.fran + (s.till - s.fran) * mjuk(t / dit), .3];
+      if ((t -= dit) < HALL) return [s.till, .3];
+      return [s.till - (s.till - s.fran) * mjuk((t - HALL) / hem), .3];
+    };
+  }
+
+  /* ---------- I takt ---------- */
+
+  /* Med kicken på är det ljudets egen klocka som gäller, annars glider
+     figuren ifrån ljudet. Utan ljud räcker webbläsarens. */
+  let bpm = 100, oka = false, ljud = false, ctx = null, kick = null, ut = null, timer = 0, nasta = 0, sagt = -1, vakt = null;
+  let ankare = { slag: 0, tid: 0 }, kalibrering = null;
+  const planerade = [];
+  const efter = () => ctx.outputLatency || ctx.baseLatency || 0;
+  function nu(){
+    const p = performance.now() / 1000;
+    if (!ljud) return p;
+    /* Ljudklockan går i små hopp. Skillnaden mot webbläsarens jämnas ut, så
+       att figuren rör sig mjukt. */
+    const skillnad = ctx.currentTime - efter() - p;
+    if (kalibrering == null || Math.abs(skillnad - kalibrering) > .06) kalibrering = skillnad;
+    else kalibrering += (skillnad - kalibrering) * .08;
+    return p + kalibrering;
+  }
+  const slagNu = () => ankare.slag + (nu() - ankare.tid) * bpm / 60;
+  const tidFor = s => ankare.tid + (s - ankare.slag) * 60 / bpm;
+  function planera(){
+    while (tidFor(nasta) < ctx.currentTime + .25){
+      const k = ctx.createBufferSource(), styrka = ctx.createGain(), tid = tidFor(nasta);
+      /* Ettan är starkast, så att man hittar tillbaka till början. */
+      styrka.gain.value = nasta % dans().slag.length ? .55 : 1;
+      k.buffer = kick; k.connect(styrka); styrka.connect(ut);
+      if (tid > ctx.currentTime){ k.start(tid); planerade.push({ k, tid }); }
+      nasta++;
+    }
+    while (planerade.length && planerade[0].tid < ctx.currentTime - 1) planerade.shift();
+  }
+  function omplanera(){
+    if (!ljud) return;
+    planerade.splice(0).forEach(p => { if (p.tid > ctx.currentTime) try { p.k.stop(); } catch(e){} });
+    nasta = Math.ceil(ankare.slag + (ctx.currentTime - ankare.tid) * bpm / 60);
+    planera();
+  }
+  function tempo(b){
+    ankare = { slag: slagNu(), tid: nu() };
+    bpm = b;
+    omplanera();
+    visaTempo();
+  }
+  function borjaOm(){ ankare = { slag: 0, tid: nu() + .25 }; sagt = -1; omplanera(); }
+  function taktklocka(){
+    return () => {
+      if (D().still) return [0, .3];
+      const s = slagNu(), hel = Math.floor(s);
+      if (hel !== sagt){
+        sagt = hel;
+        const n = golv.children.length, i = ((hel % n) + n) % n;
+        [...golv.children].forEach((e, j) => e.firstElementChild.classList.toggle('pa', hel >= 0 && j === i));
+        if (oka && hel > 0 && hel % 16 === 0 && bpm < 150) tempo(bpm + 5);
+      }
+      return [s, Math.pow(bpm / 150, 1.5)];
+    };
+  }
+
+  /* Kicken räknas ut medan sidan är ledig, så att den hörs direkt. */
+  let farskt = null;
+  const hamtaKick = () => farskt || (farskt = window.hardlistKick.slag('euphoric'));
+  /* Måste köras direkt i trycket, annars vägrar telefonen spela. */
+  function slaPa(){
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A || !window.hardlistKick) return;
+    if (!ctx){
+      ctx = new A();
+      ut = ctx.createGain(); ut.gain.value = .6; ut.connect(ctx.destination);
+      const d = hamtaKick();
+      kick = ctx.createBuffer(1, d.length, window.hardlistKick.SR);
+      kick.getChannelData(0).set(d);
+    }
+    const igang = () => {
+      if (ljud || lage !== 'takt') return;
+      const s = slagNu();
+      ljud = true; kalibrering = null;
+      ankare = { slag: s, tid: nu() };
+      omplanera();
+      timer = setInterval(planera, 60);
+      visaLjud();
+    };
+    if (ctx.state === 'running') igang(); else ctx.resume().then(igang, () => {});
+  }
+  function slaAv(){
+    if (!ljud) return;
+    const s = slagNu();
+    clearInterval(timer);
+    planerade.splice(0).forEach(p => { try { p.k.stop(); } catch(e){} });
+    ljud = false;
+    ankare = { slag: s, tid: nu() };
+    visaLjud();
+  }
+  /* Den som övar har telefonen stående en bit bort och rör den inte. */
+  function hallVaken(){
+    if (lage !== 'takt' || document.hidden || !navigator.wakeLock || vakt) return;
+    navigator.wakeLock.request('screen').then(v => { vakt = v; v.addEventListener('release', () => { vakt = null; }); if (lage !== 'takt') v.release(); }).catch(() => {});
+  }
+
+  /* ---------- Visa ---------- */
+
+  const tryckt = (e, pa) => e.setAttribute('aria-pressed', String(pa));
+  function visaTempo(){
+    $('dsBpm').textContent = bpm;
+    alla('[data-bpm]').forEach(b => tryckt(b, +b.dataset.bpm === bpm));
+    tryckt($('dsOka'), oka);
+  }
+  function visaLjud(){ $('dsLjud').textContent = ljud ? 'Stäng av kicken' : 'Slå på kicken'; }
+  function visaNot(){
+    $('dsNot').textContent = D() && D().still && !document.hidden
+      ? 'Rörelserna är av, så dansaren står still. Kicken och stegen fungerar ändå.'
+      : matchMedia('(pointer: coarse)').matches ? 'Skärmen hålls tänd medan du övar. Hör du inget? Kolla att telefonen inte står på ljudlöst.' : '';
+  }
+  function figuren(namn, f){
+    if (!D()) return;
+    D().byt(figur, { dans: namn, vand: vand ? '1' : '0' });
+    D().klocka(figur, f);
+  }
+  function visaSteg(){
+    const d = dans(), s = d.steg[nr], sista = nr === d.steg.length - 1;
+    $('dsRakna').textContent = 'Steg ' + (nr + 1) + ' av ' + d.steg.length;
+    $('dsRubrik').textContent = s.rubrik;
+    $('dsText').textContent = s.text;
+    $('dsForra').hidden = !nr;
+    $('dsNasta').textContent = sista ? 'Dansa i takt' : 'Nästa steg';
+    if (golv.dataset.for !== vald + lage){
+      golv.innerHTML = d.steg.map((x, i) => '<li><button class="ds-ruta" type="button" data-steg="' + i + '" aria-label="Steg ' + (i + 1) + ', ' + x.rubrik + '">' + (i + 1) + '</button></li>').join('');
+      golv.dataset.for = vald + lage;
+    }
+    [...golv.children].forEach((li, i) => { if (i === nr) li.firstElementChild.setAttribute('aria-current', 'step'); else li.firstElementChild.removeAttribute('aria-current'); });
+    figuren(s.dans, stegklocka(s));
+  }
+  function visaTakt(){
+    const d = dans(), allt = hela && d.hela;
+    $('dsTaktText').textContent = allt ? 'Så ser det ut när det sitter. Räkna till fyra och häng på.' : d.rakna;
+    $('dsHela').hidden = !d.hela;
+    tryckt($('dsHela'), !!allt);
+    golv.innerHTML = (allt ? ['1', '2', '3', '4'].map(x => ['bada', x]) : d.slag).map(([ben, ord]) => '<li aria-hidden="true"><span class="ds-ruta" data-ben="' + ben + '">' + ord + '</span></li>').join('');
+    golv.dataset.for = '';
+    visaTempo(); visaLjud(); visaNot();
+    borjaOm();
+    figuren(allt ? d.hela : d.grund, taktklocka());
+  }
+  function visa(){
+    const takt = lage === 'takt';
+    $('dsSteg').hidden = takt;
+    $('dsTakt').hidden = !takt;
+    alla('[data-lage]').forEach(b => tryckt(b, b.dataset.lage === lage));
+    alla('[data-val]').forEach(b => tryckt(b, b.dataset.val === vald));
+    Object.keys(DANSER).forEach(k => { DANSER[k].del.hidden = k !== vald; });
+    if (takt) visaTakt(); else visaSteg();
+  }
+  /* Den som trycker på Nästa långt ner ska se dansaren göra steget. */
+  function visaFiguren(){
+    const r = figur.getBoundingClientRect();
+    if (r.top < -20 || r.bottom > innerHeight - 60) figur.scrollIntoView({ block: 'start', behavior: D() && D().still ? 'auto' : 'smooth' });
+  }
+  function byt(ny){
+    lage = ny;
+    if (lage === 'takt'){
+      hallVaken();
+      if (!farskt && window.hardlistKick) (window.requestIdleCallback || (f => setTimeout(f, 300)))(hamtaKick);
+    } else { slaAv(); if (vakt) vakt.release(); }
+    visa();
+  }
+  function valj(d, minns){
+    if (!DANSER[d]) return;
+    vald = d; nr = 0; hela = false;
+    if (minns) history.replaceState(null, '', '#' + d);
+    visa();
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target instanceof Element && e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.val) valj(b.dataset.val, true);
+    else if (b.dataset.lage && b.dataset.lage !== lage) byt(b.dataset.lage);
+    else if (b.dataset.steg){ nr = +b.dataset.steg; visaSteg(); }
+    else if (b.dataset.bpm){ oka = false; tempo(+b.dataset.bpm); }
+    else if (b.id === 'dsForra'){ nr = Math.max(0, nr - 1); visaSteg(); if (!nr) $('dsNasta').focus({ preventScroll: true }); }
+    else if (b.id === 'dsNasta'){ if (nr < dans().steg.length - 1){ nr++; visaSteg(); } else { byt('takt'); alla('[data-lage="takt"]')[0].focus({ preventScroll: true }); } }
+    else if (b.id === 'dsLjud'){ if (ljud) slaAv(); else slaPa(); }
+    else if (b.id === 'dsHela'){ hela = !hela; visaTakt(); }
+    else if (b.id === 'dsVand'){ vand = !vand; tryckt(b, vand); if (D()) D().byt(figur, { vand: vand ? '1' : '0' }); }
+    /* Öka själv börjar lugnt och lägger på fem var sextonde slag. */
+    else if (b.id === 'dsOka'){ oka = !oka; if (oka){ tempo(75); borjaOm(); } else visaTempo(); }
+    else if ('danspaus' in b.dataset) setTimeout(visaNot, 0);
+    if (b.closest('.ds-hall') && !['dsLjud', 'dsOka', 'dsVand'].includes(b.id) && !b.dataset.bpm) visaFiguren();
+  });
+  window.addEventListener('hashchange', () => valj(location.hash.slice(1)));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) slaAv(); else hallVaken(); });
+  /* dans.js lägger upp tavlan på samma händelse, och den lyssnaren kommer
+     först eftersom skriptet är uppskjutet men registrerat innan sidan är klar. */
+  const start = location.hash.slice(1);
+  if (DANSER[start]) vald = start;
+  visa();
+  document.addEventListener('DOMContentLoaded', () => setTimeout(visa, 0));
+})();
+</script>
+<script src="/ram.js" defer></script>
+<script src="/inloggning.js" defer></script>
+<script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

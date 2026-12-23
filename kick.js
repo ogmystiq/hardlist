@@ -175,6 +175,15 @@
     while (!klara[id]) nasta(id);
     return klara[id];
   }
+  /* Ett enda slag, för den som bygger en egen takt av det, som /dansa/. Det
+     andra slaget, så att filtren hunnit svänga in. */
+  function slag(id){
+    while (!klara[id] && !(paborjade[id] && paborjade[id].n > 1)) nasta(id);
+    const g = klara[id] || paborjade[id], d = g.d.slice(g.per, g.per * 2);
+    const niva = .9 / d.reduce((m, y) => Math.max(m, Math.abs(y)), .01);
+    for (let i = 0; i < d.length; i++) d[i] *= niva * Math.min(1, (d.length - i) / 600);
+    return d;
+  }
   /* Vågen ritas ur det andra slaget och behöver inte vänta på resten. */
   const tillVagen = id => klara[id] || (paborjade[id] && paborjade[id].n > 1 ? paborjade[id] : null);
 
@@ -338,5 +347,5 @@
       document.querySelectorAll('[data-spela-kick]').forEach(ensam);
     });
   }
-  window.hardlistKick = { KICKAR, gor, SR };
+  window.hardlistKick = { KICKAR, gor, slag, SR };
 })();

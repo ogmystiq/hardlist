@@ -34,7 +34,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23d">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23e">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Startsidan är en kväll uppifrån och ner. Man står framför ljudväggen,
@@ -45,6 +45,12 @@
 .hem{display:flex;flex-direction:column}
 .idag{display:flex;flex-direction:column}
 .idag .rigg{--nasta-falt:var(--gran)}
+/* Dansaren står på plattans kant, där spelen har sitt motiv. Plattan har
+   eldens färg, eftersom topplistan under är mörk. */
+.idag .bana:nth-child(3){--bg:var(--glod);--text:#F6E9DA;--text-2:#EBD2BC;--yta-2:#8C563A;--motiv:var(--eld);--svep:var(--eld-ljus);--fokus:var(--eld-ljus)}
+#dansaText{max-width:15ch}
+.hem-dans{position:absolute;z-index:-1;right:0;bottom:0;width:min(50vw,230px);height:min(56vw,250px)}
+@media (min-width:860px){#dansaText{max-width:none}.hem-dans{right:3vw;width:min(34vw,560px);height:92%}}
 .tom{padding:12px 0;color:var(--text-2)}
 .nytt,.snart{display:flex;flex-direction:column;min-width:0}
 .nytt{padding-block:72px 76px}
@@ -926,6 +932,14 @@
             <span class="bana-lank" id="latLank">Gissa låten</span>
           </div>
         </a>
+        <a class="bana" href="/dansa/" aria-labelledby="dansaRubrik dansaText dansaLank">
+          <canvas class="dans hem-dans" aria-hidden="true" data-dans="hakken" data-klader="A" data-hojd="1.13" data-fas="6" data-bak="--bg" data-ljus="eld"></canvas>
+          <div class="bana-inre">
+            <h2 id="dansaRubrik">Lär dig hakken</h2>
+            <span class="bana-text" id="dansaText">Ett steg i taget, sedan i takt med kicken.</span>
+            <span class="bana-lank" id="dansaLank">Börja öva</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -1018,8 +1032,8 @@
 </footer>
 
 <script src="/rader.js?v=2026-12-23"></script>
-<script src="/dans.js?v=2026-12-23"></script>
-<script src="/kick.js?v=2026-12-23"></script>
+<script src="/dans.js?v=2026-12-23b"></script>
+<script src="/kick.js?v=2026-12-23b"></script>
 <script src="/rigg.js?v=2026-12-23"></script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
 <script src="/dagens.js?v=2026-12-23"></script>
