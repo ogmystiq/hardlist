@@ -34,7 +34,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23e">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23f">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Klockan står i hallen och frågan direkt under. När man svarat står
@@ -43,6 +43,9 @@
 .q-kort{display:flex;flex-direction:column;gap:14px;padding-top:18px}
 .q-del{display:flex;flex-direction:column;gap:14px;min-width:0}
 .q-datum{font-size:16px;font-weight:600}
+/* Lika högt som frågan och svaren, så att det under inte knuffas ner när
+   de kommer. */
+.hamtar{min-height:398px}
 .q-fraga{font-stretch:88%;font-weight:900;font-size:clamp(27px,7.6vw,42px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
 .q-kort.svarad .q-fraga{font-size:24px}
 .q-regel{max-width:52ch;font-size:18px;line-height:1.45;color:var(--text-2)}
@@ -81,6 +84,7 @@
   .q-kort > .tidrad{grid-column:1 / -1}
   .q-del{gap:24px}
   .q-datum{font-size:20px}
+  .hamtar{min-height:490px}
   .q-fraga{font-stretch:96%;font-size:clamp(44px,4.2vw,68px);line-height:1.02}
   .q-kort.svarad .q-fraga{font-size:32px;line-height:1.1}
   .q-regel{font-size:21px}
@@ -119,11 +123,11 @@
       <h1 style="--tecken:12">Dagens fråga</h1>
       <div class="hog-kalla" id="qKalla"></div>
     </div>
-    <div id="qHog"></div>
+    <div class="hog hog-klocka" id="qHog"></div>
   </div>
 
   <div class="q-kort spelplan" id="qKort">
-    <p class="q-datum">Hämtar dagens fråga.</p>
+    <p class="q-datum hamtar">Hämtar dagens fråga.</p>
   </div>
   <div id="qTopp"></div>
 
@@ -202,7 +206,7 @@
   </div>
 </footer>
 
-<script src="/spel.js?v=2026-12-23"></script>
+<script src="/spel.js?v=2026-12-23b"></script>
 <script>
 /* Frågan, alternativen och rättningen kommer från servern. Sidan vet aldrig
    vilket alternativ som är rätt förrän den svarat — tidigare låg alla svar i
@@ -759,7 +763,7 @@ async function start(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();
 </script>
-<script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/rorelse.js?v=2026-12-23"></script>
 <script src="/topplista.js?v=2026-12-23c"></script>
 <script src="/dans.js?v=2026-12-23b" defer></script>
 <script src="/ram.js" defer></script>

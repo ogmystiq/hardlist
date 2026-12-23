@@ -28,7 +28,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23e">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23f">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Högtalaren i hallen är spelet: ett tryck på den startar en låt med det man
@@ -55,6 +55,7 @@
 .fs-etikett{font-family:var(--rubrik);font-stretch:112%;font-size:13px;font-weight:800;color:var(--text)}
 .fs-liten{max-width:66ch;font-size:16px;line-height:1.45;color:var(--text-2)}
 .fs-liten:empty{display:none}
+.fs-hamtar{min-height:60svh}
 .fs-liten b{font-weight:650;color:var(--text)}
 .fs-liten a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 
@@ -290,7 +291,7 @@
         </div>
         <div class="hog-kalla" id="fsKalla"></div>
       </div>
-      <div id="fsHog"></div>
+      <div class="hog" id="fsHog"></div>
       <div id="rkHog" hidden></div>
       <div class="rk-tavla" id="rkTavla" hidden></div>
     </div>
@@ -299,6 +300,10 @@
 
     <!-- Avstängt ljud från iTunes, se data/installningar.json -->
     <div class="fs-paus" id="fsPaus" hidden><b>Låtspelet är pausat.</b> Det kommer tillbaka snart.</div>
+
+    <!-- Håller platsen tills det är klart om ljudet är på, så att raderna
+         under inte hoppar när valet kommer -->
+    <div class="fs-hamtar" id="fsHamtar" aria-hidden="true"></div>
 
     <!-- Fritt spel eller rankat -->
     <div class="fs-lagen" id="fsLagen" role="tablist" aria-label="Läge" hidden>
@@ -466,11 +471,11 @@
   </div>
 </footer>
 
-<script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/rorelse.js?v=2026-12-23"></script>
 <script src="/dans.js?v=2026-12-23b" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/ljud.js"></script>
-<script src="/spel.js?v=2026-12-23"></script>
+<script src="/spel.js?v=2026-12-23b"></script>
 <script src="/topplista.js?v=2026-12-23c"></script>
 <script src="/inloggning.js"></script>
 <script>
@@ -833,6 +838,7 @@
   /* Allt annat än ett uttryckligt ja från installningar.json räknas som av. */
   Promise.all([hardlistLjud.tillatet, hardlistLjud.rankat]).then(function(svar){
     const ok = svar[0], rankat = svar[1];
+    $('fsHamtar').remove();
     if (!ok){
       $('fsPaus').hidden = false;
       hog.knapp.disabled = true;

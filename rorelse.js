@@ -11,8 +11,12 @@
    inga klasser för rörelse sätts. Rangfirandet visas ändå, utan rörelse. */
 (function(){
   const TAKT = 400;
-  /* Klasserna för rörelse räknas inte, annars blir varje puls ett nytt svar. */
-  const RORELSE = /\b(puls|puls-en|skak|flyg-upp|blixt|slar-upp)\b/g;
+  /* Klasserna för rörelse räknas inte, annars blir varje puls ett nytt svar.
+     Hela namn jämförs: ett mönster som letade efter "puls" i texten tog även
+     början av "puls-en", och då startade raden om sin egen rörelse flera
+     gånger per bild så länge den syntes. Det var så spelen laggade. */
+  const RORELSE = ['puls', 'puls-en', 'skak', 'flyg-upp', 'blixt', 'slar-upp'];
+  const klasser = el => [...el.classList].filter(k => !RORELSE.includes(k)).join(' ');
   const RANGER = ['Nybörjare', 'Raver', 'Frontrow', 'Hardhead', 'Hakker', 'Gabber', 'Oldschool', 'Legend'];
   const stilla = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return true; } };
   const tal = n => Number(n).toLocaleString('sv-SE', { maximumFractionDigits: 1 });
@@ -39,7 +43,7 @@
     const slut = (fore || '') + tal(till) + (efter || '');
     const klar = () => {
       el.textContent = slut;
-      el.dataset.rSett = el.className.replace(RORELSE, '').trim() + '|' + slut + '|' + (el.dataset.svit || '');
+      el.dataset.rSett = klasser(el) + '|' + slut + '|' + (el.dataset.svit || '');
       delete el.dataset.rLas;
     };
     if (stilla() || !(till > 0)){ klar(); return; }
@@ -87,7 +91,7 @@
   function svar(el){
     if (el.dataset.rLas) return;
     if (el.matches('[data-svit]')){ svit(el); return; }
-    const nu = el.className.replace(RORELSE, '').trim() + '|' + el.textContent + '|' + (el.dataset.svit || '');
+    const nu = klasser(el) + '|' + el.textContent + '|' + (el.dataset.svit || '');
     if (el.dataset.rSett === nu) return;
     el.dataset.rSett = nu;
     if (!nyssGjort()) return;

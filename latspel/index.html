@@ -34,7 +34,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23e">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23f">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 /* Högtalaren står i hallen, och svaren ligger direkt under. Duellen har samma
@@ -45,6 +45,9 @@
 #lTopp{margin-top:34px}
 #lTopp:empty{display:none}
 .q-datum{font-size:16px;font-weight:600}
+/* Lika högt som de fyra svaren, så att det under inte knuffas ner när de
+   kommer. */
+.hamtar{min-height:400px}
 
 .l-utfallrad{display:flex;align-items:center;gap:18px}
 
@@ -77,6 +80,7 @@
 @media (min-width:860px){
   #lTopp{margin-top:56px}
   .q-datum{font-size:20px}
+  .hamtar{min-height:347px}
   .q-alt{grid-template-columns:repeat(2,minmax(0,1fr))}
   .d-artist{font-size:18px}
   .l-knappar.lika .knapp{flex:0 1 auto;padding:0 36px}
@@ -116,7 +120,7 @@
     </div>
 
     <div class="spelplan" id="lKort">
-      <p class="q-datum">Hämtar dagens låt.</p>
+      <p class="q-datum hamtar">Hämtar dagens låt.</p>
     </div>
 
     <div id="lTopp"></div>
@@ -178,7 +182,7 @@
 </footer>
 
 <script src="/ljud.js"></script>
-<script src="/spel.js?v=2026-12-23"></script>
+<script src="/spel.js?v=2026-12-23b"></script>
 <script src="/topplista.js?v=2026-12-23c"></script>
 <script>
 /* Dagens låt som flerval. Servern väljer låten och alternativen, samma för
@@ -1040,7 +1044,7 @@ const SEED_LATSPEL = [{"id":"act-of-rage-raging-city","artist":"Act of Rage","ti
 /* SEED_LATSPEL:END */
 start();
 </script>
-<script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/rorelse.js?v=2026-12-23"></script>
 <script src="/dans.js?v=2026-12-23b" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>

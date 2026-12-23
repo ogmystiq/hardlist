@@ -32,10 +32,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23e">
+<link rel="stylesheet" href="/stil.css?v=2026-12-23f">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
 .tom{padding:20px 0;color:var(--text-2)}
+/* Platsen finns innan släppen har hämtats, så att sökrutan och sidfoten inte
+   hoppar när de kommer. */
+.hamtar{min-height:100svh}
+#rigg:empty{min-height:248px}
+@media (min-width:600px){#rigg:empty{min-height:216px}}
+@media (min-width:860px){#rigg:empty{min-height:206px}}
 .sektionstext{font-size:16px;color:var(--text-2)}
 
 /* Rubriken och ljudväggen är ett enda fält. Väljer man en genre dränks
@@ -145,7 +151,7 @@
   </section>
 
   <div class="dagar" id="dagar">
-    <p class="tom">Hämtar releaserna.</p>
+    <p class="tom hamtar">Hämtar releaserna.</p>
   </div>
 
   <p class="vecka-not" id="veckaNot" hidden>Fredag är släppdag i hela världen, så det mesta landar då.</p>
@@ -380,7 +386,7 @@ document.getElementById('sok').addEventListener('input', e => { sok = e.target.v
 ladda();
 </script>
 <span id="riggklar" hidden></span>
-<script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/rorelse.js?v=2026-12-23"></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

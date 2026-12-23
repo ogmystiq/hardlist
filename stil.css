@@ -805,6 +805,12 @@ h1 em{font-style:normal}
   --g-hog:var(--vald,var(--hall-ljus));
   position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--hog) minmax(0,1fr);align-items:center;justify-items:center;gap:8px 0;
 }
+/* Högtalaren ritas av skriptet. Platsen finns från början, annars knuffas
+   allt under den ner när den kommer. */
+.hog:empty{min-height:calc(var(--hog) + 34px)}
+/* Raden med Apples märke, som också kommer med skriptet. I dagens fråga finns
+   den bara på fredagar. */
+.med-hog:not(.liten) .hog-kalla{min-height:65px}
 .hog-knapp{position:relative;grid-column:2;grid-row:1;width:var(--hog);height:var(--hog);padding:0;border:0;border-radius:50%;background:none;color:var(--mork);transition:transform 120ms var(--ease-mjuk)}
 .hog-knapp:active:not(:disabled){transform:scale(.965)}
 .hog-knapp:disabled{cursor:default}
@@ -820,7 +826,7 @@ h1 em{font-style:normal}
 .hog-ikon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .hog-ikon svg{width:16.5%;height:16.5%;fill:currentColor}
 .hog-ikon b{font-family:var(--rubrik);font-stretch:96%;font-weight:900;font-size:calc(var(--hog) * .17);line-height:1;font-variant-numeric:tabular-nums}
-.hog-kon,.hog-mitt{transform-origin:0 0}
+.hog-kon,.hog-mitt{position:absolute;inset:0}
 /* Ringen: en bit per klipp. Mörk är låst, ljusare är det man får höra, och
    elden fylls på medan det låter. */
 .hog-bit path{fill:none}
@@ -932,6 +938,7 @@ h1 em{font-style:normal}
   .hog-tal b{font-stretch:100%;font-size:clamp(76px,7vw,112px)}
   .hog-tal span{font-stretch:100%;font-size:20px}
   .hog-text{min-height:36px;font-size:27px;line-height:36px}
+  .hog:empty{min-height:calc(var(--hog) + 44px)}
   .hog-ringar i{border-width:9px}
   .tidrad{grid-template-columns:minmax(0,1fr) 60px;height:36px}
   .tidrad-spar{height:20px}

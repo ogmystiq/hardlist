@@ -263,6 +263,16 @@ längre. Det Jonte sagt, och som gäller:
     den enheten. Hjälper det inte går den tillbaka till full kvalitet.
   - Kicklabbet räknar ut sina ljud ett slag i taget när sidan är ledig, eller
     direkt vid ett tryck. Aldrig när sidan laddas.
+  - Låt aldrig en bevakning (`MutationObserver`) ändra det den själv bevakar
+    utan att känna igen sin egen ändring. Raden "till rangen" startade om sin
+    rörelse flera gånger per bild efter varje rätt svar, och då gick
+    rullningen i 8 bilder i sekunden på en långsam telefon (`rorelse.js`).
+  - Det som rör sig hela tiden ska vara ett eget element, inte en grupp inne i
+    en SVG. En grupp går inte att flytta utan att hela bilden målas om. Därför
+    är konen och mitten i högtalaren egna lager (`spel.js`).
+  - Det som hämtas får sin plats från början (`.hamtar`, `.hog:empty`,
+    `#rigg:empty`), så att det under inte hoppar när det kommer. Ändras höjden
+    på kortet i ett spel ska talet i sidans `<style>` följa med.
   - Lägger du till något som rör sig: mät i Chrome med fyra gånger långsammare
     processor (utvecklarverktygen, Performance, CPU) före och efter.
 - **Spelen har en enda stor rund knapp**, mitt i hallen, i alla fyra
@@ -274,6 +284,9 @@ längre. Det Jonte sagt, och som gäller:
     antalet rätt i rad. Fel svar ger bara en kort skakning. Vid en omladdning
     står dansarna där utan att något smäller.
   - Efter start, fel svar och Nästa låt spelas nästa klipp av sig självt.
+  - Förbindelsen till Apples ljudserver öppnas vid trycket, medan sidan väntar
+    på vår server, aldrig innan. Att Apple ser IP-adressen står på
+    integritetssidan.
   - Facit står alltid överst under hallen, med Nästa låt direkt efter, och
     sidan rullas upp till hallen.
   - Reglerna är högst två korta meningar före start. Resten ligger längst ner.

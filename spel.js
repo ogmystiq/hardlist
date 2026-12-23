@@ -132,6 +132,19 @@
 
   /* ---------- Högtalaren ---------- */
 
+  /* Förbindelsen till Apples ljudserver öppnas medan man väntar på vår egen,
+     så att klippet kan börja direkt när adressen kommer. Aldrig innan någon
+     tryckt: Apple ska inte kontaktas av den som bara tittar på sidan. */
+  let forbunden = false;
+  function forbind(){
+    if (forbunden) return;
+    forbunden = true;
+    const l = document.createElement('link');
+    l.rel = 'preconnect';
+    l.href = 'https://audio-ssl.itunes.apple.com';
+    document.head.appendChild(l);
+  }
+
   function hogtalare(el, val){
     const hall = el.closest('.sidhuvud');
     let klipp = val.klipp, poang = val.poang;
@@ -146,9 +159,12 @@
           klipp.map((_, i) => '<g class="hog-bit">' + biten(i, 'spar') + biten(i, 'gang') +
             '<g class="marke" transform="translate(' + punkt((i + .5) * bit, 109).join(' ') + ')"><path class="kryss" d="M-4.500-4.500l9 9M4.500-4.500l-9 9"/><path class="bock" d="M-5.500.500l4 4 7.500-8.500"/><path class="hopp" d="M-5 0h10"/></g></g>').join('') +
           '<circle class="hog-ram" r="95"/>' +
-          '<g class="hog-kon"><circle class="hog-mem" r="87"/><path class="hog-glans" d="M46.100-73.800A87 87 0 1 1-46.100 73.800z"/>' +
-            '<circle class="hog-vals" r="66"/><g class="hog-mitt"><circle class="hog-kapa" r="43"/></g></g>' +
         '</svg>' +
+        /* Konen och mitten ligger i egna lager, inte som grupper i bilden
+           ovanför. En grupp inne i en SVG går inte att flytta utan att hela
+           bilden målas om, och det blir en gång per bild så länge det låter. */
+        '<span class="hog-kon" aria-hidden="true"><svg class="hog-bild" viewBox="-120 -120 240 240"><circle class="hog-mem" r="87"/><path class="hog-glans" d="M46.100-73.800A87 87 0 1 1-46.100 73.800z"/><circle class="hog-vals" r="66"/></svg>' +
+          '<span class="hog-mitt"><svg class="hog-bild" viewBox="-120 -120 240 240"><circle class="hog-kapa" r="43"/></svg></span></span>' +
         '<span class="hog-ikon">' + PLAY + '</span>' +
       '</button>' +
       '<p class="hog-tal hog-poang"><b>' + poang[0] + '</b><span>poäng</span></p>' +
@@ -224,7 +240,7 @@
       soker(ja){ el.classList.toggle('soker', !!ja); if (ja) vagor(); },
       mitt(tal){ ikon.innerHTML = tal == null ? PLAY : '<b>' + tal + '</b>'; },
       small(){ ringar(el, 'stora'); h.puls(); },
-      vantar(ja){ el.classList.toggle('vantar', !!ja); },
+      vantar(ja){ el.classList.toggle('vantar', !!ja); if (ja) forbind(); },
       text(t){ const p = el.querySelector('.hog-text'); if (p.textContent !== t) p.textContent = t; },
       ratt(genre, svit, lugnt){ el.classList.add('klar'); ratt(hall, el, genre, svit, lugnt); },
       fel(kort){ if (!kort) el.classList.add('klar'); fel(hall, knapp, kort); },
