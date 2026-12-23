@@ -151,22 +151,48 @@
     }
   };
 
-  const klara = {};
-  /* Hela frasen, åtta slag. Räknas ut första gången den behövs. */
-  function gor(id){
-    if (klara[id]) return klara[id];
-    const k = KICKAR[id], b = 60 / k.bpm, per = Math.round(b * SR), d = new Float32Array(per * SLAG), f = STIL[id]();
-    let kvadrat = 0, topp = 0;
-    for (let n = 0; n < SLAG; n++) for (let i = 0; i < per; i++){
-      const y = f(i / SR, b, n); d[n * per + i] = y;
-      kvadrat += y * y; topp = Math.max(topp, Math.abs(y));
+  const klara = {}, paborjade = {};
+  /* Räknar ut nästa slag i frasen. Åtta slag på en gång låste sidan i en halv
+     sekund på en långsam telefon, så de tas ett i taget. */
+  function nasta(id){
+    const k = KICKAR[id], b = 60 / k.bpm, per = Math.round(b * SR);
+    const p = paborjade[id] || (paborjade[id] = { d: new Float32Array(per * SLAG), per, b, f: STIL[id](), n: 0, kvadrat: 0, topp: 0 });
+    for (let i = 0; i < per; i++){
+      const y = p.f(i / SR, b, p.n); p.d[p.n * per + i] = y;
+      p.kvadrat += y * y; p.topp = Math.max(p.topp, Math.abs(y));
     }
+    if (++p.n < SLAG) return;
+    const d = p.d;
     /* Lika starka för örat, annars vinner den hårdaste alltid. */
-    const niva = Math.min(.92 / topp, .4 / Math.sqrt(kvadrat / d.length));
+    const niva = Math.min(.92 / p.topp, .4 / Math.sqrt(p.kvadrat / d.length));
     for (let i = 0; i < d.length; i++) d[i] *= niva;
     /* Sista slaget tonas ut så att det inte klickar när ljudet slutar. */
     for (let i = 0; i < 600; i++) d[d.length - 1 - i] *= i / 600;
-    return klara[id] = { d, per, sek: d.length / SR, b };
+    klara[id] = { d, per, sek: d.length / SR, b };
+  }
+  /* Hela frasen nu, för den som tryckt. */
+  function gor(id){
+    while (!klara[id]) nasta(id);
+    return klara[id];
+  }
+  /* Vågen ritas ur det andra slaget och behöver inte vänta på resten. */
+  const tillVagen = id => klara[id] || (paborjade[id] && paborjade[id].n > 1 ? paborjade[id] : null);
+
+  /* Kicken som står framme görs klar i förväg, när sidan inte har annat för
+     sig, så att den spelar direkt vid ett tryck. */
+  const lugnt = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 50);
+  const vantar = [];
+  function forbered(id){
+    if (klara[id] || vantar.includes(id)) return;
+    vantar.push(id);
+    if (vantar.length === 1) lugnt(steg);
+  }
+  function steg(){
+    const id = vantar[0];
+    if (!klara[id]) nasta(id);
+    if (!klara[id] && paborjade[id].n === 2) meddela();
+    if (klara[id]) vantar.shift();
+    if (vantar.length) lugnt(steg);
   }
 
   /* av är labbet eller knappen som startade ljudet, så att bara den visar
@@ -202,8 +228,8 @@
 
   /* Ett slag, uppritat som det ser ut i ett ljudprogram. Bara det andra
      slaget, så att filtren hunnit svänga in. */
-  function vag(c, id, fram, farg, dov){
-    const g = gor(id), b = c.canvas.width, h = c.canvas.height, s = b / c.canvas.clientWidth || 1, mitt = h / 2;
+  function vag(c, g, fram, farg, dov){
+    const b = c.canvas.width, h = c.canvas.height, s = b / c.canvas.clientWidth || 1, mitt = h / 2;
     const steg = Math.max(2, Math.round(3 * s)), lucka = Math.max(1, Math.round(1 * s));
     c.clearRect(0, 0, b, h);
     let topp = 0;
@@ -248,8 +274,10 @@
     function rita(fram){
       const s = Math.min(2, devicePixelRatio || 1), b = Math.round(tavla.clientWidth * s), h = Math.round(tavla.clientHeight * s);
       if (!b || !h) return;
+      const g = tillVagen(nu);
+      if (!g){ forbered(nu); return; }
       if (tavla.width !== b || tavla.height !== h){ tavla.width = b; tavla.height = h; }
-      vag(c, nu, fram, farg('--g'), farg('--dis'));
+      vag(c, g, fram, farg('--g'), farg('--dis'));
     }
     function knappen(){
       const pa = later();

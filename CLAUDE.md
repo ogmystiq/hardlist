@@ -212,6 +212,10 @@ längre. Det Jonte sagt, och som gäller:
   - Dansarens kläder har genrens färg när den står för en genre (`data-genre`),
     annars sajtens egna.
   - Scenen de står på är en `::after` på `.med-dans`, och publiken står framför.
+  - Dansarna målas på en egen tråd: `dans.js` startar sig själv som en Web
+    Worker, och sidan lägger bara upp de färdiga bilderna. Kan webbläsaren inte
+    det målar sidan dem själv. Använd aldrig `clip` på figurerna, på den egna
+    tråden blir kanterna hackiga. Formerna målas i lager i stället.
   - **Aldrig en dansare eller scenljus på felsidan.** Det hade gett en falsk
     ledtråd till Påskägget.
 - **Scenljuset** är en `<canvas class="scenljus">` som `scen.js` lägger i varje
@@ -220,6 +224,19 @@ längre. Det Jonte sagt, och som gäller:
   `--lagor` i `stil.css`. Kan webbläsaren inte WebGL är hallen en platt färg, och
   allt annat fungerar. Där texten står är plattorna dämpade, så att den går
   att läsa. Behåll det.
+- **Sidan ska gå mjukt på en gammal telefon.** I december 2026 laggade den hos
+  en besökare. Det var varken cache eller minne utan ritandet: ljuset räknade
+  om hela hallen för varje punkt och bild, och dansarna målades på samma tråd
+  som rullningen. Att veta:
+  - Räkna aldrig ut något per bildpunkt i ljuset som går att räkna ut en gång
+    per bild.
+  - Tar bilderna för lång tid sänker `STEG` i `dans.js` först hur ofta
+    ljuset ritas, sedan hur fint, och sist hur ofta dansarna ritas, bara på
+    den enheten. Hjälper det inte går den tillbaka till full kvalitet.
+  - Kicklabbet räknar ut sina ljud ett slag i taget när sidan är ledig, eller
+    direkt vid ett tryck. Aldrig när sidan laddas.
+  - Lägger du till något som rör sig: mät i Chrome med fyra gånger långsammare
+    processor (utvecklarverktygen, Performance, CPU) före och efter.
 - **Spelen har en enda stor rund knapp**, mitt i hallen, i alla fyra
   (`spel.js`). Där man lyssnar är den en högtalare: ringen är klippen, ett
   streck per klipp, sekunderna står till vänster och poängen till höger, och
