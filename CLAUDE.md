@@ -23,7 +23,7 @@ Menyn har fem val, och varje sida hör till ett av dem:
 
 | Meny | Sidor |
 |---|---|
-| Hem | `/` — idag-vyn: dagens fråga, dagens låt, topplistan, nytt, snart |
+| Hem | `/` — idag-vyn: dagens fråga, dagens låt, månadens line-up, nytt, snart |
 | Releaser | `/releaser/` |
 | Event | `/events/` (kalendern och festivalguiderna), `/guider/` (camping) |
 | Spel | `/spel/`, `/quiz/`, `/latspel/`, `/fritt-spel/`, `/topplista/`, `/badges/` |
@@ -61,7 +61,9 @@ CNAME                   →  RADERA ALDRIG. Utan den slutar domänen fungera.
 stil.css                →  all gemensam stil, se nedan
 ram.js                  →  statusraden i sidfoten, läser data/status.json
 inloggning.js           →  inloggningen, laddas av varje sida
-rader.js                →  releaseraden, delad av startsidan och /releaser/
+rader.js                →  releaseraden och skivan, delade av startsidan och /releaser/
+topplista.js            →  månadens line-up och placeringen efter ett svar, se nedan
+affisch.js              →  topplistan som bild att dela, laddas först vid ett tryck
 rigg.js                 →  genreriggen, scenen av veckans släpp, se nedan
 scen.js                 →  hallen: rubrikens bokstäver, publiken, plattornas motiv, konfettin
 dans.js                 →  allt som rör sig hela tiden: dansarna, scenljuset och elden, se nedan
@@ -98,6 +100,9 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
   en bokstav: `?v=2026-10-08b`.
 - **Menyn och sidfoten finns som kopior i varje sida.** De måste vara
   identiska — kontrollskriptet larmar annars. Ändrar du dem, ändra i alla.
+- **Skripten som delas har också `?v=`**, utom `ram.js`, `inloggning.js` och
+  `ljud.js`. Samma sak gäller dem: ändras filen, byt datumet i alla sidor som
+  laddar den.
 - **`rader.js` och sidans eget skript delar namnrymd.** Deklarerar sidan ett
   namn som redan finns i `rader.js` stoppas hela sidans skript. Även det
   larmar kontrollskriptet för.
@@ -256,6 +261,12 @@ längre. Det Jonte sagt, och som gäller:
   egna, inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
   ensam knapp `<button data-spela-kick="raw">`.
+- **Releaserna:** den senaste dagens släpp visas som skivor med stora omslag
+  (`skiva` i `rader.js`), högst sex, resten som rader. Omslaget är alltid helt
+  och obeskuret och har aldrig något ovanpå sig, det är Spotifys villkor.
+  Webbläsaren minns vilka släpp som fanns vid förra besöket
+  (`hardlist_releaser_sett`), och de nya får märket Ny. Det står på
+  integritetssidan.
 - **Publiken** är tre bilder som används som mask, så att färgen kommer från
   fältet. `--nasta-falt` på `.sidhuvud` är färgen på det som kommer under, så
   att främsta raden går ihop med nästa fält. Bilderna går ihop i sidled.
@@ -730,7 +741,9 @@ tabellerna från `20261007230000_rankat.sql`.
   Vid namnet i topplistan och på profilen gäller totalratingen, och bara efter
   fem matcher. Vid matchen och i genrens lista gäller genrens rating.
 - **Rankat-topplistan** per genre och totalt ligger på `/topplista/`, under
-  den vanliga. Man syns där efter fem matcher.
+  den vanliga. Man syns där efter fem matcher. Delen är dold tills någon finns
+  på den, man själv har börjat spela rankat eller man kom dit via en länk från
+  rankat. Rankat har ingen egen rad på `/spel/`, det nås inne i fritt spel.
 - **Badges:** Duellanten vid första vinsten och Obesegrad vid tio vinster i rad,
   i ett eget exception-block i `latbibliotek.rankat_avsluta`.
 
@@ -794,8 +807,20 @@ rangen räknas på summan. Allt avgörs på servern, i
   ingen `rang_plus` och sidan föreslår inloggning.
 - **Topplistan** ligger på `/topplista/` (`public.topplista(p_spel)`, med
   `alla`, `fraga`, `lat`, `fritt` eller `rankat`). Rangen vid varje namn är alltid
-  summan från alla spel, också när listan visar ett spel. Startsidan, `/spel/`
-  och `/quiz/` länkar dit.
+  summan från alla spel, också när listan visar ett spel.
+- **Den som ligger på listan ska synas utan att någon klickar** (Jontes beslut,
+  december 2026). Därför ritar `topplista.js` månadens namn som en line-up på
+  startsidan, `/spel/`, `/quiz/` och överst på `/topplista/`: topp tre i
+  affischstorlek, plats fyra till tio under. Att veta:
+  - Den måste se bra ut med två namn. Är någon av de tre stora platserna tom
+    står det "Ledig" där, och vad som krävs för att ta den. Är månaden kort
+    visas även flest poäng totalt.
+  - Efter varje svar säger spelen vilken plats man ligger på och hur långt det
+    är till nästa (`efter` och `kort`). Utan konto står vilken plats svaret
+    hade gett. Räkna aldrig fram en plats på något annat ställe.
+  - Affischen (`affisch.js`) ritas i webbläsaren och visar bara det som redan
+    syns på listan. På iPhone går delningen bara att öppna direkt efter ett
+    tryck, därför är det två knappar.
 - **Månadsbadgesen** räknas på månadens poäng från alla spel. Ögonblicksbilden
   i `profil.manader` sparar poängen avrundad till heltal, men placeringen
   räknas på de exakta.
@@ -1039,6 +1064,9 @@ utseendet**, med den lokala servern igång i ett annat fönster:
 - knappar och länkar under 44 px höga på mobil (länkar mitt i löptext räknas inte)
 - text med lägre kontrast än WCAG kräver: 4,5:1, och 3:1 för stor text. Text
   på bilder kontrolleras inte, så titta själv på den
+
+Skriptet stoppar alla anrop till Supabase, så att en kontroll aldrig skapar
+rundor eller väljer dagens fråga i den riktiga databasen. Behåll det.
 
 Med `--bredd mobil` eller `--bredd dator` går det att köra dem var för sig
 samtidigt, och med `--bilder <mapp utanför repot>` sparar det en skärmbild per sida och bredd.
