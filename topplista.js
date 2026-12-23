@@ -145,7 +145,8 @@
       const lista = t.manad.lista, jag = t.manad.jag, m = manaden(t);
       const arJag = r => !!(jag && r.namn === jag.namn);
       const rubrik = sektion && sektion.querySelector('[data-tl-rubrik]');
-      if (rubrik) rubrik.textContent = 'Topplistan i ' + m;
+      /* På topplistans egen sida står ordet redan i hallen. */
+      if (rubrik) rubrik.textContent = rubrik.dataset.tlRubrik === 'manad' ? m.charAt(0).toUpperCase() + m.slice(1) : 'Topplistan i ' + m;
       const stora = lista.slice(0, STORA).map(r => stor(r, arJag(r)));
       if (lista.length < STORA) stora.push(ledig(lista.length + 1, lista.length ? 'Ett rätt svar räcker för att vara med' : 'Första rätta svaret i ' + m + ' hamnar här'));
       const fler = lista.slice(STORA, MED);
@@ -158,7 +159,7 @@
         /* I början av en månad är listan kort. Då syns de som har flest poäng
            totalt också. När månaden fyllts på hade det bara varit samma namn
            en gång till. */
-        (totalt.length && lista.length < MED ? '<div class="tl-totalt"><h3>Flest poäng totalt</h3><ol class="tl-fler">' + totalt.slice(0, TOTALT).map(r => liten(r, arJag(r))).join('') + '</ol></div>' : '');
+        (totalt.length && lista.length < MED && !el.hasAttribute('data-utan-totalt') ? '<div class="tl-totalt"><h3>Flest poäng totalt</h3><ol class="tl-fler">' + totalt.slice(0, TOTALT).map(r => liten(r, arJag(r))).join('') + '</ol></div>' : '');
       medBadges(lista.slice(0, STORA), () => mala(t));
     };
     hamta().then(mala).catch(() => { el.innerHTML = '<p class="tl-not">Topplistan gick inte att hämta just nu.</p>'; });

@@ -35,13 +35,16 @@
 <link rel="stylesheet" href="/stil.css?v=2026-12-23c">
 <script src="/scen.js?v=2026-12-23"></script>
 <style>
-/* Topplistan är ett mörkt fält och rankat ett ljust. Valen står till
-   vänster och följer med medan man rullar, namnen är stora som i en lineup. */
+/* Månaden står överst som en line-up, och under den hela listan med val för
+   period och spel. Valen står till vänster och följer med medan man rullar. */
 .sidhuvud{margin-bottom:0}
 .q-lista{scroll-margin-top:0;padding-block:40px 56px}
 .q-lista h2{font-stretch:104%;font-size:clamp(38px,11vw,56px)}
 .q-styr{display:flex;flex-direction:column;gap:22px;margin-bottom:22px}
 .q-forsok{margin-left:10px}
+.q-affisch{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:30px}
+.q-affisch img{display:block;width:min(100%,340px);height:auto}
+.q-affisch-text{max-width:44ch;font-size:16px;line-height:1.45;color:var(--text-2)}
 .q-rk-rubrik{display:flex;flex-direction:column;gap:10px}
 .q-rk-rubrik p{font-size:16px;line-height:1.5;color:var(--text-2)}
 .q-rk-rubrik a{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
@@ -81,20 +84,30 @@
 <main class="sida" id="innehall">
   <div class="sidhuvud med-dans" style="--nasta-falt:var(--djup)">
     <h1 style="--tecken:10">Topplistan</h1>
-    <p class="ingress">Poängen från Dagens fråga, Dagens låt, fritt spel och rankat räknas ihop till rangen. Här kan du se dem ihop eller ett spel i taget.</p>
+    <p class="ingress">Alla poäng från spelen räknas ihop. Listan börjar om varje månad, så det går att komma ikapp.</p>
+    <div class="tl-hall" id="ledaren"></div>
     <canvas class="dans" aria-hidden="true" data-dans="reverse" data-klader="D" data-hojd="1.13"></canvas>
   </div>
 
   <div class="q">
 
-    <section class="q-lista falt-djup fullt" aria-labelledby="qListaRubrik">
+    <section class="lineup falt-djup fullt" aria-labelledby="toppRubrik">
+      <div class="sektionshuvud"><h2 id="toppRubrik" data-tl-rubrik="manad">Månaden</h2></div>
+      <div id="lineup" data-utan-totalt><p class="tl-not">Hämtar topplistan.</p></div>
+      <div class="q-affisch" id="affisch">
+        <button class="knapp" id="affischGor" type="button">Gör en affisch av listan</button>
+        <p class="q-affisch-text" id="affischText">En bild att lägga i din story. Ligger du på listan är ditt namn markerat.</p>
+      </div>
+    </section>
+
+    <section class="q-lista" aria-labelledby="qListaRubrik">
       <div class="q-styr">
-        <h2 id="qListaRubrik">Alla spel</h2>
+        <h2 id="qListaRubrik">Hela listan</h2>
         <div class="q-val">
           <p class="val-etikett" id="qPeriodEtikett">Period</p>
           <div class="q-flikar" id="qFlikar" role="group" aria-labelledby="qPeriodEtikett">
-            <button class="chip" type="button" data-period="manad" aria-pressed="true" id="qFlikManad">Månaden</button>
-            <button class="chip" type="button" data-period="total" aria-pressed="false">Totalt</button>
+            <button class="chip" type="button" data-period="total" aria-pressed="true">Totalt</button>
+            <button class="chip" type="button" data-period="manad" aria-pressed="false" id="qFlikManad">Månaden</button>
           </div>
         </div>
       <div class="q-val">
@@ -112,7 +125,7 @@
       <div class="q-jag" id="qJag"></div>
     </section>
 
-    <section class="q-lista" id="rankat" aria-labelledby="qRkRubrik">
+    <section class="q-lista" id="rankat" aria-labelledby="qRkRubrik" hidden>
       <div class="q-styr">
       <div class="q-rk-rubrik">
         <h2 id="qRkRubrik">Rankat</h2>
@@ -207,7 +220,7 @@ const SPELNAMN = { alla: 'alla spel', fraga: 'Dagens fråga', lat: 'Dagens låt'
 /* Valet följer med i adressen, så att en länk visar samma lista. */
 const fraga = new URLSearchParams(location.search);
 let spel = SPELEN.includes(fraga.get('spel')) ? fraga.get('spel') : 'alla';
-let period = PERIODER.includes(fraga.get('period')) ? fraga.get('period') : 'manad';
+let period = PERIODER.includes(fraga.get('period')) ? fraga.get('period') : 'total';
 
 const listor = {};
 let badgesKlara = null;
@@ -409,6 +422,15 @@ function ritaRankat(){
   }
 }
 
+/* Rankat kräver andra spelare. Så länge ingen har spelat fem matcher visas
+   delen bara för den som börjat, eller som kom hit via en länk från rankat.
+   En tom lista säger inget till någon annan. */
+const villSeRankat = fraga.get('lista') === 'rankat' || fraga.has('rgenre');
+function visaRankat(){
+  const t = rkListor.alla;
+  if (villSeRankat || (t && (t.lista.length || t.jag || (t.placering && t.placering.matcher > 0)))) document.getElementById('rankat').hidden = false;
+}
+
 async function laddaRankat(){
   if (rkListor[rkGenre] !== undefined) return ritaRankat();
   const detta = rkGenre;
@@ -420,6 +442,7 @@ async function laddaRankat(){
   } catch(e){
     rkListor[detta] = null;
   }
+  visaRankat();
   if (detta === rkGenre) ritaRankat();
 }
 
@@ -440,12 +463,44 @@ document.getElementById('qRkRader').addEventListener('click', async function(e){
   fokusEfter('#qRkRader', 'qRkRubrik');
 });
 
+/* ---------- affischen ---------- */
+
+/* Två tryck i stället för ett: först ritas bilden, sedan delas den. iPhone
+   öppnar bara delningen direkt efter ett tryck, och ritandet tar en stund. */
+document.getElementById('affischGor').addEventListener('click', async function(){
+  const ruta = document.getElementById('affisch'), text = document.getElementById('affischText');
+  this.disabled = true;
+  try {
+    if (!window.hardlistAffisch) await new Promise((ok, fel) => {
+      const s = document.createElement('script');
+      s.src = '/affisch.js?v=2026-12-23'; s.onload = ok; s.onerror = fel;
+      document.head.appendChild(s);
+    });
+    const { blob, namn, manad } = await hardlistAffisch.rita(await hardlistTopp.hamta());
+    const url = URL.createObjectURL(blob);
+    const fil = typeof File === 'function' ? new File([blob], namn, { type: 'image/png' }) : null;
+    const dela = matchMedia('(pointer: coarse)').matches && fil && navigator.canShare && navigator.canShare({ files: [fil] });
+    ruta.innerHTML = '<img src="' + url + '" width="1080" height="1920" alt="Topplistan i ' + esc(manad) + ' som affisch">' +
+      (dela ? '<button class="knapp" type="button" id="affischDela">Dela affischen</button>'
+        : '<a class="knapp" href="' + url + '" download="' + esc(namn) + '" id="affischDela">Spara affischen</a>');
+    const knapp = document.getElementById('affischDela');
+    if (dela) knapp.addEventListener('click', () => { navigator.share({ files: [fil] }).catch(() => {}); });
+    knapp.focus({ preventScroll: true });
+  } catch(e){
+    this.disabled = false;
+    text.textContent = 'Affischen gick inte att göra just nu. Försök igen om en stund.';
+  }
+});
+
 async function start(){
   try {
     inloggad = !!hardlistKonto.inloggad();
     const p = inloggad ? await hardlistKonto.rpc('quiz_dagens', { p_starta: false }) : null;
     harNamn = !(p && p.konto) || p.konto.har_namn !== false;
   } catch(e){}
+  hardlistTopp.hall(document.getElementById('ledaren'));
+  hardlistTopp.rita(document.getElementById('lineup'));
+  visaRankat();
   ladda();
   laddaRankat();
   // Länkarna från rankat i fritt spel går direkt till rankat-listan.
@@ -457,6 +512,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else start();
 </script>
 <script src="/rorelse.js?v=2026-10-26c"></script>
+<script src="/topplista.js?v=2026-12-23c"></script>
 <script src="/dans.js?v=2026-12-23" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
