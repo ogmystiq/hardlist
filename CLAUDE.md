@@ -468,6 +468,14 @@ GitHubs eget schema startar i praktiken 3 till 20 timmar för sent och är reser
 plus tre lätta körningar: vid lunch, på eftermiddagen och strax efter svensk
 midnatt, då fredagens släpp kommer.
 
+För att de lätta körningarna ska gå i tid finns ett jobb till i Supabase,
+`hardlist-releaser-latt`. Jonte lägger in det i SQL Editor, det finns inte som
+migration. Saknas det i `cron.job` är koden:
+
+```sql
+select cron.schedule('hardlist-releaser-latt', '10 10,15,23 * * *', 'select morgonkorning.starta_releaser()');
+```
+
 Tokenen ligger i Supabase Vault under namnet `github_token`. Den får aldrig
 stå i repot, i en migration eller i ett kommando som sparas i historiken.
 Det är en finkornig token som bara gäller det här repot, med rättigheten
