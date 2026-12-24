@@ -7,8 +7,8 @@
    - Motiven på spelens plattor.
    - Konfettin när något går bra. rorelse.js bestämmer när.
 
-   Allt som följer rullningen ligger i stil.css (animation-timeline), så att
-   webbläsaren kan köra det utan skript och det aldrig hackar.
+   Allt som följer rullningen ligger i stil.css (animation-timeline) och finns
+   bara på dator. På mobil rör sig saker en gång, när man kommer fram (INTAG).
 
    Laddas i head utan defer, så att rubriken hinner delas upp och publiken
    hinner komma på plats innan sidan ritas första gången. Allt ligger i en
@@ -172,13 +172,59 @@
     alla.forEach(m => o.observe(m));
   }
 
-  /* Plattorna stannar i överkanten tills nästa täckt dem. Är en platta högre
+  /* ---------- Det som tar plats när man kommer fram till det ---------- */
+
+  /* På dator följer årtal, staplar och rubriker rullningen (stil.css). På
+     mobil gör inget det: på iPhone kommer sådana rörelser efter fingret, och
+     då vibrerar texten. Där rör sig varje sak en gång i stället, snabbt, när
+     den kommer in nedifrån. Orden på /scenen/ gör det överallt, för de stod
+     avhuggna så länge de väntade på rullningen.
+
+     Rörelsen startar strax under skärmkanten och bakom mobilmenyn, så att
+     ingen ser saken på plats innan den far in. Ingenting är gömt före:
+     utan stöd, eller om man rullar förbi fort, står allt redan rätt. */
+  const DATOR = (() => { try { return matchMedia('(hover:hover) and (min-width:860px)'); } catch(e){ return { matches: true }; } })();
+  const INTAG = [
+    { val: '.sc-ord > span', fran: 'translateX(-78%)', alltid: true },
+    { val: '.sektionshuvud h2', fran: 'translateX(min(16vw,90px))' },
+    { val: '.tl-namn', fran: 'translateX(-24px)' },
+    { val: '.ar', fran: 'scaleX(.3)' },
+    { val: '.event .datum-dag, .nasta-dag', fran: 'scaleY(.3)' },
+    { val: '.pn-stapel i, .ps-spar i', fran: 'scaleX(0)' },
+    { val: '.fest, .st-band i', del: '::before', fran: 'scaleX(0)' }
+  ];
+  function intag(){
+    if (RO || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    const hor = new WeakMap();
+    const o = new IntersectionObserver(lista => lista.forEach(e => {
+      const nere = e.boundingClientRect.top > innerHeight * .55;
+      if (!e.isIntersecting) return;
+      o.unobserve(e.target);
+      const r = hor.get(e.target);
+      if (!nere || (DATOR.matches && !r.alltid)) return;
+      e.target.animate([{ transform: r.fran }, { transform: 'none' }],
+        { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: r.del || null });
+    }), { rootMargin: '0px 0px 40px 0px' });
+    const leta = () => INTAG.forEach(r => document.querySelectorAll(r.val).forEach(e => {
+      if (hor.has(e)) return;
+      hor.set(e, r); o.observe(e);
+    }));
+    leta();
+    /* Mycket ritas först när datan kommit. Letandet ändrar aldrig sidan, så
+       bevakningen kan inte starta om sig själv. */
+    let vantar = 0;
+    const sidan = document.querySelector('main');
+    if (sidan) new MutationObserver(() => { if (!vantar) vantar = requestAnimationFrame(() => { vantar = 0; leta(); }); }).observe(sidan, { childList: true, subtree: true });
+  }
+
+  /* På dator stannar plattorna i överkanten tills nästa täckt dem. Är en platta högre
      än skärmen måste den stanna senare, annars hinner nästa täcka slutet av
      texten innan någon läst det. --hylla är var den ska stanna annars. */
   function plattor(){
     const alla = [...document.querySelectorAll('.bana, .staplas > *')];
     if (!alla.length || !('ResizeObserver' in window)) return;
     const rakna = () => {
+      if (!DATOR.matches) return;
       const meny = document.querySelector('.meny');
       const nere = meny && getComputedStyle(meny).position === 'fixed' ? meny.offsetHeight : 0;
       const matt = alla.map(e => [e.offsetHeight, parseFloat(getComputedStyle(e).getPropertyValue('--hylla')) || 0]);
@@ -266,6 +312,7 @@
     tryck();
     motiv();
     plattor();
+    intag();
     sidfot();
   });
 })();

@@ -24,9 +24,9 @@
 .pn-stapel i{display:block;height:100%;min-width:8px;background:var(--eld);transform-origin:0 50%}
 .pn-grans{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--text-2)}
 /* Staplarna fylls medan man rullar fram till dem. */
-@supports (animation-timeline:view()){
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
   .pn-stapel i,.ps-spar i{transform-origin:0 50%;animation:fyll linear both;animation-timeline:view();animation-range:entry 0% entry 300px}
-}
+}}
 @keyframes fyll{from{transform:scaleX(0)}}
 
 /* ---------- spelkorten ---------- */

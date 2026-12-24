@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23f">
-<script src="/scen.js?v=2026-12-23"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-24">
+<script src="/scen.js?v=2026-12-24"></script>
 <script src="/tema.js?v=2026-12-24"></script>
 <style>
 /* Arkivet är ett eget mörkt fält. Åren är det man letar efter och står
@@ -49,16 +49,16 @@
 .anthem-intro{max-width:62ch;font-size:17px;line-height:1.5;color:var(--text-2)}
 .anthems{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
 .anthems li{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:16px}
-.ar{font-family:var(--rubrik);font-stretch:66%;font-weight:900;font-size:46px;line-height:1;color:var(--eld)}
+.ar{font-family:var(--rubrik);font-stretch:66%;font-weight:900;font-size:46px;line-height:1;color:var(--eld);transform-origin:0 50%}
 .anthem-lat{display:flex;flex-direction:column;gap:3px;min-width:0}
 .anthem-lat b{font-family:var(--rubrik);font-stretch:84%;font-weight:850;font-size:21px;line-height:1.12}
 .anthem-lat span{font-size:15px;color:var(--text-2)}
 .anthem-not{max-width:68ch;font-size:15px;line-height:1.5;color:var(--text-3)}
 .arkiv-noter{display:grid;gap:var(--glipa);margin-top:36px}
 /* Årtalet växer fram till sin bredd medan raden rullar in. */
-@supports (animation-timeline:view()){
-  .ar{transform-origin:0 50%;animation:ar-in linear both;animation-timeline:view();animation-range:entry 0% entry 260px}
-}
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
+  .ar{animation:ar-in linear both;animation-timeline:view();animation-range:entry 0% entry 260px}
+}}
 @keyframes ar-in{from{transform:scaleX(.3)}}
 @media (min-width:860px){
   .arkiv-falt{padding-block:72px 120px;margin-top:-64px}

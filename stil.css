@@ -368,9 +368,12 @@ h3{font-stretch:88%;font-size:21px;font-weight:850;line-height:1.05}
 .hall-glod .sidhuvud.med-dans{--lagor:3 210 0,97 210 8;--lagor-golv:58}
 
 /* Rubriken sjunker och dras ut på höjden medan man rullar, och publiken
-   stiger framför den. Allt följer fingret och ligger på transform, så att
-   det går mjukt också på en billig telefon. Utan stöd står det bara still. */
-@supports (animation-timeline:scroll()){
+   stiger framför den. Utan stöd står det bara still.
+
+   Bara på dator, som allt annat som följer rullningen. På iPhone hamnar
+   sådana rörelser efter fingret, och då vibrerar texten. Mobilen får i
+   stället INTAG i scen.js: en kort rörelse när man kommer fram. */
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:scroll()){
   .sidhuvud h1{transform-origin:50% 0;animation:dra-ner linear both;animation-timeline:scroll(root);animation-range:0 520px}
   .sidhuvud .ingress{animation:sjunk linear both;animation-timeline:scroll(root);animation-range:0 520px}
   .pub-bak{animation:djup-bak linear both;animation-timeline:scroll(root);animation-range:0 700px}
@@ -379,7 +382,7 @@ h3{font-stretch:88%;font-size:21px;font-weight:850;line-height:1.05}
   .sidhuvud.med-dans .ingress{animation:none}
   .sidhuvud.med-dans h1{animation-name:dra-ner-lite}
   .pub-mitt{animation:djup-mitt linear both;animation-timeline:scroll(root);animation-range:0 700px}
-}
+}}
 @keyframes dra-ner{to{transform:translateY(90px) scaleY(1.34)}}
 @keyframes dra-ner-lite{to{transform:scaleY(1.16)}}
 @keyframes sjunk{to{transform:translateY(150px)}}
@@ -427,15 +430,16 @@ h3{font-stretch:88%;font-size:21px;font-weight:850;line-height:1.05}
 /* Adressen står i Bidra på dator, men är för lång för två kolumner på
    mobil och ligger där sist i statusraden i stället. */
 .sidfot nav .bara-dator{display:none}
-.sidfot .pub-bak{--ned:calc(var(--publik) * -1.3)}
-.sidfot .pub-bak{--farg:var(--dis)}
-.sidfot .pub-fram{--farg:var(--mork)}
+/* Främsta raden har fältets egen färg och syns bara mot raden bakom, så den
+   bakre måste stå högre än den främre. */
+.sidfot .pub-bak{--ned:calc(var(--publik) * -.12);--farg:color-mix(in srgb,var(--dis) 72%,var(--mork))}
+.sidfot .pub-fram{--ned:calc(var(--publik) * -.5);--farg:var(--mork)}
 /* Publiken reser sig medan man rullar de sista bitarna. */
-@supports (animation-timeline:view()){
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
   .sidfot{view-timeline:--fot block}
   .sidfot .pub{--rull:res-bak;animation:var(--rull) linear both;animation-timeline:--fot;animation-range:entry 0% entry 100%}
   .sidfot .pub-fram{--rull:res-fram}
-}
+}}
 @keyframes res-bak{from{transform:translateY(35%)}}
 @keyframes res-fram{from{transform:translateY(50%)}}
 
@@ -519,9 +523,9 @@ a.kort:is(:focus-visible,:active)::after{transform:none}
   margin-bottom:18px;
 }
 .sektionshuvud h2{font-stretch:92%;font-size:clamp(36px,8.4vw,116px);line-height:1;letter-spacing:-.015em}
-@supports (animation-timeline:view()){
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
   .sektionshuvud h2{animation:glid-in linear both;animation-timeline:view();animation-range:entry 0% entry 300px}
-}
+}}
 @keyframes glid-in{from{transform:translateX(min(22vw,300px))}}
 .sektionslank{
   position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;
@@ -1042,7 +1046,7 @@ h1 em{font-style:normal}
 .lineup{padding-block:60px 56px;display:flex;flex-direction:column}
 .tl,.tl-fler{list-style:none;margin:0;padding:0}
 .tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;padding-top:6px}
-.lineup:not(:has(.tl)){min-height:420px}
+.lineup:not(:has(.tl,.tl-fel)){min-height:420px}
 .tl-rad{min-width:0;container-type:inline-size}
 .tl-p1{--tl-tak:92px}
 /* Den som står ensam på sin rad får hela bredden. */
@@ -1080,10 +1084,10 @@ h1 em{font-style:normal}
 .tl-totalt{margin-top:26px}
 .tl-totalt h3{font-family:var(--rubrik);font-stretch:96%;font-size:16px;font-weight:850;line-height:1.3}
 .tl-totalt .tl-fler{padding-top:0}
-@supports (animation-timeline:view()){
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
   .tl-namn{animation:tl-in linear both;animation-timeline:view();animation-range:entry 0% entry 220px}
   .tl-rad:nth-child(even) .tl-namn{--fran:24px}
-}
+}}
 @keyframes tl-in{from{transform:translateX(var(--fran,-24px))}}
 
 /* Ledaren i hallen, på /spel/ och /topplista/. Höjden är avsatt, så att
@@ -1105,13 +1109,14 @@ a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-
 
 /* ---------- Plattorna ---------- */
 
-/* Spelen, och valen på /scenen/, som hela fält som läggs ovanpå varandra
-   när man rullar: varje platta stannar i överkanten tills nästa har täckt
-   den. Hela plattan är länken. Motivet säger vad spelet går ut på: trettio
+/* Spelen, och valen på /scenen/, som hela fält. På dator läggs de ovanpå
+   varandra när man rullar: varje platta stannar i överkanten tills nästa har
+   täckt den. På mobil ligger de efter varandra, för där försvann det man
+   läste för fort. Hela plattan är länken. Motivet säger vad spelet går ut på: trettio
    sekunder, en kick, och sex klipp som blir längre. scen.js ritar dem. */
 .banor{position:relative;margin-inline:calc(50% - 50vw)}
 .bana{
-  position:sticky;top:var(--stopp,0px);isolation:isolate;overflow:hidden;overflow:clip;
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;
   display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
   min-height:min(62svh,470px);padding:calc(44px + min(46vw,190px)) var(--kant) 30px;
   background:var(--bg);color:var(--text);
@@ -1152,10 +1157,11 @@ a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-
 .spelbanor .bana{min-height:0;padding:24px var(--kant) 28px}
 .spelbanor .motiv{top:22px;width:min(35vw,150px)}
 .spelbanor .bana h2{max-width:calc(100% - min(35vw,150px) - 8px);min-height:min(35vw,150px);display:flex;align-items:center;font-stretch:98%;font-size:clamp(38px,11.6vw,58px)}
+@media (hover:hover) and (min-width:860px){.bana{position:sticky;top:var(--stopp,0px)}}
 /* Plattan som blir täckt sjunker undan, så att den nya känns ligga ovanpå.
    Varje platta följer nästa plattas väg upp genom fönstret. */
 .bana-inre{display:flex;flex-direction:column;gap:inherit;align-items:flex-start}
-@supports (timeline-scope:none){
+@media (hover:hover) and (min-width:860px){@supports (timeline-scope:none){
   .banor{timeline-scope:--platta-2,--platta-3,--platta-4}
   .bana:nth-child(2){view-timeline:--platta-2 block}
   .bana:nth-child(3){view-timeline:--platta-3 block}
@@ -1164,7 +1170,7 @@ a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-
   .bana:nth-child(2):not(:last-child){--nasta:--platta-3}
   .bana:nth-child(3):not(:last-child){--nasta:--platta-4}
   .bana:not(:last-child) :is(.bana-inre,.motiv svg){animation:tackt linear both;animation-timeline:var(--nasta);animation-range:entry 0% exit 0%}
-}
+}}
 @keyframes tackt{to{transform:translateY(16vh) scale(.94)}}
 
 /* ---------- Ljudväggen ---------- */
@@ -1249,7 +1255,7 @@ a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-
 @keyframes hopp{0%,100%{translate:none}40%{translate:0 -14px}}
 
 /* När man rullar sjunker scenen och publiken kommer emot en. */
-@supports (animation-timeline:scroll()){
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:scroll()){
   .rigg:not(.rigg-kompakt) .rigg-fot{animation:sjunk linear both;animation-timeline:scroll(root);animation-range:0 90svh}
   .rigg:not(.rigg-kompakt) .rigg-scen{animation:vagg-ner linear both;animation-timeline:scroll(root);animation-range:0 90svh}
   .rigg:not(.rigg-kompakt) .pub-fram{transform-origin:50% 100%;animation:in-i linear both;animation-timeline:scroll(root);animation-range:0 90svh}
@@ -1258,7 +1264,7 @@ a.tl-leder:hover b{text-decoration:underline;text-decoration-thickness:3px;text-
   .pub-bak{--rull:djup-bak}
   .pub-mitt{--rull:djup-mitt}
   .rigg:not(.rigg-kompakt) .pub-fram.hoppar{--rull:in-i;animation-range:0 90svh,normal}
-}
+}}
 @keyframes ingen{to{opacity:1}}
 @keyframes vagg-ner{to{transform:translateY(60px)}}
 @keyframes in-i{to{transform:scale(1.35)}}
@@ -1584,7 +1590,7 @@ html.ark-last{overflow:hidden}
 
   .lineup{padding-block:130px 120px}
   .tl{gap:64px 70px;padding-top:0}
-  .lineup:not(:has(.tl)){min-height:860px}
+  .lineup:not(:has(.tl,.tl-fel)){min-height:860px}
   .tl-p1{--tl-tak:230px}
   .tl-rad{--tl-tak:120px}
   .tl-rad.tl-p1{--tl-tak:230px}

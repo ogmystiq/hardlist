@@ -32,13 +32,13 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23f">
-<script src="/scen.js?v=2026-12-23"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-24">
+<script src="/scen.js?v=2026-12-24"></script>
 <script src="/tema.js?v=2026-12-24"></script>
 <style>
 /* Två plattor: stilarna och festivalerna, med namnen som motiv. Stilarna är
    banderoller i sina egna färger, för här är det just genrerna orden
-   betyder. Banderollerna glider isär medan man rullar. */
+   betyder. De dras in från vänster, en gång, när man kommer fram. */
 .sidhuvud{margin-bottom:0}
 .sc .bana{justify-content:flex-start;gap:34px;padding-top:30px;min-height:0}
 .sc h2{font-stretch:84%;font-size:clamp(34px,10.6vw,50px)}
@@ -51,13 +51,9 @@
 .sc .bana{isolation:isolate;gap:22px}
 .sc .bana-text{max-width:26ch}
 .sc .bana-inre{margin-top:auto}
-@supports (animation-timeline:view()){
-  .sc .bana{view-timeline:--ord block}
-  .sc-ord span{animation:ord-in linear both;animation-timeline:--ord;animation-range:entry 0% cover 50%}
-  /* Ord utan platta ser avhuggna ut om de fortfarande är på väg in när man läser. */
-  .sc-ord span:not([class]){animation-range:entry 0% entry 70%}
-}
-@keyframes ord-in{from{transform:translateX(calc(-18% - var(--i) * 11%))}}
+/* Ordens väg in ligger i scen.js (INTAG). Texten på plattan står still när
+   nästa täcker den, för här är den lång nog att läsas. */
+.sc .bana{view-timeline:none}
 @media (hover:hover){.bana:hover .sc-ord span[class]{padding-right:calc(40px + var(--i) * 14px)}}
 @media (min-width:860px){
   .sc .bana{min-height:min(92svh,860px);justify-content:center;padding-top:60px}

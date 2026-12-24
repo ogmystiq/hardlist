@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23f">
-<script src="/scen.js?v=2026-12-23"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-24">
+<script src="/scen.js?v=2026-12-24"></script>
 <script src="/tema.js?v=2026-12-24"></script>
 <style>
 .sektion{margin-top:52px;scroll-margin-top:16px}
@@ -108,9 +108,9 @@ a.event .event-genrer{margin-right:-24px}
 .nasta-event .event-namn{font-stretch:92%;font-size:clamp(34px,10vw,48px);line-height:1}
 .nasta-event .event-plats{font-size:19px;color:var(--text)}
 .nasta-event .event-text{font-size:17px}
-@supports (animation-timeline:view()){
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
   .event .datum-dag{animation:dag-in linear both;animation-timeline:view();animation-range:entry 0% entry 260px}
-}
+}}
 @keyframes dag-in{from{transform:scaleY(.3)}}
 
 .prenumerera{margin-top:44px;padding-block:44px 48px;display:flex;flex-direction:column;gap:16px}

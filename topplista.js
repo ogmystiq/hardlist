@@ -162,7 +162,7 @@
         (totalt.length && lista.length < MED && !el.hasAttribute('data-utan-totalt') ? '<div class="tl-totalt"><h3>Flest poäng totalt</h3><ol class="tl-fler">' + totalt.slice(0, TOTALT).map(r => liten(r, arJag(r))).join('') + '</ol></div>' : '');
       medBadges(lista.slice(0, STORA), () => mala(t));
     };
-    hamta().then(mala).catch(() => { el.innerHTML = '<p class="tl-not">Topplistan gick inte att hämta just nu.</p>'; });
+    hamta().then(mala).catch(() => { el.innerHTML = '<p class="tl-not tl-fel">Topplistan gick inte att hämta just nu.</p>'; });
   }
 
   /* ---------- efter ett svar ---------- */

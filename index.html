@@ -34,8 +34,8 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-23f">
-<script src="/scen.js?v=2026-12-23"></script>
+<link rel="stylesheet" href="/stil.css?v=2026-12-24">
+<script src="/scen.js?v=2026-12-24"></script>
 <script src="/tema.js?v=2026-12-24"></script>
 <style>
 /* Startsidan är en kväll uppifrån och ner. Man står framför ljudväggen,
@@ -71,7 +71,7 @@
 .nasta-dans{order:9;width:calc(100% + var(--kant) * 2);height:min(64vw,300px);margin:6px calc(var(--kant) * -1) 0}
 .nasta-topp{display:flex;flex-direction:column;gap:20px}
 .nasta-datum{display:flex;align-items:flex-end;gap:12px}
-.nasta-dag{color:var(--mint);font-family:var(--rubrik);font-stretch:150%;font-weight:900;font-size:min(37vw,170px);line-height:.72;letter-spacing:-.05em}
+.nasta-dag{color:var(--mint);font-family:var(--rubrik);font-stretch:150%;font-weight:900;font-size:min(37vw,170px);line-height:.72;letter-spacing:-.05em;transform-origin:0 100%}
 .nasta-man{font-family:var(--rubrik);font-stretch:100%;font-weight:900;font-size:26px;line-height:.9}
 .nasta-namnet{display:flex;flex-direction:column;gap:8px;min-width:0}
 .nasta-kvar{font-family:var(--rubrik);font-stretch:100%;font-size:20px;font-weight:850}
@@ -97,10 +97,10 @@
 .flip-v.ut{animation:flip-ut 200ms var(--ease-mjuk) both}
 @keyframes flip-in{from{opacity:0;transform:rotateX(-90deg)}}
 @keyframes flip-ut{to{opacity:0;transform:rotateX(90deg)}}
-@supports (animation-timeline:view()){
+@media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
   .nasta{animation:vaxa linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-  .nasta-dag{transform-origin:0 100%;animation:dag-in linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-}
+  .nasta-dag{animation:dag-in linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+}}
 @keyframes vaxa{from{transform:scale(.8)}}
 @keyframes dag-in{from{transform:scaleY(.35)}}
 
@@ -1040,7 +1040,7 @@
 <script src="/rigg.js?v=2026-12-24"></script>
 <script src="/rorelse.js?v=2026-12-23"></script>
 <script src="/dagens.js?v=2026-12-23"></script>
-<script src="/topplista.js?v=2026-12-23c"></script>
+<script src="/topplista.js?v=2026-12-24"></script>
 <script>
 /* Reservkopia av data/events.json, så att "Snart" visar något även när
    filen inte går att hämta. Fylls av scripts/bygg-metadata.mjs mellan

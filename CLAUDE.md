@@ -180,7 +180,8 @@ längre. Det Jonte sagt, och som gäller:
 - **Rörelse.** Tre rörelser återkommer: *svepet*, en färg som drar in från
   vänster (menyn, knappar, genreplattor), *kicken*, slag i 150 BPM (publiken,
   rubrikens bokstäver, spelknappen), och *djupet*, fält som rör sig olika fort
-  eller lägger sig över varandra när man rullar. Fyra krav gäller alltid:
+  eller lägger sig över varandra när man rullar. *Djupet* finns bara på dator
+  (Jontes beslut, december 2026), se nedan. Fyra krav gäller alltid:
   - Innehållet väntar aldrig på en animation. Allt går att läsa inom 400 ms.
   - Inget loopar i onödan. Högtalaren i spelen pumpar bara medan ett klipp
     spelar. Dansarna rör sig så länge de syns på skärmen, och
@@ -189,6 +190,19 @@ längre. Det Jonte sagt, och som gäller:
   - Inget blinkar mer än tre gånger per sekund.
   - Allt står still med `prefers-reduced-motion`. Då ligger plattorna också
     efter varandra i stället för ovanpå varandra.
+
+  **På mobil följer ingen text rullningen, och inget lägger sig över det man
+  läser.** En besökare skrev att texten vibrerade när man rullade och att orden
+  på `/scenen/` var avhuggna, och Jonte tyckte att det som försvann uppåt gled
+  undan för fort. På en iPhone kommer sådana rörelser efter fingret, och
+  plattorna hoppade när adressfältet gömdes. Därför:
+  - Allt som följer rullningen ligger inuti `@media (hover:hover) and
+    (min-width:860px)`, också i sidornas egna `<style>`. Undantaget är
+    sågbladet på `/stilar/`, som är en bild utan text.
+  - På mobil rör sig rubriker, årtal, datum och staplar en gång i stället, på
+    380 ms, när de kommer in nedifrån. Listan är `INTAG` i `scen.js`. Rörelsen
+    börjar vid skärmkanten, så att ingen ser saken på plats innan den far in.
+  - Orden på `/scenen/` gör så överallt, även på dator.
 
   **Det som följer rullningen** ligger i `stil.css` med `animation-timeline`
   inuti `@supports`, så att webbläsaren kör det utan skript. Webbläsare som
