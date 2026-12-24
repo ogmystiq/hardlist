@@ -66,6 +66,7 @@ rader.js                →  releaseraden och skivan, delade av startsidan och /
 topplista.js            →  månadens line-up och placeringen efter ett svar, se nedan
 affisch.js              →  topplistan som bild att dela, laddas först vid ett tryck
 rigg.js                 →  genreriggen, scenen av veckans släpp, se nedan
+tema.js                 →  jul- och nyårstemat 2026, slår på och av sig självt, se nedan
 scen.js                 →  hallen: rubrikens bokstäver, publiken, plattornas motiv, konfettin
 dans.js                 →  allt som rör sig hela tiden: dansarna, scenljuset och elden, se nedan
 dans.json               →  dansarnas rörelser, packade tal, aldrig för hand
@@ -296,6 +297,18 @@ längre. Det Jonte sagt, och som gäller:
   - Plattorna på startsidan och `/spel/` visar samma klocka och högtalare
     (`MOTIV` i `scen.js`), så att man känner igen sig. Ändras det ena ändras
     det andra.
+- **Jul- och nyårstemat** (`tema.js`) styrs av svensk tid. Den 24 december står
+  en gran mellan dansarna på startsidan, alla dansare har luva och det snöar
+  lite i hallarna, men inte på spelen. Från den 25 december räknar startsidan
+  ner till 2027, och årtalet är 41 högtalare som tänds en var fjärde timme. Från
+  den 1 januari syns inget, bara den som har sidan öppen vid tolvslaget får se
+  väggen gå igång. Att veta:
+  - Prova med `?tema=jul`, `?tema=nyar` eller `?tema=av` efter adressen.
+  - Datumen står överst i filen. Stilen ligger också där, inte i `stil.css`.
+  - Luvan och snön ritas av `dans.js`, som läser `data-tema` på `html`.
+  - `rigg.js` hämtar granen och skylten, så att de finns kvar när riggen ritas
+    om. Ändras `tema.js`: byt datumet i `?v=` i alla sidor.
+  - Felsidan laddar aldrig temat.
 - **Kicklabbet** (`kick.js`) räknar fram sju kickljud i webbläsaren. De är våra
   egna, inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en

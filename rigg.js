@@ -51,6 +51,9 @@
      välja antalet rader, den exakta storleken räknar stil.css ut. */
   const MOBIL = [362, 96], DATOR = [690, 205], KOMPAKT_MOBIL = [362, 60], KOMPAKT_DATOR = [800, 106];
 
+  /* Jul och nyår har egna saker på scenen, se tema.js. */
+  const tema = del => window.hardlistTema ? window.hardlistTema[del]() : '';
+
   const publik = hoppar => window.hardlistScen ? window.hardlistScen.publik(null, hoppar) : '';
 
   /* Samma regel som sidfotens statusrad i ram.js, så att de två aldrig
@@ -123,7 +126,7 @@
     const stil = '--rm:' + rm + ';--km:' + Math.max(1, kolumner(antal, rm)) + ';--rd:' + rd + ';--kd:' + Math.max(1, kolumner(antal, rd)) +
       (vald ? ';--vald:var(--' + vald + ')' : '');
     return '<div class="' + klass + (vald ? ' har-val' : '') + (o.intro ? ' intro' : '') + '" style="' + stil + '">' +
-      '<div class="rigg-hall">' + ljus + publik(o.intro || o.tands) +
+      '<div class="rigg-hall">' + ljus + publik(o.intro || o.tands) + (o.kompakt ? '' : tema('hall')) +
         '<div class="rigg-fot">' +
           '<div class="rigg-topp">' +
             '<span class="rigg-antal" data-tal="' + summa + '">' + summa + '</span>' +
@@ -131,7 +134,7 @@
           '</div>' +
           lever +
         '</div>' +
-        '<div class="rigg-scen" aria-hidden="true">' + dansare + '<div class="rigg-vagg">' + vagg + '</div></div>' +
+        '<div class="rigg-scen" aria-hidden="true">' + dansare + (o.kompakt ? '' : tema('scen')) + '<div class="rigg-vagg">' + vagg + '</div></div>' +
       '</div>' +
       '<div class="rigg-lampor" role="group" aria-label="Visa genre">' + lampor +
         '<button class="chip rigg-alla" type="button" data-genre="alla"' + (vald ? '' : ' hidden') + '>Visa alla</button>' +

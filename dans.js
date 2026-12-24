@@ -191,6 +191,9 @@
     if(X.glas){form(yta([Q(-.124,-.040),Q(-.080,-.044),Q(-.030,-.036),Q(.004,-.026),Q(.006,-.016),Q(-.030,-.008),Q(-.048,.014),Q(-.088,.020),Q(-.118,.010),Q(-.128,-.014)],[0,8]),X.glas[0],null,null,{som:0,i:()=>{c.fillStyle=X.glas[1];c.fill(yta([Q(-.118,-.034),Q(-.085,-.037),Q(-.100,.012),Q(-.116,.006)],[0,1,2,3]));c.fill(yta([Q(-.072,-.036),Q(-.062,-.035),Q(-.077,.014),Q(-.086,.015)],[0,1,2,3]))}})}
     if(X.keps){const N=X.keps;form(yta([Q(-.112,-.062),Q(-.100,-.118),Q(-.050,-.166),Q(.020,-.170),Q(.080,-.136),Q(.108,-.076),Q(.106,-.036),Q(.060,-.042),Q(-.02,-.056)],[0,6]),N[0],N[1],N[2],{sb:.04*k,sh:.0,i:()=>{c.strokeStyle=N[1];c.lineWidth=.006*k;c.beginPath();c.moveTo(...Q(.0,-.172));c.quadraticCurveTo(...Q(.030,-.11),...Q(.020,-.045));c.stroke()}});
      form(yta([Q(-.080,-.078),Q(-.120,-.082),Q(-.180,-.066),Q(-.214,-.042),Q(-.204,-.034),Q(-.150,-.048),Q(-.090,-.050),Q(-.050,-.056)],[4]),N[3],N[1],N[2],{som:7,sb:0,sh:-.012*k,kh:4,kb:0});sen(()=>{c.fillStyle=N[4];c.fill(yta([Q(-.106,-.094),Q(-.086,-.128),Q(-.052,-.120),Q(-.066,-.088)],[0,1,2,3]))})}
+    if(X.luva){const N=X.luva;form(yta([Q(-.112,-.062),Q(-.100,-.140),Q(-.040,-.205),Q(.050,-.215),Q(.125,-.176),Q(.182,-.112),Q(.140,-.086),Q(.104,-.122),Q(.108,-.050)],[0,8]),N[0],N[1],null,{sb:.045*k,sh:0});
+     form(yta([Q(.128,-.106),Q(.146,-.134),Q(.180,-.132),Q(.196,-.102),Q(.180,-.072),Q(.146,-.072)]),N[2],N[3],null,{som:7,sb:.02*k,sh:0});
+     form(yta([Q(-.128,-.092),Q(-.060,-.106),Q(.030,-.106),Q(.112,-.088),Q(.120,-.056),Q(.104,-.038),Q(.030,-.058),Q(-.060,-.060),Q(-.124,-.048),Q(-.140,-.070)]),N[2],N[3],null,{som:7,sb:.018*k,sh:0})}
     if(X.hatt){const N=X.hatt;form(yta([Q(-.094,-.070),Q(-.086,-.140),Q(-.060,-.172),Q(.040,-.176),Q(.072,-.146),Q(.092,-.060)],[0,5]),N[0],N[1],N[2],{sb:.045*k,sh:0});
      form(yta([Q(-.096,-.082),Q(-.162,-.022),Q(-.150,-.012),Q(-.060,-.034),Q(.050,-.026),Q(.142,.006),Q(.150,-.006),Q(.092,-.076),Q(.0,-.090)],[1,6]),N[3],N[1],N[2],{som:7,sb:.03*k,sh:-.010*k,i:()=>{c.strokeStyle=N[1];c.lineWidth=.005*k;c.beginPath();c.moveTo(...Q(-.13,-.036));c.quadraticCurveTo(...Q(.0,-.066),...Q(.125,-.020));c.stroke()}})}
     c.restore()};
@@ -213,7 +216,7 @@
    sko:{n:[...sk.n,bl(o.sko||'#E3E1C9','#FFFFFF',.35),bl(o.hud,'#ffffff',.55),ac,o.troja],f:[...sk.f,bl(sk.f[0],'#FFFFFF',.12),sk.f[1],bl(ac,dj,.36),bl(o.troja,dj,.3)]},
    arm:{kort:o.kort?1:0,peka:o.peka?1:0,n:tr.n,f:tr.f,band:o.kort?null:[[.0,.17,lj],[.20,.235,ac]],bandf:bl(lj,dj,.4),mudd:lj,muddf:bl(lj,dj,.4),hn:hu.n,hf:hu.f},
    troja:{vid:o.kort?.93:1.0,slapp:o.kort?.8:.9,lang:o.kort?.040:.055,n:tr.n,band:o.kort?[[.60,.66,lj],[.52,.545,lj]]:[[.62,1.2,lj],[.565,.595,ac]],zip:o.kort?null:dj,mudd:o.kort?null:tr.n[1],krage:o.kort?null:tr.n},
-   huvud:{hud:hu.n,har:o.har||'#1F1916',harl:null,glas:[bl('#101A16',dj,.3),o.glas||bl(ac,'#FFFFFF',.1)],[o.hatt?'hatt':'keps']:o.hatt?[o.huva,bl(o.huva,dj,.42),o.kant||(e?'#E6A66A':bl(o.huva,'#BFE3C4',.45)),bl(o.huva,'#FFFFFF',.07)]:[o.huva,bl(o.huva,dj,.42),o.kant||(e?'#F0C484':bl(o.huva,'#FFFFFF',.35)),bl(o.huva,dj,.22),lj]}}}
+   huvud:{hud:hu.n,har:o.har||'#1F1916',harl:null,glas:[bl('#101A16',dj,.3),o.glas||bl(ac,'#FFFFFF',.1)],[o.luva?'luva':o.hatt?'hatt':'keps']:o.luva?['#A8453A',bl('#A8453A',dj,.42),'#E9E6D2',bl('#E9E6D2',dj,.3)]:o.hatt?[o.huva,bl(o.huva,dj,.42),o.kant||(e?'#E6A66A':bl(o.huva,'#BFE3C4',.45)),bl(o.huva,'#FFFFFF',.07)]:[o.huva,bl(o.huva,dj,.42),o.kant||(e?'#F0C484':bl(o.huva,'#FFFFFF',.35)),bl(o.huva,dj,.22),lj]}}}
   const HUD=['#C08C68','#A8765A','#8A5F48','#CB9A78','#6F4B3B'];
   const PLAGG={
    A:{byx:'#6E9A82',troja:'#2C4A3E',falt:'#D9DBC0',accent:'#C9743F',rand:'#E3E4CC',huva:'#C9743F',hud:HUD[0],peka:1,glas:'#7FA892'},
@@ -347,6 +350,8 @@
           const bas = klader[i % klader.length] in PLAGG ? klader[i % klader.length] : 'A';
           const g = genrer && genrer[i % genrer.length];
           const o = g in G ? genre(g, bas, d.ton === 'ljus') : Object.assign({ djup }, PLAGG[bas]);
+          /* På julafton, se tema.js. */
+          if (document.documentElement.dataset.tema === 'jul') o.luva = 1;
           const dans = danser[i % danser.length];
           return {
             namn: DANSER.includes(dans) || (medOvningar && OVNINGAR.includes(dans)) ? dans : 'hakken',
@@ -515,6 +520,16 @@ void main(){float x=k.x,v=k.y,z=8./j.z,f=.575*(.25+v);
       }
       return n;
     };
+    /* Snön på julafton, se tema.js. Aldrig på spelen, där man ska läsa. */
+    const snoar = document.documentElement.dataset.tema === 'jul' && !document.querySelector('.spelplan');
+    const fyllSno = (b, h, s, sek) => {
+      const antal = Math.min(GLOD, Math.round(14 + b / s / 50));
+      for (let i = 0; i < antal; i++){
+        const nara = slump(i, 3), hog = h + 20 * s, y = brak(slump(i, 5) + sek * (.045 + .05 * nara));
+        glod.set([((i + slump(i, 7)) / antal) * b + Math.sin(sek * .6 + i * 2.4) * 16 * s, hog * (1 - y) - 10 * s, (1 + 1.6 * nara) * s, .28 + .45 * nara], i * 4);
+      }
+      return antal;
+    };
     const lage = new Float32Array(16), lampor = new Float32Array(18);
     return {
       el, syns: false, kostar: 0, b: 0, h: 0, ljus: true, farger: false,
@@ -534,7 +549,6 @@ void main(){float x=k.x,v=k.y,z=8./j.z,f=.575*(.25+v);
         g.viewport(0, 0, b, h);
         g.useProgram(gloden.p);
         g.uniform2f(gloden.u('R'), b, h);
-        f3(gloden, 'e2', '#F0C484');
         g.useProgram(lagan.p);
         g.uniform2f(lagan.u('R'), b, h);
         f3(lagan, 'e0', '#965230'); f3(lagan, 'e1', '#D08046'); f3(lagan, 'e2', '#F0C484');
@@ -613,14 +627,17 @@ void main(){float x=k.x,v=k.y,z=8./j.z,f=.575*(.25+v);
           g.uniform1f(lagan.u('e'), i * 17.3);
           g.drawArrays(g.TRIANGLE_STRIP, 0, SNITT * 2);
         }
-        const n = lage[2] > 0 ? fyllGlod(b, h, sek % 1000) : 0;
-        if (n){
+        const strod = (n, farg) => {
+          if (!n) return;
           g.useProgram(gloden.p);
+          f3(gloden, 'e2', farg);
           g.bindBuffer(g.ARRAY_BUFFER, prickar);
           g.bufferData(g.ARRAY_BUFFER, glod.subarray(0, n * 4), g.DYNAMIC_DRAW);
           g.vertexAttribPointer(0, 4, g.FLOAT, false, 0, 0);
           g.drawArrays(g.POINTS, 0, n);
-        }
+        };
+        strod(lage[2] > 0 ? fyllGlod(b, h, sek % 1000) : 0, '#F0C484');
+        if (snoar) strod(fyllSno(b, h, this.s, sek % 1000), '#E5EBDC');
       }
     };
   }
