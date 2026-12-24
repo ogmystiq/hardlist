@@ -8,9 +8,9 @@
 const GENRER = ['hardstyle','raw','uptempo','hardcore','frenchcore'];
 const GENRE_NAMN = { hardstyle:'Hardstyle', raw:'Raw', uptempo:'Uptempo', hardcore:'Hardcore', frenchcore:'Frenchcore' };
 /* Hur många dagar bakåt som visas. Måste matcha DAGAR_BAKAT (singlar) och
-   DAGAR_BAKAT_ALBUM (album) i hamta-releaser.mjs, annars faller ett album
-   ur listan efter en vecka trots att skriptet behåller det i 30 dagar. */
-const DAGAR_VISAS = 7;
+   DAGAR_BAKAT_ALBUM (album) i hamta-releaser.mjs, annars faller släpp ur
+   listan trots att skriptet behåller dem. */
+const DAGAR_VISAS = 14;
 const DAGAR_VISAS_ALBUM = 30;
 const MANADER_KORT = ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
 
