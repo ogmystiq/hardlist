@@ -435,9 +435,12 @@ inte morgonens releaser:
 
 | Sak | Läge |
 |---|---|
-| Dagskvot i Development Mode | tar slut runt **200 anrop**. Kör högst en gång per dygn. |
-| `MAX_ANROP` | 170 per körning |
-| Artistlista | 303 namn. Ett helt rotationsvarv tar tre dygn med full cache, längre de dagar bekräftelserna tar många anrop. |
+| Dagskvot i Development Mode | uppdelad i **hinkar**, en per grupp av adresser. När en är tom fungerar de andra. Spotify säger inte hur stora de är. |
+| `/artists/{id}/albums` | exakt **100 anrop per dygn**, uppmätt varje dag aug–dec 2026 |
+| `/search` | gränsen är okänd, men minst 250 per dygn. Taket är vårt eget, 600 (`HINKAR`). Når vi Spotifys gräns sparas den i `status.json` och gäller i två veckor. |
+| Dygnet | räknas från hinkens första anrop, inte från midnatt |
+| `tag:new` | album släppta de senaste två veckorna, bara i sökning på `type=album` |
+| Artistlista | drygt 400 namn. Alla söks varje morgon. |
 | `preview_url` | död sedan nov 2024, returnerar alltid null |
 | `popularity` | borttaget feb 2026 |
 | `followers` | **borttaget ur söksvaret**. Se nedan. |
@@ -445,11 +448,12 @@ inte morgonens releaser:
 | Extended Quota Mode | omöjligt, kräver företag och 250 000 användare |
 | Premium på kontot | krävs sedan mars 2026 |
 
-**Kör aldrig workflowen flera gånger samma dag.** Varje misslyckat försök
-räknas som ett anrop och gör återhämtningen långsammare, inte snabbare.
+**Kryssa aldrig i *tvinga* flera gånger samma dag.** Hela listan går att gå
+igenom en gång per dygn. De lätta körningarna gör nästan inga anrop och får gå
+hur ofta som helst.
 
-Vid 429: väntetid över en timme betyder dygnskvot, avbryt. Kortare betyder
-tillfällig broms.
+Vid 429: väntetid över tio minuter betyder att hinken är tom, sluta använda den.
+Kortare betyder tillfällig broms.
 
 ---
 
@@ -460,8 +464,9 @@ tillfällig broms.
 **Supabase startar körningen 05:07 UTC** (07:07 svensk sommartid, 06:07
 vintertid). Ett pg_cron-jobb, `hardlist-releaser`, anropar GitHubs API med
 workflow_dispatch på `main` (migrationen `20261007120000_morgonkorning.sql`).
-GitHubs eget schema startar i praktiken först mellan 12 och 14 svensk tid och
-ligger kvar som reserv.
+GitHubs eget schema startar i praktiken 3 till 20 timmar för sent och är reserv,
+plus tre lätta körningar: vid lunch, på eftermiddagen och strax efter svensk
+midnatt, då fredagens släpp kommer.
 
 Tokenen ligger i Supabase Vault under namnet `github_token`. Den får aldrig
 stå i repot, i en migration eller i ett kommando som sparas i historiken.
@@ -480,21 +485,23 @@ select status_code, content, created from net._http_response
 
 204 betyder att GitHub tog emot starten.
 
-### Spärren: högst en körning per dygn
+### Vad varje start gör
 
-Första steget i workflowen läser `data/status.json` från `main` som den ser
-ut just då. Är `uppdaterad` från i dag (svensk tid) avslutas körningen direkt:
-inga anrop till Spotify eller Deezer och ingen commit. Därför gör reserven
-vid lunch ingenting när morgonens körning gått, och en extra start kostar
-ingen kvot.
+`scripts/korschema.mjs` läser `data/status.json` från `main` som den ser ut just
+då och avgör:
 
-- **Manuell körning går också in i spärren.** Vill du ändå köra: Actions,
-  Hämta releaser, Run workflow, kryssa i *tvinga*. Det tar av samma
-  dygnskvot, så gör det bara när du vet varför.
-- **Två körningar går aldrig samtidigt.** Startas en medan en annan pågår får
-  den vänta, och stoppas sedan av spärren.
-- **En körning som kraschar** innan den commitat räknas inte. Nästa start
-  samma dag kör igen.
+- **Huvudkörning**, en gång per dygn från 05 UTC: Deezer, hela artistlistan mot
+  Spotify och rotationen. Dagen sparas i `huvudkorning`.
+- **Lätt körning**, resten av dygnet: bara det Deezer hittat sedan sist. Hittar
+  den inget skriver den inget och commitar inget. Den stannar direkt om en
+  körning gick för mindre än tre timmar sedan.
+- **Räkna aldrig på om det körts "i dag".** Så var det förut, och då stoppade en
+  försenad reserv strax efter midnatt morgonens körning tre gånger i december.
+- **Tvinga en huvudkörning:** Actions, Hämta releaser, Run workflow, kryssa i
+  *tvinga*. Det tar av samma dygnskvot, så gör det bara när du vet varför.
+- **Två körningar går aldrig samtidigt.** Den andra får vänta.
+- **En körning som kraschar** innan den commitat räknas inte. Nästa start kör
+  igen.
 
 ### Push under körningen
 
@@ -503,23 +510,41 @@ Boten hämtar senaste `main` innan den pushar och lägger sina egna filer ovanp�
 Sedan körs bygget om, så att handskrivna ändringar från `main` alltid vinner.
 Nekas pushen ändå försöker den igen, upp till fem gånger.
 
-Rotationen hinner bara en del av listan per dygn. Deezer har ingen dygnskvot,
-så varje morgon:
+### Fyra sätt att hitta släpp
 
-1. **Deezer-radar** (`scripts/deezer-radar.mjs`) går igenom hela listan och
-   tar med alla Deezer-artister med exakt samma namn. Släpp inom fönstret som
-   inte redan finns i `data/releases.json` blir kandidater. Högst tio minuter.
+1. **Deezer-radar** (`scripts/deezer-radar.mjs`) går igenom hela listan i varje
+   körning och tar med alla Deezer-artister med exakt samma namn. Släpp inom
+   fönstret som inte redan finns i `data/releases.json` blir kandidater. Högst
+   tio minuter. Heter artisten något annat på Deezer, eller finns på flera
+   profiler, står det i `ALIAS`.
 2. **Spotify bekräftar** varje kandidat genom att söka på skivans UPC. Den
    godkänns bara om en artist på skivan har samma Spotify-ID som skriptet
    använder för någon i listan — fastnaglat ID vinner över cachen. Ger UPC:n
    ingen träff görs ett anrop mot artistens egen diskografi efter samma titel.
-   Datum efter idag prövas nästa dag. Högst `BEKRAFTA_TAK` anrop, och de
-   räknas mot `MAX_ANROP`.
+   Datum efter idag prövas nästa dag. Högst `BEKRAFTA_TAK` per körning.
    Avvisas för gott bara när Spotify har skivan med fel artist, eller när
    skivan saknas helt och släppet är äldre än ett dygn. Ett nytt släpp kan
    saknas i Spotifys sökindex första dygnet.
-3. **Rotationen** kör som förut med anropen som är kvar. Den fångar samarbeten
-   som Deezer listar under någon annan.
+3. **Sökvarvet** söker på varje artist med `tag:new` i huvudkörningen, och
+   godkänner bara skivor med rätt Spotify-ID. Det tar sökhinken, som förut stod
+   nästan oanvänd. Räcker den inte till hela listan fortsätter varvet i nästa
+   körning. Slutar `tag:new` fungera söker det på årtalet i stället.
+4. **Rotationen** läser artisternas diskografier med de hundra anrop som finns,
+   74 singellistor och 20 albumlistor per dygn. `rotation.nya` i
+   `status.json` är det sökvarvet missat. Är den noll i flera veckor räcker
+   sökvarvet.
+
+Släpp som är samma låt i två versioner (vanlig och Extended Mix) av samma
+artister visas en gång.
+
+**Listan visar två veckor, album i 30 dagar.** `DAGAR_BAKAT` och
+`DAGAR_BAKAT_ALBUM` i skriptet måste vara lika med `DAGAR_VISAS` och
+`DAGAR_VISAS_ALBUM` i `rader.js`.
+
+**Prova varje ändring i hämtningen med `node scripts/test-releaser.mjs`.** Det kör
+hela skriptet mot påhittade svar från Deezer och Spotify, även när kvoten tar
+slut eller något går sönder. Nycklarna finns bara hos GitHub, så det är enda
+sättet att prova före nästa morgon.
 
 Prövade streckkoder sparas i `data/streckkoder.json` så ingen skiva kollas
 två gånger. Antal fynd, bekräftade och avvisade står i `data/status.json`.
@@ -548,6 +573,15 @@ Tre spärrar i ordning:
    slutat lämna ut fältet.
 
 Missar första sökningen görs ett andra försök med ordet hardstyle tillagt.
+Finns artisten inte alls frågar skriptet igen först efter två veckor.
+
+**Vanliga namn får `larsIn: true`.** Malice, Detailed och Panic heter många. Då
+söker skriptet aldrig på namnet, utan tar ID:t från en skiva där en artist vi
+redan känner står med. Tills dess händer inget med dem. Hellre det än fel person.
+
+**Nya artister:** Deezers lista över liknande artister visar vilka som saknas.
+Kontrollera skivbolag och samarbeten innan någon läggs till. Techno, tekno och
+MC:s ska inte in, och genren sätts efter vad artisten gör, aldrig på en gissning.
 
 **Lärdom värd att minnas:** jag byggde en gång en spärr på `followers` utan att
 kontrollera att fältet fanns. Resultatet var att 170 artister avvisades med
@@ -562,8 +596,8 @@ Höjs den kastas alla cachade artist-ID:n, och uppbyggnaden tar cirka fyra dygn
 eftersom varje artist då kostar två anrop i stället för ett.
 
 **Releaselistan ska aldrig kastas vid en versionshöjning.** En tidigare version
-tömde den, vilket gav flera dygn med nästan tom sajt. Sjudagarsfönstret rensar
-gammalt ändå.
+tömde den, vilket gav flera dygn med nästan tom sajt. Fönstret på två veckor
+rensar gammalt ändå.
 
 Höj bara versionen när matchningslogiken verkligen ändrats.
 

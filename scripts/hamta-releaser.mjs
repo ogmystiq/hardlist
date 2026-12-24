@@ -8,43 +8,49 @@
  * aktivt Premium-abonnemang. Löper det ut slutar appen fungera direkt, och
  * börjar fungera igen när du förnyar.
  *
- * Endpoints som används (båda finns kvar efter februari 2026-migreringen):
- *   GET /search?type=artist        max limit är numera 10 — vi hämtar alla tio
- *                                  träffarna för att kunna kräva exakt namnmatch
- *   GET /artists/{id}/albums       max limit är numera 10 (var 50), och svaret
- *                                  är grupperat per typ, INTE datumsorterat
- *                                  totalt — testat 18 aug: en artist med sju
- *                                  album fick alla sju album först, sen tre
- *                                  singlar. En artist med tio eller fler album
- *                                  skulle alltså aldrig visa en enda singel,
- *                                  hur ny den än är, om single och album
- *                                  frågades i samma anrop.
+ * Endpoints som används:
+ *   GET /search?type=artist        max limit är 10. Alla tio träffarna hämtas
+ *                                  för att kunna kräva exakt namnmatch.
+ *   GET /search?type=album&q=upc:  bekräftar Deezer-radarns fynd.
+ *   GET /search?type=album&q=artist:"namn" tag:new
+ *                                  en artists släpp de senaste två veckorna,
+ *                                  både singlar och album i ett anrop.
+ *   GET /artists/{id}/albums       max limit är 10, och svaret är grupperat per
+ *                                  typ, INTE datumsorterat totalt — testat 18
+ *                                  aug: en artist med sju album fick alla sju
+ *                                  album först, sen tre singlar. Därför två
+ *                                  separata frågor med varsin include_groups.
  *
- *                                  Därför två separata frågor med varsin
- *                                  include_groups, se huvudrotationen och
- *                                  albumrotationen nedan.
- *   GET /search?type=album&q=upc:  bekräftar Deezer-radarns fynd, se nedan
+ * Spotify räknar anropen i hinkar, en per grupp av adresser. Sökningarna har en
+ * och diskografierna en annan, och en full hink stoppar inte den andra. Fram
+ * till december 2026 behandlades de som en enda, så när diskografierna tog slut
+ * efter 100 anrop avbröts allt, och sökningarna låg oanvända. Se HINKAR nedan.
  *
  * Ordning i varje körning:
  *   1. Deezer-radar över hela listan (scripts/deezer-radar.mjs). Gratis och
- *      utan dygnskvot, så nya släpp syns dagen de kommer i stället för när
- *      rotationen råkar nå artisten.
+ *      utan dygnskvot.
  *   2. Spotify bekräftar varje nytt fynd via skivans UPC. Bara en skiva där
  *      någon av våra Spotify-artister står med godkänns — Deezer kan blanda
  *      ihop artister med samma namn, Spotify-ID:t kan inte det.
- *   3. Singel- och albumrotationen som tidigare, med kvoten som är kvar. Den
- *      fångar samarbeten som ligger under någon annans namn på Deezer.
+ * Bara i huvudkörningen, en gång per dygn (scripts/korschema.mjs):
+ *   3. Sökvarvet: varje artist i listan söks direkt på Spotify. Fångar det
+ *      Deezer saknar eller har under ett annat namn.
+ *   4. Rotationen genom artisternas diskografier, så långt den hinken räcker.
+ *      Långsam men säker, och visar vad sökningen eventuellt missar.
  *
  * Torrkörning:  node scripts/hamta-releaser.mjs --torrkorning
- *   Kör steg 1 och 2, skriver ingenting och kör inte rotationen.
+ *   Kör steg 1 och 2 och skriver ingenting.
  *               node scripts/hamta-releaser.mjs --bara-deezer
- *   Bara steg 1, utan ett enda Spotify-anrop. För dagar när kvoten är slut.
+ *   Bara steg 1, utan ett enda Spotify-anrop.
+ *
+ * Test:  node scripts/test-releaser.mjs
  */
 
-import { writeFile, readFile, mkdir } from 'node:fs/promises';
+import { writeFile, readFile, mkdir, appendFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deezerRadar, normNamn, normTitel } from './deezer-radar.mjs';
+import { huvudKvar } from './korschema.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -215,7 +221,6 @@ const ARTISTS = [
   { name: 'Unexist',                    genre: 'hardcore' },
   { name: 'Re-Style',                   genre: 'hardcore' },
   { name: 'Hellsystem',                 genre: 'hardcore' },
-  { name: 'DJ Promo',                   genre: 'hardcore' },
   { name: 'Ophidian',                   genre: 'hardcore' },
   { name: 'Catscan',                    genre: 'hardcore' },
   { name: 'D-Fence',                    genre: 'hardcore' },
@@ -357,7 +362,7 @@ const ARTISTS = [
   { name: 'Krowdexx',                      genre: 'uptempo' },
   { name: 'Anderex',                       genre: 'uptempo' },
   { name: 'Luminite',                      genre: 'uptempo' },
-  { name: 'Mutilator',                     genre: 'uptempo' },
+  { name: 'Mutilator',                     genre: 'uptempo', id: '3AkGIMk9xwDj4A5ttNBPiN' }, // pinnat — automatisk sökning hittade fel artist
   { name: 'Dither',                        genre: 'uptempo' },
   { name: 'Irradiate',                     genre: 'uptempo' },
   { name: 'GPF',                           genre: 'uptempo' },
@@ -396,22 +401,129 @@ const ARTISTS = [
   { name: 'Jean Marie',                    genre: 'hardcore' },
   { name: 'GridKiller',                    genre: 'hardcore' },
   { name: 'The Darkraver',                 genre: 'hardcore' },
-  { name: 'DJ Vince',                      genre: 'hardcore' }
+  { name: 'DJ Vince',                      genre: 'hardcore' },
+
+  /* Tillagda i december 2026. Det är de namn Deezer oftast nämner som liknande
+     artister till dem ovan, och de som gästat dem flest gånger, kontrollerade mot
+     skivbolag och samarbeten.
+     larsIn: namnet delas med helt andra artister, så ID:t tas först från en skiva
+     där en känd artist står med, aldrig ur en sökning på namnet. */
+  { name: 'Mark With A K',                 genre: 'hardstyle' },
+  { name: 'Tatanka',                       genre: 'hardstyle' },
+  { name: 'Project One',                   genre: 'hardstyle' },
+  { name: 'LNY TNZ',                       genre: 'hardstyle' },
+  { name: 'DJ Thera',                      genre: 'hardstyle' },
+  { name: 'Blutonium Boy',                 genre: 'hardstyle' },
+  { name: 'Unsenses',                      genre: 'hardstyle' },
+  { name: 'Ephoric',                       genre: 'hardstyle' },
+  { name: 'DROPiXX',                       genre: 'hardstyle' },
+  { name: 'Synthsoldier',                  genre: 'hardstyle' },
+  { name: 'Pherato',                       genre: 'hardstyle' },
+  { name: 'Nexone',                        genre: 'hardstyle' },
+  { name: 'Macby',                         genre: 'hardstyle' },
+  { name: 'Shadow Legacy',                 genre: 'hardstyle' },
+  { name: 'Loic D',                        genre: 'hardstyle' },
+  { name: 'Pat B',                         genre: 'hardstyle' },
+  { name: '4444 OF A KIND',                genre: 'hardstyle' },
+  { name: 'Solstice',                      genre: 'hardstyle', larsIn: true },
+  { name: 'Sylence',                       genre: 'hardstyle', larsIn: true },
+  { name: 'Ruthless',                      genre: 'hardstyle', larsIn: true },
+  { name: 'Rayzen',                        genre: 'raw' },
+  { name: 'Crude Intentions',              genre: 'raw' },
+  { name: 'Cardination',                   genre: 'raw' },
+  { name: 'Hyperverb',                     genre: 'raw' },
+  { name: 'BMBERJCK',                      genre: 'raw' },
+  { name: 'Hardwaxx',                      genre: 'raw' },
+  { name: 'More Kords',                    genre: 'raw' },
+  { name: 'Heavy Resistance',              genre: 'raw' },
+  { name: 'Omnya',                         genre: 'raw' },
+  { name: 'Damaxy',                        genre: 'raw' },
+  { name: 'Forsaken Two',                  genre: 'raw' },
+  { name: 'UNRAVELD',                      genre: 'raw' },
+  { name: 'Bumloco',                       genre: 'raw' },
+  { name: 'Exoform',                       genre: 'raw' },
+  { name: 'D-Verze',                       genre: 'raw' },
+  { name: 'Harde Kwark',                   genre: 'raw' },
+  { name: 'Dikke Baap',                    genre: 'raw' },
+  { name: 'Malice',                        genre: 'raw', larsIn: true },
+  { name: 'High Voltage',                  genre: 'raw', larsIn: true },
+  { name: 'The Smiler',                    genre: 'raw', larsIn: true },
+  { name: 'Dead X',                        genre: 'raw', larsIn: true },
+  { name: 'Unload',                        genre: 'raw', larsIn: true },
+  { name: 'Crypton',                       genre: 'raw', larsIn: true },
+  { name: 'NSIDE',                         genre: 'raw', larsIn: true },
+  { name: 'Detailed',                      genre: 'raw', larsIn: true },
+  { name: 'Teal',                          genre: 'raw', larsIn: true },
+  { name: 'Révélation',                    genre: 'raw', larsIn: true },
+  { name: 'Noxiouz',                       genre: 'uptempo' },
+  { name: 'Soulblast',                     genre: 'uptempo' },
+  { name: 'Revealer',                      genre: 'uptempo' },
+  { name: 'Juliex',                        genre: 'uptempo' },
+  { name: 'Mind Compressor',               genre: 'uptempo' },
+  { name: 'Reflexx',                       genre: 'uptempo' },
+  { name: 'HET POMPSTATION',               genre: 'uptempo' },
+  { name: 'Cyber Gunz',                    genre: 'uptempo' },
+  { name: 'Opgekonkerd',                   genre: 'uptempo' },
+  { name: 'R3TRIX',                        genre: 'uptempo' },
+  { name: 'Brutal Theory',                 genre: 'uptempo' },
+  { name: 'Elite Enemy',                   genre: 'uptempo' },
+  { name: 'NRKI',                          genre: 'uptempo' },
+  { name: 'N-XD',                          genre: 'uptempo' },
+  { name: 'Crusherz',                      genre: 'uptempo' },
+  { name: 'Unicorn On K',                  genre: 'uptempo' },
+  { name: 'illuszion',                     genre: 'uptempo' },
+  { name: 'Gezellige Uptempo',             genre: 'uptempo' },
+  { name: 'EZG',                           genre: 'uptempo' },
+  { name: 'PEYGAN',                        genre: 'uptempo' },
+  { name: 'Bössels',                       genre: 'uptempo' },
+  { name: 'STV',                           genre: 'uptempo', larsIn: true },
+  { name: 'Abaddon',                       genre: 'uptempo', larsIn: true },
+  { name: 'Kili',                          genre: 'uptempo', larsIn: true },
+  { name: 'Eternal Riot',                  genre: 'uptempo', larsIn: true },
+  { name: 'Lady Dammage',                  genre: 'hardcore' },
+  { name: 'The Stunned Guys',              genre: 'hardcore' },
+  { name: 'Day-Mar',                       genre: 'hardcore' },
+  { name: 'Chaotic Hostility',             genre: 'hardcore' },
+  { name: 'Access One',                    genre: 'hardcore' },
+  { name: 'Javi Boss',                     genre: 'hardcore' },
+  { name: 'The Masochist',                 genre: 'hardcore' },
+  { name: 'House Of Madness',              genre: 'hardcore' },
+  { name: 'DJ Buzz Fuzz',                  genre: 'hardcore' },
+  { name: 'D-Ceptor',                      genre: 'hardcore' },
+  { name: 'Nitrogenetics',                 genre: 'hardcore' },
+  { name: 'Painbringer',                   genre: 'hardcore' },
+  { name: 'Hans Glock',                    genre: 'hardcore' },
+  { name: 'Starving Insect',               genre: 'hardcore' },
+  { name: 'Jur Terreur',                   genre: 'hardcore' },
+  { name: 'Rosbeek',                       genre: 'hardcore' },
+  { name: 'Cosy Nghtmre',                  genre: 'hardcore' },
+  { name: 'Drs',                           genre: 'hardcore', larsIn: true },
+  { name: 'Bulletproof',                   genre: 'hardcore', larsIn: true },
+  { name: 'Restrained',                    genre: 'hardcore', larsIn: true },
+  { name: 'Detest',                        genre: 'hardcore', larsIn: true },
+  { name: 'MBK',                           genre: 'hardcore', larsIn: true },
+  { name: 'Manifest Destiny',              genre: 'hardcore', larsIn: true },
+  { name: 'Panic',                         genre: 'hardcore', larsIn: true },
+  { name: 'Kasparov',                      genre: 'hardcore', larsIn: true },
+  { name: 'Promo',                         genre: 'hardcore', larsIn: true },
+  { name: 'Deathroar',                     genre: 'frenchcore' },
+  { name: 'Mr. Bassmeister',               genre: 'frenchcore' },
+  { name: 'Mr. Ivex',                      genre: 'frenchcore' },
+  { name: 'Sprinky',                       genre: 'frenchcore' },
+  { name: 'Discipl!ne',                    genre: 'frenchcore' },
+  { name: 'DJ Mutante',                    genre: 'frenchcore' },
+  { name: 'Toxic Twins',                   genre: 'frenchcore', larsIn: true },
+  { name: 'Psiko',                         genre: 'frenchcore', larsIn: true },
+  { name: 'El Desperado',                  genre: 'frenchcore', larsIn: true }
 ];
 
-/* Hur många dagar bakåt som hämtas och behålls. Sajten visar två grupper:
-     Kommande     — releasedatum i framtiden
-     Nyss släppt  — de senaste DAGAR_BAKAT dagarna
-   Allt äldre rensas automatiskt ur data/releases.json vid varje körning.
-   Höj till 14 eller 30 om du vill ha en längre svans. */
-const DAGAR_BAKAT = 7;
-
-/* Albumrotationen (se nedan) varvar hela artistlistan mycket långsammare än
-   singelrotationen — några veckor i stället för ett par dygn. Ett fönster på
-   sju dagar skulle hinna åldra ut ett album innan turen ens kommit till
-   artisten igen. Fönstret måste därför vara minst lika långt som varvet.
-   ALBUM_ANROP_PER_KORNING nedan styr varvtakten — höjs den kan detta sänkas. */
+/* Hur många dagar bakåt som hämtas och behålls, allt äldre rensas ur
+   data/releases.json. Två veckor, samma som Spotifys tag:new. Med sju dagar var
+   listan nästan tom de veckor då få släpper något, som mellan jul och nyår.
+   Måste matcha DAGAR_VISAS och DAGAR_VISAS_ALBUM i rader.js. */
+const DAGAR_BAKAT = 14;
 const DAGAR_BAKAT_ALBUM = 30;
+const fonsterFor = typ => typ === 'album' ? DAGAR_BAKAT_ALBUM : DAGAR_BAKAT;
 
 /* Uppskattad BPM per genre. Spotify slutade ge ut BPM till nya appar
    i november 2024, så den här siffran är en gissning per genre.
@@ -419,31 +531,30 @@ const DAGAR_BAKAT_ALBUM = 30;
 const BPM_PER_GENRE = { hardstyle: 150, raw: 155, uptempo: 200, hardcore: 190, frenchcore: 200 };
 
 /* --- Kvotskydd ---------------------------------------------------------
-   Development Mode har en daglig kvot per utvecklarkonto. Går den sönder är
-   du utelåst i ett dygn. Därför tre spärrar:
+   Development Mode har en daglig kvot per utvecklarkonto, uppdelad i hinkar.
+   Spotify säger inte hur stora de är. Uppmätt i de egna körningarna aug–dec 2026:
 
-   MAX_ANROP  hårt yttertak på antal API-anrop per körning, delat mellan
-              singel- och albumrotationen. Nås det sparar skriptet det den
-              hunnit och slutar. Artisterna roteras mellan körningar så alla
-              kommer med över tid.
-              OBS: dagskvoten går sönder runt 200 anrop. Workflowen kör därför
-              DAGLIGEN med rotation istället för en gång i veckan. Ett helt
-              singelvarv tar ceil(antal artister / (MAX_ANROP -
-              ALBUM_ANROP_PER_KORNING)) dygn — med 333 artister och nuvarande
-              tak alltså tre dygn, väl inom sjudagarsfönstret sajten visar.
-   MAX_VANTAN ber Spotify oss vänta längre än så avbryts körningen direkt
-              istället för att ligga och hamra på kvoten.
-   PAUS       paus mellan anrop.
------------------------------------------------------------------------- */
-/* Uppmätt i praktiken: dagskvoten i Development Mode tar slut runt 200 anrop.
-   Taket ligger därför med marginal under det. Kör HÖGST EN GÅNG PER DYGN tills
-   artist-cachen är komplett — då kostar ett helt varv bara 80 anrop. */
-const MAX_ANROP    = 170;
-/* Fast liten andel av MAX_ANROP som går till albumrotationen (se run()).
-   Resten (MAX_ANROP - ALBUM_ANROP_PER_KORNING) är singelrotationens eget
-   tak, så den håller sin varvtakt oavsett hur albumrotationen går. Ett helt
-   albumvarv över 333 artister tar ceil(333 / ALBUM_ANROP_PER_KORNING) ≈ 17
-   körningar — några veckor vid daglig körning, därav DAGAR_BAKAT_ALBUM. */
+   diskografi  /artists/{id}/albums. Exakt 100 anrop per dygn, varje dag.
+   sok         /search. Okänd. Den 17 augusti gick minst 250 sökningar på fem
+               timmar utan stopp. Taket nedan är vårt eget. Når vi Spotifys
+               gräns sparas den i status.json och gäller i GRANS_DAGAR, sedan
+               prövas den på nytt.
+
+   Dygnet räknas från hinkens första anrop, inte från midnatt. Därför sparas
+   starten och antalet i status.json, så att flera körningar samma dag delar på
+   samma räkning. */
+const HINKAR = {
+  sok:        { namn: 'sökningarna',  tak: 600 },
+  diskografi: { namn: 'diskografierna', tak: 100 }
+};
+const DYGN = 24 * 3600e3;
+const GRANS_DAGAR = 14;
+/* Så många anrop sparas åt bekräftelserna när varven är klara. Ett nytt släpp på
+   eftermiddagen ska inte behöva vänta till morgonen. */
+const SOK_RESERV = 60;
+const DISKOGRAFI_RESERV = 6;
+/* Rotationens del åt album. Den hade egna anrop förut också, men kom sist och
+   fick aldrig köra, eftersom hinken alltid var tom innan. */
 const ALBUM_ANROP_PER_KORNING = 20;
 /* Minsta antal följare för att en namnträff ska godtas — men bara när Spotify
    faktiskt lämnar ut siffran. Sedan de tog bort fältet ur söksvaret ligger
@@ -454,13 +565,13 @@ const MAX_VANTAN   = 600;   /* längsta enskilda väntan vi accepterar, sekunder
    timeout-minutes (25 min = 1500s), så att status och releaser hinner skrivas
    och committas även när Spotify bromsar i slutet. */
 const TIDSBUDGET   = 1260;
-/* Radarn tar runt fem minuter. Taket hindrar ett segt Deezer från att äta
+/* Radarn tar runt sex minuter. Taket hindrar ett segt Deezer från att äta
    tiden rotationen behöver — det radarn missar tar rotationen ändå. */
 const DEEZER_BUDGET = 600;
-/* Högst så många Spotify-anrop går till bekräftelser per körning. Normalt
-   räcker en handfull, men första körningen och dagar efter ett avbrott kan
-   ha många fynd i kö. Resten prövas nästa dag, rotationen får sin del. */
-const BEKRAFTA_TAK = 60;
+/* Högst så många fynd bekräftas per körning. Normalt räcker en handfull, men
+   dagen efter att listan fått nya artister kan det vara många. Resten prövas i
+   nästa körning. */
+const BEKRAFTA_TAK = 150;
 const PAUS         = 300;
 
 /* Manuell BPM för enskilda spår: "Artist – Titel": BPM */
@@ -500,6 +611,8 @@ const CACHE_VERSION = 3;
 
 let state = { version: CACHE_VERSION, ids: {}, nextIndex: 0 };
 let anrop = 0;
+/* { start, anrop, oppnar, grans, gransDag } per hink, sparas i status.json. */
+const kvot = { sok: {}, diskografi: {} };
 const T0 = Date.now();
 const forbrukat = () => Math.round((Date.now() - T0) / 1000);
 
@@ -535,14 +648,59 @@ async function getToken() {
   return (await res.json()).access_token;
 }
 
+/* Stopp avbryter hela körningen, HinkSlut bara det som använder samma hink. */
 class Stopp extends Error {}
+class HinkSlut extends Error {}
+
+const hinkFor = path => path.startsWith('/search') ? 'sok' : 'diskografi';
+
+function lasKvot(sparad) {
+  for (const h of Object.keys(HINKAR)) {
+    const k = sparad?.[h] || {};
+    kvot[h] = {
+      start: k.start || null, anrop: Number(k.anrop) || 0, oppnar: k.oppnar || null,
+      grans: k.grans || null, gransDag: k.gransDag || null
+    };
+    if (kvot[h].gransDag && Date.now() - Date.parse(kvot[h].gransDag) > GRANS_DAGAR * DYGN) {
+      kvot[h].grans = kvot[h].gransDag = null;
+    }
+  }
+}
+
+/* Hur många anrop hinken har kvar just nu. */
+function plats(h, reserv = 0) {
+  const k = kvot[h], nu = Date.now();
+  if (k.oppnar && nu >= Date.parse(k.oppnar)) Object.assign(k, { oppnar: null, start: null, anrop: 0 });
+  if (k.start && nu - Date.parse(k.start) >= DYGN) Object.assign(k, { start: null, anrop: 0 });
+  if (k.oppnar) return 0;
+  return Math.max(0, Math.min(HINKAR[h].tak, k.grans || Infinity) - reserv - k.anrop);
+}
+
+/* Morgonen startar aldrig på sekunden samma tid. Kommer den lite tidigare än
+   i går är hinken fortfarande gårdagens, och öppnar om en stund. Utan väntan hade
+   hela varvet hoppats över den dagen. */
+async function vantaIn(h, reserv) {
+  if (plats(h, reserv)) return;
+  const k = kvot[h];
+  const ms = (k.oppnar ? Date.parse(k.oppnar) : Date.parse(k.start) + DYGN) - Date.now() + 1000;
+  if (!(ms > 0 && ms <= MAX_VANTAN * 1000 && forbrukat() + ms / 1000 < TIDSBUDGET)) return;
+  console.log(`Väntar ${lasbarTid(Math.ceil(ms / 1000))} på att ${HINKAR[h].namn} ska öppna.`);
+  await new Promise(r => setTimeout(r, ms));
+}
+
+function slutText(h) {
+  const k = kvot[h];
+  return k.oppnar
+    ? `Spotify har stängt ${HINKAR[h].namn} i ${lasbarTid(Math.round((Date.parse(k.oppnar) - Date.now()) / 1000))}.`
+    : `Dygnets anrop för ${HINKAR[h].namn} är slut (${k.anrop}).`;
+}
 
 async function api(path, token, forsok = 0) {
-  if (anrop >= MAX_ANROP) throw new Stopp(`Anropstaket (${MAX_ANROP}) nått.`);
+  const h = hinkFor(path), k = kvot[h];
   if (forbrukat() > TIDSBUDGET) {
     throw new Stopp(`Tidsbudgeten (${TIDSBUDGET}s) nådd. Sparar och avslutar.`);
   }
-  anrop++;
+  if (!plats(h)) throw new HinkSlut(slutText(h));
 
   const res = await fetch('https://api.spotify.com/v1' + path, {
     headers: { Authorization: 'Bearer ' + token }
@@ -550,37 +708,27 @@ async function api(path, token, forsok = 0) {
 
   if (res.status === 429) {
     let reason = '';
-    try { reason = (await res.clone().json())?.reason || ''; } catch {}
-    const wait = Number(res.headers.get('retry-after') || 2);
+    try { reason = (await res.clone().json())?.error?.reason || ''; } catch {}
+    const wait = Number(res.headers.get('retry-after')) || 2;
 
     /* Två helt olika saker döljer sig bakom 429:
 
-       QUOTA_EXCEEDED  dagskvoten är slut. Väntan mäts i timmar och fler
-                       försök gör bara saken värre. Avbryt.
-       Vanlig 429      kortvarig rate limit, ofta 1-3 minuter. Vänta ut den. */
-    /* Spotify sätter inte alltid reason-fältet, så väntetiden får avgöra.
-       Över en timme är det alltid dygnskvoten, aldrig en tillfällig broms. */
-    if (reason === 'QUOTA_EXCEEDED' || wait > 3600) {
-      throw new Stopp(
-        `KVOTEN ÄR SLUT för dygnet. Spotify ber oss vänta ${lasbarTid(wait)}. ` +
-        'Kör INTE igen förrän dess — varje försök är bortkastat. Kvoten delas av ' +
-        'alla dina Development Mode-appar och nollställs av sig själv.'
-      );
-    }
+       QUOTA_EXCEEDED  hinken är tom. Väntan mäts oftast i timmar, och fler
+                       försök gör bara saken värre.
+       Vanlig 429      för många anrop på kort tid. Vänta ut den.
 
+       Spotify sätter inte alltid reason, så väntetiden får också avgöra. */
+    const tom = reason === 'QUOTA_EXCEEDED' || wait > MAX_VANTAN;
     if (wait > MAX_VANTAN) {
-      const langBroms = wait > 600;
-      throw new Stopp(
-        `BROMSAD av Spotify i ${lasbarTid(wait)}, längre än taket ${MAX_VANTAN}s. ` +
-        (langBroms
-          ? 'Så lång broms betyder i praktiken att dygnskvoten är förbrukad. ' +
-            'Kör INTE manuellt igen idag — låt morgondagens schemalagda körning ta vid.'
-          : 'Tillfälligt. Vänta ut den och kör igen.')
-      );
+      k.oppnar = new Date(Date.now() + wait * 1000).toISOString();
+      /* Gränsen är bara känd om alla anrop i dygnet är räknade. Några få betyder
+         att räkningen började mitt i, eller att en annan app delar kvoten. */
+      if (k.anrop >= 50) Object.assign(k, { grans: k.anrop, gransDag: new Date().toISOString() });
+      throw new HinkSlut(slutText(h));
     }
     if (forbrukat() + wait > TIDSBUDGET) {
       throw new Stopp(
-        `Bromsen på ${lasbarTid(wait)} ryms inte i tidsbudgeten. Sparar och avslutar. ` +
+        `Väntan på ${lasbarTid(wait)} ryms inte i tidsbudgeten. Sparar och avslutar. ` +
         'Nästa körning fortsätter där den slutade.'
       );
     }
@@ -588,8 +736,15 @@ async function api(path, token, forsok = 0) {
 
     console.log(`  rate limit — väntar ${wait}s (försök ${forsok + 1})`);
     await new Promise(r => setTimeout(r, (wait + 1) * 1000));
+    if (tom) Object.assign(k, { start: null, anrop: 0 });
     return api(path, token, forsok + 1);
   }
+
+  /* Räknas först när Spotify släppt igenom det, så att en uppmätt gräns blir
+     antalet anrop som faktiskt gick. */
+  k.start ??= new Date().toISOString();
+  k.anrop++;
+  anrop++;
 
   if (res.status === 400) {
     throw new Error(`${path} → 400. Parametern godkänns inte — limit får vara max 10.`);
@@ -627,6 +782,9 @@ async function hittaId(post, token) {
   const { name, id, sok } = post;
   if (id) return id;                       // manuellt fastnaglat Spotify-ID
   if (state.ids[name]) return state.ids[name];
+  if (post.larsIn) return null;            // namnet räcker inte, se larId()
+  /* En artist som inte finns kostar två sökningar. Räcker att fråga ibland. */
+  if (state.saknas?.[name] && Date.now() - Date.parse(state.saknas[name]) < 14 * DYGN) return null;
 
   async function sok10(q){
     const d = await api(`/search?q=${encodeURIComponent(q)}&type=artist&limit=10`, token);
@@ -647,6 +805,7 @@ async function hittaId(post, token) {
   }
 
   if (!exakta.length) {
+    (state.saknas ??= {})[name] = new Date().toISOString().slice(0, 10);
     console.log(`  ⚠ HOPPAR ÖVER "${name}" — ingen exakt träff. ` +
                 `Närmast: ${traffar.slice(0, 3).map(a => a.name).join(', ')}. ` +
                 'Sätt sok eller id på artisten i listan om den finns på Spotify.');
@@ -681,7 +840,8 @@ async function hittaId(post, token) {
                  : 'den Spotify rankar först'));
   }
 
-  state.ids[name] = traff.id;
+  if (state.saknas) delete state.saknas[name];
+  laggId(name, traff.id);
   return traff.id;
 }
 
@@ -718,11 +878,9 @@ function omslagUrl(a) {
 }
 
 /* Ett sparat fynd vet sitt eget fönster via typ — annars skulle ett album
-   (30 dagars fönster) hinna åldras bort med sjudagarsfiltret innan
-   albumrotationen kommer tillbaka till artisten. Äldre poster utan typ-fält
-   (från innan den här ändringen) får det snävare 7-dagarsfönstret, samma
-   som de redan hade. */
-const fonster = r => r.typ === 'album' ? DAGAR_BAKAT_ALBUM : DAGAR_BAKAT;
+   (30 dagars fönster) hinna åldras bort med singlarnas filter innan
+   albumrotationen kommer tillbaka till artisten. */
+const fonster = r => fonsterFor(r.typ);
 
 /* Ett sparat släpp har genren artisten hade när det hittades. Byter artisten
    genre i listan ska släppet följa med samma morgon, inte ligga kvar under
@@ -736,7 +894,19 @@ function medGenreUrListan(r) {
   return { ...r, genre: kanda[0], bpm: OVERRIDE[`${r.artist} – ${r.title}`] ?? BPM_PER_GENRE[kanda[0]] };
 }
 
-/* Delad av bägge rotationerna: bygger releaseposter ur ett /albums-svar och
+/* Samma låt läggs ofta ut två gånger, som "WORK!" och "WORK! (Extended Version)".
+   Besökaren ska se den en gång. */
+const namnen = artist => artist.split(' × ').map(normNamn).sort().join('|');
+function dubblett(rel, alla) {
+  const nt = normTitel(rel.title);
+  if (!nt) return false;
+  for (const x of alla.values()) {
+    if (normTitel(x.title) === nt && namnen(x.artist) === namnen(rel.artist)) return true;
+  }
+  return false;
+}
+
+/* Delad av sökvarvet och rotationen: bygger releaseposter ur ett /albums-svar och
    lägger de relevanta i alla-kartan. typ ('single'/'album') avgör både
    vilket fönster som gäller nu och vilket fönster posten ska bedömas mot
    nästa körning, via fonster() ovan. */
@@ -757,7 +927,11 @@ function samlaIn(items, name, genre, typ, dagarBakat, alla) {
     const omslag = omslagUrl(a);
     if (omslag) rel.omslag = omslag;
     const fanns = alla.get(nyckel(rel));
-    if (!fanns) { alla.set(nyckel(rel), rel); nya++; }
+    if (!fanns) {
+      if (dubblett(rel, alla)) continue;
+      alla.set(nyckel(rel), rel);
+      nya++;
+    }
     /* Poster sparade före omslagen får sitt när skivan ses igen. Inget
        annat i den sparade posten ändras. */
     else if (omslag && !fanns.omslag) fanns.omslag = omslag;
@@ -767,27 +941,47 @@ function samlaIn(items, name, genre, typ, dagarBakat, alla) {
 
 /* --- Deezer-fynd bekräftade av Spotify ------------------------------------ */
 
-/* Lokalt datum, samma tidszon som relevant() räknar i. */
+/* Svenskt datum. GitHubs maskiner går på UTC, och med deras datum hade fredagens
+   släpp räknats som framtida i körningen strax efter svensk midnatt. */
 function idag(dagarSedan = 0) {
-  const d = new Date();
-  d.setDate(d.getDate() - dagarSedan);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return new Date(Date.now() - dagarSedan * DYGN).toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
 }
 
 /* Exakt samma uppslag som hittaId(), men utan att söka: fastnaglat vinner
    över cachen. Cachen kan innehålla namn som strukits ur listan (t.ex.
    "Sovereign" före omdöpningen), därför byggs kartorna från ARTISTS och inte
    från cachen. */
-function kandaIds() {
-  const perId = new Map();     // Spotify-ID → artistpost
-  const perNamn = new Map();   // namn i listan → Spotify-ID
+const perId = new Map();     // Spotify-ID → artistpost
+const perNamn = new Map();   // namn i listan → Spotify-ID
+const POST_FOR = new Map(ARTISTS.map(a => [a.name, a]));
+const NAMN_FOR = new Map(ARTISTS.map(a => [normNamn(a.name), a.name]));
+function laggId(namn, id) {
+  state.ids[namn] = id;
+  perNamn.set(namn, id);
+  if (!perId.has(id)) perId.set(id, POST_FOR.get(namn));
+}
+function lasIds() {
   for (const a of ARTISTS) {
     const id = a.id || state.ids[a.name];
     if (!id) continue;
     perNamn.set(a.name, id);
     if (!perId.has(id)) perId.set(id, a);
   }
-  return { perId, perNamn };
+}
+
+const varArtist = album => (album.artists || []).map(a => perId.get(a.id)).find(Boolean);
+
+/* En skiva där en känd artist står med är bevis nog för vilka de andra på den är.
+   Så får artister med larsIn i listan sitt ID, alltså namn som är så vanliga att
+   en sökning lika gärna kan ge någon helt annan. */
+function larId(album) {
+  if (!varArtist(album)) return;
+  for (const a of album.artists || []) {
+    const namn = NAMN_FOR.get(normNamn(a.name));
+    if (!namn || perNamn.has(namn)) continue;
+    laggId(namn, a.id);
+    console.log(`  · ${namn} fick sitt ID från "${album.name}"`);
+  }
 }
 
 /* Spotify skriver samarbeten som "A × B", Deezer listar namnen separat.
@@ -806,8 +1000,10 @@ const artistLista = album => (album.artists || []).map(a => `${a.name} (${a.id})
 /* Returnerar { utfall: 'godkand' | 'avvisad' | 'vantar', skal, album, post }.
    'vantar' sparas inte — släppet prövas igen nästa morgon. Det används när
    svaret kan bli ett annat i morgon, aldrig när skivan bevisligen är fel. */
-async function bekrafta(r, { perId, perNamn }, token) {
-  const varArtist = album => (album.artists || []).map(a => perId.get(a.id)).find(Boolean);
+async function bekrafta(r, token) {
+  /* En ny artist i listan har inget ID än. Det slås upp här, annars hade hens
+     första släpp fått vänta en dag. */
+  for (const n of r.fran) if (!perNamn.has(n)) await hittaId(POST_FOR.get(n), token);
   const saknarId = r.fran.filter(n => !perNamn.has(n));
 
   const sok = await api(`/search?q=upc:${r.upc}&type=album&limit=5`, token);
@@ -834,6 +1030,9 @@ async function bekrafta(r, { perId, perNamn }, token) {
   if (!egen) {
     return { utfall: 'vantar', skal: `ingen UPC-träff, och Spotify-ID saknas ännu för ${r.fran.join(', ')}` };
   }
+  if (!plats('diskografi')) {
+    return { utfall: 'vantar', skal: `ingen UPC-träff. ${slutText('diskografi')}` };
+  }
   const sida = await api(
     `/artists/${perNamn.get(egen)}/albums?include_groups=${r.typ}&market=SE&limit=10`,
     token
@@ -851,19 +1050,111 @@ async function bekrafta(r, { perId, perNamn }, token) {
   return { utfall: 'avvisad', skal: `ingen UPC-träff, och titeln saknas bland ${egen}s senaste på Spotify` };
 }
 
+/* --- Sökvarvet ------------------------------------------------------------ */
+
+/* Alla släpp de senaste två veckorna av en artist, singlar och album i samma
+   anrop. Sökningen går på namnet, så svaret kan innehålla namnar. Bara skivor där
+   någon av våra Spotify-ID:n står med tas in. */
+async function sokArtist(post, filter, token, alla) {
+  const q = `artist:"${post.name.replace(/"/g, '')}" ${filter}`;
+  const svar = await api(`/search?q=${encodeURIComponent(q)}&type=album&market=SE&limit=10`, token);
+  const skivor = (svar.albums?.items || []).filter(Boolean);
+  const egetId = perNamn.get(post.name);
+  let nya = 0;
+  for (const a of skivor) {
+    if (a.album_type === 'compilation') continue;
+    const agare = (a.artists || []).some(x => x.id === egetId) ? post : varArtist(a);
+    if (!agare) continue;
+    larId(a);
+    const typ = a.album_type === 'album' ? 'album' : 'single';
+    nya += samlaIn([a], agare.name, agare.genre, typ, fonsterFor(typ), alla);
+  }
+  return { skivor: skivor.length, nya };
+}
+
+/* tag:new är Spotifys eget filter för de senaste två veckorna, men det har varit
+   trasigt förut (2018). Ger inte en enda av de första artisterna något svar går
+   varvet över till årtalet, och då sorterar relevant() på datum i stället. */
+const PROV_ANTAL = 40;
+function arFilter() {
+  const ar = new Date().getFullYear();
+  return `year:${relevant(`${ar - 1}-12-31`) ? `${ar - 1}-${ar}` : ar}`;
+}
+
+/* Går igenom artistlistan från där förra varvet slutade. Tar sökningarna slut
+   mitt i ligger resten kvar i state.sokKvar till nästa körning. */
+async function sokvarv(token, alla) {
+  const ut = { artister: 0, medSvar: 0, nya: 0, filter: 'tag:new', stopp: null };
+  state.sokIndex = (state.sokIndex || 0) % ARTISTS.length;
+  while (state.sokKvar > 0) {
+    if (!plats('sok', SOK_RESERV)) { ut.stopp = slutText('sok'); break; }
+    const post = ARTISTS[state.sokIndex];
+    try {
+      const id = await hittaId(post, token);
+      if (id || post.larsIn) {
+        const svar = await sokArtist(post, ut.filter, token, alla);
+        if (svar.skivor) ut.medSvar++;
+        if (svar.nya) console.log(`✓ (sök) ${post.name}: ${svar.nya}`);
+        ut.nya += svar.nya;
+      }
+    } catch (err) {
+      if (err instanceof Stopp || err instanceof HinkSlut) { ut.stopp = err.message; break; }
+      console.log(`✗ (sök) ${post.name}: ${err.message}`);
+    }
+    ut.artister++;
+    state.sokIndex = (state.sokIndex + 1) % ARTISTS.length;
+    state.sokKvar--;
+    if (ut.artister === PROV_ANTAL && !ut.medSvar) {
+      ut.filter = arFilter();
+      console.log(`tag:new gav inga svar alls, söker på ${ut.filter} i stället.`);
+    }
+    await new Promise(r => setTimeout(r, PAUS));
+  }
+  return ut;
+}
+
+/* --- Rotationen ----------------------------------------------------------- */
+
+/* Ett varv genom diskografierna, artist för artist, från en egen pekare. typ är
+   'single' eller 'album'. Bara artister med känt ID, så att den aldrig drar
+   sökningar. Resten får sitt ID i sökvarvet. */
+async function rotera(typ, start, tak, token, alla) {
+  let steg = 0, klara = 0, nya = 0, stopp = null;
+  while (steg < ARTISTS.length && klara < tak && plats('diskografi', DISKOGRAFI_RESERV)) {
+    const { name, genre } = ARTISTS[(start + steg) % ARTISTS.length];
+    const id = perNamn.get(name);
+    if (id) {
+      try {
+        const sida = await api(`/artists/${id}/albums?include_groups=${typ}&market=SE&limit=10`, token);
+        const n = samlaIn(sida.items || [], name, genre, typ, fonsterFor(typ), alla);
+        if (n) console.log(`✓ (${typ}) ${name}: ${n}`);
+        nya += n;
+      } catch (err) {
+        if (err instanceof Stopp || err instanceof HinkSlut) { stopp = err.message; break; }
+        console.log(`✗ (${typ}) ${name}: ${err.message}`);
+      }
+      klara++;
+      await new Promise(r => setTimeout(r, PAUS));
+    }
+    steg++;
+  }
+  return { klara, nya, stopp, nasta: (start + steg) % ARTISTS.length };
+}
+
 async function run() {
+  const forra = await lasJson(STATUS_FIL, {});
+  const huvud = !TORR && (process.env.HUVUD === 'ja' || huvudKvar(forra));
+  lasKvot(forra.kvot);
+  console.log(huvud ? 'Huvudkörning: hela artistlistan.' : 'Lätt körning: bara det Deezer hittat sedan sist.');
+
   state = await lasJson(STATE_FIL, { version: CACHE_VERSION, ids: {}, nextIndex: 0, albumIndex: 0 });
 
   if (state.version !== CACHE_VERSION) {
     console.log(`Cachen är från version ${state.version || 1}, nollställer artist-ID:n. ` +
-                'Releaselistan behålls — gamla felmatchningar åldras ut inom en vecka.');
+                'Releaselistan behålls — gamla felmatchningar åldras ut inom två veckor.');
     state = { version: CACHE_VERSION, ids: {}, nextIndex: 0, albumIndex: 0 };
   }
-  /* Äldre state-filer (från innan albumrotationen fanns) saknar fältet —
-     utan den här raden blir det undefined och (start2 % ARTISTS.length) NaN. */
-  if (typeof state.albumIndex !== 'number') state.albumIndex = 0;
 
-  /* Tidigare fynd behålls. Delkörningar får aldrig radera det som redan finns. */
   /* Behåll alltid tidigare releaser. Respektive fönster (se fonster() ovan)
      rensar dem av sig själv, och att tömma listan vid en cachenollställning
      gav flera dygn med nästan tom sajt medan rotationen hann varva. Enstaka
@@ -878,6 +1169,7 @@ async function run() {
   );
 
   let stopp = null;
+  lasIds();
 
   /* --- Deezer-radar --------------------------------------------------------- */
   console.log(`Deezer-radar över ${ARTISTS.length} artister...`);
@@ -902,29 +1194,40 @@ async function run() {
   /* Framtida datum hoppas över utan att sparas: släppet prövas igen när
      dagen kommit, och Spotify har sällan skivan i sökindexet innan dess. */
   const dag = idag();
-  const provade = upc => streckkoder.godkanda[upc] || streckkoder.avvisade[upc];
+  /* Ett godkänt släpp prövas en gång till om fönstret blivit längre sedan dess.
+     Annars hade det som redan åldrats ut aldrig kommit tillbaka. */
+  const provad = r => {
+    const g = streckkoder.godkanda[r.upc];
+    if (g) return (g.dagar || (r.typ === 'album' ? DAGAR_BAKAT_ALBUM : 7)) >= fonsterFor(r.typ);
+    return !!streckkoder.avvisade[r.upc];
+  };
+  /* Namn utan ID som inte heller går att slå upp: larsIn väntar på en säker skiva,
+     och de i saknas finns inte på Spotify. Deras fynd skulle kosta ett anrop om
+     dagen utan att någonsin kunna godkännas. */
+  const kanProvas = r => r.fran.some(n =>
+    perNamn.has(n) || (!POST_FOR.get(n)?.larsIn && !state.saknas?.[n]));
   const kandidater = radar.releaser
-    .filter(r => r.datum <= dag && !provade(r.upc) && !finnsRedan(r, alla))
+    .filter(r => r.datum <= dag && !provad(r) && kanProvas(r) && !finnsRedan(r, alla))
     .sort((a, b) => (a.datum < b.datum ? 1 : -1));
   const framtida = radar.releaser.filter(r => r.datum > dag).length;
 
   const token = BARA_DEEZER ? null : await getToken();
-  const ids = kandaIds();
   const godkanda = [], avvisade = [], vantar = [];
   let bekraftaAnrop = 0, ejHunna = 0;
 
-  for (const r of kandidater) {
-    if (BARA_DEEZER || stopp || anrop >= BEKRAFTA_TAK) { ejHunna++; continue; }
+  for (const [i, r] of kandidater.entries()) {
+    if (BARA_DEEZER || stopp || i >= BEKRAFTA_TAK) { ejHunna++; continue; }
     const fore = anrop;
     try {
-      const svar = await bekrafta(r, ids, token);
+      const svar = await bekrafta(r, token);
       if (svar.utfall === 'godkand') {
         const typ = svar.album.album_type === 'album' ? 'album' : 'single';
-        const fonsterDagar = typ === 'album' ? DAGAR_BAKAT_ALBUM : DAGAR_BAKAT;
-        const nya = samlaIn([svar.album], svar.post.name, svar.post.genre, typ, fonsterDagar, alla);
+        const nya = samlaIn([svar.album], svar.post.name, svar.post.genre, typ, fonsterFor(typ), alla);
+        larId(svar.album);
         godkanda.push({ r, ...svar, nya });
         streckkoder.godkanda[r.upc] = {
-          titel: r.titel, datum: r.datum, spotify: svar.album.external_urls?.spotify || '', kollad: dag
+          titel: r.titel, datum: r.datum, spotify: svar.album.external_urls?.spotify || '', kollad: dag,
+          dagar: fonsterFor(r.typ)
         };
       } else if (svar.utfall === 'avvisad') {
         avvisade.push({ r, ...svar });
@@ -933,7 +1236,7 @@ async function run() {
         vantar.push({ r, ...svar });
       }
     } catch (err) {
-      if (err instanceof Stopp) { stopp = err; ejHunna++; }
+      if (err instanceof Stopp || (err instanceof HinkSlut && !plats('sok'))) { stopp = err.message; ejHunna++; }
       else { vantar.push({ r, skal: `fel: ${err.message}` }); }
     }
     bekraftaAnrop += anrop - fore;
@@ -974,16 +1277,16 @@ async function run() {
       /* Ett UPC-anrop per fynd, plus ett diskografianrop när UPC:n inte ger
          träff och artisten har ett känt ID. Övre gränsen förutsätter att
          ingen UPC hittas. */
-      const medId = kandidater.filter(r => r.fran.some(n => ids.perNamn.has(n))).length;
+      const medId = kandidater.filter(r => r.fran.some(n => perNamn.has(n))).length;
       console.log('Ej prövade mot Spotify (--bara-deezer):');
       for (const r of kandidater) {
-        const utan = r.fran.filter(n => !ids.perNamn.has(n));
+        const utan = r.fran.filter(n => !perNamn.has(n));
         console.log('  ' + rad(r) + (utan.length ? `
       Spotify-ID saknas för ${utan.join(', ')}` : ''));
       }
       console.log(`
 Bekräftelsen skulle kosta mellan ${kandidater.length} och ${kandidater.length + medId} Spotify-anrop` +
-                  ` (tak ${BEKRAFTA_TAK}).`);
+                  ` (högst ${BEKRAFTA_TAK} fynd per körning).`);
     }
 
     const tolv = radar.releaser.filter(r => r.upc.length === 12).length;
@@ -991,86 +1294,32 @@ Bekräftelsen skulle kosta mellan ${kandidater.length} och ${kandidater.length +
     console.log(`\n12-siffriga UPC: ${tolv} av ${radar.releaser.length} Deezer-fynd, ` +
                 `${tolvNya} av ${kandidater.length} nya fynd.`);
     console.log(`Spotify-anrop: ${anrop}${BARA_DEEZER ? '' : ' (+1 för token)'}. Tid: ${forbrukat()}s.`);
-    if (stopp) console.log('\n' + stopp.message);
+    if (stopp) console.log('\n' + stopp);
     return;
   }
 
-  /* --- Singelrotation — huvudspåret, ett anrop per artist -----------------
-     Eget tak strax under MAX_ANROP så albumrotationen alltid har sin andel
-     kvar. Varvtakten över hela ARTISTS är densamma som innan albumrotationen
-     fanns, bara taket är lite lägre. Bekräftelserna ovan har redan dragit
-     sina anrop från samma tak. */
-  const HUVUD_TAK = MAX_ANROP - ALBUM_ANROP_PER_KORNING;
-  const start = state.nextIndex % ARTISTS.length;
-  let klara = 0;
+  /* --- Sökvarvet och rotationen --------------------------------------------
+     Bara i huvudkörningen. Tog sökningarna slut mitt i varvet fortsätter nästa
+     lätta körning där det stannade. Sökvarvet går även när bekräftelserna
+     stoppats av ett fel, varje del vet själv om dess hink är tom. */
+  if (huvud) { state.sokKvar = ARTISTS.length; await vantaIn('sok', SOK_RESERV); }
+  const sok = await sokvarv(token, alla);
 
-  for (let n = 0; n < ARTISTS.length; n++) {
-    if (stopp || anrop >= HUVUD_TAK) break;   // lämnar plats åt albumrotationen nedan
-    const i = (start + n) % ARTISTS.length;
-    const { name, genre } = ARTISTS[i];
-
-    try {
-      const id = await hittaId(ARTISTS[i], token);
-      if (!id) { console.log(`✗ hittade inte ${name}`); klara++; continue; }
-
-      const sida = await api(
-        `/artists/${id}/albums?include_groups=single&market=SE&limit=10`,
-        token
-      );
-      const nya = samlaIn(sida.items || [], name, genre, 'single', DAGAR_BAKAT, alla);
-      if (nya) console.log(`✓ ${name}: ${nya}`);
-      klara++;
-
-    } catch (err) {
-      if (err instanceof Stopp) { stopp = err; break; }
-      console.log(`✗ ${name}: ${err.message}`);
-      klara++;
-    }
-
-    await new Promise(r => setTimeout(r, PAUS));
+  let singlar = null, album = null;
+  if (huvud) {
+    await vantaIn('diskografi', DISKOGRAFI_RESERV);
+    singlar = await rotera('single', (state.nextIndex || 0) % ARTISTS.length,
+                           HINKAR.diskografi.tak - ALBUM_ANROP_PER_KORNING - DISKOGRAFI_RESERV, token, alla);
+    state.nextIndex = singlar.nasta;
+    album = await rotera('album', (state.albumIndex || 0) % ARTISTS.length, ALBUM_ANROP_PER_KORNING, token, alla);
+    state.albumIndex = album.nasta;
   }
 
-  state.nextIndex = (start + klara) % ARTISTS.length;
-
-  /* --- Albumrotation — långsamt sidospår, egen positionspekare ------------
-     Bara artister som redan har ett cachat Spotify-ID kollas, så ett
-     albumanrop aldrig drar med sig en extra sökning. Artister utan cache
-     hittas ändå förr eller senare av singelrotationen ovan, som söker vid
-     behov. Hoppar skriptet över quotan (stopp satt) provas albumrotationen
-     inte alls den körningen — den skulle ändå bara slå i samma vägg direkt. */
-  let albumKlara = 0, albumTraffar = 0;
-  if (!stopp) {
-    const start2 = state.albumIndex % ARTISTS.length;
-    let n2 = 0, albumAnrop = 0;
-
-    while (n2 < ARTISTS.length && albumAnrop < ALBUM_ANROP_PER_KORNING &&
-           anrop < MAX_ANROP && forbrukat() < TIDSBUDGET) {
-      const i = (start2 + n2) % ARTISTS.length;
-      const { name, genre } = ARTISTS[i];
-      n2++;
-
-      const id = state.ids[name];
-      if (!id) continue;   // ännu ej cachad — huvudrotationen tar den förr eller senare
-
-      try {
-        const sida = await api(
-          `/artists/${id}/albums?include_groups=album&market=SE&limit=10`,
-          token
-        );
-        albumAnrop++;
-        const nya = samlaIn(sida.items || [], name, genre, 'album', DAGAR_BAKAT_ALBUM, alla);
-        albumTraffar += nya;
-        if (nya) console.log(`✓ (album) ${name}: ${nya}`);
-        albumKlara++;
-      } catch (err) {
-        if (err instanceof Stopp) { stopp = err; break; }
-        console.log(`✗ (album) ${name}: ${err.message}`);
-      }
-
-      await new Promise(r => setTimeout(r, PAUS));
-    }
-
-    state.albumIndex = (start2 + n2) % ARTISTS.length;
+  /* En lätt körning utan fynd skriver ingenting, annars hade varje kontroll
+     blivit en commit och en ny publicering av sajten. */
+  if (!huvud && !sok.artister && !godkanda.length && !avvisade.length) {
+    console.log(`\nInget nytt sedan sist. ${anrop} Spotify-anrop, ${forbrukat()}s. Inga filer skrivna.`);
+    return;
   }
 
   const out = [...alla.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -1082,6 +1331,9 @@ Bekräftelsen skulle kosta mellan ${kandidater.length} och ${kandidater.length +
      fungera syns direkt istället för att sajten bara ser normal ut. */
   await skrivJson(STATUS_FIL, {
     uppdaterad: new Date().toISOString(),
+    /* Dygnet i UTC då hela listan senast gicks igenom, se korschema.mjs. */
+    huvudkorning: huvud ? new Date().toISOString().slice(0, 10)
+                        : forra.huvudkorning || String(forra.uppdaterad || '').slice(0, 10),
     artister: ARTISTS.length,
     cachade: Object.keys(state.ids).length,
     releaser: out.length,
@@ -1089,24 +1341,29 @@ Bekräftelsen skulle kosta mellan ${kandidater.length} och ${kandidater.length +
        inte gör det har fältet försvunnit ur svaret. */
     medOmslag: out.filter(r => r.omslag).length,
     anrop,
-    albumAnrop: albumKlara,
-    albumIndex: state.albumIndex,
-    /* hittade = nya Deezer-fynd som skickades till Spotify i dag, alltså
-       varken redan i listan, redan prövade eller med framtida datum. */
+    kvot,
+    /* hittade = nya Deezer-fynd som skickades till Spotify i den här körningen,
+       alltså varken redan i listan, redan prövade eller med framtida datum. */
     deezer: deezerStatus,
-    avbrott: stopp ? stopp.message : (radar.avbrott || null)
+    /* De två nedan är från den senaste huvudkörningen. Rotationens nya är det
+       sökvarvet missade, så står den över noll dag efter dag är sökningen inte
+       att lita på. */
+    sokvarv: sok.artister ? { ...sok, kvar: state.sokKvar } : forra.sokvarv || null,
+    rotation: huvud ? { singlar: singlar.klara, album: album.klara, nya: singlar.nya + album.nya }
+                    : forra.rotation || null,
+    avbrott: stopp || sok.stopp || singlar?.stopp || album?.stopp || radar.avbrott || null
   });
+  /* Talar om för workflowen att det finns något att publicera. */
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'skrev=ja\n');
 
   console.log(
-    `\n${klara}/${ARTISTS.length} artister denna körning (singlar), ` +
-    `${albumKlara} albumkollade (${albumTraffar} nya), ${anrop} API-anrop, ` +
-    `${forbrukat()}s.\n${out.length} releaser totalt i data/releases.json.`
+    `\nSökvarvet: ${sok.artister} artister, ${sok.nya} nya, ${state.sokKvar || 0} kvar.` +
+    (huvud ? `\nRotationen: ${singlar.klara} singellistor och ${album.klara} albumlistor, ` +
+             `${singlar.nya + album.nya} nya som sökningen missat.` : '') +
+    `\n${anrop} Spotify-anrop (${kvot.sok.anrop} sökningar och ${kvot.diskografi.anrop} diskografier ` +
+    `det här dygnet), ${forbrukat()}s.\n${out.length} releaser totalt i data/releases.json.`
   );
-  if (klara < ARTISTS.length) {
-    console.log(`Nästa körning fortsätter singelrotationen från artist ${state.nextIndex + 1}.`);
-  }
-  console.log(`Albumrotationen fortsätter från artist ${state.albumIndex + 1}.`);
-  if (stopp) console.log('\n' + stopp.message);
+  for (const t of [stopp, sok.stopp, singlar?.stopp, album?.stopp]) if (t) console.log(t);
 }
 
 run().catch(err => { console.error(err.message || err); process.exit(1); });

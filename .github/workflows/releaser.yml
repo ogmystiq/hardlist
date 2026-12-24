@@ -1,16 +1,21 @@
 name: Hämta releaser
 
 on:
-  # Startas varje morgon 05:07 UTC av pg_cron i Supabase via workflow_dispatch,
-  # eftersom GitHubs eget schema i praktiken startar först vid lunch.
-  # Schemat nedan är kvar som reserv. Spärren gör att det inte gör någonting
-  # om morgonens körning redan har gått.
+  # Morgonens stora körning startas 05:07 UTC av pg_cron i Supabase via
+  # workflow_dispatch, eftersom GitHubs eget schema startar flera timmar för
+  # sent. Den första raden nedan är reserven för den.
+  # De andra är lätta körningar: bara det Deezer hittat sedan sist. Den sista
+  # ligger strax efter svensk midnatt, då fredagens släpp kommer. Att de kommer
+  # för sent gör inget, scripts/korschema.mjs avgör vad varje start ska göra.
   schedule:
     - cron: '7 5 * * *'
+    - cron: '10 10 * * *'
+    - cron: '10 15 * * *'
+    - cron: '10 23 * * *'
   workflow_dispatch:
     inputs:
       tvinga:
-        description: 'Kör även om dagens körning redan har gått. Kostar Spotify-anrop av samma dygnskvot.'
+        description: 'Gå igenom hela listan nu, även om det redan är gjort i dag. Tar av samma dygnskvot.'
         type: boolean
         default: false
 
@@ -18,7 +23,7 @@ permissions:
   contents: write
 
 # Två körningar samtidigt hade delat på dygnskvoten och skrivit över varandras
-# filer. Den andra får vänta, och när den startar stoppar spärren den.
+# filer. Den andra får vänta.
 concurrency:
   group: releaser
   cancel-in-progress: false
@@ -35,28 +40,18 @@ jobs:
       # Läser status.json från main som den ser ut just nu. Utan ny hämtning
       # hade en köad körning sett läget från när den köades, före morgonens
       # körning, och kört en gång till.
-      - name: Spärr, högst en körning per dygn
+      - name: Ska körningen gå?
         id: sparr
         env:
           TVINGA: ${{ github.event_name == 'workflow_dispatch' && inputs.tvinga == true }}
         run: |
           git fetch --quiet origin main
-          # Går status.json inte att läsa blir dagen tom och körningen går,
-          # hellre en körning för mycket än en dag utan releaser.
-          read -r dag idag < <(git show origin/main:data/status.json 2>/dev/null | node -e '
-            const svensk = d => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
-            let s = ""; process.stdin.on("data", d => s += d).on("end", () => {
-              let dag = "-";
-              try { const t = new Date(JSON.parse(s).uppdaterad); if (!isNaN(t)) dag = svensk(t); } catch {}
-              console.log(dag, svensk(new Date()));
-            });')
-          echo "Senaste körning: svensk dag $dag, idag: $idag"
-          if [ "$dag" = "$idag" ] && [ "$TVINGA" != "true" ]; then
-            echo "Dagens körning har redan gått. Avslutar utan anrop och utan commit."
-            echo "kor=nej" >> "$GITHUB_OUTPUT"
-          else
-            [ "$dag" = "$idag" ] && echo "Spärren förbigås, tvinga är valt."
-            echo "kor=ja" >> "$GITHUB_OUTPUT"
+          git show origin/main:data/status.json > "$RUNNER_TEMP/status.json" || true
+          kor=$(node scripts/korschema.mjs < "$RUNNER_TEMP/status.json")
+          if [ "$TVINGA" = "true" ]; then kor=ja; fi
+          echo "kor=$kor" >> "$GITHUB_OUTPUT"
+          if [ "$kor" = "nej" ]; then
+            echo "En körning gick alldeles nyss. Avslutar utan anrop och utan commit."
           fi
 
       - uses: actions/setup-node@v4
@@ -65,14 +60,17 @@ jobs:
           node-version: 20
 
       - name: Hämta från Deezer och Spotify
+        id: hamta
         if: steps.sparr.outputs.kor == 'ja'
         env:
+          HUVUD: ${{ github.event_name == 'workflow_dispatch' && inputs.tvinga == true && 'ja' || '' }}
           SPOTIFY_ID: ${{ secrets.SPOTIFY_ID }}
           SPOTIFY_SECRET: ${{ secrets.SPOTIFY_SECRET }}
         run: node scripts/hamta-releaser.mjs
 
+      # En lätt körning utan fynd skriver inget, och då ska inget publiceras.
       - name: Bygg metadata från events.json
-        if: steps.sparr.outputs.kor == 'ja'
+        if: steps.hamta.outputs.skrev == 'ja'
         run: node scripts/bygg-metadata.mjs
 
       # Ovanpå senaste main, så att en push under körningen inte stoppar
@@ -81,7 +79,7 @@ jobs:
       # filer ovanpå main som den ser ut nu och bygget körs om, så att
       # handskrivna filer från main alltid vinner och det härledda följer dem.
       - name: Commit och push
-        if: steps.sparr.outputs.kor == 'ja'
+        if: steps.hamta.outputs.skrev == 'ja'
         run: |
           git config user.name "hardlist-bot"
           git config user.email "bot@users.noreply.github.com"

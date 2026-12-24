@@ -19,9 +19,11 @@ const KVOTPAUS = 6000;       /* Deezers spärr gäller 50 anrop per 5 s */
 const MAX_FORSOK = 5;
 
 /* Namn som skiljer sig mellan vår lista och Deezer. Vänster: namnet i
-   hamta-releaser.mjs. Höger: vad artisten heter på Deezer. */
+   hamta-releaser.mjs. Höger: vad artisten heter på Deezer, alla namn när
+   skivorna ligger på flera profiler. */
 const ALIAS = {
-  'Paul Elstak': 'DJ Paul Elstak'
+  'Paul Elstak': ['DJ Paul Elstak'],
+  'DJ Mad Dog': ['DJ Mad Dog', 'Mad Dog']
 };
 
 /* Accenterna skalas av först. Annars blir Dréan "dran" och Drean "drean",
@@ -108,9 +110,11 @@ export async function deezerRadar({ artister, relevant, dagarBakat, dagarBakatAl
       break;
     }
     try {
-      const sokNamn = ALIAS[name] || name;
-      const d = await api(`/search/artist?q=${encodeURIComponent(sokNamn)}&limit=50`);
-      const exakta = (d.data || []).filter(a => normNamn(a.name) === normNamn(sokNamn));
+      const exakta = [];
+      for (const sokNamn of ALIAS[name] || [name]) {
+        const d = await api(`/search/artist?q=${encodeURIComponent(sokNamn)}&limit=50`);
+        exakta.push(...(d.data || []).filter(a => normNamn(a.name) === normNamn(sokNamn)));
+      }
       if (!exakta.length) { utanTraff++; continue; }
 
       for (const kandidat of exakta) {
