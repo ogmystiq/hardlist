@@ -71,7 +71,8 @@ scen.js                 →  hallen: rubrikens bokstäver, publiken, plattornas 
 dans.js                 →  allt som rör sig hela tiden: dansarna, scenljuset och elden, se nedan
 dans.json               →  dansarnas rörelser, packade tal, aldrig för hand
 dansa.json              →  övningarna på /dansa/, samma format, aldrig för hand
-kick.js                 →  kicklabbet: räknar fram kickljuden i webbläsaren, se nedan
+kick.js                 →  kicklabbet: spelar och ritar kickarna, se nedan
+ljud/kick/*.mp3         →  kickljuden, åtta slag per stil, våra egna, aldrig för hand
 bilder/publik-*.svg     →  publiken i tre lager, aldrig för hand
 bilder/hogtalare.svg    →  högtalaren som scenen under dansarna är byggd av
 rorelse.js              →  animationerna som delas: puls, uppräkning, rangfirandet
@@ -278,8 +279,8 @@ längre. Det Jonte sagt, och som gäller:
   - Tar bilderna för lång tid sänker `STEG` i `dans.js` först hur ofta
     ljuset ritas, sedan hur fint, och sist hur ofta dansarna ritas, bara på
     den enheten. Hjälper det inte går den tillbaka till full kvalitet.
-  - Kicklabbet räknar ut sina ljud ett slag i taget när sidan är ledig, eller
-    direkt vid ett tryck. Aldrig när sidan laddas.
+  - Kicklabbets ljud är färdiga filer på ungefär 60 kB. En fil hämtas när
+    labbet närmar sig skärmen eller vid ett tryck, aldrig när sidan laddas.
   - Låt aldrig en bevakning (`MutationObserver`) ändra det den själv bevakar
     utan att känna igen sin egen ändring. Raden "till rangen" startade om sin
     rörelse flera gånger per bild efter varje rätt svar, och då gick
@@ -325,10 +326,20 @@ längre. Det Jonte sagt, och som gäller:
   - `rigg.js` hämtar granen och skylten, så att de finns kvar när riggen ritas
     om. Ändras `tema.js`: byt datumet i `?v=` i alla sidor.
   - Felsidan laddar aldrig temat.
-- **Kicklabbet** (`kick.js`) räknar fram sju kickljud i webbläsaren. De är våra
-  egna, inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
+- **Kicklabbet** (`kick.js`) har nio kickar: euphoric, reverse bass, raw,
+  uptempo, zaag, slowtempo, krach, hardcore och frenchcore. De är våra egna,
+  inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
-  ensam knapp `<button data-spela-kick="raw">`.
+  ensam knapp `<button data-spela-kick="raw">`. Att veta:
+  - Jonte har godkänt euphoric, raw, uptempo, zaag, hardcore och frenchcore
+    (december 2026), efter mycket arbete mot riktiga låtar. Byt dem aldrig utan
+    att han fått höra den nya i en låt, med melodi och dropp. Euphoric ska ha
+    ett tungt, runt dunk och ingen ljus kick. Reverse bass, slowtempo och krach
+    är nyare och har han inte sagt något om än.
+  - `vag` i `kick.js` är vågen av andra slaget i filen, uträknad ur ljudet.
+    Byts en fil måste den räknas om, och datumet i `LJUD` bytas.
+  - Slowtempo och krach är grenar av uptempo och har uptempos färg. De är
+    aldrig egna genrer i kalendern, databasen eller badgesen.
 - **Releaserna:** den senaste dagens släpp visas som skivor med stora omslag
   (`skiva` i `rader.js`), högst sex, resten som rader. Omslaget är alltid helt
   och obeskuret och har aldrig något ovanpå sig, det är Spotifys villkor.

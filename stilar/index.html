@@ -64,7 +64,7 @@
 .st-band b{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:20px;line-height:1.1}
 .st-band span{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .st-band i{grid-column:1 / -1;height:26px;background:var(--yta);position:relative}
-.st-band i::before{content:"";position:absolute;inset:0 auto 0 calc((var(--fran) - 120) / 1.5 * 1%);width:calc((var(--till) - var(--fran)) / 1.5 * 1%);background:var(--g);transform-origin:0 50%}
+.st-band i::before{content:"";position:absolute;inset:0 auto 0 calc((var(--fran) - 90) / 1.8 * 1%);width:calc((var(--till) - var(--fran)) / 1.8 * 1%);background:var(--g);transform-origin:0 50%}
 @media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
   .st-band i::before{animation:st-dra linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
 }}
@@ -117,6 +117,8 @@
 /* För och emot, sida vid sida på dator. */
 .zaag-sidor{display:grid;gap:36px}
 .zaag-sidor h3{font-stretch:112%;font-weight:900;font-size:clamp(27px,7.6vw,46px);line-height:1.04}
+.zaag-sidor p{margin:14px 0 0;max-width:52ch;font-size:17px;line-height:1.5;font-weight:550}
+.zaag-sidor .kick-knapp{margin-top:20px}
 .zaag-sidor ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:16px}
 .zaag-sidor li{font-size:17px;line-height:1.5;font-weight:550}
 .zaag-sidor li b{display:block;font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:21px;line-height:1.2}
@@ -164,7 +166,7 @@
   .zaag-text{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 72px;font-size:20px}
   .zaag .labb{padding-block:64px 68px}
   .zaag-sidor{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
-  .zaag-sidor li{font-size:19px}
+  .zaag-sidor li,.zaag-sidor p{font-size:19px}
   .zaag-sidor li b{font-size:26px}
   .zaag-sidor ul{gap:24px;margin-top:26px}
   .zaag-tid{gap:30px}
@@ -196,7 +198,7 @@
 <main class="sida" id="innehall">
   <div class="sidhuvud utan-publik st-huvud">
     <h1 style="--tecken:11.4">Hör<br>skillnaden.</h1>
-    <p class="ingress">Fem stilar och sju kickar, varav en låter som en såg. Tryck på en dansare för att börja där.</p>
+    <p class="ingress">Fem stilar och nio kickar, varav en låter som en såg. Tryck på en dansare för att börja där.</p>
     <nav class="st-rad" aria-label="Stilarna">
       <a class="st-dansare g-hardstyle" href="#hardstyle"><canvas class="dans" aria-hidden="true" data-dans="hakken" data-genre="hardstyle" data-klader="A" data-fas="0" data-vand="0" data-hojd="1.13"></canvas><span class="st-namn">Hardstyle</span></a>
       <a class="st-dansare g-raw" href="#raw"><canvas class="dans" aria-hidden="true" data-dans="reverse" data-genre="raw" data-klader="B" data-fas="0" data-vand="0" data-hojd="1.13"></canvas><span class="st-namn">Raw</span></a>
@@ -210,13 +212,14 @@
     <h2 class="st-stor" id="kickRubrik">Allt sitter<br>i kicken</h2>
     <p class="st-under">Kicken är bastrumman, och hela scenen är byggd runt den. Tryck på en och se ett slag i taget. Sänk volymen först om du har hörlurar.</p>
     <div data-kicklabb></div>
-    <p class="st-not">Ljuden är förenklade exempel som räknas fram i din webbläsare. De är inte tagna ur någon låt.</p>
+    <p class="st-not">Ljuden är våra egna, byggda från grunden för att visa hur varje stil låter. De är inte tagna ur någon låt.</p>
   </section>
 
   <section class="st-karta" aria-labelledby="tempoRubrik">
     <h2 class="st-stor" id="tempoRubrik">Så fort går det</h2>
     <p class="st-under">Slag i minuten. Vid 150 kommer kicken två och en halv gång i sekunden, vid 200 mer än tre.</p>
     <ul class="st-band-lista">
+        <li class="st-band g-uptempo" style="--fran:100;--till:140"><b>Slowtempo</b><span>100–140</span><i></i></li>
         <li class="st-band g-hardstyle" style="--fran:140;--till:160"><b>Hardstyle</b><span>140–160</span><i></i></li>
         <li class="st-band g-raw" style="--fran:150;--till:165"><b>Raw</b><span>150–165</span><i></i></li>
         <li class="st-band g-hardcore" style="--fran:165;--till:180"><b>Hardcore</b><span>165–180</span><i></i></li>
@@ -238,7 +241,7 @@
         <p class="st-led">Melodin bär, kicken driver. Kan du sjunga med är det här.</p>
         <dl class="st-fakta">
           <div><dt>Tempo</dt><dd>Runt 150 slag i minuten.</dd></div>
-          <div><dt>Kicken</dt><dd>Kort klick, sedan en rund svans som byter ton och följer melodin.</dd></div>
+          <div><dt>Kicken</dt><dd>Ett kort klick, ett djupt dunk och en rund svans som följer melodin.</dd></div>
           <div><dt>Melodin</dt><dd>Störst av allt. Breda synthar, ofta sång och en refräng.</dd></div>
           <div><dt>Publiken</dt><dd>Armarna upp i refrängen, hopp i droppet.</dd></div>
         </dl>
@@ -352,10 +355,10 @@
     <h2 class="zaag-rubrik" id="zaagRubrik">Zaag</h2>
     <p class="zaag-led">Nederländska för såg. Det är precis så den låter.</p>
     <div class="zaag-text">
-      <p>En vanlig kick har två delar: ett klick du hör och en djup svans du känner. I en zaagkick är klicket nästan borta. I stället ligger ett sågande ljud kvar över hela slaget och maler tills nästa kick tar över.</p>
+      <p>En vanlig kick har två delar: ett klick du hör och en djup svans du känner. I en zaagkick är det sågen som bär slaget. Den maler, släpper fram basen ett kort ögonblick och maler sedan vidare tills nästa kick tar över.</p>
       <p>Det byggs oftast av en sågtandsvåg. Den heter så för att den ser ut som ett sågblad, och den är full av övertoner. Sedan distas den, flera gånger, tills den skär igenom allt annat i låten.</p>
     </div>
-    <div data-kicklabb data-kickar="raw,uptempo,zaag" data-start="zaag"></div>
+    <div data-kicklabb data-kickar="uptempo,zaag,slowtempo,krach" data-start="zaag"></div>
     <div class="zaag-sidor">
       <div>
         <h3>Därför älskar folk den</h3>
@@ -380,11 +383,33 @@
       <q>Droppet och kicken är superintensiva. Men vi lägger timmar på melodierna också. Det måste fortfarande funka på dansgolvet.</q>
       <figcaption>ALBINO, en av artisterna bakom zaagkvällen Friction, till Hard News i februari 2026. Vår översättning.</figcaption>
     </figure>
-    <div class="zaag-text">
-      <div>
-        <h3>Deutsche krach</h3>
-        <p>Den långsammare och djupare sorten. Noiseflow, Dr Donk och Schlot.</p>
+    <div class="zaag-sidor">
+      <div id="slowtempo">
+        <h3>Slowtempo</h3>
+        <p>Uptempons hårda kick i ungefär halva farten, runt 100 till 140 slag i minuten. Varje kick får så mycket plats att basen dras ut och tonen hinner sjunga.</p>
+        <p>Lekkerfaces FA TI CO räknas ibland som starten. Många tog det för ett skämt, men under 2026 dök det upp i set efter set, hos både raw- och uptempoartister. Leta efter Yoshiko, Antenora, Rooler, Peygan, Rayzen och Krowdexx.</p>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="slowtempo">Hör kicken</button>
+        <ul>
+          <li><b>Rip This</b>Yoshiko &amp; Antenora, 2026</li>
+          <li><b>FCK DOOM ZAAG!</b>Rooler &amp; Kronos, 2026</li>
+          <li><b>HELLO</b>Rooler &amp; Levenkhan, 2026</li>
+          <li><b>FA TI CO</b>Lekkerfaces &amp; Mind Compressor, 2025</li>
+        </ul>
       </div>
+      <div id="krach">
+        <h3>Krach</h3>
+        <p>Tyska för oväsen. Deutscher Krach är Tysklands egen uptempo, och det var Noiseflow som satte namnet 2023. Kicken är nästan bara bas, som en mörk vägg.</p>
+        <p>Ovanpå ligger glada melodier och ofta tyska texter, och allt görs med glimten i ögat. Många av de nya låtarna går runt 150 till 160, andra över 200. Leta efter Noiseflow, Schlot, Colin Hennerz, Krachmatt, Hyser och Peygan.</p>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="krach">Hör kicken</button>
+        <ul>
+          <li><b>We Found Krach</b>Colin Hennerz &amp; Schlot, 2026</li>
+          <li><b>This Is Krach</b>Noiseflow &amp; Peygan, 2026</li>
+          <li><b>DJ Got Us Fallin’ In Love</b>Krachmatt &amp; Hyser, 2026</li>
+          <li><b>RUN IT UP</b>Hyser, 2026</li>
+        </ul>
+      </div>
+    </div>
+    <div class="zaag-text">
       <div>
         <h3>Mikrovågskickar</h3>
         <p>Gällare och med hårdare anslag. Invaderz, ALBINO och Equal2. Fans har tagit med riktiga mikrovågsugnar till spelningarna.</p>
@@ -396,9 +421,10 @@
         <li><b>2013</b><span>Verktyget Zaagtool läggs ut gratis. Vem som gjorde den första zaagkicken är ingen överens om.</span></li>
         <li><b>2020</b><span>The Dark Horror släpper Massive Bass. Uptempo har fått ett nytt favoritljud.</span></li>
         <li><b>2022</b><span>Rebelion och Vertile spelar Numb på Qlimax. Året efter röstas den till trea i Q-dance Top 100.</span></li>
+        <li><b>2023</b><span>Noiseflow döper den tyska uptempon till Deutscher Krach.</span></li>
         <li><b>2024</b><span>Headhunterz släpper How Far Can You Go? med zaag i droppet, och fansen delar sig mitt itu.</span></li>
         <li><b>2025</b><span>Zaagen hörs i slutshowen på Defqon.1.</span></li>
-        <li><b>2026</b><span>Friction i Nijmegen, en hel kväll med Invaderz och ALBINO, säljer slut på tre veckor.</span></li>
+        <li><b>2026</b><span>Friction i Nijmegen, en hel kväll med Invaderz och ALBINO, säljer slut på tre veckor. Samma år går slowtempo från skämt till en vanlig del av seten.</span></li>
       </ol>
     </div>
   </section>
@@ -422,6 +448,9 @@
       <li><a href="https://hardnews.nl/en/invaderz-and-albino-finally-put-zaag-on-the-dutch-map/" target="_blank" rel="noopener">Invaderz and ALBINO finally put zaag on the Dutch map, Hard News</a></li>
       <li><a href="https://edmidentity.com/2026/08/24/dr-donk-zaagstep-interview/" target="_blank" rel="noopener">Intervju med Dr Donk, EDM Identity</a></li>
       <li><a href="https://www.kickbacknl.app/blog/uptempo-vs-rawstyle-vs-zaag/" target="_blank" rel="noopener">Uptempo vs rawstyle vs zaag, Kickback</a></li>
+      <li><a href="https://hardstyle.com/en/news/10-moments-and-trends-that-shaped-hardstyle-in-2026" target="_blank" rel="noopener">Slowtempo och årets andra trender, Hardstyle.com</a></li>
+      <li><a href="https://theorangecourier.com/the-slowtempo-mania-is-the-hard-dance-scene-recycling-itself/" target="_blank" rel="noopener">Varifrån slowtempo kommer, The Orange Courier</a></li>
+      <li><a href="https://producerdocs.com/docs/kuenstler/szenen/deutscher-krach" target="_blank" rel="noopener">Deutscher Krach, ProducerDocs</a></li>
       <li><a href="https://hardmusic-culture.com/glossaire" target="_blank" rel="noopener">Ordlista över kickar och stilar, Hard Music Culture</a></li>
       <li><a href="https://designmuseum.nl/en/verdieping-item/from-the-exhibition-gabber/" target="_blank" rel="noopener">Utställningen om gabber, Design Museum Den Bosch</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Hardstyle" target="_blank" rel="noopener">Hardstyle, Wikipedia</a></li>
@@ -472,7 +501,7 @@
 </footer>
 
 <script src="/dans.js?v=2026-12-24" defer></script>
-<script src="/kick.js?v=2026-12-23b" defer></script>
+<script src="/kick.js?v=2026-12-25" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

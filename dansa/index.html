@@ -330,7 +330,7 @@ button.ds-ruta[aria-current]::before{background:var(--text)}
 </footer>
 
 <script src="/dans.js?v=2026-12-24" defer></script>
-<script src="/kick.js?v=2026-12-23" defer></script>
+<script src="/kick.js?v=2026-12-25" defer></script>
 <script>
 /* Texterna och stegen står i sidan, en del per dans, så att allt går att läsa
    utan skript. Här blir de en dansare som visar ett steg i taget, eller som
@@ -376,7 +376,7 @@ button.ds-ruta[aria-current]::before{background:var(--text)}
 
   /* Med kicken på är det ljudets egen klocka som gäller, annars glider
      figuren ifrån ljudet. Utan ljud räcker webbläsarens. */
-  let bpm = 100, oka = false, ljud = false, ctx = null, kick = null, ut = null, timer = 0, nasta = 0, sagt = -1, vakt = null;
+  let bpm = 100, oka = false, ljud = false, ljudFel = false, ctx = null, kick = null, ut = null, timer = 0, nasta = 0, sagt = -1, vakt = null;
   let ankare = { slag: 0, tid: 0 }, kalibrering = null;
   const planerade = [];
   const efter = () => ctx.outputLatency || ctx.baseLatency || 0;
@@ -430,20 +430,18 @@ button.ds-ruta[aria-current]::before{background:var(--text)}
     };
   }
 
-  /* Kicken räknas ut medan sidan är ledig, så att den hörs direkt. */
-  let farskt = null;
-  const hamtaKick = () => farskt || (farskt = window.hardlistKick.slag('euphoric'));
+  /* Filen hämtas så fort man valt takten, så att kicken hörs direkt. */
+  const hamtaKick = () => { if (window.hardlistKick) window.hardlistKick.hamta('euphoric').catch(() => {}); };
   /* Måste köras direkt i trycket, annars vägrar telefonen spela. */
   function slaPa(){
     const A = window.AudioContext || window.webkitAudioContext;
     if (!A || !window.hardlistKick) return;
     if (!ctx){
       ctx = new A();
-      ut = ctx.createGain(); ut.gain.value = .6; ut.connect(ctx.destination);
-      const d = hamtaKick();
-      kick = ctx.createBuffer(1, d.length, window.hardlistKick.SR);
-      kick.getChannelData(0).set(d);
+      ut = ctx.createGain(); ut.gain.value = .8; ut.connect(ctx.destination);
     }
+    ljudFel = false;
+    const hamtad = kick ? null : window.hardlistKick.slag(ctx, 'euphoric').then(b => { kick = b; });
     const igang = () => {
       if (ljud || lage !== 'takt') return;
       const s = slagNu();
@@ -453,7 +451,8 @@ button.ds-ruta[aria-current]::before{background:var(--text)}
       timer = setInterval(planera, 60);
       visaLjud();
     };
-    if (ctx.state === 'running') igang(); else ctx.resume().then(igang, () => {});
+    if (kick && ctx.state === 'running') igang();
+    else Promise.all([hamtad, ctx.state === 'running' ? null : ctx.resume()]).then(igang, () => { ljudFel = true; visaLjud(); });
   }
   function slaAv(){
     if (!ljud) return;
@@ -478,7 +477,7 @@ button.ds-ruta[aria-current]::before{background:var(--text)}
     alla('[data-bpm]').forEach(b => tryckt(b, +b.dataset.bpm === bpm));
     tryckt($('dsOka'), oka);
   }
-  function visaLjud(){ $('dsLjud').textContent = ljud ? 'Stäng av kicken' : 'Slå på kicken'; }
+  function visaLjud(){ $('dsLjud').textContent = ljud ? 'Stäng av kicken' : ljudFel ? 'Kicken gick inte att hämta, försök igen' : 'Slå på kicken'; }
   function visaNot(){
     $('dsNot').textContent = D() && D().still && !document.hidden
       ? 'Rörelserna är av, så dansaren står still. Kicken och stegen fungerar ändå.'
@@ -535,7 +534,7 @@ button.ds-ruta[aria-current]::before{background:var(--text)}
     lage = ny;
     if (lage === 'takt'){
       hallVaken();
-      if (!farskt && window.hardlistKick) (window.requestIdleCallback || (f => setTimeout(f, 300)))(hamtaKick);
+      hamtaKick();
     } else { slaAv(); if (vakt) vakt.release(); }
     visa();
   }

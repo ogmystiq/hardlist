@@ -1,9 +1,9 @@
-/* Kicklabbet: sju kickar som går att trycka på, höra och se.
+/* Kicklabbet: nio kickar som går att trycka på, höra och se.
 
-   Ljuden räknas fram här, rad för rad, ur sinusvågor, sågtandsvågor och
-   distorsion. De är förenklade skolexempel på hur varje stil låter, inte
-   samplingar och inte tagna ur någon låt. Därför behövs inga ljudfiler och
-   inga tillstånd, och vågen på skärmen är exakt det man hör.
+   Ljuden är våra egna, byggda från grunden, inte samplingar och inte tagna ur
+   någon låt. De ligger färdiga i /ljud/kick/, åtta slag per fil. Förut
+   räknades de fram i webbläsaren, men de här tar för mycket kraft för en
+   gammal telefon. En fil hämtas först när labbet syns eller vid ett tryck.
 
      <div data-kicklabb data-kickar="euphoric,raw,zaag"></div>
 
@@ -14,240 +14,139 @@
    tyst. Allt ligger i en funktion och bara window.hardlistKick blir globalt,
    eftersom rader.js och sidornas skript delar namnrymd. */
 (function(){
-  const SR = 44100;
+  /* Byts en ljudfil: byt datumet här, så att ingen får det gamla ljudet med
+     den nya vågen. */
+  const LJUD = id => '/ljud/kick/' + id + '.mp3?v=2026-12-25';
+  const SLAG = 8;
 
   /* genre är färgen, bpm en vanlig takt för stilen och delar vad som syns i
-     vågen, i andelar av slaget. Takten är aldrig en viss låts. */
+     vågen, i andelar av slaget. Takten är aldrig en viss låts. vag är det
+     andra slaget i filen, två tecken per stapel (upp och ner), så att vågen
+     syns utan att ljudet behöver hämtas. Den görs ur ljudet, aldrig för hand. */
   const KICKAR = {
-    euphoric: { namn: 'Euphoric', genre: 'hardstyle', bpm: 150, dans: 'hakken', delar: [[0, .12, 'Klicket'], [.14, .95, 'Svansen, i tonart']],
-      text: 'Kort klick, sedan en rund svans som byter ton. Kicken spelar med i melodin.' },
-    reverse: { namn: 'Reverse bass', genre: 'hardstyle', bpm: 145, dans: 'reverse', delar: [[0, .4, 'Kicken'], [.48, 1, 'Basen, på offbeaten']],
-      text: 'Kick på slaget, bas mellan slagen. Basen växer in i nästa kick och suger en framåt.' },
-    raw: { namn: 'Raw', genre: 'raw', bpm: 155, dans: 'hakken', delar: [[0, .12, 'Klicket'], [.16, .95, 'Svansen, distad']],
-      text: 'Samma uppbyggnad, mycket mer distorsion. Svansen skär i stället för att sjunga.' },
-    uptempo: { namn: 'Uptempo', genre: 'uptempo', bpm: 200, dans: 'hakken', delar: [[0, .16, 'Klicket'], [.18, .95, 'Rasslet']],
-      text: 'Snabbt, ljust och studsigt. Svansen hackas upp så att den rasslar.' },
-    zaag: { namn: 'Zaag', genre: 'uptempo', bpm: 200, dans: 'reverse', delar: [[0, 1, 'Sågen, hela slaget']],
-      text: 'Knappt något klick alls. En sågtandsvåg, hårt distad, som maler från slag till slag.' },
-    hardcore: { namn: 'Hardcore', genre: 'hardcore', bpm: 175, dans: 'hakken', delar: [[0, .14, 'Klicket'], [.16, .9, 'Svansen, en spräckt trumma']],
-      text: 'Gabberns kick: en trummaskin som körts så hårt att den spricker.' },
-    frenchcore: { namn: 'Frenchcore', genre: 'frenchcore', bpm: 200, dans: 'reverse', delar: [[0, .46, 'Kicken'], [.5, .96, 'Basen, som en kick till']],
-      text: 'Kick på slaget och en distad bas mitt emellan, lika hård som kicken. Det rullar i stället för att stampa.' }
+    euphoric: { namn: 'Euphoric', genre: 'hardstyle', bpm: 150, dans: 'hakken', delar: [[0, .31, 'Dunket'], [.36, .97, 'Svansen, i tonart']],
+      text: 'Ett kort klick, ett djupt dunk som faller i ton och sedan en rund svans som följer melodin.',
+      vag: '__9-69394w438O99jz87L8j39mI8qr9RC4o99LOoB8fT9Akga9Xj8AuRY9H6yktA2Np9N5sd6E8Im6A7A6wl7AxAhGA4A6bs6E6AtAjCM2A1AuZLxAwAyArCA3A4AyAhqA3A1AvAYJAyA3A6Aubf5AyA5AmAgNAsA2A8A5L0tAsA7A7AoATTAgAtA8A2AwfNlApA8AvAaFRUAiAtA8A5AZVEiAjA8AyAiENMAeAmA8A8A7LafApA8A9A6AfLUTAmAzA9A8A7KfpA1A8A9A4AlCHbAqAvA9A9A8AqmA1A6A9A6AvAQUAoAtA4A8A8AycLyA1A9A7A2AbQGcAtAxA8A8AzMZqA0A8A8A7AqAPWAnAsA6A8A9AudIzA0A9A7A2AcABfAoAvA8A8A4IblA1A5A8A7AwAWYEiAsA1A8A8A3VTvA0A8A7A4AnAWXAnAsA7A8A7AofE0AyA8A6AzAYJAeArA0A7A8A1MarA0A7A8A5AqANUAmAtA1A8A8AwcPwA0A7A6A4AjDFVAoAwA7A8A7BnjEzA1A7A5AwAYIAjAsA1A8A8A0RbrAzA7A8A5AtAJSAnAtA3A9A8AmTJZAXAMAFA' },
+    reverse: { namn: 'Reverse bass', genre: 'hardstyle', bpm: 145, dans: 'reverse', delar: [[0, .4, 'Kicken'], [.48, 1, 'Basen, mellan slagen']],
+      text: 'Kick på slaget, bas mellan slagen. Basen växer in i nästa kick och suger en framåt.',
+      vag: '9_8-7979z7z81evzoyxAM4iwuAN1ZzvAjrA0kgsAhuA5oguAjcA1G0rArAgmA0AypSqAnANvA1AunUqAoAgPAyA0AtfSqApAjATcAxAzAtRcnAqApAjASUAuAzAwApVTnAqApAkAaAIaAtAvAtAnAaYBfAfAdAXASAKGATAWAWATAPAKDDGAGAFADACABBACACACACACACACACACACACACACACACACACACACACACACACACACABACACABABABACACACABABABACACABABABACACADADACACABBCFCHAGAFAFACFANAOANAIADEAFEOERARAKAKAIFAPAUASAMAEEBHGQGWAWANAOAMEALAYAXARAFEBJGRHbAbAQARAQDANAcAcAWAHECKFOJfAfATAVAUAAOAgAgAbALEDMAGMiAjAWAYAYAEOAjAjAfAPDEMANOlEmAZAcAcASNAlAnAjAUCFLAORnJpAbAfAfAYLAmApAnAbAHLAOUoNsAkAiAiAdIAWAsAqAhAJKBPZoSuAuAlAlAhEAXAuAtAmAMICQenYwAwAnAoAlBAYAxAwAqAPGEQjAfABABABABABABABABABAB' },
+    raw: { namn: 'Raw', genre: 'raw', bpm: 155, dans: 'hakken', delar: [[0, .25, 'Smällen'], [.29, .97, 'Basen, distad']],
+      text: 'Först en hård smäll utan bas. Sedan kommer basen, distad tills den skär i stället för att sjunga.',
+      vag: 'q527w1t34z2562785rt085454xw1783x4z20676554z035424632wz2jz572145223226625zz67-31yvy6375749567x6-t8475532x2230xv4595686832447779-38v8z9169v9o9z_p_q9206T7A3A1AwAlJAtAwAzA5A6A71s1I2A4A7A-A8AuzA7A0A2A5A8A-iz3AvR4A8A9A-A6Ap0A9A0A1A7A-A9Q14XzA0A5A9A9A8A7Kk6A4AzA3A6A8A7N66e2A0A6A8A-A9A4DqwA9A1A5A6A8A9A5wq8A1A6A7A9A9A-AwrA3A6A5A6A8A-A-S14B3D4D6A9A-A7A6PT7A2A3A5A8A-A-E35lzF0N5A8A8A-A6A3WZ5A5A0A6A7A8A8J40h1I0A6A8A-A9A4AovA4A0A4A6A8A9A6gz6A2A7C6A9A-A-A5Ei3A7AxA6A6A9A9A81v1E0A7A8A-A-A8A3TX4B2A2A6A9A9A-A8ye4AxA6A8A9A9A8A0QA5A1A1A6A8A-A7T13AxF0C5A8A-A8A4Al4A7A4A0A6A8A-A7h26GvE2A7A8A-A-A7Am2A7A0A5A7A9A-AuLXFA' },
+    uptempo: { namn: 'Uptempo', genre: 'uptempo', bpm: 200, dans: 'hakken', delar: [[0, .2, 'Smällen'], [.24, .48, 'Basen'], [.52, 1, 'Studsen']],
+      text: 'Smäll, mörk bas och så studsar det ljusa tillbaka innan nästa slag. Allt på en tredjedels sekund.',
+      vag: '192-898_A_8I6_A_4J4W5A3tA_D8l8A68R6Y4A4A087u1-A_A8Q9A971198Q8A5A8R7Az943i_A_A9E_A-55x-648A7A6A7A6z9K8YA-37l-A-N5h-A9p3H0yfyA6A6A6A3A2A1AyAhfA4A9A9A8A4A3A4A4A2Op0A6A6A4A1A2A3A3A2AxAZjA5A9A9A7A4A4A5A5A4AxqT5A6A5A2A1A3A3A3A2AvAVlA6A9A9A7A4A4A5A5A5A0ie3A6A5A3A1A2A3A3A3A0AlQAzA8A9A8A5A4A5A6A5A4AvtM5A5A5A2A1A3A3A3A1AveA67ux_A-j4A9A7ooA-d94AF_858A097Q6AxE4A4Aq08N6-A-8op_A-W5A8A7szA_u-7AJ_827Aw66A5AvA5A3iry8A7-A97fY_A-y2A9A7fnA_493jH_847Az37A4AyA4A3w548A4-A58kV_A-i3A9j5ptA_4920A_8y7Ay67A5AxD6A4d4v8A5-R97IT_A9Z0A9x5tpA_69w1A_8l7A236A4AzA5A318v8A09868gA_G9b3A8q5V5A_57w_A_8l6w107A4A3A5A2z8m8A1-746nAuAcAI' },
+    zaag: { namn: 'Zaag', genre: 'uptempo', bpm: 190, dans: 'reverse', delar: [[0, .18, 'Smällen'], [.21, .43, 'Basen'], [.46, 1, 'Sågen']],
+      text: 'Sågen maler, släpper fram basen ett ögonblick och slår på igen. Hårt distad från slag till slag.',
+      vag: 'z9697959176Dr9i8656A5k2909j8x8687e5A3p5461x9H9V827t_697y5D5A4A7v6-79i9A9A8K729v-48646I6A4A5W628p69z9u9D8A6A5A3A1Jn0A4A4A1A0A1A1A0AuAMwA7A7A6A2A3A4A4A2Tq1A3A3A0A0A2A2A2AzAoJA1A7A7A5A2A4A4A4A3AwvN3A3A1AzA1A2A2A2AyAjcA3A7A7A4A2A4A5A5A4AxsU3A3A1AzA1A2A2A2A0ArAFwA7A7A6A2A4A5A5A4n1p34u65354A2A0A3Y6X7376614919w9d9A7X7q629q9495978745c3U2A2W5G6o65776208y919f8Q7y7x9z-394959626c5S1A1A1G4p7b76786859v9d9F9A7g809w93959497y5Q5S1A1A2b516475783859v9e8u9i8g93949695969656A4P2D2P5g5067635749x929o8N7q7o8v9z-2-4979575O4A2A2I5u7s66766249x9i9i8S7p73829095-6765644G4A2S3A5M6273787939z9d9D8V8k9y8396-096965615d2A2AtAWAEB' },
+    slowtempo: { namn: 'Slowtempo', genre: 'uptempo', bpm: 100, dans: 'hakken', delar: [[0, .7, 'Basen och tonen'], [.74, 1, 'Tonen']],
+      text: 'Uptempons kick i halva farten. Basen dras ut, och sist släpper den så att bara tonen sjunger.',
+      vag: 'y70__RA__Y_Ab-A_Cl6A4AbAZbA5ArAbtPrAgAlAaoA3AmAiVfnAfApAqAfaA1AtAmAndciAiAsAtAnAAyAyAjApApfUgAkAtAuApAKsAvAlArArJmeAhArAvAwAhCAuAtAnAvAvapeAuAyAwA4AfAF5AwAzA5AulwhA4A8A5A9AhEV9AwA7A9AyLyuB8A1A9A-AkKZ-A6A6A-A7D0vA8AuA-A-ArJY_A8A9A6A-A1vF-GyA-A9A2KbsA-A6A-A-A0xP8E9A-A9A9JZsA_A8A4A9A0wckD-A-AwA-JZUA-A7A5A_A2uzhD-A-A0A-AXRA8A2A7A9Avu3lH9A-A7A-AdOS-A4A8A-Awo4xF9A9A-A-AiLX9A1A8A-A4H1xD9A0A-A8AnKZ-A-A-A-A9A5uB-EuA-A-AwNZxA-A8A7A-AzvL8A5A9A6A3ScZYvZnbUQkdhjLZfohpNLXmhkVAlekhaBnflmcHjmglbKaiggbGofodmFnfUinQhkLqZUemDgfUmfQglVmfNkhigjMlamcmHdghocQLldofSKnlimQJcmamSGcfkfeAlflfjCpjgmcLdpdmbNghbgpHmgSVhHLBB' },
+    krach: { namn: 'Krach', genre: 'uptempo', bpm: 150, dans: 'reverse', delar: [[0, .24, 'Det ljusa'], [.28, 1, 'Basen, som en vägg']],
+      text: 'Nästan bara bas. Den ljusa delen stängs snabbt, och resten av slaget är en mörk vägg.',
+      vag: 'o-72yvSpdq2NwUWlA3Anio2AzA0A-qA8A2A1A-j59AuAwA4A_ARzA0A0A5A9A0sy-AuA3AwA_AvLHsA9AvA5A-A_A4yT-AyA0AwA-A1AqKA9A1A7AyA9A3A-9j8A6AzA5A0A9A7HSlA-AzA3A0A-A5Ay8K-A0A1A7A7A2A7SArA4AyA2AzA8A6AwmR4AuAxAuAxAxArAJnAuAvAuAwAzAzAwpVxAuAvAuAuAuAsAVjAqAtAtAvAvAzAxhdxAvAvAuAuAuAtAhaAqAsAsAvAvAzAxYmwAxAvAvAuAtAtAoUAqAtArAwAvAzAyKruAwAuAvAuAuAuApFAoAtAtAvAvAzAzAtqHxAuAvAuAtAuAsAKmAsAtAtAvAvA0AxnVxAvAvAuAuAtAsAZiAqAtArAvAvAzAxhfwAwAvAvAuAuAuAjZApAtAsAvAvAzAxTmvAxAvAvAuAuAuAoNAqAuAsAwAwA1A0DtuAxAvAvAtAvAuArAAoAtAuAvAwAxA1AwnP0AuAxAuAwAuAqAQmArAuAsAxAwA2Ayja0AwAwAvAwAvAtAhiApAwArAxAwA3AychzAyAwAwAvAvAuApVApAlAcAQAF' },
+    hardcore: { namn: 'Hardcore', genre: 'hardcore', bpm: 175, dans: 'hakken', delar: [[0, .3, 'Smällen'], [.34, .97, 'Basen, spräckt']],
+      text: 'Gabberns kick: en trummaskin som körts så hårt att den spricker.',
+      vag: '1v01sp4ok40s4lxz34v2upw1y0467qy5x344w0tnz1x0w3zz57544252034324nz2t51v0514312643554zv35555200637044163204475324356s4q7r7q6q2s20q8r9k9X7i8x8378p8g9J9c-W-A-fz0X6S9W-L-F-C-b7387u-Z8O-W_V_N_R5mT8J7A4A4A5A6A6Z06HzEwA3A5A7A6A8Eo0A2DzAxA2A5A7A4l22BzA2A2A5A5A5A7Dt0A2A3AyA1A4A5A6Z2uY6DuA2A3A5A6A5AzJAyA5AvA0A4A5A6H3Vm2HzE2E3A4A5A7A3AwbA4A0E0A0A4A7A7A0vi3AyH0A4A5A5A5A3BpzA2FzA0A4A4A7A4a21oyKxB1A5A6A5A6A5ST6A2A0A1A5A4A7A5v00A0R1A3A5A5A5A4A0eA1H5AvA1A3A5A6A3hk1AzAyA3A4A6A6A2AqhA5A0C1AyA4A6A6A4um4AzCzA2A6A6A6A1AzwA5AwAvA2A3A6A4Hz3y4HuPzA5A6A7A5A2HmxA4A4AyA3A5A5A8S03e3D0A2A4A5A6A6A0XGyA7A1A3A4A4A6A7HurfeAPAFA' },
+    frenchcore: { namn: 'Frenchcore', genre: 'frenchcore', bpm: 200, dans: 'reverse', delar: [[0, .47, 'Kicken'], [.5, .98, 'Basen, som en kick till']],
+      text: 'Kick på slaget och en distad bas mitt emellan, lika hård som kicken. Det rullar i stället för att stampa.',
+      vag: '236245353435336vv969695VA9847PE-187A72A-A97A8A6vA-A_c88A8A8Az6A_A_A-3u8A9A8A6gA-A_A_A_t07A9A8A8A5cJ9A_A_A_A9xx8A8A8A8A6AsVA4A8A9A9A9A6kj4A6A7A7A7A5AvJA1A8A9A9A9A8A5dj2A6A7A7A7A6A5AxAHtA6A8A9A9A9A8A6DuuA4A6A7A7A7A6A5A2AkQAzA7A8A9A9A9A9A7A3QjwA4A6A7A7A7A7A6A5AzAeTAyA6A8A9A9A9A9A8A7A1QfvA3A6A6A2AnAYAJBvDtApAoAqAsAeeA7A4AgAmAuAw0i1ArAgAsAxAvAb2A8AwAhAtAyAw3L2AiAmAvAxAuAE7A6AqAoAxAygt1AuAcAsAwAyAgvA6A2AjAsAwAy1T3AnAkAuAyAvAR4A7AxAiAwAwPv2AzAfAoAyAwAqKA7A5AoApAvAzuj2AuAfArAwAxAjyA6A1AhAuAyAw1MzAkAkAuAyAuDT6A7AsAoAwAyct2AyAgApAyAxAoeA6A4AiAsAyAxuf3AnAfArAwAvAV4A6AvAkAwAyFw3AzAfAnAwAxArHA6A7ApAgAdAWAH' }
   };
-  const SLAG = 8;
 
   /* ---------- Ljudet ---------- */
 
-  const tanh = Math.tanh, exp = Math.exp, TAU = Math.PI * 2;
-  /* Ett filter av andra ordningen, de vanliga formlerna (RBJ). */
-  function filter(sort, f, q){
-    let b0, b1, b2, a1, a2, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-    const satt = fr => {
-      const w = TAU * Math.min(fr, SR * .45) / SR, c = Math.cos(w), al = Math.sin(w) / (2 * q), a0 = 1 + al;
-      if (sort === 'lp'){ b0 = b2 = (1 - c) / 2 / a0; b1 = (1 - c) / a0; }
-      else if (sort === 'hp'){ b0 = b2 = (1 + c) / 2 / a0; b1 = -(1 + c) / a0; }
-      else { b0 = al / a0; b1 = 0; b2 = -al / a0; }
-      a1 = -2 * c / a0; a2 = (1 - al) / a0;
-    };
-    satt(f);
-    const kor = x => { const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; };
-    kor.satt = satt;
-    return kor;
+  /* Filerna som hämtats, som de kom. Går en hämtning fel glöms den, så att
+     nästa tryck försöker igen. */
+  const filer = {}, avkodade = {};
+  function hamta(id){
+    if (!filer[id]) filer[id] = fetch(LJUD(id)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+    filer[id].catch(() => { delete filer[id]; });
+    return filer[id];
   }
-  const sag = fas => 2 * (fas - Math.floor(fas + .5));
-  /* Mjuk övergång från 0 till 1 mellan a och b. */
-  const mjuk = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  /* Den gamla formen med funktioner fungerar även i äldre Safari. */
+  const avkoda = (c, id) => avkodade[id] || (avkodade[id] = hamta(id)
+    .then(a => new Promise((ja, nej) => c.decodeAudioData(a.slice(0), ja, nej)))
+    .then(buf => {
+      /* En mp3 börjar med en kort tystnad som är olika lång i olika
+         webbläsare. Första slaget är hårt, så det går att hitta. */
+      const d = buf.getChannelData(0); let topp = 0, i = 0;
+      for (let j = 0; j < d.length; j++) topp = Math.max(topp, Math.abs(d[j]));
+      while (i < d.length && Math.abs(d[i]) < topp * .12) i++;
+      return { buf, fran: i / buf.sampleRate, b: 60 / KICKAR[id].bpm };
+    })
+    .catch(fel => { delete avkodade[id]; throw fel; }));
 
-  /* Varje stil får ett eget sätt att räkna ut ett slag. t är tiden i slaget,
-     b slagets längd och n vilket slag i ordningen det är. */
-  const STIL = {
-    euphoric(){
-      const TON = [0, 0, 3, -2, 0, 0, 5, 3], lp = filter('lp', 4200, .8), hp = filter('hp', 38, .7);
-      let fas = 0;
-      return (t, b, n) => {
-        if (t === 0) fas = 0;
-        const ton = 58 * Math.pow(2, TON[n % 8] / 12);
-        fas += (ton + 1500 * exp(-t / .005) + 150 * exp(-t / .022)) / SR;
-        const s = Math.sin(TAU * fas), dist = 9 * exp(-t / .03) + 4;
-        const luft = 1 - .75 * mjuk(.03, .045, t) * (1 - mjuk(.05, .085, t));
-        return hp(lp(tanh(dist * (s + .16)))) * luft * (1 - mjuk(b * .84, b * .97, t));
-      };
-    },
-    reverse(){
-      const lp = filter('lp', 900, 1.6), klp = filter('lp', 5200, .8);
-      let fas = 0, bas = 0;
-      return (t, b, n) => {
-        if (t === 0) fas = 0;
-        fas += (50 + 1300 * exp(-t / .005) + 130 * exp(-t / .02)) / SR;
-        const kick = klp(tanh(5 * Math.sin(TAU * fas) * exp(-t / .1))) * (1 - mjuk(b * .32, b * .42, t));
-        const u = Math.max(0, (t - b * .46) / (b * .54));
-        bas += 55 * Math.pow(2, [0, 0, 0, 3, 0, 0, -2, -4][n % 8] / 12) / SR;
-        lp.satt(260 + 1500 * u * u);
-        return kick + .95 * tanh(2.6 * lp(sag(bas) + .5 * sag(bas * 2.005))) * Math.pow(u, 1.25) * (1 - mjuk(b * .975, b, t));
-      };
-    },
-    raw(){
-      const bp = filter('bp', 700, 2.2), lp = filter('lp', 6500, .8), hp = filter('hp', 42, .7);
-      let fas = 0;
-      return (t, b) => {
-        if (t === 0) fas = 0;
-        fas += (49 + 2200 * exp(-t / .004) + 170 * exp(-t / .02)) / SR;
-        const s = Math.sin(TAU * fas);
-        const a = tanh(14 * s + 2);
-        bp.satt(420 + 1300 * mjuk(.06, b * .5, t) - 700 * mjuk(b * .5, b * .9, t));
-        /* Vågen viks tillbaka på sig själv där den blir för hög. Det är det
-           som ger den metalliska skärpan. Grunden under hålls kvar. */
-        const vik = Math.sin(4.4 * tanh(1.5 * s + .25) + .8 * a);
-        const svans = .62 * tanh(5 * s) + .72 * vik;
-        const klick = 1 - mjuk(.035, .05, t), in2 = mjuk(.055, .075, t);
-        return hp(lp(tanh(1.7 * (a * klick + (svans * .8 + bp(svans) * 1.7) * in2)))) * (1 - mjuk(b * .86, b * .96, t));
-      };
-    },
-    uptempo(){
-      const bp = filter('bp', 1100, 1.4), lp = filter('lp', 8000, .8), hp = filter('hp', 60, .7);
-      let fas = 0;
-      return (t, b) => {
-        if (t === 0) fas = 0;
-        fas += (92 + 2600 * exp(-t / .0035) + 320 * exp(-t / .03)) / SR;
-        const s = tanh(12 * Math.sin(TAU * fas));
-        const hack = t < .045 ? 1 : .18 + .82 * Math.pow(Math.max(0, Math.cos(TAU * (t - .045) / (b * .155))), .6);
-        return hp(lp(tanh(2.2 * (s * .7 + bp(s) * 1.7)))) * hack * (1 - mjuk(b * .88, b * .97, t));
-      };
-    },
-    zaag(){
-      const bp = filter('bp', 1500, .9), bp2 = filter('bp', 620, 2.4), lp = filter('lp', 8500, .7), hp = filter('hp', 75, .7);
-      let f1 = 0, f2 = 0;
-      return (t, b, n) => {
-        const u = t / b, ton = [1, 1, 1.12, 1, 1, .89, 1.12, 1.19][n % 8];
-        const f = ton * (104 + 34 * exp(-t / .03) + 26 * Math.sin(Math.PI * u)) * (1 + .035 * Math.sin(TAU * 27 * t));
-        f1 += f / SR; f2 += f * 1.507 / SR;
-        /* Tre distar på rad med filter emellan, så att det skär i mellanregistret. */
-        const a = tanh(5 * (sag(f1) + .55 * sag(f2)));
-        bp2.satt(500 + 900 * Math.abs(Math.sin(TAU * 1.5 * u)));
-        const c = tanh(3.4 * (bp(a) * 1.5 + bp2(a) * 1.7 + a * .25));
-        return hp(lp(tanh(2 * c))) * (.84 + .16 * exp(-t / .02)) * mjuk(0, .003, t) * (1 - .75 * mjuk(b * .955, b * .995, t));
-      };
-    },
-    hardcore(){
-      const lp = filter('lp', 5200, .8), hp = filter('hp', 40, .7);
-      let fas = 0;
-      return (t, b) => {
-        if (t === 0) fas = 0;
-        fas += (51 + 420 * exp(-t / .012) + 60 * exp(-t / .06)) / SR;
-        const trumma = Math.sin(TAU * fas) * exp(-t / .16);
-        return hp(lp(tanh(24 * trumma + .5 * exp(-t / .01)))) * (1 - mjuk(b * .74, b * .93, t));
-      };
-    },
-    frenchcore(){
-      const lp = filter('lp', 5600, .8), hp = filter('hp', 48, .7);
-      let fas = 0;
-      return (t, b, n) => {
-        const h = b / 2, andra = t >= h, u = andra ? t - h : t;
-        if (u < 1 / SR) fas = 0;
-        const ton = (andra ? 124 : 62) * Math.pow(2, [0, 0, 3, 3, -2, -2, 0, 5][n % 8] / 12);
-        fas += (ton + 1600 * exp(-u / .004) + 160 * exp(-u / .016)) / SR;
-        return hp(lp(tanh((andra ? 6 : 9) * Math.sin(TAU * fas) + .4))) * (andra ? .82 : 1) * (1 - mjuk(h * .8, h * .97, u));
-      };
-    }
-  };
-
-  const klara = {}, paborjade = {};
-  /* Räknar ut nästa slag i frasen. Åtta slag på en gång låste sidan i en halv
-     sekund på en långsam telefon, så de tas ett i taget. */
-  function nasta(id){
-    const k = KICKAR[id], b = 60 / k.bpm, per = Math.round(b * SR);
-    const p = paborjade[id] || (paborjade[id] = { d: new Float32Array(per * SLAG), per, b, f: STIL[id](), n: 0, kvadrat: 0, topp: 0 });
-    for (let i = 0; i < per; i++){
-      const y = p.f(i / SR, b, p.n); p.d[p.n * per + i] = y;
-      p.kvadrat += y * y; p.topp = Math.max(p.topp, Math.abs(y));
-    }
-    if (++p.n < SLAG) return;
-    const d = p.d;
-    /* Lika starka för örat, annars vinner den hårdaste alltid. */
-    const niva = Math.min(.92 / p.topp, .4 / Math.sqrt(p.kvadrat / d.length));
-    for (let i = 0; i < d.length; i++) d[i] *= niva;
-    /* Sista slaget tonas ut så att det inte klickar när ljudet slutar. */
-    for (let i = 0; i < 600; i++) d[d.length - 1 - i] *= i / 600;
-    klara[id] = { d, per, sek: d.length / SR, b };
-  }
-  /* Hela frasen nu, för den som tryckt. */
-  function gor(id){
-    while (!klara[id]) nasta(id);
-    return klara[id];
-  }
   /* Ett enda slag, för den som bygger en egen takt av det, som /dansa/. Det
-     andra slaget, så att filtren hunnit svänga in. */
-  function slag(id){
-    while (!klara[id] && !(paborjade[id] && paborjade[id].n > 1)) nasta(id);
-    const g = klara[id] || paborjade[id], d = g.d.slice(g.per, g.per * 2);
-    const niva = .9 / d.reduce((m, y) => Math.max(m, Math.abs(y)), .01);
-    for (let i = 0; i < d.length; i++) d[i] *= niva * Math.min(1, (d.length - i) / 600);
-    return d;
+     andra slaget, samma som vågen visar. */
+  function slag(c, id){
+    return avkoda(c, id).then(g => {
+      const n = Math.floor(g.b * g.buf.sampleRate), a = Math.round((g.fran + g.b) * g.buf.sampleRate);
+      const ut = c.createBuffer(g.buf.numberOfChannels, n, g.buf.sampleRate);
+      for (let k = 0; k < g.buf.numberOfChannels; k++){
+        const fran = g.buf.getChannelData(k), till = ut.getChannelData(k);
+        for (let i = 0; i < n; i++) till[i] = (fran[a + i] || 0) * Math.min(1, (n - i) / 600);
+      }
+      return ut;
+    });
   }
-  /* Vågen ritas ur det andra slaget och behöver inte vänta på resten. */
-  const tillVagen = id => klara[id] || (paborjade[id] && paborjade[id].n > 1 ? paborjade[id] : null);
 
-  /* Kicken som står framme görs klar i förväg, när sidan inte har annat för
-     sig, så att den spelar direkt vid ett tryck. */
-  const lugnt = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 50);
-  const vantar = [];
-  function forbered(id){
-    if (klara[id] || vantar.includes(id)) return;
-    vantar.push(id);
-    if (vantar.length === 1) lugnt(steg);
-  }
-  function steg(){
-    const id = vantar[0];
-    if (!klara[id]) nasta(id);
-    if (!klara[id] && paborjade[id].n === 2) meddela();
-    if (klara[id]) vantar.shift();
-    if (vantar.length) lugnt(steg);
+  /* Kicken som står framme hämtas när labbet närmar sig skärmen, så att den
+     spelar direkt vid ett tryck. Aldrig för den som sparar på surfen. */
+  const spar = () => !!(navigator.connection && navigator.connection.saveData);
+  const forbered = id => { if (!spar()) hamta(id).catch(() => {}); };
+  function narDenSyns(e, f){
+    if (!('IntersectionObserver' in window)) return;
+    const o = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting)){ o.disconnect(); f(); } }, { rootMargin: '300px 0px' });
+    o.observe(e);
   }
 
   /* av är labbet eller knappen som startade ljudet, så att bara den visar
      Stoppa. Alla andra får veta när något ändras. */
-  let ctx = null, kalla = null, styrka = null, startad = 0, spelar = null;
+  let ctx = null, kalla = null, styrka = null, startad = 0, spelar = null, fel = null;
   const lyssnare = [];
   const meddela = () => lyssnare.forEach(f => f());
   function tysta(){
     if (kalla){ const k = kalla; kalla = null; k.onended = null; try { k.stop(); } catch(e){} }
     if (spelar){ spelar = null; meddela(); }
   }
-  /* Måste köras direkt i trycket, annars vägrar telefonen spela. */
+  /* Ljudet måste väckas direkt i trycket, annars vägrar telefonen spela.
+     Själva kicken får komma en stund senare, när filen är hämtad. */
   function spela(id, av){
     const A = window.AudioContext || window.webkitAudioContext;
     if (!A) return false;
     tysta();
-    if (!ctx){ ctx = new A(); styrka = ctx.createGain(); styrka.gain.value = .55; styrka.connect(ctx.destination); }
-    if (ctx.state !== 'running') ctx.resume();
-    const g = gor(id), buf = ctx.createBuffer(1, g.d.length, SR);
-    buf.getChannelData(0).set(g.d);
-    kalla = ctx.createBufferSource();
-    kalla.buffer = buf;
-    kalla.connect(styrka);
-    startad = ctx.currentTime + .03;
-    kalla.start(startad);
-    spelar = { id, av };
-    kalla.onended = () => { kalla = null; spelar = null; meddela(); };
+    if (!ctx){
+      ctx = new A(); styrka = ctx.createGain(); styrka.gain.value = .7; styrka.connect(ctx.destination);
+      const tyst = ctx.createBufferSource(); tyst.buffer = ctx.createBuffer(1, 1, ctx.sampleRate); tyst.connect(ctx.destination); tyst.start(0);
+    }
+    const vaken = ctx.state === 'running' ? null : ctx.resume(), min = spelar = { id, av };
+    fel = null; startad = Infinity;
+    Promise.all([avkoda(ctx, id), vaken]).then(([g]) => {
+      if (spelar !== min) return;
+      kalla = ctx.createBufferSource();
+      kalla.buffer = g.buf;
+      kalla.connect(styrka);
+      startad = ctx.currentTime + .03;
+      kalla.start(startad, g.fran, g.b * SLAG);
+      kalla.onended = () => { kalla = null; spelar = null; meddela(); };
+    }, () => { if (spelar === min){ spelar = null; fel = av; meddela(); } });
     meddela();
     return true;
   }
 
   /* ---------- Vågen ---------- */
 
-  /* Ett slag, uppritat som det ser ut i ett ljudprogram. Bara det andra
-     slaget, så att filtren hunnit svänga in. */
-  function vag(c, g, fram, farg, dov){
-    const b = c.canvas.width, h = c.canvas.height, s = b / c.canvas.clientWidth || 1, mitt = h / 2;
+  const TECKEN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  /* Ett slag, uppritat som det ser ut i ett ljudprogram. */
+  function vag(c, v, fram, farg, dov){
+    const b = c.canvas.width, h = c.canvas.height, s = b / c.canvas.clientWidth || 1, mitt = h / 2, n = v.length / 2;
     const steg = Math.max(2, Math.round(3 * s)), lucka = Math.max(1, Math.round(1 * s));
     c.clearRect(0, 0, b, h);
-    let topp = 0;
-    for (let i = g.per; i < g.per * 2; i++) topp = Math.max(topp, Math.abs(g.d[i]));
     for (let x = 0; x < b; x += steg + lucka){
-      const a = g.per + Math.floor(x / b * g.per), e = Math.min(g.per * 2, g.per + Math.ceil((x + steg) / b * g.per));
-      let lo = 0, hi = 0;
-      for (let i = a; i < e; i++){ const y = g.d[i]; if (y < lo) lo = y; if (y > hi) hi = y; }
-      const y0 = mitt - hi / topp * mitt * .96, y1 = mitt - lo / topp * mitt * .96;
+      const a = Math.floor(x / b * n), e = Math.min(n, Math.max(a + 1, Math.ceil((x + steg) / b * n)));
+      let hi = 0, lo = 0;
+      for (let i = a; i < e; i++){ hi = Math.max(hi, TECKEN.indexOf(v[i * 2])); lo = Math.max(lo, TECKEN.indexOf(v[i * 2 + 1])); }
+      const y0 = mitt - hi / 63 * mitt * .96, y1 = mitt + lo / 63 * mitt * .96;
       c.fillStyle = fram == null || x / b <= fram ? farg : dov;
       c.fillRect(x, y0, steg, Math.max(2 * s, y1 - y0));
     }
@@ -258,6 +157,7 @@
   const RO = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return true; } })();
   const IKON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
   const STOPP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6z"/></svg>';
+  const FEL = 'Ljudet gick inte att hämta. Kolla nätet och tryck igen.';
   let nr = 0;
 
   function labb(rot){
@@ -283,15 +183,17 @@
     function rita(fram){
       const s = Math.min(2, devicePixelRatio || 1), b = Math.round(tavla.clientWidth * s), h = Math.round(tavla.clientHeight * s);
       if (!b || !h) return;
-      const g = tillVagen(nu);
-      if (!g){ forbered(nu); return; }
       if (tavla.width !== b || tavla.height !== h){ tavla.width = b; tavla.height = h; }
-      vag(c, g, fram, farg('--g'), farg('--dis'));
+      vag(c, KICKAR[nu].vag, fram, farg('--g'), farg('--dis'));
     }
     function knappen(){
       const pa = later();
       knapp.innerHTML = (pa ? STOPP : IKON) + (pa ? 'Stoppa' : 'Hör kicken');
       rot.classList.toggle('later', pa);
+    }
+    function texten(){
+      const o = KICKAR[nu], t = '<b>' + o.namn + '</b> ' + (fel === rot ? FEL : o.text), e = $('.labb-text');
+      if (e.dataset.nu !== t){ e.dataset.nu = t; e.innerHTML = t; }
     }
     function visa(k){
       nu = k;
@@ -299,7 +201,7 @@
       rot.style.setProperty('--g', 'var(--' + o.genre + ')');
       rot.style.setProperty('--takt', (60 / o.bpm).toFixed(3) + 's');
       rot.querySelectorAll('[data-kick]').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.kick === k)));
-      $('.labb-text').innerHTML = '<b>' + o.namn + '</b> ' + o.text;
+      texten();
       $('.labb-delar').innerHTML = o.delar.map(([a, e, n]) => '<span style="left:' + a * 100 + '%;width:' + (e - a) * 100 + '%">' + n + '</span>').join('');
       if (window.hardlistDans) window.hardlistDans.byt(dans, { dans: o.dans, genre: o.genre, bpm: o.bpm });
       rita();
@@ -309,13 +211,15 @@
     function folj(){
       ram = 0;
       if (!later()) return rita();
-      const t = (ctx.currentTime - startad) / gor(nu).b;
-      rita(RO || t < 0 ? null : t % 1);
+      const t = (ctx.currentTime - startad) * KICKAR[nu].bpm / 60;
+      rita(RO || !(t >= 0) ? null : t % 1);
       ram = requestAnimationFrame(folj);
     }
     function pa(k){
       if (k !== nu) visa(k);
       if (spela(nu, rot) && !ram) folj();
+      /* Den som provat en vill oftast höra nästa också. */
+      hamta(k).then(() => val.forEach(forbered), () => {});
     }
     rot.addEventListener('click', e => {
       const b = e.target.closest('[data-kick]');
@@ -326,15 +230,17 @@
     });
     if ('ResizeObserver' in window) new ResizeObserver(() => rita()).observe(tavla);
     if (window.hardlistDans) window.hardlistDans.satt(rot);
-    lyssnare.push(() => { knappen(); if (!later()) rita(); });
+    lyssnare.push(() => { knappen(); texten(); if (!later()) rita(); });
     visa(nu);
+    narDenSyns(rot, () => forbered(nu));
   }
 
   /* De ensamma knapparna. */
   function ensam(b){
     const text = b.textContent;
-    const visa = () => { const pa = !!spelar && spelar.av === b; b.innerHTML = (pa ? STOPP : IKON) + (pa ? 'Stoppa' : text); };
+    const visa = () => { const pa = !!spelar && spelar.av === b; b.innerHTML = (pa ? STOPP : IKON) + (pa ? 'Stoppa' : fel === b ? 'Försök igen' : text); };
     b.addEventListener('click', () => { if (spelar && spelar.av === b) tysta(); else spela(b.dataset.spelaKick, b); });
+    ['pointerenter', 'focus'].forEach(h => b.addEventListener(h, () => forbered(b.dataset.spelaKick), { once: true }));
     lyssnare.push(visa);
     visa();
   }
@@ -347,5 +253,5 @@
       document.querySelectorAll('[data-spela-kick]').forEach(ensam);
     });
   }
-  window.hardlistKick = { KICKAR, gor, slag, SR };
+  window.hardlistKick = { KICKAR, hamta, slag };
 })();
