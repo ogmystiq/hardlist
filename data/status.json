@@ -1,18 +1,35 @@
 {
-  "uppdaterad": "2026-12-24T05:13:54.257Z",
-  "artister": 303,
-  "cachade": 335,
-  "releaser": 31,
-  "medOmslag": 31,
-  "anrop": 111,
-  "albumAnrop": 0,
-  "albumIndex": 18,
+  "uppdaterad": "2026-12-25T03:08:55.223Z",
+  "huvudkorning": "2026-12-24",
+  "artister": 423,
+  "cachade": 353,
+  "releaser": 60,
+  "medOmslag": 60,
+  "anrop": 54,
+  "kvot": {
+    "sok": {
+      "start": "2026-12-25T03:08:32.177Z",
+      "anrop": 53,
+      "oppnar": null,
+      "grans": null,
+      "gransDag": null
+    },
+    "diskografi": {
+      "start": "2026-12-25T03:08:43.811Z",
+      "anrop": 1,
+      "oppnar": null,
+      "grans": null,
+      "gransDag": null
+    }
+  },
   "deezer": {
-    "hittade": 2,
-    "bekraftade": 0,
-    "avvisade": 2,
+    "hittade": 35,
+    "bekraftade": 29,
+    "avvisade": 6,
     "vantar": 0,
     "framtida": 0
   },
-  "avbrott": "KVOTEN ÄR SLUT för dygnet. Spotify ber oss vänta 24.0 timmar. Kör INTE igen förrän dess — varje försök är bortkastat. Kvoten delas av alla dina Development Mode-appar och nollställs av sig själv."
+  "sokvarv": null,
+  "rotation": null,
+  "avbrott": null
 }
