@@ -77,17 +77,16 @@
 /* Källraden står sist, efter listan, så att första släppet syns direkt. */
 .kalla{margin-top:20px}
 
-/* Dagen ligger kvar överst medan man rullar genom den. Datumet är stort,
-   för det är det man letar efter. */
+/* Datumet är stort, för det är det man letar efter. På dator ligger det kvar
+   överst medan man rullar genom dagen, se nedan. */
 .dag{display:flex;flex-direction:column;margin-top:28px}
 .dag-huvud{
-  position:sticky;top:0;z-index:2;
   display:flex;align-items:baseline;justify-content:space-between;gap:16px;
   padding:14px 0 8px;background:var(--bg);
 }
 .dag-huvud h2{font-stretch:72%;font-size:clamp(22px,6.8vw,36px);line-height:1.1;letter-spacing:-.005em}
 .dag-antal{flex:none;font-size:15px;font-weight:600;color:var(--text-2)}
-.kommande .dag-huvud{position:static;padding-top:0}
+.kommande .dag-huvud{padding-top:0}
 
 @media (min-width:860px){
   .kommande{margin-top:72px}
@@ -99,6 +98,13 @@
   .dag-huvud{align-items:flex-end;padding:20px 0 16px}
   .dag-huvud h2{font-stretch:104%;font-size:min(6vw,82px);line-height:1;letter-spacing:-.02em}
   .dag-antal{font-size:19px}
+}
+/* På mobil rullar datumet med. Det låg kvar överst där också, och täckte då
+   hela dagen just innan nästa började, så att den såg tom ut. Marginalen gör
+   att datumet på dator börjar rulla med medan dagens sista släpp ännu syns. */
+@media (hover:hover) and (min-width:860px){
+  .dag .dag-huvud{position:sticky;top:0;z-index:2;margin-bottom:150px}
+  .dag .dag-huvud + *{margin-top:-150px}
 }
 </style>
 <!-- Riggen ska finnas när sidan ritas första gången, så att den kan följa med
@@ -207,10 +213,8 @@
 
 <script src="/rader.js?v=2026-12-25"></script>
 <script src="/dans.js?v=2026-12-24"></script>
-<script src="/rigg.js?v=2026-12-24"></script>
+<script src="/rigg.js?v=2026-12-25"></script>
 <script>
-/* "Senaste sju dagarna" är idag och de sex dagarna före. */
-const VECKA = 6;
 const MANADER = ['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
 const VECKODAGAR = ['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'];
 const FREDAG = 5;
@@ -268,7 +272,7 @@ function ritaVecka(){
     releaser, status: riggStatus, vald: filter, fel: hamtningFel, laddar: hamtar, kompakt: true, valj
   });
   if (hamtningFel){ document.getElementById('veckaNot').hidden = true; return; }
-  const veckan = releaser.filter(r => { const n = dagarFran(r.date); return n >= -VECKA && n <= 0; });
+  const veckan = window.hardlistRigg.veckan(releaser);
 
   /* Bara när det faktiskt stämmer den här veckan: mer än hälften på en fredag. */
   const fredag = veckan.filter(r => lasDatum(r.date).getDay() === FREDAG).length;

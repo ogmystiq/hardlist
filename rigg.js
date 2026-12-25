@@ -16,22 +16,23 @@
    och när hämtningen misslyckats ritas inga nollor, bara felet. */
 (function(){
   /* "Senaste sju dagarna" är idag och de sex dagarna före, singlar och
-     album lika. Listans egna regler, där album syns i 30 dagar, gäller bara
-     listan. */
+     album lika. Har inget kommit idag än är det i stället de sju dagarna före
+     idag: annars tappade väggen hela förra fredagen vid midnatt, timmar innan
+     den nya fredagens släpp kommit. Listans egna regler, där album syns i 30
+     dagar, gäller bara listan. */
   const VECKA = 6;
   const ZON = 'Europe/Stockholm';
 
+  /* Skrivet så att ett släpp utan läsbart datum (NaN) inte räknas. */
+  function veckan(releaser){
+    const alla = releaser || [], slut = alla.some(r => dagarFran(r.date) === 0) ? 0 : -1;
+    return alla.filter(r => { const n = dagarFran(r.date); return n >= slut - VECKA && n <= slut; });
+  }
   function rakna(releaser){
     const antal = {};
     GENRER.forEach(g => { antal[g] = 0; });
-    let summa = 0;
-    (releaser || []).forEach(r => {
-      const n = dagarFran(r.date);
-      /* Skrivet så att ett släpp utan läsbart datum (NaN) inte räknas. */
-      if (!(n >= -VECKA && n <= 0)) return;
-      antal[normGenre(r.genre)]++;
-      summa++;
-    });
+    const lista = veckan(releaser), summa = lista.length;
+    lista.forEach(r => { antal[normGenre(r.genre)]++; });
     return { summa, antal };
   }
 
@@ -212,5 +213,5 @@
     } catch(e){ return null; }
   }
 
-  window.hardlistRigg = { rakna, rader, kolumner, markup, rita, uppdateradText, spara, sparad };
+  window.hardlistRigg = { veckan, rakna, rader, kolumner, markup, rita, uppdateradText, spara, sparad };
 })();

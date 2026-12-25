@@ -115,7 +115,9 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
   högtalare, en högtalare per släpp, i grupper efter genre, så att veckan går
   att räkna. På den dansar två stycken hakken. Väljer man en genre får hallen
   genrens ljus och dansarna genrens kläder. Den räknar veckans släpp, samma sju dagar som releasesidans "Senaste sju dagarna", och den
-  räkningen finns bara där. Ändra den aldrig på en sida för sig. Går
+  räkningen finns bara där. Ändra den aldrig på en sida för sig. Så länge inget
+  kommit idag räknas de sju dagarna före idag, annars försvann hela förra
+  fredagen vid midnatt innan den nya fredagens släpp hunnit komma. Går
   hämtningen inte visar riggen felet, aldrig nollor. Test:
   `node scripts/test-rigg.mjs`.
 - **Typsnitten ligger i `/typsnitt/`**, så att ingen sidvisning går till
@@ -333,6 +335,8 @@ längre. Det Jonte sagt, och som gäller:
   Webbläsaren minns vilka släpp som fanns vid förra besöket
   (`hardlist_releaser_sett`), och de nya får märket Ny. Det står på
   integritetssidan.
+- **Dagens rubrik på `/releaser/`** ligger kvar överst bara på dator. På mobil
+  täckte den hela dagen just innan nästa började, så att den såg tom ut.
 - **Publiken** är tre bilder som används som mask, så att färgen kommer från
   fältet. `--nasta-falt` på `.sidhuvud` är färgen på det som kommer under, så
   att främsta raden går ihop med nästa fält. Bilderna går ihop i sidled.
