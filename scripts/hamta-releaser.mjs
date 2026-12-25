@@ -942,14 +942,19 @@ function samlaIn(items, name, genre, typ, dagarBakat, alla) {
     };
     const omslag = omslagUrl(a);
     if (omslag) rel.omslag = omslag;
+    const sparad = sammaSkiva(rel, alla);
+    if (sparad && sparad.n !== nyckel(rel)) {
+      alla.delete(sparad.n);
+      Object.assign(sparad.x, { artist: rel.artist, title: rel.title });
+      alla.set(nyckel(rel), sparad.x);
+    }
     const fanns = alla.get(nyckel(rel));
     if (!fanns) {
       if (dubblett(rel, alla)) continue;
       alla.set(nyckel(rel), rel);
       nya++;
     }
-    /* Poster sparade före omslagen får sitt när skivan ses igen. Inget
-       annat i den sparade posten ändras. */
+    /* Poster sparade före omslagen får sitt när skivan ses igen. */
     else if (omslag && !fanns.omslag) fanns.omslag = omslag;
   }
   return nya;
@@ -1009,6 +1014,14 @@ function finnsRedan(r, alla) {
     if (normTitel(x.title) === nt && x.artist.split(' × ').some(n => namn.has(normNamn(n)))) return true;
   }
   return false;
+}
+
+/* Spotify kan byta artistnamnen på en skiva efter att vi sparat den. Då skiljer sig
+   nyckeln, och samma skiva hade lagts in en gång till. Adressen är alltid densamma. */
+function sammaSkiva(rel, alla) {
+  if (!rel.url) return null;
+  for (const [n, x] of alla) if (x.url === rel.url) return { n, x };
+  return null;
 }
 
 const artistLista = album => (album.artists || []).map(a => `${a.name} (${a.id})`).join(', ');
@@ -1176,9 +1189,17 @@ async function run() {
      gav flera dygn med nästan tom sajt medan rotationen hann varva. Enstaka
      felmatchningar försvinner när de blir äldre än sitt fönster. */
   const tidigare = await lasJson(REL_FIL, []);
+  /* Den nyaste av två lika ligger först i filen, så den första får stå kvar. */
+  const adresser = new Set();
+  let dubbletter = 0;
   const alla = new Map(
     (Array.isArray(tidigare) ? tidigare : [])
       .filter(r => relevant(r.date, fonster(r)))
+      .filter(r => {
+        if (!r.url || !adresser.has(r.url)) { adresser.add(r.url); return true; }
+        dubbletter++;
+        return false;
+      })
       .map(medGenreUrListan)
       .filter(Boolean)
       .map(r => [nyckel(r), r])
@@ -1333,7 +1354,7 @@ Bekräftelsen skulle kosta mellan ${kandidater.length} och ${kandidater.length +
 
   /* En lätt körning utan fynd skriver ingenting, annars hade varje kontroll
      blivit en commit och en ny publicering av sajten. */
-  if (!huvud && !sok.artister && !godkanda.length && !avvisade.length) {
+  if (!huvud && !sok.artister && !godkanda.length && !avvisade.length && !dubbletter) {
     console.log(`\nInget nytt sedan sist. ${anrop} Spotify-anrop, ${forbrukat()}s. Inga filer skrivna.`);
     return;
   }

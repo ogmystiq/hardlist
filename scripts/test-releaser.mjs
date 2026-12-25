@@ -166,6 +166,23 @@ async function ny(state = kanda(), extra = {}) {
   sant('rotationen fortsätter där den slutade', d.state.nextIndex === 148 % ARTISTS.length);
 }
 
+/* --- Spotify byter artistnamnen på en skiva som redan finns i listan --- */
+{
+  const skiva = artister => [{ titel: 'Omskriven', artister, datum: '2027-02-04', upc: '50', deezer: false }];
+  const rot = await ny();
+  await kor(rot, { nu: MORGON, skivor: skiva(['Zatox', 'Lucas']) });
+  const a = await kor(rot, { nu: NASTA, skivor: skiva(['Zatox', 'Flinke']) });
+  lika('samma skiva ligger en gång, med Spotifys nya namn', a.releaser.map(r => r.artist), ['Zatox × Flinke']);
+
+  const dubbel = artist => ({ artist, title: 'Omskriven', genre: 'hardstyle', bpm: 150, date: '2027-02-04', url: 'https://open.spotify.com/album/50', typ: 'single' });
+  const rot2 = await ny(kanda(), {
+    'releases.json': [dubbel('Zatox × Flinke'), dubbel('Zatox × Lucas')],
+    'status.json': { uppdaterad: '2027-02-05T05:13:00Z', huvudkorning: '2027-02-05' }
+  });
+  const b = await kor(rot2, { nu: MIDDAG, skivor: [] });
+  lika('en dubblett som redan ligger där städas bort i nästa körning', [b.skrev, b.releaser.map(r => r.artist)], [true, ['Zatox × Flinke']]);
+}
+
 /* --- Kvoter som tar slut --- */
 {
   const rot = await ny();
