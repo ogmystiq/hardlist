@@ -326,20 +326,28 @@ längre. Det Jonte sagt, och som gäller:
   - `rigg.js` hämtar granen och skylten, så att de finns kvar när riggen ritas
     om. Ändras `tema.js`: byt datumet i `?v=` i alla sidor.
   - Felsidan laddar aldrig temat.
-- **Kicklabbet** (`kick.js`) har nio kickar: euphoric, reverse bass, raw,
-  uptempo, zaag, slowtempo, krach, hardcore och frenchcore. De är våra egna,
+- **Kicklabbet** (`kick.js`) har tretton kickar: euphoric, reverse bass, raw,
+  PVC, uptempo, zaag, mikro, slowtempo, krach, hardcore, terror, speedcore och
+  frenchcore. De är våra egna,
   inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
   ensam knapp `<button data-spela-kick="raw">`. Att veta:
   - Jonte har godkänt euphoric, raw, uptempo, zaag, hardcore och frenchcore
-    (december 2026), efter mycket arbete mot riktiga låtar. Byt dem aldrig utan
-    att han fått höra den nya i en låt, med melodi och dropp. Euphoric ska ha
-    ett tungt, runt dunk och ingen ljus kick. Reverse bass, slowtempo och krach
-    är nyare och har han inte sagt något om än.
+    (december 2026, hardcore i sin andra version), efter mycket arbete mot
+    riktiga låtar. Byt dem aldrig utan att han fått höra den nya i en låt, med
+    melodi och dropp. Euphoric ska ha ett tungt, runt dunk och ingen ljus kick.
+    Reverse bass, slowtempo, krach, PVC, mikro, terror och speedcore är nyare
+    och har han inte sagt något om än.
+  - PVC är en enda ihålig ton utan bas som stängs tvärt, inte ett surr av toner.
+    Mikron är en vass smäll och sedan ett surr som ligger kvar i flera slag, inte
+    en kick per slag. Så är de i riktiga låtar, och de första versionerna var fel.
+  - Över 200 slag i minuten fylls vågen på två slag, annars blinkar den för fort.
+  - Namnen under vågen flyttas in av `delarna()` när de annars hade kapats av
+    skärmen på mobil. Prova varje kick på 320 px när en text ändras.
   - `vag` i `kick.js` är vågen av andra slaget i filen, uträknad ur ljudet.
     Byts en fil måste den räknas om, och datumet i `LJUD` bytas.
-  - Slowtempo och krach är grenar av uptempo och har uptempos färg. De är
-    aldrig egna genrer i kalendern, databasen eller badgesen.
+  - Slowtempo, krach och mikro är grenar av uptempo och har uptempos färg, terror
+    och speedcore är hardcore och PVC är raw. De är aldrig egna genrer i kalendern, databasen eller badgesen.
 - **Releaserna:** den senaste dagens släpp visas som skivor med stora omslag
   (`skiva` i `rader.js`), högst sex, resten som rader. Omslaget är alltid helt
   och obeskuret och har aldrig något ovanpå sig, det är Spotifys villkor.

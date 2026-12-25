@@ -34,7 +34,7 @@
 
 <link rel="preload" href="/typsnitt/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=2026-12-24">
+<link rel="stylesheet" href="/stil.css?v=2026-12-25">
 <script src="/scen.js?v=2026-12-24"></script>
 <script src="/tema.js?v=2026-12-24"></script>
 <style>
@@ -64,7 +64,7 @@
 .st-band b{font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:20px;line-height:1.1}
 .st-band span{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .st-band i{grid-column:1 / -1;height:26px;background:var(--yta);position:relative}
-.st-band i::before{content:"";position:absolute;inset:0 auto 0 calc((var(--fran) - 90) / 1.8 * 1%);width:calc((var(--till) - var(--fran)) / 1.8 * 1%);background:var(--g);transform-origin:0 50%}
+.st-band i::before{content:"";position:absolute;inset:0 auto 0 calc((var(--fran) - 90) / 3.1 * 1%);width:calc((var(--till) - var(--fran)) / 3.1 * 1%);background:var(--g);transform-origin:0 50%}
 @media (hover:hover) and (min-width:860px){@supports (animation-timeline:view()){
   .st-band i::before{animation:st-dra linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
 }}
@@ -119,6 +119,7 @@
 .zaag-sidor h3{font-stretch:112%;font-weight:900;font-size:clamp(27px,7.6vw,46px);line-height:1.04}
 .zaag-sidor p{margin:14px 0 0;max-width:52ch;font-size:17px;line-height:1.5;font-weight:550}
 .zaag-sidor .kick-knapp{margin-top:20px}
+.st-knappar{display:flex;flex-wrap:wrap;gap:8px}
 .zaag-sidor ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:16px}
 .zaag-sidor li{font-size:17px;line-height:1.5;font-weight:550}
 .zaag-sidor li b{display:block;font-family:var(--rubrik);font-stretch:92%;font-weight:900;font-size:21px;line-height:1.2}
@@ -198,7 +199,7 @@
 <main class="sida" id="innehall">
   <div class="sidhuvud utan-publik st-huvud">
     <h1 style="--tecken:11.4">Hör<br>skillnaden.</h1>
-    <p class="ingress">Fem stilar och nio kickar, varav en låter som en såg. Tryck på en dansare för att börja där.</p>
+    <p class="ingress">Fem stilar och tretton kickar, varav en låter som en såg och en som en mikro. Tryck på en dansare för att börja där.</p>
     <nav class="st-rad" aria-label="Stilarna">
       <a class="st-dansare g-hardstyle" href="#hardstyle"><canvas class="dans" aria-hidden="true" data-dans="hakken" data-genre="hardstyle" data-klader="A" data-fas="0" data-vand="0" data-hojd="1.13"></canvas><span class="st-namn">Hardstyle</span></a>
       <a class="st-dansare g-raw" href="#raw"><canvas class="dans" aria-hidden="true" data-dans="reverse" data-genre="raw" data-klader="B" data-fas="0" data-vand="0" data-hojd="1.13"></canvas><span class="st-namn">Raw</span></a>
@@ -225,7 +226,8 @@
         <li class="st-band g-hardcore" style="--fran:165;--till:180"><b>Hardcore</b><span>165–180</span><i></i></li>
         <li class="st-band g-frenchcore" style="--fran:180;--till:220"><b>Frenchcore</b><span>180–220</span><i></i></li>
         <li class="st-band g-uptempo" style="--fran:180;--till:230"><b>Uptempo</b><span>180–230</span><i></i></li>
-        <li class="st-band g-hardcore" style="--fran:250;--till:270"><b>Terror</b><span>250 +</span><i></i></li>
+        <li class="st-band g-hardcore" style="--fran:200;--till:300"><b>Terror</b><span>200–300</span><i></i></li>
+        <li class="st-band g-hardcore" style="--fran:300;--till:400"><b>Speedcore</b><span>300 +</span><i></i></li>
     </ul>
     <p class="st-not">Ungefärliga spann. Källorna är inte helt överens, och det finns alltid låtar som går utanför.</p>
   </section>
@@ -270,7 +272,7 @@
           <div><dt>Publiken</dt><dd>Knuten näve och hela kroppen i kicken.</dd></div>
         </dl>
         <p>Raw, eller rawstyle, kom runt 2010 som ett svar på att hardstylen blivit mjukare. Producenterna gick tillbaka till det mörka och lade tiden på kicken i stället för på refrängen.</p>
-        <p>Den hårdaste änden kallas <strong>xtra raw</strong>. Därifrån kommer PVC-kicken, som låter ihåligt, ungefär som att slå på ett plaströr.</p>
+        <p>Den hårdaste änden kallas <strong>xtra raw</strong>. Därifrån kommer <a href="#pvc">PVC-kicken</a>, som låter som ett slag på ett plaströr.</p>
         <h3>Börja med</h3>
         <ul class="st-lyssna">
           <li><b>Living For The Moment</b>Ran-D</li>
@@ -311,13 +313,20 @@
       <div class="st-text">
         <p class="st-led">Äldst av alla. Utan Rotterdam hade inget av det andra funnits.</p>
         <dl class="st-fakta">
-          <div><dt>Tempo</dt><dd>165 till 180. Terror, den extrema änden, börjar runt 250.</dd></div>
-          <div><dt>Kicken</dt><dd>En trummaskin som körts så hårt att den spricker.</dd></div>
+          <div><dt>Tempo</dt><dd>165 till 180. Terror och speedcore går mycket fortare.</dd></div>
+          <div><dt>Kicken</dt><dd>En trummaskin som körts så hårt att den spricker. Tonen faller rakt ner i basen.</dd></div>
           <div><dt>Melodin</dt><dd>Från ingen alls till stora mörka teman.</dd></div>
           <div><dt>Publiken</dt><dd>Hakken, i trettio år.</dd></div>
         </dl>
         <p>Hardcore, eller <strong>gabber</strong>, föddes i Rotterdam i början av 90-talet som ett svar på den mjukare housen i Amsterdam. Gabber är slang för kompis. Rotterdam Records startade 1992, och första skivan var Euromasters som frågade var Amsterdam ligger.</p>
-        <p>Mycket har vuxit ur hardcoren: uptempo, <a href="#frenchcore">frenchcore</a> och <strong>terror</strong>, där slagen kommer så tätt att de nästan flyter ihop.</p>
+        <p>Mycket har vuxit ur hardcoren: uptempo, <a href="#frenchcore">frenchcore</a> och de extrema grenarna här under.</p>
+        <h3 id="speedcore">Ännu snabbare</h3>
+        <p><strong>Terror</strong> ligger på ungefär 200 till 300 slag i minuten, med en grövre kick och nästan ingen melodi. Drokz och Noisekick är två namn att börja med.</p>
+        <p><strong>Speedcore</strong> tar vid runt 300. Kicken hinner inte få någon svans, bara falla i ton innan nästa slår till. Lyssna på M1DY. Över 1&nbsp;000 heter det <strong>extratone</strong>, och då kommer kickarna så tätt att örat hör en ton i stället för slag.</p>
+        <div class="st-knappar">
+          <button class="knapp kick-knapp" type="button" data-spela-kick="terror">Hör terror</button>
+          <button class="knapp kick-knapp" type="button" data-spela-kick="speedcore">Hör speedcore</button>
+        </div>
         <h3>Börja med</h3>
         <ul class="st-lyssna">
           <li><b>Amsterdam waar lech dat dan?</b>Euromasters, 1992</li>
@@ -410,10 +419,29 @@
         </ul>
       </div>
     </div>
-    <div class="zaag-text">
-      <div>
-        <h3>Mikrovågskickar</h3>
-        <p>Gällare och med hårdare anslag. Invaderz, ALBINO och Equal2. Fans har tagit med riktiga mikrovågsugnar till spelningarna.</p>
+    <div class="zaag-sidor">
+      <div id="mikro">
+        <h3>Mikro</h3>
+        <p>Mikrovågskicken börjar med en vass, skärande smäll. Sedan ligger ett surr kvar i flera slag och sväller långsamt, som en mikro som går. Fans har tagit med riktiga mikrovågsugnar till spelningarna.</p>
+        <p>Leta efter Invaderz, ALBINO, EQUAL2, Opgekonkerd och Cyber Gunz.</p>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="mikro">Hör kicken</button>
+        <ul>
+          <li><b>EARTHQUAKE</b>Invaderz, 2023</li>
+          <li><b>TURN ON THE MICROWAVE</b>Opgekonkerd, EQUAL2 &amp; Invaderz, 2025</li>
+          <li><b>One Kiss</b>Cyber Gunz, 2024</li>
+        </ul>
+      </div>
+      <div id="pvc">
+        <h3>PVC</h3>
+        <p>Plaströret. Smällen är en enda ihålig ton utan bas, som om någon slår på ett rör. Sedan stängs den tvärt och basen tar över. Byter tonen för varje slag blir det en melodi.</p>
+        <p>Den hör hemma i xtra raw. Leta efter Dual Damage, Fraw och The Straikerz.</p>
+        <button class="knapp kick-knapp" type="button" data-spela-kick="pvc">Hör kicken</button>
+        <ul>
+          <li><b>Blades</b>Dual Damage, 2023</li>
+          <li><b>Hiding</b>Dual Damage, 2023</li>
+          <li><b>Check This Out</b>The Straikerz, 2023</li>
+          <li><b>BASS IS KICKING</b>Fraw, 2023</li>
+        </ul>
       </div>
     </div>
     <div>
@@ -454,6 +482,8 @@
       <li><a href="https://producerdocs.com/docs/kuenstler/szenen/deutscher-krach" target="_blank" rel="noopener">Deutscher Krach, ProducerDocs</a></li>
       <li><a href="https://hardmusic-culture.com/glossaire" target="_blank" rel="noopener">Ordlista över kickar och stilar, Hard Music Culture</a></li>
       <li><a href="https://designmuseum.nl/en/verdieping-item/from-the-exhibition-gabber/" target="_blank" rel="noopener">Utställningen om gabber, Design Museum Den Bosch</a></li>
+      <li><a href="https://www.hardcultr.com/guides/hardcore-explained/" target="_blank" rel="noopener">Hardcore, terror och speedcore, Hardcultr</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Speedcore" target="_blank" rel="noopener">Speedcore och extratone, Wikipedia</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Hardstyle" target="_blank" rel="noopener">Hardstyle, Wikipedia</a></li>
     </ul>
     <p class="st-not">Dansarna på den här sidan dansar hakken. De går i ungefär 150 slag i minuten, även i de snabbare stilarna, så att det går att följa fötterna.</p>
@@ -502,7 +532,7 @@
 </footer>
 
 <script src="/dans.js?v=2026-12-24" defer></script>
-<script src="/kick.js?v=2026-12-25c" defer></script>
+<script src="/kick.js?v=2026-12-25d" defer></script>
 <script src="/ram.js" defer></script>
 <script src="/inloggning.js" defer></script>
 <script data-goatcounter="https://hardlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
