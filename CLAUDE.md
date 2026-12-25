@@ -333,9 +333,13 @@ längre. Det Jonte sagt, och som gäller:
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
   ensam knapp `<button data-spela-kick="raw">`. Att veta:
   - Jonte har godkänt euphoric, raw, uptempo, zaag, hardcore och frenchcore
-    (december 2026, hardcore i sin andra version), efter mycket arbete mot
-    riktiga låtar. Byt dem aldrig utan att han fått höra den nya i en låt, med
+    (december 2026, hardcore i sin andra version och uptempo i den helt nya från
+    juldagen), efter mycket arbete mot riktiga låtar. Byt dem aldrig utan att han fått höra den nya i en låt, med
     melodi och dropp. Euphoric ska ha ett tungt, runt dunk och ingen ljus kick.
+    Uptempo ska ha en ljus ton i början av kicken, men aldrig över ungefär
+    470 Hz, och det vassa dämpas efter disten, annars piper den. Inget brus och
+    inget svep runt kicken. Filen är fyra slag av den ena kicken och fyra av den
+    andra, som i låtarna.
     Reverse bass, slowtempo, krach, PVC, mikro, terror och speedcore är nyare
     och har han inte sagt något om än.
   - PVC är en enda ihålig ton utan bas som stängs tvärt, inte ett surr av toner.
