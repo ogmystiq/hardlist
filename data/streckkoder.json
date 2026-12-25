@@ -760,6 +760,55 @@
       "spotify": "https://open.spotify.com/album/1PMvkSBXUmyOgxSkbTZ1Vt",
       "kollad": "2026-12-25",
       "dagar": 30
+    },
+    "9008798795826": {
+      "titel": "Bobbycar",
+      "datum": "2026-12-25",
+      "spotify": "https://open.spotify.com/album/51akRST1yLjcO39jTMbmH8",
+      "kollad": "2026-12-25",
+      "dagar": 14
+    },
+    "5054290466300": {
+      "titel": "OPPA",
+      "datum": "2026-12-25",
+      "spotify": "https://open.spotify.com/album/0TWznn4clAK8zmUIRILzVR",
+      "kollad": "2026-12-25",
+      "dagar": 14
+    },
+    "722000151802": {
+      "titel": "Gasolina",
+      "datum": "2026-12-25",
+      "spotify": "https://open.spotify.com/album/0Zzzu4vC3PyhKMAnnFfj1A",
+      "kollad": "2026-12-25",
+      "dagar": 14
+    },
+    "5064158697197": {
+      "titel": "Bass Drop",
+      "datum": "2026-12-25",
+      "spotify": "https://open.spotify.com/album/15tRQdWcYq1ZueVcKMS0bU",
+      "kollad": "2026-12-25",
+      "dagar": 14
+    },
+    "3701771128371": {
+      "titel": "HardKore",
+      "datum": "2026-12-25",
+      "spotify": "https://open.spotify.com/album/57YdumkRTpbSf4tHzCR7Sh",
+      "kollad": "2026-12-25",
+      "dagar": 14
+    },
+    "722131880107": {
+      "titel": "DARK NOIZE EP",
+      "datum": "2026-12-25",
+      "spotify": "https://open.spotify.com/album/6X9ZwzMdN9vU5VGX1UX5jK",
+      "kollad": "2026-12-25",
+      "dagar": 30
+    },
+    "1200220628889": {
+      "titel": "The Nights",
+      "datum": "2026-12-25",
+      "spotify": "https://open.spotify.com/album/3DskuntdKnW7Phf3vdKLRO",
+      "kollad": "2026-12-25",
+      "dagar": 14
     }
   },
   "avvisade": {
@@ -1481,6 +1530,24 @@
       ],
       "datum": "2026-12-14",
       "skal": "UPC-träff med fel artist: Maddog (70IPAdi2wxdlzKzMAbpxM1)",
+      "kollad": "2026-12-25"
+    },
+    "7799192106388": {
+      "titel": "CON OLOR A MONTE",
+      "fran": [
+        "Max Alexander"
+      ],
+      "datum": "2026-12-25",
+      "skal": "UPC-träff med fel artist: Max Alexander (1EemyVHIyWryGowHeBWbTC)",
+      "kollad": "2026-12-25"
+    },
+    "759169433364": {
+      "titel": "Ela Gosta de Dinheiro",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-25",
+      "skal": "UPC-träff med fel artist: Mc Staff (3awueWqdp1OZudPelsEIgx), DJ FÊNIX (00vNTeG1u4rqCj7trYCQuG)",
       "kollad": "2026-12-25"
     }
   }

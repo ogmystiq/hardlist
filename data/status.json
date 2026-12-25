@@ -1,35 +1,46 @@
 {
-  "uppdaterad": "2026-12-25T03:08:55.223Z",
-  "huvudkorning": "2026-12-24",
+  "uppdaterad": "2026-12-25T05:18:14.824Z",
+  "huvudkorning": "2026-12-25",
   "artister": 423,
-  "cachade": 353,
-  "releaser": 60,
-  "medOmslag": 60,
-  "anrop": 54,
+  "cachade": 418,
+  "releaser": 72,
+  "medOmslag": 72,
+  "anrop": 580,
   "kvot": {
     "sok": {
       "start": "2026-12-25T03:08:32.177Z",
-      "anrop": 53,
+      "anrop": 540,
       "oppnar": null,
       "grans": null,
       "gransDag": null
     },
     "diskografi": {
       "start": "2026-12-25T03:08:43.811Z",
-      "anrop": 1,
+      "anrop": 94,
       "oppnar": null,
       "grans": null,
       "gransDag": null
     }
   },
   "deezer": {
-    "hittade": 35,
-    "bekraftade": 29,
-    "avvisade": 6,
+    "hittade": 9,
+    "bekraftade": 7,
+    "avvisade": 2,
     "vantar": 0,
     "framtida": 0
   },
-  "sokvarv": null,
-  "rotation": null,
-  "avbrott": null
+  "sokvarv": {
+    "artister": 415,
+    "medSvar": 156,
+    "nya": 3,
+    "filter": "tag:new",
+    "stopp": "Dygnets anrop för sökningarna är slut (540).",
+    "kvar": 8
+  },
+  "rotation": {
+    "singlar": 74,
+    "album": 19,
+    "nya": 2
+  },
+  "avbrott": "Dygnets anrop för sökningarna är slut (540)."
 }
