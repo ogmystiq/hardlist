@@ -1,7 +1,7 @@
 {
   "name": "HARDLIST",
   "short_name": "HARDLIST",
-  "description": "Releaser, event och spel för den hårda scenen i Norden.",
+  "description": "Lär dig hakken, gissa låten och hitta nästa rave.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1C2C26",
@@ -9,17 +9,17 @@
   "lang": "sv-SE",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icon-192.png?v=2026-12-25",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-512.png?v=2026-12-25",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-512.png?v=2026-12-25",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

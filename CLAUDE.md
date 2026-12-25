@@ -124,7 +124,13 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
 - **Typsnitten ligger i `/typsnitt/`**, så att ingen sidvisning går till
   Google. Licenserna (SIL Open Font License) ligger bredvid.
 - **Delningsbilderna i `bilder/dela/` och ikonfilerna i roten ritas i
-  designen.** Ändra dem aldrig för hand. En ny sida får samma head-taggar som
+  designen.** Ändra dem aldrig för hand. Ikonen är loggans H, mörkt på mint med
+  raka hörn (på Jontes begäran, december 2026, den gamla var rosa). Mint syns i
+  både mörka och ljusa flikar, det gör inte gran. Byts en ikon: byt datumet i
+  `?v=` i alla sidor, annars ligger den gamla kvar i webbläsaren. Byts en
+  delningsbild: ge den ett nytt namn, annars visar Discord och andra den gamla.
+  `hem.png` finns kvar för länkar som redan delats, startsidan använder
+  `start.png`. En ny sida får samma head-taggar som
   de andra (titel, description, robots, og-taggarna, ikonlänkarna) och lånar
   en av de befintliga delningsbilderna tills Jonte fått en ny ritad.
   Kontrollskriptet larmar för titel över 60 tecken, description över 160 och
