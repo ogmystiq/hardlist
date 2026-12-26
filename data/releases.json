@@ -1,53 +1,13 @@
 [
   {
-    "artist": "Mr. Bassmeister",
-    "title": "Bobbycar",
-    "genre": "frenchcore",
-    "bpm": 200,
-    "date": "2026-12-25",
-    "url": "https://open.spotify.com/album/51akRST1yLjcO39jTMbmH8",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02c4192ddc209e7e49afc7f9f7"
-  },
-  {
-    "artist": "SCHLASS × Crusherz × Schlasherz",
-    "title": "OPPA",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-12-25",
-    "url": "https://open.spotify.com/album/0TWznn4clAK8zmUIRILzVR",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02fd6daed06cc7662bf8e55c8f"
-  },
-  {
-    "artist": "RAYZEN",
-    "title": "Gasolina",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-25",
-    "url": "https://open.spotify.com/album/0Zzzu4vC3PyhKMAnnFfj1A",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02d0cce85ebef69818b5fb4733"
-  },
-  {
-    "artist": "Loic D × Atomik Project",
-    "title": "Bass Drop",
+    "artist": "Aftershock × DJ Gollum × Refold × Shadow Legacy",
+    "title": "The Nights",
     "genre": "hardstyle",
     "bpm": 150,
     "date": "2026-12-25",
-    "url": "https://open.spotify.com/album/15tRQdWcYq1ZueVcKMS0bU",
+    "url": "https://open.spotify.com/album/3DskuntdKnW7Phf3vdKLRO",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e024dd8e17cc3014002e246b09a"
-  },
-  {
-    "artist": "LNY TNZ × Lockdown",
-    "title": "HardKore",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-12-25",
-    "url": "https://open.spotify.com/album/57YdumkRTpbSf4tHzCR7Sh",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e022c607267bfc9631047a670c4"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e020680138f003b3499b6517293"
   },
   {
     "artist": "The Dark Horror × F. Noize",
@@ -60,24 +20,54 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e02e50b8452b4fd4049edcef036"
   },
   {
-    "artist": "Aftershock × DJ Gollum × Refold × Shadow Legacy",
-    "title": "The Nights",
+    "artist": "LNY TNZ × Lockdown",
+    "title": "HardKore",
     "genre": "hardstyle",
     "bpm": 150,
     "date": "2026-12-25",
-    "url": "https://open.spotify.com/album/3DskuntdKnW7Phf3vdKLRO",
+    "url": "https://open.spotify.com/album/57YdumkRTpbSf4tHzCR7Sh",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e020680138f003b3499b6517293"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e022c607267bfc9631047a670c4"
   },
   {
-    "artist": "Dr Rude",
-    "title": "Limitless",
+    "artist": "Loic D × Atomik Project",
+    "title": "Bass Drop",
     "genre": "hardstyle",
     "bpm": 150,
-    "date": "2026-12-23",
-    "url": "https://open.spotify.com/album/2cUxIq5Gyof3V4QNJH7pFM",
-    "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02e64a21e2dc19cccd1a9739de"
+    "date": "2026-12-25",
+    "url": "https://open.spotify.com/album/15tRQdWcYq1ZueVcKMS0bU",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e024dd8e17cc3014002e246b09a"
+  },
+  {
+    "artist": "RAYZEN",
+    "title": "Gasolina",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-25",
+    "url": "https://open.spotify.com/album/0Zzzu4vC3PyhKMAnnFfj1A",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02d0cce85ebef69818b5fb4733"
+  },
+  {
+    "artist": "SCHLASS × Crusherz × Schlasherz",
+    "title": "OPPA",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-12-25",
+    "url": "https://open.spotify.com/album/0TWznn4clAK8zmUIRILzVR",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02fd6daed06cc7662bf8e55c8f"
+  },
+  {
+    "artist": "Mr. Bassmeister",
+    "title": "Bobbycar",
+    "genre": "frenchcore",
+    "bpm": 200,
+    "date": "2026-12-25",
+    "url": "https://open.spotify.com/album/51akRST1yLjcO39jTMbmH8",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02c4192ddc209e7e49afc7f9f7"
   },
   {
     "artist": "Paranoizer",
@@ -90,6 +80,16 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e02f89fbcf174e7beb09b0b8c65"
   },
   {
+    "artist": "Dr Rude",
+    "title": "Limitless",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-12-23",
+    "url": "https://open.spotify.com/album/2cUxIq5Gyof3V4QNJH7pFM",
+    "typ": "album",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02e64a21e2dc19cccd1a9739de"
+  },
+  {
     "artist": "The Dark Horror × Flinke Herrie",
     "title": "Massive Bass (Flinke Herrie Remix)",
     "genre": "hardcore",
@@ -98,266 +98,6 @@
     "url": "https://open.spotify.com/album/5M3fTE5uXL33iSqqO9hTQ4",
     "typ": "single",
     "omslag": "https://i.scdn.co/image/ab67616d00001e022132a0a46a2bb06768d4400b"
-  },
-  {
-    "artist": "Blutonium Boy × Eric Bazilian × Genetik",
-    "title": "Where Did I Go Wrong",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/4w0mYyOEIjLytyT45CNeUV",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0283acab1db351a73633a1526b"
-  },
-  {
-    "artist": "Activator × Pherato",
-    "title": "Oldschool Rave",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/2nqPK9nte3x9rXufWH4w3V",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e028eeb39f52a29e9e72b43a207"
-  },
-  {
-    "artist": "Bumloco",
-    "title": "helpme",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/6r3CMYFJEVqstdFtDmJa0a",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e029f93aa531c6e9188c6cc2a55"
-  },
-  {
-    "artist": "Reflexx",
-    "title": "X'PLOSION",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/5zGSC6AeUbiTJFCiQ2UH5j",
-    "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02a0070623f46925ecaf2ab5bb"
-  },
-  {
-    "artist": "Knitter&Fetze × Cyber Gunz",
-    "title": "RUSH",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/4yGhtO6EuNbbR1Kq6PU35L",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0257ee21b4298cfe7f84248dad"
-  },
-  {
-    "artist": "luvvtige",
-    "title": "JUST DANCE",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/6nrmYzOsPr8qNYKUW4pHuK",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0201b59def3f25ac7c86927753"
-  },
-  {
-    "artist": "ijgenweis × Amigo",
-    "title": "FASTLANE",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/55CWb607OF5Lh2Dt8fSjdg",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e020bb55afe9d49a3ee327b8801"
-  },
-  {
-    "artist": "The Viper × Korsakoff",
-    "title": "Temptation Evolved",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/1jf2KI3wS5jagnQSHFmFTr",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02154883984f2e8d2acefb8873"
-  },
-  {
-    "artist": "Unproven",
-    "title": "I Just Died In Your Arms",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/42Nf2nwWr18ojzJ0PHb6rY",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02622fec5cc8e824e8a3e1aac0"
-  },
-  {
-    "artist": "UNRAVELD × Bass Prototype",
-    "title": "F*ck Tomorrow",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/73oMAE4atPbb0jtUJotsLt",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02fc6a8e49b98092d679fe4d70"
-  },
-  {
-    "artist": "Vasto",
-    "title": "THE_PROTOCOL MINI ALBUM",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/0wpY6CcWkrPezHktaqYgPJ",
-    "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0211c6c6c6776d5854e84a6896"
-  },
-  {
-    "artist": "The Straikerz × Detailed × Damaxy",
-    "title": "Bastards",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/223N3ztwx1MA8zIuQXnSnr",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0281856f86856939737c1838d9"
-  },
-  {
-    "artist": "Samuel Moriero × Anderex",
-    "title": "TAKE AWAY THE PAIN",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/2MCX0AKNW4ladAvMH6jzWi",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02e9c40ef4c58edd365a44fb59"
-  },
-  {
-    "artist": "Miss M × DJS RECORDS",
-    "title": "Merry F*king Christmas",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/2P4G9R8s7NYmuJnKwyHXNZ",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02d2719ca4d70eb01d4542e8be"
-  },
-  {
-    "artist": "Crazy Twins × High Resistance",
-    "title": "Tsunami",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/35fBT0huwstBgkBYoKPw0B",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02463db6ac39898281f5ba4396"
-  },
-  {
-    "artist": "Loic D × Ronald-V × High Resistance",
-    "title": "Indian Rage (Radio Edit)",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/3izmjA2Q3oeTg27nLs4xYw",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02a5a78d667b580bed3ad1354b"
-  },
-  {
-    "artist": "The Sickest Squad",
-    "title": "LTBCYB",
-    "genre": "frenchcore",
-    "bpm": 200,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/20seGc9wh6qQcBi4Ghw5Gr",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0200279b31b354c06a4608c131"
-  },
-  {
-    "artist": "Hellsystem × DJ LX × Uproar Records",
-    "title": "Broken World",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/4a4hOhVTELXEEtQqYJ3W57",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e026b2f7627dfa23478538506ba"
-  },
-  {
-    "artist": "Unexist",
-    "title": "Destroy Conformity",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/3nglzOqUd0PMhmQ5lcfsHH",
-    "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02f7a0b1b29696b29f797c10d7"
-  },
-  {
-    "artist": "SLVL × So Juice",
-    "title": "Ambulance",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/6ZwNhq6cKAqxXt23IFF9Ge",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e026c183fc304e814cc643509c2"
-  },
-  {
-    "artist": "Serzo × Cryex × D-Charged",
-    "title": "Linge Culum",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/6L6s2QwtUbunJ5LVlRbKB5",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0209439d0ab8e8677081151f18"
-  },
-  {
-    "artist": "Showtek × SURAYA",
-    "title": "Make Me Dream",
-    "genre": "hardstyle",
-    "bpm": 150,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/0bCgD1nfKXj9hpTtsNMwhM",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02531c22816ab018adb6c94bbc"
-  },
-  {
-    "artist": "The Purge",
-    "title": "JUMP 4 JOY",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/5MR3xHwVM0hL0czfFu8n3U",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02956fad5383b158b7ab8995eb"
-  },
-  {
-    "artist": "Dr. Peacock",
-    "title": "10 Years Peacock In Concert (Live at Nexus Festival 2026)",
-    "genre": "frenchcore",
-    "bpm": 200,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/5xkPQAZTNKvDbAUq00YeHf",
-    "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02b80283f5a51fc4311405184f"
-  },
-  {
-    "artist": "Angerfist × Anime",
-    "title": "BIG BEAT BLASTER",
-    "genre": "hardcore",
-    "bpm": 190,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/2ijBTZANFjXSR4okf9Sr6S",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0281727fba62f33987c41811b0"
-  },
-  {
-    "artist": "Unresolved",
-    "title": "Thunder",
-    "genre": "raw",
-    "bpm": 155,
-    "date": "2026-12-18",
-    "url": "https://open.spotify.com/album/0RBDIrqAQZTEGML70UMFYP",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02f95af168572cb3fb2bb5faf2"
   },
   {
     "artist": "4444 OF A KIND × D-Block & S-te-Fan × Sub Zero Project",
@@ -370,54 +110,264 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e02bc47f57f3f5c94a711b161ba"
   },
   {
-    "artist": "Aversion × The Dark Horror",
-    "title": "PRIMETIME",
+    "artist": "Unresolved",
+    "title": "Thunder",
     "genre": "raw",
     "bpm": 155,
-    "date": "2026-12-17",
-    "url": "https://open.spotify.com/album/3Q79VVUjY4CLS1BzGsGEvx",
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/0RBDIrqAQZTEGML70UMFYP",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e0214b79a57b22a74b0d735be61"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02f95af168572cb3fb2bb5faf2"
   },
   {
-    "artist": "Never Surrender",
-    "title": "Poedersneeuw 9.0",
+    "artist": "Angerfist × Anime",
+    "title": "BIG BEAT BLASTER",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/2ijBTZANFjXSR4okf9Sr6S",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0281727fba62f33987c41811b0"
+  },
+  {
+    "artist": "Dr. Peacock",
+    "title": "10 Years Peacock In Concert (Live at Nexus Festival 2026)",
+    "genre": "frenchcore",
+    "bpm": 200,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/5xkPQAZTNKvDbAUq00YeHf",
+    "typ": "album",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02b80283f5a51fc4311405184f"
+  },
+  {
+    "artist": "The Purge",
+    "title": "JUMP 4 JOY",
     "genre": "raw",
     "bpm": 155,
-    "date": "2026-12-17",
-    "url": "https://open.spotify.com/album/5CkL0BhMYH0K8XgprZoFq6",
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/5MR3xHwVM0hL0czfFu8n3U",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e023bbafcd534f49735ee4da430"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02956fad5383b158b7ab8995eb"
   },
   {
-    "artist": "Dr Donk × ALBINO × Ricky West",
-    "title": "REVENGE OF THE NERDS",
+    "artist": "Showtek × SURAYA",
+    "title": "Make Me Dream",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/0bCgD1nfKXj9hpTtsNMwhM",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02531c22816ab018adb6c94bbc"
+  },
+  {
+    "artist": "Serzo × Cryex × D-Charged",
+    "title": "Linge Culum",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/6L6s2QwtUbunJ5LVlRbKB5",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0209439d0ab8e8677081151f18"
+  },
+  {
+    "artist": "SLVL × So Juice",
+    "title": "Ambulance",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/6ZwNhq6cKAqxXt23IFF9Ge",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e026c183fc304e814cc643509c2"
+  },
+  {
+    "artist": "Unexist",
+    "title": "Destroy Conformity",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/3nglzOqUd0PMhmQ5lcfsHH",
+    "typ": "album",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02f7a0b1b29696b29f797c10d7"
+  },
+  {
+    "artist": "Hellsystem × DJ LX × Uproar Records",
+    "title": "Broken World",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/4a4hOhVTELXEEtQqYJ3W57",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e026b2f7627dfa23478538506ba"
+  },
+  {
+    "artist": "The Sickest Squad",
+    "title": "LTBCYB",
+    "genre": "frenchcore",
+    "bpm": 200,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/20seGc9wh6qQcBi4Ghw5Gr",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0200279b31b354c06a4608c131"
+  },
+  {
+    "artist": "Loic D × Ronald-V × High Resistance",
+    "title": "Indian Rage (Radio Edit)",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/3izmjA2Q3oeTg27nLs4xYw",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02a5a78d667b580bed3ad1354b"
+  },
+  {
+    "artist": "Crazy Twins × High Resistance",
+    "title": "Tsunami",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/35fBT0huwstBgkBYoKPw0B",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02463db6ac39898281f5ba4396"
+  },
+  {
+    "artist": "Miss M × DJS RECORDS",
+    "title": "Merry F*king Christmas",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/2P4G9R8s7NYmuJnKwyHXNZ",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02d2719ca4d70eb01d4542e8be"
+  },
+  {
+    "artist": "Samuel Moriero × Anderex",
+    "title": "TAKE AWAY THE PAIN",
     "genre": "uptempo",
     "bpm": 200,
-    "date": "2026-12-17",
-    "url": "https://open.spotify.com/album/6TK9SSCcVg1ZpICsz11zWc",
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/2MCX0AKNW4ladAvMH6jzWi",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02e9c40ef4c58edd365a44fb59"
+  },
+  {
+    "artist": "The Straikerz × Detailed × Damaxy",
+    "title": "Bastards",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/223N3ztwx1MA8zIuQXnSnr",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0281856f86856939737c1838d9"
+  },
+  {
+    "artist": "Vasto",
+    "title": "THE_PROTOCOL MINI ALBUM",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/0wpY6CcWkrPezHktaqYgPJ",
     "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e027a651b0bf82ae510d33afde1"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0211c6c6c6776d5854e84a6896"
   },
   {
-    "artist": "Kronos",
-    "title": "BURN THIS SHIT DOWN",
+    "artist": "UNRAVELD × Bass Prototype",
+    "title": "F*ck Tomorrow",
     "genre": "raw",
     "bpm": 155,
-    "date": "2026-12-17",
-    "url": "https://open.spotify.com/album/7gqpMxN8NIuUnlENUsjEnE",
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/73oMAE4atPbb0jtUJotsLt",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e020151607afbf46f017682ceb0"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02fc6a8e49b98092d679fe4d70"
   },
   {
-    "artist": "Dual Damage",
-    "title": "Believe",
+    "artist": "Unproven",
+    "title": "I Just Died In Your Arms",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/42Nf2nwWr18ojzJ0PHb6rY",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02622fec5cc8e824e8a3e1aac0"
+  },
+  {
+    "artist": "The Viper × Korsakoff",
+    "title": "Temptation Evolved",
+    "genre": "hardcore",
+    "bpm": 190,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/1jf2KI3wS5jagnQSHFmFTr",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02154883984f2e8d2acefb8873"
+  },
+  {
+    "artist": "ijgenweis × Amigo",
+    "title": "FASTLANE",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/55CWb607OF5Lh2Dt8fSjdg",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e020bb55afe9d49a3ee327b8801"
+  },
+  {
+    "artist": "luvvtige",
+    "title": "JUST DANCE",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/6nrmYzOsPr8qNYKUW4pHuK",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0201b59def3f25ac7c86927753"
+  },
+  {
+    "artist": "Knitter&Fetze × Cyber Gunz",
+    "title": "RUSH",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/4yGhtO6EuNbbR1Kq6PU35L",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0257ee21b4298cfe7f84248dad"
+  },
+  {
+    "artist": "Reflexx",
+    "title": "X'PLOSION",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/5zGSC6AeUbiTJFCiQ2UH5j",
+    "typ": "album",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02a0070623f46925ecaf2ab5bb"
+  },
+  {
+    "artist": "Bumloco",
+    "title": "helpme",
     "genre": "raw",
     "bpm": 155,
-    "date": "2026-12-17",
-    "url": "https://open.spotify.com/album/6n1namopqxohyaAycbtuta",
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/6r3CMYFJEVqstdFtDmJa0a",
     "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e029f4fa43de4fcf3989000ca4e"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e029f93aa531c6e9188c6cc2a55"
+  },
+  {
+    "artist": "Activator × Pherato",
+    "title": "Oldschool Rave",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/2nqPK9nte3x9rXufWH4w3V",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e028eeb39f52a29e9e72b43a207"
+  },
+  {
+    "artist": "Blutonium Boy × Eric Bazilian × Genetik",
+    "title": "Where Did I Go Wrong",
+    "genre": "hardstyle",
+    "bpm": 150,
+    "date": "2026-12-18",
+    "url": "https://open.spotify.com/album/4w0mYyOEIjLytyT45CNeUV",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0283acab1db351a73633a1526b"
   },
   {
     "artist": "Vazooka",
@@ -430,6 +380,56 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e029a44a3fa4c9ea424cb9ebe54"
   },
   {
+    "artist": "Dual Damage",
+    "title": "Believe",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-17",
+    "url": "https://open.spotify.com/album/6n1namopqxohyaAycbtuta",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e029f4fa43de4fcf3989000ca4e"
+  },
+  {
+    "artist": "Kronos",
+    "title": "BURN THIS SHIT DOWN",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-17",
+    "url": "https://open.spotify.com/album/7gqpMxN8NIuUnlENUsjEnE",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e020151607afbf46f017682ceb0"
+  },
+  {
+    "artist": "Dr Donk × ALBINO × Ricky West",
+    "title": "REVENGE OF THE NERDS",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-12-17",
+    "url": "https://open.spotify.com/album/6TK9SSCcVg1ZpICsz11zWc",
+    "typ": "album",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e027a651b0bf82ae510d33afde1"
+  },
+  {
+    "artist": "Never Surrender",
+    "title": "Poedersneeuw 9.0",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-17",
+    "url": "https://open.spotify.com/album/5CkL0BhMYH0K8XgprZoFq6",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e023bbafcd534f49735ee4da430"
+  },
+  {
+    "artist": "Aversion × The Dark Horror",
+    "title": "PRIMETIME",
+    "genre": "raw",
+    "bpm": 155,
+    "date": "2026-12-17",
+    "url": "https://open.spotify.com/album/3Q79VVUjY4CLS1BzGsGEvx",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e0214b79a57b22a74b0d735be61"
+  },
+  {
     "artist": "Cardination × Mortis",
     "title": "HARD MUSIC",
     "genre": "raw",
@@ -440,16 +440,6 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e02447045da3fe83c25b9764b72"
   },
   {
-    "artist": "Maxtreme",
-    "title": "Rave with You",
-    "genre": "uptempo",
-    "bpm": 200,
-    "date": "2026-12-15",
-    "url": "https://open.spotify.com/album/5Rn8pqdFSwvLt75VSymh6n",
-    "typ": "single",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e02ceb1750b129cac714210828c"
-  },
-  {
     "artist": "NRKi",
     "title": "All I Want For Christmas Is UPTEMPO",
     "genre": "uptempo",
@@ -458,6 +448,16 @@
     "url": "https://open.spotify.com/album/2e5euhLvqz9yi73enubu12",
     "typ": "single",
     "omslag": "https://i.scdn.co/image/ab67616d00001e027edd76faead99598384220e1"
+  },
+  {
+    "artist": "Maxtreme",
+    "title": "Rave with You",
+    "genre": "uptempo",
+    "bpm": 200,
+    "date": "2026-12-15",
+    "url": "https://open.spotify.com/album/5Rn8pqdFSwvLt75VSymh6n",
+    "typ": "single",
+    "omslag": "https://i.scdn.co/image/ab67616d00001e02ceb1750b129cac714210828c"
   },
   {
     "artist": "D'ort",
@@ -480,14 +480,14 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e027ead74030022cf720ddd4f74"
   },
   {
-    "artist": "Brennan Heart",
-    "title": "Brennan Heart 25 Years",
-    "genre": "hardstyle",
-    "bpm": 150,
+    "artist": "Radical Redemption",
+    "title": "No Retaliation (Pt. 3: The Orchestra of Eternity)",
+    "genre": "raw",
+    "bpm": 155,
     "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/00mFmcCrM2DbGev4rSeD6e",
+    "url": "https://open.spotify.com/album/0NjAq580WT1mSdQBozuJrK",
     "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e021cf22a904dffd8c5f5ced982"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e021c402b9c6cb375d27c95aeba"
   },
   {
     "artist": "Radical Redemption",
@@ -500,14 +500,14 @@
     "omslag": "https://i.scdn.co/image/ab67616d00001e02062683883268401b3f22f8b1"
   },
   {
-    "artist": "Radical Redemption",
-    "title": "No Retaliation (Pt. 3: The Orchestra of Eternity)",
-    "genre": "raw",
-    "bpm": 155,
+    "artist": "Brennan Heart",
+    "title": "Brennan Heart 25 Years",
+    "genre": "hardstyle",
+    "bpm": 150,
     "date": "2026-11-27",
-    "url": "https://open.spotify.com/album/0NjAq580WT1mSdQBozuJrK",
+    "url": "https://open.spotify.com/album/00mFmcCrM2DbGev4rSeD6e",
     "typ": "album",
-    "omslag": "https://i.scdn.co/image/ab67616d00001e021c402b9c6cb375d27c95aeba"
+    "omslag": "https://i.scdn.co/image/ab67616d00001e021cf22a904dffd8c5f5ced982"
   },
   {
     "artist": "Antenora",
