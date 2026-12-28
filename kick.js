@@ -1,4 +1,4 @@
-/* Kicklabbet: tretton kickar som går att trycka på, höra och se.
+/* Kicklabbet: fjorton kickar som går att trycka på, höra och se.
 
    Ljuden är våra egna, byggda från grunden, inte samplingar och inte tagna ur
    någon låt. De ligger färdiga i /ljud/kick/, åtta slag per fil. Förut
@@ -16,7 +16,7 @@
 (function(){
   /* Byts en ljudfil: byt datumet här, så att ingen får det gamla ljudet med
      den nya vågen. */
-  const LJUD = id => '/ljud/kick/' + id + '.mp3?v=2026-12-25e';
+  const LJUD = id => '/ljud/kick/' + id + '.mp3?v=2026-12-28';
   const SLAG = 8;
 
   /* genre är färgen, bpm en vanlig takt för stilen och delar vad som syns i
@@ -36,12 +36,15 @@
     pvc: { namn: 'PVC', genre: 'raw', bpm: 160, dans: 'hakken', delar: [[0, .36, 'Röret'], [.4, 1, 'Basen']],
       text: 'Ett slag på ett plaströr, helt utan bas. Sedan stängs det tvärt och bara basen är kvar.',
       vag: '897-8958679666674x03231106032xy3233zx2t33z31t4zz13102422z4032yy2x40w13x520z100120z0402xzxyxzy1z2w1yzz0w200z00101zyw401yzx1wzy014y1211zy100yyz5w0xyw222zz02wzyz0x0103z221w1xzz41210yzu00wwzu0x202u2y1v2vywzu111vyqugoLVBEAAAAAJAWAhbf1A6A7A4Ar1A6A7A6A7a05A5A7A6A5ArTA0A4A6A7A7A4K27R9A6A7A7A9A4ApWA2A6A7A7A7A7A3Xv2P8A9A9A6A6A7A2GbtA5A7A8A7A7A6A7jm7E7A-A-A6A8A7A6NlwA4A8A7A7A7A5A7Yx2h7A9A9A9A8A7A5AfnA1A6A8A8A7A7A4Xz0Z7G8A-A-A7A-A5AziAyA4A6A8A9A7A7I7yf5d8A_A-A-A-A7F4DMxA4A5A9A8A7A5Q5jw6g-c-A-A9A8A8A6Gk0E5A7A9A9A6A6A6V54Z7A9A-I9A9A9A6MxtX2A6A8A9A8A7A7Y1029S-A-A9A9A8A8A3jQ2A6A7A9A8A9A8W4427R-A-A-A_G9ArAVCDC' },
-    uptempo: { namn: 'Vanlig uptempo', genre: 'uptempo', bpm: 200, dans: 'hakken', delar: [[0, .22, 'Smällen'], [.26, .5, 'Basen'], [.54, 1, 'Studsen']],
-      text: 'Uptempo utan såg: smäll, mörk bas och så studsar det ljusa tillbaka innan nästa slag.',
-      vag: 'iOZ__9c-9044Ab5X3l7N1qDX1gx-z9XLA9--A9-9DTC8_8f9_36A729a6m5J4A3r6bz8061Aa---C-A98-F8_8gAT9_5767W7A6n8K3n2b1Az_86a-1-RPD9_-F9A989c83v8A8A5A5A1AzAyAA7A9A9A8A7A6A4A3A0Ay9K9A9A9A8A6A5A3A0AzAKyA9A9A9A7A6A5A2A1At4w9A9A9A9A7A6A3A3A0ApnA9A9A9A8A7A6A3A2AzCu9A9A9A9A8A6A4A3A0AyAAzA9A9A8A7A6A4A2A0Aw9Z9A9A9A8A7A6A3A0AzAbvA9A9A8A7A6A5A2I1FpQ0-A9A9A_A8A6A3A3f3huaB9W9A8A8A1A4AyP4_0M1-d9O6R9M8A6A4A293EyuA9d9A9A8AzA4A4W3_2gBZ59N9M9A-Y7A6A2A292uc9c9A9A8A8A2A4A2_422K1-L9A8L8K8A5A2A263AssA-V9A7A8AzA4A3T78yb5_n_O8Q_A8V7B5A2g341tT9a9A9A8A3A2A4A2834VL1-K9A8P-U8A6A2A0-3nuYA9U9A8A8A0A4A1W3_wS3-l-M8P-V8A6C5A2y1F0oCvDmAV' },
-    zaag: { namn: 'Zaag', genre: 'uptempo', bpm: 190, dans: 'reverse', delar: [[0, .18, 'Smällen'], [.21, .43, 'Basen'], [.46, 1, 'Sågen']],
-      text: 'Uptempo med såg. Sågen maler, släpper fram basen ett ögonblick och slår på igen.',
-      vag: 'z9697959176Dr9i8656A5k2909j8x8687e5A3p5461x9H9V827t_697y5D5A4A7v6-79i9A9A8K729v-48646I6A4A5W628p69z9u9D8A6A5A3A1Jn0A4A4A1A0A1A1A0AuAMwA7A7A6A2A3A4A4A2Tq1A3A3A0A0A2A2A2AzAoJA1A7A7A5A2A4A4A4A3AwvN3A3A1AzA1A2A2A2AyAjcA3A7A7A4A2A4A5A5A4AxsU3A3A1AzA1A2A2A2A0ArAFwA7A7A6A2A4A5A5A4n1p34u65354A2A0A3Y6X7376614919w9d9A7X7q629q9495978745c3U2A2W5G6o65776208y919f8Q7y7x9z-394959626c5S1A1A1G4p7b76786859v9d9F9A7g809w93959497y5Q5S1A1A2b516475783859v9e8u9i8g93949695969656A4P2D2P5g5067635749x929o8N7q7o8v9z-2-4979575O4A2A2I5u7s66766249x9i9i8S7p73829095-6765644G4A2S3A5M6273787939z9d9D8V8k9y8396-096965615d2A2AtAWAEB' },
+    uptempo: { namn: 'Vanlig uptempo', genre: 'uptempo', bpm: 200, dans: 'hakken', delar: [[0, .23, 'Smällen'], [.26, .47, 'Basen'], [.51, 1, 'Studsen']],
+      text: 'En hård smäll, sedan bara ren bas, och så studsar det hårda tillbaka före nästa slag. Producenterna kallar den bounce.',
+      vag: 'mAn98agAd99lWAW91sSAV9AovYd2AhyenOAt1YmAns8chAf79mXAV7As7bV8Au9mbAf8-ekAl97WmAo57aiAk_7kYAV9Aq3oT9A2toaAc4vejAnqVZyAlsSfpATuAcvQlLMc0AtAuA2A4ApGAtA0A3A3A3A3A3A2A1UdzA2A3A3A3A3A3A2AxALlA1A2A3A3A3A3A3A2HowA2A3A3A3A3A3A2A0AYZA0A2A3A3A3A3A2A2AvoG1A2A2A2A2A2A2A1AkLAxA1A2A2A2A2A2A1AzeTyA2A3A3A0A4A3AzAoANrA2A4AxA6A5AwA0A6kazApA3A6A4AyA7AvAeAqLAwA6E4A7A6M5AlA7F50A1ZxA6A5AlP7A6MVAxAOrA6U6AuA7V5EdA7A6wF1duA6A6AiT6A6ASPxAimA6D4arA6A5VgAsA7tOzgbC3A7A3UsA7BgVdAvgAtD6XhA7A6XgAsA7rRyCVfvA6A4RqG7A6UPAyAErA6Y6A6A6XxAdA7B5xAxfuA7A5AgL6A6TPAxAUhA6Y6AsA6X4AbAxA7vHxfeA7A6AhGwA7BgVxAsbA7T6AkA6A6VfAtB7sPyeaDwA7AiFQA' },
+    zaag: { namn: 'Zaag', genre: 'uptempo', bpm: 200, dans: 'reverse', delar: [[0, .24, 'Smällen'], [.27, .43, 'Basen'], [.47, 1, 'Sågen']],
+      text: 'Uptempo med såg. Efter smällen får basen ett kort ögonblick, sedan maler sågen på tills nästa slag.',
+      vag: 'dAf1-blAl96YmAk-Rd1Ab_AmvnUWA9ssUAX0tldAftydvAltVZzAmtAstdcTAzqqoAU1LqqOUzNwsEhtAtwdmqAq8ZkAjx8fdAbz0o8AU8A08rW8Az2lf7Pj7Ah0NbvAaUAukiRAVmdGxAnZkA0AuAmC2AqVAzA0A2A3A4A2A3A5A3sV1A4A5A3A2A5A4A3AyAAyA5A3A1A6A4A1A6A4enyA0A6A4A0A4A6A3AwAbqA3A6A3A4A6A4A3A7Q1vAxA7A5A3A3A7A4AyAhZA2A6A3A2A7A4A2A7e4yArA7A7A4AwA7A5AvAlJAtA7A5AvA7A6FtA8E6vT1GzA7A5AsA1A7A3AjAXmA1A7B3A5A8HsA8F6jd1FoS8A7ArJ1A7A4AsAecA0A7E3A0A8P5A8A8c2zGmT8A7A3QsA7A5ArAhMA0A7A3AqA8N5AuA8V5wFkRzA8A4SqA7A6AuAmAFrA6A3ArA8A6PpA8H6vQxFzA8A5DpR2A7A2AqAnmA6A3B0AyA8NqA8A7ky1ClM8A5DoN0A7A4AtAudA7A4F0ApA7K4A4A8g20A1S8A7A3ArA7A6AyAwOA6A4A1GpA7E5NxA8W4IA' },
+    piep: { namn: 'Piep', genre: 'uptempo', bpm: 200, dans: 'hakken', delar: [[0, .24, 'Smällen'], [.27, .47, 'Basen'], [.51, 1, 'Pipet']],
+      text: 'Nederländska för pip. Den är byggd som den vanliga, men det som studsar tillbaka är en ljus ton som piper.',
+      vag: 'n1p-vyvs2q5j6d_L3Zzd3Qp3o4g3j4c6b5i724iujynjuyxmzi1i2i4h0j6b0lpurie7f8e7e6c5k3mz7tvcwk3M3o3j2k2kznvtpxnz6ye3fxc7f8i4l0qwus0o8g1H2e0IzMw2oqospsroqfsa4FwAxA1AvASTAxA2A4A4A4A4A4A2AmfE0A3A4A4A4A4A4AzAdKArA3A4A4A4A3A4A2ArYLyA4A5A5A5A4A4A3AhLHrA4A4A4A4A3A4A2AsUR1A3A5A5A5A4A4A5AoMPiAuA4A3A4A3A3A2AvBceA2A2A3A5A4A3A6AuEbfAvA4A4A2A2A3A2A2GsiZzA2A2A3A3A4A4B7OrjjwG4A5A3A2A3A3A1KrmbzJ4C3E2I3H8H5M5YslnxN3J3H3A1A2A4A0EzdeqL7H8G1L5K8Q5T5RvYqmSzO1I3F5A1A4E1BzPgnR2C8F9M6N7N7U6Z3eeklzN2P3J4O6A2F4G2Z0qf3L7F9H6I6Q8O5X1eymgxc4R3O3M5A3H2A2azqi3Q7D9I7O4L7X4Q2dwshiW5Q3K2K3N4B0D2DueipP1N2U6A5R2a5W2evYhrYxW4R5F2M3D5A1Bg' },
     mikro: { namn: 'Mikro', genre: 'uptempo', bpm: 200, dans: 'hakken', delar: [[0, .28, 'Smällen'], [.32, 1, 'Surret']],
       text: 'En vass smäll och sedan ett surr som ligger kvar i flera slag, som en mikro som går.',
       vag: '021y304y2v3y0y3x3021y0w5tzn6s5s7s7r6r6r2l4wy122z2y3x3x3u3v302zr1z3s5i4s5s7r6s5r5q6pyx303122z2y3v3rzx3x2020z0s4u0W5s4r7r6r6r6s6o3x2032zny2y3v1y3w302021y2s3j0e5h7f6i8R6g5R1p02i4P5C6P0VS0A6A9A9A9A9k60Y5A5A7A8A-N-j97yxf_T_F_A-A8A8A4B3x44d8A9A9A6A5A6A6A3Av6p-V9D_A_a_A_A9A8A2Fp0d6C8A8A9A8A6A5A6A2Auri7F-A_A-A_A_A9A7A2Azgf6O6A7A7A9A7A5A3A3AwAjtC9A8A9A-A9A-A8A7A4WtlX4A4A7A8A8A4A4A3AzAsbI4A7A8A9A9A-A8A8A6AxMb3A5A6A7A8A7A5A4A3AzAekA2A9A7A9A-A9A8A6A4AzmS3A5A7A6A8A6A4A4A0AoBS4H6A8A9A_A9A9A7A7A2VnlN5A6A7A8A7A6A5A5A0AusI2Q8A9A9A-A-A6A8A3A0hc5D6A7A8A9A7A5A3A6AwAjyT8A9A7A-A9A9A7A9A4KysZ7R7A7A9A9A5A6A5A1AyhZ7X9' },
@@ -227,7 +230,9 @@
       rot.style.setProperty('--takt', (60 * varv(o) / o.bpm).toFixed(3) + 's');
       rot.querySelectorAll('[data-kick]').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.kick === k)));
       texten();
-      $('.labb-delar').innerHTML = o.delar.map(([a, e, n]) => '<span style="left:' + a * 100 + '%;width:' + (e - a) * 100 + '%"><i>' + n + '</i></span>').join('');
+      /* På mobil står det andra namnet en rad ner. Det tredje står på första
+         raden igen, annars går det ihop med det andra på en smal skärm. */
+      $('.labb-delar').innerHTML = o.delar.map(([a, e, n], i) => '<span style="left:' + a * 100 + '%;width:' + (e - a) * 100 + '%' + (i === 2 ? ';line-height:1' : '') + '"><i>' + n + '</i></span>').join('');
       delarna();
       if (window.hardlistDans) window.hardlistDans.byt(dans, { dans: o.dans, genre: o.genre, bpm: o.bpm });
       rita();

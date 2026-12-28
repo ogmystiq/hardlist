@@ -338,20 +338,23 @@ längre. Det Jonte sagt, och som gäller:
   - `rigg.js` hämtar granen och skylten, så att de finns kvar när riggen ritas
     om. Ändras `tema.js`: byt datumet i `?v=` i alla sidor.
   - Felsidan laddar aldrig temat.
-- **Kicklabbet** (`kick.js`) har tretton kickar: euphoric, reverse bass, raw,
-  PVC, uptempo, zaag, mikro, slowtempo, krach, hardcore, terror, speedcore och
-  frenchcore. De är våra egna,
+- **Kicklabbet** (`kick.js`) har fjorton kickar: euphoric, reverse bass, raw,
+  PVC, uptempo, zaag, piep, mikro, slowtempo, krach, hardcore, terror, speedcore
+  och frenchcore. De är våra egna,
   inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
   ensam knapp `<button data-spela-kick="raw">`. Att veta:
-  - Jonte har godkänt euphoric, raw, uptempo, zaag, hardcore och frenchcore
-    (december 2026, hardcore i sin andra version och uptempo i den helt nya från
-    juldagen), efter mycket arbete mot riktiga låtar. Byt dem aldrig utan att han fått höra den nya i en låt, med
+  - Jonte har godkänt euphoric, raw, uptempo, zaag, piep, hardcore och
+    frenchcore (december 2026, hardcore i sin andra version, och uptempo, zaag
+    och piep i de helt nya från den 28 december), efter mycket arbete mot riktiga låtar. Byt dem aldrig utan att han fått höra den nya i en låt, med
     melodi och dropp. Euphoric ska ha ett tungt, runt dunk och ingen ljus kick.
-    Uptempo ska ha en ljus ton i början av kicken, men aldrig över ungefär
-    470 Hz, och det vassa dämpas efter disten, annars piper den. Inget brus och
-    inget svep runt kicken. Filen är fyra slag av den ena kicken och fyra av den
-    andra, som i låtarna.
+    Uptempo, zaag och piep har samma skelett: en smäll med ton på sex gånger
+    basen, sedan ett ögonblick med bara ren bas, och så kommer det hårda
+    tillbaka. Utan luckan i mitten studsar den inte. Smällens ton ska aldrig
+    ligga över ungefär 470 Hz. Inget brus och inget svep runt kicken.
+  - Uptempo, zaag och piep är byggda för att likna kickarna i ett köpt
+    kickpaket, men är våra egna. Paketets filer får användas i Jontes egen
+    musik, men aldrig läggas i repot eller på sajten, inte ens ändrade.
     Reverse bass, slowtempo, krach, PVC, mikro, terror och speedcore är nyare
     och har han inte sagt något om än.
   - PVC är en enda ihålig ton utan bas som stängs tvärt, inte ett surr av toner.
