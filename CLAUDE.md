@@ -107,6 +107,12 @@ dessutom ha **högst ett** eget `<style>`-block för det som bara finns där.
 - **Skripten som delas har också `?v=`**, utom `ram.js`, `inloggning.js` och
   `ljud.js`. Samma sak gäller dem: ändras filen, byt datumet i alla sidor som
   laddar den.
+- **GoatCounters skript laddas i en låst version** (`count.v5.js` med
+  `integrity`). Det är det enda skriptet utifrån som varje sida laddar, och
+  ändras en enda bokstav i det vägrar webbläsaren köra det. Annars hade den som
+  tog sig in hos GoatCounter kunnat läsa besökarnas inloggning. Byt aldrig
+  tillbaka till `count.js`. Nya versioner och deras `integrity` står på
+  goatcounter.com/help/countjs-versions. En ny sida får samma rad.
 - **`rader.js` och sidans eget skript delar namnrymd.** Deklarerar sidan ett
   namn som redan finns i `rader.js` stoppas hela sidans skript. Även det
   larmar kontrollskriptet för.
