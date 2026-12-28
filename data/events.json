@@ -116,14 +116,20 @@
     "season": "flera kvällar om året"
   },
   {
-    "name": "Monday Bar Summer Cruise",
+    "name": "Monday Bar Superhero Cruise",
     "region": "norden",
     "genrer": [
       "hardstyle",
       "hardcore"
     ],
-    "city": "Stockholm–Tallinn",
-    "season": "normalt i maj eller juni"
+    "city": "Stockholm, SE",
+    "venue": "M/S Baltic Queen",
+    "date": "2027-05-28",
+    "dateEnd": "2027-05-30",
+    "lineup": "Två nätter till Tallinn och tillbaka, med hårdare stilar på black floor. Bokningen öppnar 25 januari.",
+    "url": "https://www.mondaybar.com/mondaybar-superhero-cruise-2027",
+    "urlText": "Mer info",
+    "arrangor": "Monday Bar"
   },
   {
     "name": "One Vision Festival",
