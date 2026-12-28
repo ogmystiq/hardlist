@@ -1772,7 +1772,12 @@ html.rang-last{overflow:hidden}
    Vågen är ljudet, ritat ur samma tal som spelas. */
 .labb{display:flex;flex-direction:column;gap:22px}
 .labb-val{display:flex;flex-wrap:wrap;gap:4px}
+.labb-genrer{display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.labb-genrer > b{display:flex;align-items:center;gap:7px;height:48px;font-size:14px}
+.labb-genrer > b .prick{width:10px;height:10px}
 .labb-val .chip{gap:9px;min-height:48px;font-family:var(--rubrik);font-stretch:92%;font-weight:850}
+.labb-genrer .chip{padding-inline:10px;font-stretch:80%}
+.labb-genrer .chip .prick{display:none}
 .labb-scen{display:grid;grid-template-columns:minmax(88px,.42fr) 1fr;gap:12px;align-items:end}
 .labb-dans{width:100%;height:clamp(170px,46vw,210px)}
 .labb-vag{position:relative;padding-bottom:58px}
@@ -1788,6 +1793,10 @@ html.rang-last{overflow:hidden}
 .labb-text b{display:block;font-family:var(--rubrik);font-stretch:112%;font-weight:900;font-size:26px;line-height:1.25;color:var(--text)}
 @media (min-width:860px){
   .labb{gap:36px}
+  .labb-genrer{gap:4px 28px}
+  .labb-genrer > b{gap:10px;font-size:17px}
+  .labb-genrer > b .prick{width:12px;height:12px}
+  .labb-genrer .chip{padding-inline:18px;font-stretch:92%}
   .labb-scen{grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:40px}
   .labb-dans{height:clamp(300px,46svh,460px)}
   .labb-vag{padding-bottom:44px}

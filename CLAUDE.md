@@ -72,7 +72,7 @@ dans.js                 →  allt som rör sig hela tiden: dansarna, scenljuset 
 dans.json               →  dansarnas rörelser, packade tal, aldrig för hand
 dansa.json              →  övningarna på /dansa/, samma format, aldrig för hand
 kick.js                 →  kicklabbet: spelar och ritar kickarna, se nedan
-ljud/kick/*.mp3         →  kickljuden, åtta slag per stil, våra egna, aldrig för hand
+ljud/kick/*.mp3         →  kickljuden, åtta slag per kick (speedcore sexton), våra egna, aldrig för hand
 bilder/publik-*.svg     →  publiken i tre lager, aldrig för hand
 bilder/hogtalare.svg    →  högtalaren som scenen under dansarna är byggd av
 rorelse.js              →  animationerna som delas: puls, uppräkning, rangfirandet
@@ -339,32 +339,48 @@ längre. Det Jonte sagt, och som gäller:
     om. Ändras `tema.js`: byt datumet i `?v=` i alla sidor.
   - Felsidan laddar aldrig temat.
 - **Kicklabbet** (`kick.js`) har fjorton kickar: euphoric, reverse bass, raw,
-  PVC, uptempo, zaag, piep, mikro, slowtempo, krach, hardcore, terror, speedcore
+  PVC, bounce, zaag, piep, mikro, slowtempo, krach, hardcore, terror, speedcore
   och frenchcore. De är våra egna,
-  inget är hämtat ur en låt. De spelar åtta slag och tystnar. Ett labb är
+  inget är hämtat ur en låt. De spelar åtta slag (speedcore sexton) och tystnar. Ett labb är
   `<div data-kicklabb data-kickar="raw,zaag" data-start="zaag"></div>` och en
   ensam knapp `<button data-spela-kick="raw">`. Att veta:
-  - Jonte har godkänt euphoric, raw, uptempo, zaag, piep, hardcore och
-    frenchcore (december 2026, hardcore i sin andra version, och uptempo, zaag
-    och piep i de helt nya från den 28 december), efter mycket arbete mot riktiga låtar. Byt dem aldrig utan att han fått höra den nya i en låt, med
+  - **Uptempo är en genre, aldrig namnet på en kick.** Kicken hette förut Vanlig
+    uptempo, och Jonte undrade två gånger hur en genre kan ha ett eget ljud. Nu
+    heter den Bounce. I koden och filnamnet står `uptempo` kvar. I ett labb med
+    många genrer står varje kick på sin genres rad (`GENRER` i `kick.js`).
+  - Jonte har godkänt euphoric, raw, bounce, zaag, piep, hardcore och
+    frenchcore (december 2026, hardcore i sin andra version, bounce, zaag
+    och piep i de helt nya från den 28 december, och euphoric med kicken ur
+    hans hardstyleremix samma dag), efter mycket arbete mot riktiga låtar. Byt dem aldrig utan att han fått höra den nya i en låt, med
     melodi och dropp. Euphoric ska ha ett tungt, runt dunk och ingen ljus kick.
-    Uptempo, zaag och piep har samma skelett: en smäll med ton på sex gånger
+    Bounce, zaag och piep har samma skelett: en smäll med ton på sex gånger
     basen, sedan ett ögonblick med bara ren bas, och så kommer det hårda
     tillbaka. Utan luckan i mitten studsar den inte. Smällens ton ska aldrig
     ligga över ungefär 470 Hz. Inget brus och inget svep runt kicken.
-  - Uptempo, zaag och piep är byggda för att likna kickarna i ett köpt
+  - Bounce, zaag och piep är byggda för att likna kickarna i ett köpt
     kickpaket, men är våra egna. Paketets filer får användas i Jontes egen
     musik, men aldrig läggas i repot eller på sajten, inte ens ändrade.
-    Reverse bass, slowtempo, krach, PVC, mikro, terror och speedcore är nyare
-    och har han inte sagt något om än.
-  - PVC är en enda ihålig ton utan bas som stängs tvärt, inte ett surr av toner.
-    Mikron är en vass smäll och sedan ett surr som ligger kvar i flera slag, inte
-    en kick per slag. Så är de i riktiga låtar, och de första versionerna var fel.
-  - Över 200 slag i minuten fylls vågen på två slag, annars blinkar den för fort.
+  - Reverse bass, slowtempo, krach, PVC, mikro och speedcore byggdes om den 28
+    december efter mätning mot riktiga låtar. Jonte har inte sagt något om dem
+    än, och inte om terror, som stämde och är kvar. Det mätningen visade:
+    - *Speedcore* går runt 400 slag i minuten, och ovanpå kicken tjuter en ton.
+      Det är den enda kicken som ska tjuta.
+    - *Krach* har bounce-kickens tre delar men grusigare. Den är inte en mörk vägg
+      av bas, som vi först trodde.
+    - *Slowtempo* börjar med en lång ton utan bas, sedan kommer ren bas och sist
+      båda ihop. Tonen spelar melodin.
+    - *Reverse bass:* basen slår till tvärt på halva slaget och ligger jämnt. Den
+      växer inte.
+    - *Mikron* har ett enda kickslag och sedan ett surr i flera slag, med basen
+      kvar under. Därför visar vågen fyra slag (`over`).
+    - *PVC* är en enda ihålig ton utan bas som stängs tvärt, inte ett surr av
+      toner. Tonen ligger svagt kvar ovanpå basen.
+  - Över 200 slag i minuten fylls vågen på två slag och över 360 på fyra, annars
+    blinkar den för fort.
   - Namnen under vågen flyttas in av `delarna()` när de annars hade kapats av
     skärmen på mobil. Prova varje kick på 320 px när en text ändras.
-  - `vag` i `kick.js` är vågen av andra slaget i filen, uträknad ur ljudet.
-    Byts en fil måste den räknas om, och datumet i `LJUD` bytas.
+  - `vag` i `kick.js` är vågen av andra slaget i filen (mikron: de fyra första),
+    uträknad ur ljudet. Byts en fil måste den räknas om, och datumet i `LJUD` bytas.
   - Slowtempo, krach och mikro är grenar av uptempo och har uptempos färg, terror
     och speedcore är hardcore och PVC är raw. De är aldrig egna genrer i kalendern, databasen eller badgesen.
 - **Releaserna:** den senaste dagens släpp visas som skivor med stora omslag
