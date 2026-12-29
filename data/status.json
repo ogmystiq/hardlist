@@ -1,5 +1,5 @@
 {
-  "uppdaterad": "2026-12-28T20:54:17.964Z",
+  "uppdaterad": "2026-12-29T04:45:31.122Z",
   "huvudkorning": "2026-12-28",
   "artister": 423,
   "cachade": 422,
@@ -9,7 +9,7 @@
   "kvot": {
     "sok": {
       "start": "2026-12-28T05:14:14.293Z",
-      "anrop": 426,
+      "anrop": 427,
       "oppnar": null,
       "grans": null,
       "gransDag": null
@@ -24,8 +24,8 @@
   },
   "deezer": {
     "hittade": 1,
-    "bekraftade": 1,
-    "avvisade": 0,
+    "bekraftade": 0,
+    "avvisade": 1,
     "vantar": 0,
     "framtida": 0
   },

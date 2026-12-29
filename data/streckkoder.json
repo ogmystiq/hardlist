@@ -1,11 +1,5 @@
 {
   "godkanda": {
-    "700111028107": {
-      "titel": "Winter",
-      "datum": "2026-11-28",
-      "spotify": "https://open.spotify.com/album/0xc9OpLeGSpHkg77mPBY8u",
-      "kollad": "2026-11-28"
-    },
     "4255677183525": {
       "titel": "GIFTIG (Official Toxicator 2026 Anthem)",
       "datum": "2026-11-30",
@@ -1390,6 +1384,15 @@
       "datum": "2026-12-28",
       "skal": "UPC-träff med fel artist: MAD DOG (3FKNy49I1bf0cQWd8Pyh7t)",
       "kollad": "2026-12-28"
+    },
+    "8721741270270": {
+      "titel": "Fênix-Minha vitória vai chegar",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-29",
+      "skal": "UPC-träff med fel artist: Fênix (7sFpoHcCD4ahkqIPcizLFI)",
+      "kollad": "2026-12-29"
     }
   }
 }
