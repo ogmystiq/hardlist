@@ -16,7 +16,7 @@
 (function(){
   /* Byts en ljudfil: byt datumet här, så att ingen får det gamla ljudet med
      den nya vågen. */
-  const LJUD = id => '/ljud/kick/' + id + '.mp3?v=2026-12-28b';
+  const LJUD = id => '/ljud/kick/' + id + '.mp3?v=2026-12-30';
   const SLAG = 8;
   const antal = id => KICKAR[id].slag || SLAG;
 
@@ -58,9 +58,9 @@
     krach: { namn: 'Krach', genre: 'uptempo', bpm: 150, dans: 'reverse', delar: [[0, .24, 'Smällen'], [.27, .43, 'Basen'], [.47, 1, 'Oväsendet']],
       text: 'Tyska för oväsen. En grusig smäll, ett ögonblick ren bas och sedan en vägg av dist ända till nästa slag.',
       vag: 'qJx3xt2226wPz7shk0uyiayyey69p2zNtpvh44zixIylzWp1OxfYYy1tcwWurapqzhsejd2ES3zvep6z61u023ecu10uxkz21lxwueyz3_pZ08H0xcpzfuitPs1vUy3L4jvhxSAi0vQi2q4NoWzfmCvAzADtAtAvAvAvAuAvfruAtAvAuAvAuAvAhvAvAvAtAuAuAvAutHvAuAvAuAuAuAtjAvAuAvAuAvAtAvtdtAuAvAuAtAtAvDAtAtAvAvAuAtAujruAvAuAtAvAuAvAfwAvAvAsAvAwAwAsvAvAuAuAwAvAuAntSwAvAxAwAvFsAwvWrDvDwAuArArAvUCsAvAvFwEwGqGvknqFsAsAvAuAvAvAPvAwAuEwBvIuDvWqvAuCvAsAvAuArAktApAvVvFvAwFqAvtUpHuAtCqAqArAuWAvBvApBwAwFqGvshtEvHuAqAqAvAvAHpAvBwGxDrHuEpcpsGvAqCvAuAvAvRkvCuBqJvIvAvIuAvudpAuApAvAvKvSweDrCwAuFvGvEvGwreoGwAuAvCqArAwOFoAuAvGwGvCxGufnpIvAuFpAwAqAvAnlVvCvFvIuHwAqApVH' },
-    hardcore: { namn: 'Hardcore', genre: 'hardcore', bpm: 175, dans: 'hakken', delar: [[0, .38, 'Tonen faller'], [.42, .97, 'Basen, spräckt']],
-      text: 'Gabberns kick: en trummaskin som körts så hårt att den spricker. Tonen faller rakt ner i basen.',
-      vag: '8_8-4936365624542oH4752A24262A25H4462F36x6254q2Ay405541126Z4l53k2g24T4w5243u2A26N4y56j1U2A24K4Y4342L1A24A3T4P4321DzA1vA3A3A4242A0AzA1UA3A3G3A4111AzA0A12A1A3A3A414zAzAyAzAz1A1A2A2A4242AzA0AyA0Al2AzA0A3A3u40AzAzAyAxAyAg0A0A0A1A2J4230A1AyAyAxAwLO2AzA0A2A2P4x41AzBzAwAxAvAxMMyA0A2A2A3A2A4200U0AzAyAwAwAzbA0AxA2A3A1A3A3132E0JzAxAyAwAzAw0AzAzA1A2N3A2A41w1YzR0AxAxAxAtAxWA0AyA1A3A3A2I3252MzPzG0AzAyAwAxAx1AyA2A2A3A2H3R3x41R0e1AzAyAxAvAzAx0A1AyA2A3A3A0A3y41Ryf1H0AzAyAwArAwJTzAxA1A2A2b3X4A4z12D0P0A0AzAxAvA0Az1AwA2A2A3A3S3B2B421uf0AzA0AyAwApAzJQ1A0A3A2A3A3U3X40421xa0AzAyAyAyAvAztA2AvA1A3A3Q3Y2A4231UtAfATAFB' },
+    hardcore: { namn: 'Hardcore', genre: 'hardcore', bpm: 175, dans: 'hakken', delar: [[0, .29, 'Smällen'], [.33, .97, 'Basen, spräckt']],
+      text: 'Kommer ur gabbern. En smutsig ton smäller, sedan slår basen till och ligger kvar, spräckt, ända till nästa slag.',
+      vag: '________________________________________________________________________________________________________________________________________________________________________________A_A_____3______A_A_A__A_A_A_A_A______J_A_A_A_A____A_A_A_A_A_A_A______M_A_A_A_A_A______A_A_A_A_A_A________J_A_A_A_A_A_A____A_A_A_A_A_A_A______A_d_A_A_A_A_A______A_A_A_A_A_A_A______A_A_A_A_A_A_A______D_A_A_A_A_A_A______A_A_A_A_A_A_A___hf_A_A_A_A_A_A_A______e_A_A_A_A_A_A___-A_A_A_A_A_A_A_A______B_A_A_A_A_A_A____A_A_A_A_A_A_A________A_A_A_A_A_A_A____A_A_A_A_A_A_A________v_A_A_A_A_A_A____A_A_A_A_A_A_A________A_A_A_A_A_A_A__mG' },
     terror: { namn: 'Terror', genre: 'hardcore', bpm: 250, dans: 'reverse', delar: [[0, .6, 'Tonen faller'], [.65, 1, 'Studsen']],
       text: 'Hardcore, snabbare och hårdare spräckt. Basen hinner studsa en gång till innan nästa slag.',
       vag: '3_-7251627u63LA64z3zA7055A0xA8W84B5Az0A8A8185A3Av4A8A9476A4Ay0A8A-y95U5A4A12A7A9A86t6A5A3eA3A9A9296I6A6A4As5A8A9B-797E7A5A3Az7A8A8N9r97d7A7A5A2Aw4A6A8N9O-797A5A5A5A2Ax6A6A8A8A9A96t7R5A5A5A3AxwA2A6A8A8A9A84m6A6A4A5A3AxA2xA4A7A7A9A8A8w96E4A5A5A4A3AzAoyA3A5A6A8N9J9K7696A6A6A5A4A3A0AzARzA4A7A7A7A7A9A947605m6A5A5A3A3A0AtAcxA3A7A5A8A8A8f8l9746v6A4C3A5A4A2A1AyApuAyA3A7A8A7A9A9A7A7171h5A4A6A5A4A3A3A4A25A7A8A9586A5A5A5Ar2A4A7A7095C6A5A3AzA3zA5A8A7A9A7285C5A4A4A3AzAv2A2A8A7A7A9a8483T5A4A3A4A2AzAqyA4A6A8A8A9C7M8551p6L6A5A4A3A1AyAwzA1A7A5A8A8A8B9H-u9741g6G5A5A5A5A3AyAwAauAyA6A5A6A9A9O9D8k7195q4luAjAaAPADB' },

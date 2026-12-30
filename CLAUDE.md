@@ -348,8 +348,7 @@ längre. Det Jonte sagt, och som gäller:
     uptempo, och Jonte undrade två gånger hur en genre kan ha ett eget ljud. Nu
     heter den Bounce. I koden och filnamnet står `uptempo` kvar. I ett labb med
     många genrer står varje kick på sin genres rad (`GENRER` i `kick.js`).
-  - Jonte har godkänt euphoric, raw, bounce, zaag, piep, hardcore och
-    frenchcore (december 2026, hardcore i sin andra version, bounce, zaag
+  - Jonte har godkänt euphoric, raw, bounce, zaag och piep (december 2026, bounce, zaag
     och piep i de helt nya från den 28 december, och euphoric med kicken ur
     hans hardstyleremix samma dag), efter mycket arbete mot riktiga låtar. Byt dem aldrig utan att han fått höra den nya i en låt, med
     melodi och dropp. Euphoric ska ha ett tungt, runt dunk och ingen ljus kick.
@@ -375,6 +374,14 @@ längre. Det Jonte sagt, och som gäller:
       kvar under. Därför visar vågen fyra slag (`over`).
     - *PVC* är en enda ihålig ton utan bas som stängs tvärt, inte ett surr av
       toner. Tonen ligger svagt kvar ovanpå basen.
+  - *Hardcore* gjordes om den 30 december. Jonte skickade sex riktiga hardcorekickar
+    och bad att den bästa skulle härmas. Nummer två låg närmast riktiga låtar. Hans
+    filer får aldrig läggas i repot, licensen är okänd. Vår är byggd av formler.
+  - Han tycker att frenchcore, terror, speedcore och PVC låter fel. Nya är byggda men
+    byts först när han hört dem i en låt och sagt ja.
+  - **En riktig kick är hårt klippt sist i kedjan.** Vågen är nästan en fyrkant.
+    Filtrera aldrig efter klippningen, då blir den mjuk. Härma en riktig kick i
+    taget, aldrig snittet av många, det låter inte som någon av dem.
   - Över 200 slag i minuten fylls vågen på två slag och över 360 på fyra, annars
     blinkar den för fort.
   - Namnen under vågen flyttas in av `delarna()` när de annars hade kapats av
