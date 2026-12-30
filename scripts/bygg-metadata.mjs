@@ -94,6 +94,12 @@ async function run() {
     .filter(e => e.date)
     .sort((a, b) => (a.date < b.date ? -1 : 1));
 
+  /* Kvällar och mindre festivaler ute i Europa har "prenumeration": false.
+     De syns i kalendern på sajten, men den som prenumererar ska inte få
+     sextio holländska klubbkvällar i sin egen telefon, och startsidans
+     strukturerade data ska inte bli tyngre än sidan själv. */
+  const viktiga = daterade.filter(e => e.prenumeration !== false);
+
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -108,10 +114,10 @@ async function run() {
         url: DOMAN + '/', logo: DOMAN + '/icon-512.png',
         description: 'Nya hardstyle-släpp och alla rave i Norden, uppdaterat dagligen.',
         founder: { '@id': DOMAN + '/#person' } },
-      { '@type': 'ItemList', name: 'Kommande hard dance-event i Norden',
+      { '@type': 'ItemList', name: 'Kommande hard dance-event i Norden och Europa',
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
-        numberOfItems: daterade.length,
-        itemListElement: daterade.map((e, i) => ({
+        numberOfItems: viktiga.length,
+        itemListElement: viktiga.map((e, i) => ({
           '@type': 'ListItem', position: i + 1, item: eventLd(e)
         })) }
     ]
@@ -124,7 +130,8 @@ async function run() {
     JSON.stringify(ld, null, 2) + '\n</script>', 'index.html');
 
   html = ersatt(html, '/* SEED_EVENTS:START */', '/* SEED_EVENTS:END */',
-    'const SEED_EVENTS = ' + JSON.stringify(events, null, 2)
+    /* Startsidan visar bara Norden, så reservkopian behöver inte mer. */
+    'const SEED_EVENTS = ' + JSON.stringify(events.filter(e => e.region === 'norden'), null, 2)
       .split('\n').map((l, i) => (i ? '  ' + l : l)).join('\n') + ';', 'index.html');
 
   await writeFile(INDEX, html, 'utf8');
@@ -172,7 +179,7 @@ async function run() {
     return delar.join('\r\n ');
   };
 
-  const vevent = daterade.map(e => {
+  const vevent = viktiga.map(e => {
     /* Heldagsevent. DTEND är exklusiv, så slutdagen är dagen efter. */
     const start = icsDatum(e.date);
     /* dateEnd i events.json = sista dagen. Saknas den är eventet endags. */
@@ -237,9 +244,8 @@ async function run() {
   await writeFile(SITEMAP, sm, 'utf8');
 
   console.log(
-    `Metadata byggd: ${events.length} event i SEED_EVENTS, ` +
-    `${daterade.length} med datum i strukturerad data, ` +
-    `${daterade.length} event i kalender.ics, ` +
+    `Metadata byggd: ${events.length} event i kalendern, ` +
+    `${viktiga.length} av ${daterade.length} med datum i strukturerad data och kalender.ics, ` +
     `RSS med senaste releaser, ` +
     `${Object.values(anthems).reduce((n,f)=>n+f.ar.length,0)} anthems över ` +
     `${Object.keys(anthems).length} festivaler. Sitemap satt till ${idag}.`

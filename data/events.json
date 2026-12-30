@@ -43,7 +43,7 @@
     ],
     "city": "Antwerpen, BE",
     "venue": "AFAS Dome + Lotto Arena",
-    "lineup": "Temat är Disruption. Två arenor, två kvällar.",
+    "lineup": "Temat är Disruption. Två arenor, två kvällar. Angerfist, Wildstylez, Ran-D, Noisecontrollers, Brennan Heart, Rebelion, Sub Zero Project och Da Tweekaz.",
     "url": "https://www.reverze.be/tickets",
     "urlText": "Biljetter",
     "dateEnd": "2027-02-27",
@@ -281,8 +281,7 @@
     "urlText": "Biljetter"
   },
   {
-    "name": "REBELLiON Indoor — Break The System",
-    "date": "2026-11-14",
+    "name": "REBELLiON Indoor",
     "region": "europa",
     "genrer": [
       "raw",
@@ -290,8 +289,9 @@
     ],
     "city": "Haaren, NL",
     "venue": "The Dome",
-    "lineup": "Raw och uptempo inomhus. Rebelions eget event, tema Break The System.",
-    "url": "https://www.jointherebellion.nl/en/"
+    "lineup": "Raw och uptempo inomhus.",
+    "url": "https://www.jointherebellion.nl/en/",
+    "season": "normalt i november"
   },
   {
     "name": "Thunderdome",
@@ -317,7 +317,7 @@
     "url": "https://www.supremacyclassics.nl/",
     "urlText": "Biljetter",
     "arrangor": "Art of Dance",
-    "lineup": "Raw från åren då stilen tog form, som liveset."
+    "lineup": "Raw från åren då stilen tog form. Rebelion, Radical Redemption, D-Sturb, Warface, Regain, Unresolved, Crypsis och B-Freqz."
   },
   {
     "name": "Deztination",
@@ -425,8 +425,8 @@
     "city": "Göteborg, SE",
     "venue": "Trädgår'n",
     "lineup": "Restricted. Kvällen håller på till 04.00. 18 år.",
-    "url": "https://www.noje.se/goteborg/evenemang/restricted-gothenburg-april-9-40645",
-    "urlText": "Mer info"
+    "url": "https://www.tickster.com/se/sv/events/avm8fk3drew2kac/2027-04-09/restricted-gothenburg-friday-april-9",
+    "urlText": "Biljetter"
   },
   {
     "name": "Gearbox – The Grand Tour Finland",
@@ -521,5 +521,1042 @@
     "url": "https://elusionevents.com/tickets",
     "urlText": "Biljetter",
     "arrangor": "Elusion Events"
+  },
+  {
+    "name": "Bloodline – Warbound Protocol",
+    "date": "2027-01-09",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Maassilo",
+    "url": "https://maassilo.com/dance/agenda/unresolved-bloodline-warbound-protocol-2/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw"
+    ],
+    "lineup": "Unresolveds egen dag. E-Force, Radical Redemption, Regain & Nightcraft, Rejecta, Bloodlust och Luna. 13.00 till 23.00.",
+    "arrangor": "Unresolved",
+    "prenumeration": false
+  },
+  {
+    "name": "Theracords Classics",
+    "date": "2027-01-09",
+    "region": "europa",
+    "city": "Arnhem, NL",
+    "venue": "Luxor Live",
+    "url": "https://www.luxorlive.nl/agenda/theracords-classics/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw"
+    ],
+    "lineup": "Hardstyleklassiker från skivbolaget Theracords. DJ Thera, Deetox, Degos & Re-Done, Geck-o och Jason Payne. 15.00 till 23.00.",
+    "arrangor": "Theracords",
+    "prenumeration": false
+  },
+  {
+    "name": "Confused Eindhoven",
+    "date": "2027-01-09",
+    "region": "europa",
+    "city": "Eindhoven, NL",
+    "venue": "Vibes",
+    "url": "https://confusedevents.com/eindhoven/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw",
+      "uptempo"
+    ],
+    "lineup": "Yoshiko b2b The Straikerz, The Dark Horror b2b Kemal, Noxiouz, Missy b2b Dimma och Gezellige Uptempo. 15.00 till 00.00.",
+    "arrangor": "Confused",
+    "prenumeration": false
+  },
+  {
+    "name": "Ghosttown – The Forest of Fear",
+    "date": "2027-01-09",
+    "region": "europa",
+    "city": "Utrecht, NL",
+    "venue": "TivoliVredenburg",
+    "url": "https://www.dance2eden.nl/events/ghosttown-09-01-2027/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Early hardcore i flera salar. Dr. Macabre, Promo, The Darkraver, Painbringer, Human Resource och Gizmo. 22.00 till 06.00.",
+    "arrangor": "Ghosttown",
+    "prenumeration": false
+  },
+  {
+    "name": "Angerfist på Docks",
+    "date": "2027-01-09",
+    "region": "europa",
+    "city": "Hamburg, DE",
+    "venue": "Docks",
+    "url": "https://bassquake.de/angerfist-docks-2/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Angerfist, Dark Phoenix, Creek, Mirco B och Sakyra. 23.00 till 05.00.",
+    "arrangor": "Bassquake",
+    "prenumeration": false
+  },
+  {
+    "name": "Hardcore Italia – Classics Edition",
+    "date": "2027-01-09",
+    "region": "europa",
+    "city": "Osio Sopra, IT",
+    "venue": "Bolgia",
+    "url": "https://www.bolgia.it/hardcore-italia-27/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Noize Suppressor firar 30 år. Även Unexist och The Sickest Squad. 23.00 till 05.00.",
+    "prenumeration": false
+  },
+  {
+    "name": "No Man's Land",
+    "date": "2027-01-16",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Now&Wow",
+    "url": "https://nomansland-events.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Abaddon, Complex, Akimbo, Kili, Satirized och T.M.O. i uptemposalen, nyare hardcorenamn i den andra. 13.00 till 23.00. 18 år.",
+    "arrangor": "De Interventie",
+    "prenumeration": false
+  },
+  {
+    "name": "Eskape Winter Edition",
+    "date": "2027-01-16",
+    "region": "europa",
+    "city": "Caen, FR",
+    "venue": "Parc des Expositions",
+    "url": "https://www.eskapefestival.com/winter-edition/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore",
+      "frenchcore"
+    ],
+    "lineup": "Dr. Peacock & Da Mouth of Madness, Maissouille, Yoshiko, Lekkerfaces, The Dark Horror och Anamorphic. 17.00 till 04.00.",
+    "arrangor": "Eskape",
+    "prenumeration": false
+  },
+  {
+    "name": "Energy Festival",
+    "date": "2027-01-22",
+    "dateEnd": "2027-01-23",
+    "region": "europa",
+    "city": "Mons, BE",
+    "venue": "Lotto Mons Expo",
+    "url": "https://energyfestival.be/en/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Två kvällar med över hundra artister. Rebelion, Coone, Da Tweekaz, Act of Rage, Dimitri K, Deadly Guns och Kili.",
+    "arrangor": "Energy Festival"
+  },
+  {
+    "name": "Wolf City Belgium",
+    "date": "2027-01-23",
+    "region": "europa",
+    "city": "Liège, BE",
+    "venue": "Palais des Congrès",
+    "url": "https://electromusicfactory.be/wolf-city-belgium/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Hysta, Korsakoff, Tha Playah, Nosferatu, N-xd och Dark Phoenix. Från 22.00.",
+    "prenumeration": false
+  },
+  {
+    "name": "Havoc – Classic Colosseum",
+    "date": "2027-01-23",
+    "region": "europa",
+    "city": "Graz, AT",
+    "venue": "Dom im Berg",
+    "url": "https://www.havoc.events/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Early hardcore inne i ett berg. Ruffneck, Marc Acardipane, Dione och SRB. 21.00 till 06.00.",
+    "arrangor": "Havoc",
+    "prenumeration": false
+  },
+  {
+    "name": "150 x AR Gang",
+    "date": "2027-01-23",
+    "region": "europa",
+    "city": "Madrid, ES",
+    "venue": "Fabrik",
+    "url": "https://feverup.com/m/664037",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw",
+      "uptempo"
+    ],
+    "lineup": "Rooler, Sickmode, D-Sturb, Krowdexx, Riot Shift, GPF, Dimitri K och Barber.",
+    "arrangor": "Fabrik",
+    "prenumeration": false
+  },
+  {
+    "name": "Invaders – The Cult",
+    "date": "2027-01-23",
+    "region": "europa",
+    "city": "Valencia, ES",
+    "venue": "Spook Club",
+    "url": "https://invaders.es/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Partyraiser, Rotterdam Terror Corps, Endymion och Distortion. 21.00 till 07.00.",
+    "arrangor": "Invaders",
+    "prenumeration": false
+  },
+  {
+    "name": "All Night Yoshi",
+    "date": "2027-01-29",
+    "region": "europa",
+    "city": "Köln, DE",
+    "venue": "Bootshaus",
+    "url": "https://bootshaus.tv/events/inurfase-pres-all-night-yoshi/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Yoshiko hela natten, med Lekkerfaces och Jowi som gäster. 22.00 till 06.00.",
+    "arrangor": "Inurfase",
+    "prenumeration": false
+  },
+  {
+    "name": "Gearbox Grand Tour Glasgow",
+    "date": "2027-01-29",
+    "region": "europa",
+    "city": "Glasgow, GB",
+    "venue": "O2 Academy",
+    "url": "https://khaotic.uk/events/gearbox-grand-tour-29-01-2027",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw"
+    ],
+    "lineup": "Sickmode, Deezl, Fraw vs Incult, So Juice vs Exproz och BMBERJCK. 21.00 till 03.00.",
+    "arrangor": "Hardstyle Superheroes och Khaotic",
+    "prenumeration": false
+  },
+  {
+    "name": "BKJN vs. Partyraiser – The Blood Eclipse",
+    "date": "2027-01-30",
+    "region": "europa",
+    "city": "Zoetermeer, NL",
+    "venue": "SilverDome",
+    "url": "https://bkjn.nl/bkjnvspartyraiser/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Partyraiser möter Bulletproof, Dimitri K, The Dark Horror, Pinotello och fler. Även Lekkerfaces, Yoshiko och Satirized. 12.00 till 23.00.",
+    "arrangor": "BKJN",
+    "prenumeration": false
+  },
+  {
+    "name": "REACTiVATE – The Label Edition",
+    "date": "2027-01-30",
+    "region": "europa",
+    "city": "Tilburg, NL",
+    "venue": "Poppodium 013",
+    "url": "https://www.timetoreactivate.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw"
+    ],
+    "lineup": "Noisecontrollers, Coone, Psyko Punkz, Adaro, Crypsis, E-Force och Mind Dimension & The Purge. 14.00 till 00.00.",
+    "arrangor": "REACTiVATE",
+    "prenumeration": false
+  },
+  {
+    "name": "Friction – The Odyssey",
+    "date": "2027-02-05",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Now&Wow",
+    "url": "https://www.frictionevent.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo"
+    ],
+    "lineup": "Friction, Cryogenic, Gezellige Uptempo vs Invaderz vs Opgekonkerd, Unicorn on K och Big K. 23.00 till 06.00.",
+    "arrangor": "Friction Events",
+    "prenumeration": false
+  },
+  {
+    "name": "Classified – Zero One Zero",
+    "date": "2027-02-06",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Maassilo",
+    "url": "https://www.classifiedevents.nl/events/zero-one-zero",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Bössels, Fraw vs So Juice, Acidz vs Flinke Herrie, BMBERJCK vs Detailed och Eraized. 23.30 till 07.00. 18 år.",
+    "arrangor": "Classified Events",
+    "prenumeration": false
+  },
+  {
+    "name": "Dynamite – Karnaval Special",
+    "date": "2027-02-06",
+    "region": "europa",
+    "city": "Best, NL",
+    "venue": "Aquabest",
+    "url": "https://www.dynamite-event.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Lekkerfaces, Kemal, Satirized, Damaxy vs Missy, Kili vs Revealer och EZG vs Pinotello. 13.00 till 00.00.",
+    "arrangor": "Intents Festival",
+    "prenumeration": false
+  },
+  {
+    "name": "Kings of Core",
+    "date": "2027-02-06",
+    "region": "europa",
+    "city": "Groningen, NL",
+    "venue": "Suikerfabriek",
+    "url": "https://kingsofcore.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Partyraiser, Kili, Slaughterhouse, Evil Activities, Menace II Society och Alex B. 21.00 till 05.00.",
+    "arrangor": "Kings of Core",
+    "prenumeration": false
+  },
+  {
+    "name": "Hard Boat presents BKJN",
+    "date": "2027-02-06",
+    "region": "europa",
+    "city": "Lyon, FR",
+    "venue": "Fiducial Astéria",
+    "url": "https://hardboat-festival.com/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Bara uptempo. Dimitri K vs Lekkerfaces, The Dark Horror vs Noxiouz, Yoshiko, Kemal och Missy vs Dimma. 19.00 till 05.00.",
+    "arrangor": "Hard Boat",
+    "prenumeration": false
+  },
+  {
+    "name": "Darkside 360 – Uptempo Asylum",
+    "date": "2027-02-06",
+    "region": "europa",
+    "city": "Glasgow, GB",
+    "venue": "The Classic Grand",
+    "url": "https://www.skiddle.com/whats-on/Glasgow/The-Classic-Grand/Darkside-360---Uptempo-Asylum/43241053/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo"
+    ],
+    "lineup": "99PRBLMZ, Udow, Bounster, Double Trouble och Chaos Clan. 22.00 till 03.00.",
+    "arrangor": "Darkside",
+    "prenumeration": false
+  },
+  {
+    "name": "A Nightmare in Rotterdam – Hall of Legends",
+    "date": "2027-02-13",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Onderzeebootloods",
+    "url": "https://nightmarerotterdam.com/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Early hardcore i en gammal ubåtshall. Paul Elstak, Neophyte vs Panic, Evil Activities, Nosferatu och Ruffneck. 14.00 till 23.00.",
+    "arrangor": "B2S",
+    "prenumeration": false
+  },
+  {
+    "name": "Visions of Hardstyle",
+    "date": "2027-02-13",
+    "region": "europa",
+    "city": "Kampen, NL",
+    "venue": "'t Ukien",
+    "url": "https://ukien.nl/agenda/cultureel-podium/visions-of-hardstyle-2027/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle"
+    ],
+    "lineup": "Femårsjubileum. B-Front, Ecstatic, Galactixx och Jason Payne. 19.00 till 03.00.",
+    "arrangor": "Visions of Hardstyle",
+    "prenumeration": false
+  },
+  {
+    "name": "200 BPM Style invites BKJN",
+    "date": "2027-02-13",
+    "region": "europa",
+    "city": "Oberhausen, DE",
+    "venue": "Turbinenhalle",
+    "url": "https://www.alex-events.net/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Dimitri K, Dr.Z, Major Conspiracy, Pinotello & Het Pompstation, Soulblast och Jur Terreur. Från 19.00.",
+    "arrangor": "A.L.E.X. Events",
+    "prenumeration": false
+  },
+  {
+    "name": "Masters of Hardcore Austria",
+    "date": "2027-02-13",
+    "region": "europa",
+    "city": "St. Pölten, AT",
+    "venue": "VAZ",
+    "url": "https://www.mastersofhardcore.at/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Angerfist, Miss K8, Mad Dog, Hysta vs Korsakoff, N-Vitral, Deadly Guns vs Kili och Yoshiko. 19.00 till 06.00.",
+    "arrangor": "Masters of Hardcore"
+  },
+  {
+    "name": "Dystopia Rennes",
+    "date": "2027-02-19",
+    "dateEnd": "2027-02-20",
+    "region": "europa",
+    "city": "Bruz, FR",
+    "venue": "Parc Expo Rennes",
+    "url": "https://dystopia-festival.com/rennes",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Två kvällar. Angerfist, Ran-D, Sickmode, Devin Wild, Dimitri K vs Yoshiko, D-Fence och Minus Militia. 16 år.",
+    "arrangor": "Dystopia",
+    "prenumeration": false
+  },
+  {
+    "name": "RESET – United by Oldschool",
+    "date": "2027-02-20",
+    "region": "europa",
+    "city": "Tilburg, NL",
+    "venue": "Poppodium 013",
+    "url": "https://reset.rebirth-events.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Early hardcore. Neophyte vs Panic, Nosferatu vs Tha Playah, Korsakoff vs The Darkraver, Promo och Drokz. 14.00 till 00.00.",
+    "arrangor": "Rebirth Events",
+    "prenumeration": false
+  },
+  {
+    "name": "Confused Rotterdam",
+    "date": "2027-02-20",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Maassilo",
+    "url": "https://confusedevents.com/rotterdam/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo"
+    ],
+    "lineup": "Yoshiko b2b Lekkerfaces, The Dark Horror, Kili, Missy, Noxiouz, Akimbo och Complex. 15.00 till 23.00.",
+    "arrangor": "Confused",
+    "prenumeration": false
+  },
+  {
+    "name": "Superbash Classics",
+    "date": "2027-02-20",
+    "region": "europa",
+    "city": "Enschede, NL",
+    "venue": "Vliegveld Twenthe, Hangar 18",
+    "url": "https://superbash.hardfest-events.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw"
+    ],
+    "lineup": "Hardstyleklassiker i en flyghangar. B-Front, Adaro vs E-Force, Luna, Dymonic vs Cheeva och Resonance.",
+    "arrangor": "HARDFEST",
+    "prenumeration": false
+  },
+  {
+    "name": "Satirized Event",
+    "date": "2027-02-27",
+    "region": "europa",
+    "city": "Rosmalen, NL",
+    "venue": "Autotron",
+    "url": "https://www.satirized-event.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo"
+    ],
+    "lineup": "Satirized största egna show, med livepremiären Rush360 mitt i hallen. Lekkerfaces, Noxiouz vs Kili, Complex vs Dimma och Missy. 12.00 till 23.00.",
+    "arrangor": "Annihilation",
+    "prenumeration": false
+  },
+  {
+    "name": "Pandemonium – The Supreme Symbiosis",
+    "date": "2027-02-27",
+    "region": "europa",
+    "city": "Utrecht, NL",
+    "venue": "Gietijzer",
+    "url": "https://cyndium.com/events/pandemonium-the-supreme-symbiosis/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Lineup är inte annonserad ännu. 14.00 till 00.00.",
+    "arrangor": "Cyndium",
+    "prenumeration": false
+  },
+  {
+    "name": "Pressure Dome 2.0",
+    "date": "2027-02-27",
+    "region": "europa",
+    "city": "Hamburg, DE",
+    "venue": "Docks",
+    "url": "https://www.docks.de/events/pressure-dome-vol-2-27-02-2027",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw",
+      "uptempo"
+    ],
+    "lineup": "Dimitri K, The Dark Horror, Dimma och MC Robs. Från 23.00.",
+    "arrangor": "Tunnel",
+    "prenumeration": false
+  },
+  {
+    "name": "United – Through the Void",
+    "date": "2027-02-27",
+    "region": "europa",
+    "city": "Ghedi, IT",
+    "venue": "Florida",
+    "url": "https://www.ticketsms.it/event/United-Through-The-Void-Ghedi-Discoteca-Florida-27-02-2027",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Evil Activities, Radium, Partyraiser, Panic, The Sickest Squad och Lenny Dee. 22.00 till 06.00.",
+    "arrangor": "Original Core Events",
+    "prenumeration": false
+  },
+  {
+    "name": "Gearbox Classics – Legacy of Legends",
+    "date": "2027-03-06",
+    "region": "europa",
+    "city": "Eindhoven, NL",
+    "venue": "Klokgebouw",
+    "url": "https://gearboxdigital.com/events/gearbox-legacy-of-legends/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw"
+    ],
+    "lineup": "Rebelion, Rooler, Sickmode, Malice, Regain, Mutilator, Riot Shift och The Straikerz spelar sina klassiker. 13.00 till 00.00.",
+    "arrangor": "Gearbox",
+    "prenumeration": false
+  },
+  {
+    "name": "Hellbound – The Evolution",
+    "date": "2027-03-06",
+    "region": "europa",
+    "city": "Amsterdam, NL",
+    "venue": "Westweelde",
+    "url": "https://www.multigroove.nl/events/hellbound-2027",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Art of Fighters, Partyraiser, Promo, Noize Suppressor, Drokz, Buzz Fuzz och The Outside Agency. 15.00 till 00.00.",
+    "arrangor": "Multigroove",
+    "prenumeration": false
+  },
+  {
+    "name": "Megarave – The Energiehal Reunion",
+    "date": "2027-03-06",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Maassilo",
+    "url": "https://maassilo.com/dance/agenda/megarave-3/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Early hardcore hela natten. Lineup är inte annonserad ännu.",
+    "arrangor": "Megarave",
+    "prenumeration": false
+  },
+  {
+    "name": "APEX",
+    "date": "2027-03-06",
+    "region": "europa",
+    "city": "Mannheim, DE",
+    "venue": "Maimarkthalle",
+    "url": "https://www.musical-madness.de/events/apex-2027/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo"
+    ],
+    "lineup": "Sub Zero Project, Rebelion, Ran-D b2b Vertile, Dual Damage b2b The Saints, Rooler, Coone och Dimitri K b2b Lekkerfaces. 17.00 till 05.00.",
+    "arrangor": "Musical Madness"
+  },
+  {
+    "name": "Reminder – Cathedral of Classics",
+    "date": "2027-03-13",
+    "region": "europa",
+    "city": "Zaandam, NL",
+    "venue": "Hemkade 48",
+    "url": "https://reminderhardstyleclassics.com/event-cathedral-of-classics/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle"
+    ],
+    "lineup": "Hardstyleklassiker i två salar. Max Enforcer, Tatanka vs Zatox, Adaro vs Crypsis, Zany, The Pitcher och Deepack. 13.00 till 00.00.",
+    "arrangor": "Reminder",
+    "prenumeration": false
+  },
+  {
+    "name": "White Noise – B-Front & Phuture Noize",
+    "date": "2027-03-13",
+    "region": "europa",
+    "city": "Tilburg, NL",
+    "venue": "Poppodium 013",
+    "url": "https://white-noise.rebirth-events.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle"
+    ],
+    "lineup": "B-Front och Phuture Noizes liveshow har premiär. Även Adaro, Adrenalize, Galactixx och Jones. 15.00 till 23.00.",
+    "arrangor": "Rebirth Events",
+    "prenumeration": false
+  },
+  {
+    "name": "X-Factor – Hardcore Classics",
+    "date": "2027-03-20",
+    "region": "europa",
+    "city": "Nijmegen, NL",
+    "venue": "Doornroosje",
+    "url": "https://www.xfactorevents.nl/x-factor-hardcore-classics",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Mad Dog, Neophyte, Promo, Panic, Ruffneck och G-Town Madness. 14.00 till 00.00.",
+    "arrangor": "X-Factor Events",
+    "prenumeration": false
+  },
+  {
+    "name": "De Tijdmachine – Frequencerz de reünie",
+    "date": "2027-03-20",
+    "region": "europa",
+    "city": "Best, NL",
+    "venue": "Livebox Aquabest",
+    "url": "https://detijdmachine.com/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw"
+    ],
+    "lineup": "Frequencerz är tillbaka för en kväll. 18.00 till 00.00.",
+    "arrangor": "De Tijdmachine",
+    "prenumeration": false
+  },
+  {
+    "name": "Indicator – Journey to a New Era",
+    "date": "2027-03-27",
+    "region": "europa",
+    "city": "Groningen, NL",
+    "venue": "MartiniPlaza",
+    "url": "https://indicatorfestival.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Festivalen fyller 20 år. B-Front & Phuture Noize, D-Block & S-te-Fan, Noisecontrollers, Crypsis, Unresolved och The Straikerz. 13.00 till 23.00.",
+    "arrangor": "Indicator"
+  },
+  {
+    "name": "Wreck Room – The Night Shift",
+    "date": "2027-03-27",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Now&Wow",
+    "url": "https://confusedevents.com/wreckroom/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw",
+      "uptempo"
+    ],
+    "lineup": "Krowdexx, Noxiouz b2b Pinotello, Kemal b2b Kili och Bössels b2b Flinke Herrie. Natten efter Masters of Hardcore.",
+    "arrangor": "Confused",
+    "prenumeration": false
+  },
+  {
+    "name": "I AM HARDSTYLE – 25 Years Brennan Heart",
+    "date": "2027-03-27",
+    "region": "europa",
+    "city": "Düsseldorf, DE",
+    "venue": "Mitsubishi Electric Halle",
+    "url": "https://25yearsbrennanheart.de/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle"
+    ],
+    "lineup": "Brennan Heart firar 25 år. Från 14.00.",
+    "arrangor": "I AM Hardstyle",
+    "prenumeration": false
+  },
+  {
+    "name": "Paul Elstak – Wanna Play",
+    "date": "2027-04-10",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Now&Wow",
+    "url": "https://maassilo.com/dance/agenda/paul-elstak-wanna-play-clubshow/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Paul Elstak spelar hela dagen. 16.00 till 23.00.",
+    "prenumeration": false
+  },
+  {
+    "name": "Dystopia Lille-Douai",
+    "date": "2027-04-16",
+    "dateEnd": "2027-04-17",
+    "region": "europa",
+    "city": "Douai, FR",
+    "venue": "Gayant Expo",
+    "url": "https://dystopia-festival.com/lille-douai",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Två kvällar. D-Block & S-te-Fan, Coone, Bass Modulators vs Keltek, Lekkerfaces, AniMe och Nosferatu.",
+    "arrangor": "Dystopia",
+    "prenumeration": false
+  },
+  {
+    "name": "HARDFEST",
+    "date": "2027-04-17",
+    "region": "europa",
+    "city": "Enschede, NL",
+    "venue": "Universiteit Twente",
+    "url": "https://www.hardfest.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "D-Sturb vs Aversion, Rooler, Warface, Phuture Noize vs Vertile, Dual Damage, Lekkerfaces, Missy vs Kili, The Dark Horror och Yoshiko.",
+    "arrangor": "HARDFEST"
+  },
+  {
+    "name": "010 Classics",
+    "date": "2027-04-17",
+    "region": "europa",
+    "city": "Rotterdam, NL",
+    "venue": "Maassilo",
+    "url": "https://maassilo.com/dance/agenda/010-classis-daytime/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "hardcore"
+    ],
+    "lineup": "Early hardcore. Neophyte, Marc Acardipane, The Darkraver, Human Resource och Panic. 15.00 till 23.00.",
+    "arrangor": "010 Classics",
+    "prenumeration": false
+  },
+  {
+    "name": "Supersized Kingsday",
+    "date": "2027-04-27",
+    "region": "europa",
+    "city": "Best, NL",
+    "venue": "Aquabest",
+    "url": "https://www.supersizedkingsday.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "raw",
+      "uptempo",
+      "hardcore",
+      "frenchcore"
+    ],
+    "lineup": "Firar Kungadagen med raw, uptempo, hardcore och frenchcore. Lineup är inte annonserad ännu. 12.00 till 00.00.",
+    "arrangor": "B2S"
+  },
+  {
+    "name": "Stamp Outdoor – Quarantine Zone",
+    "date": "2027-05-08",
+    "region": "europa",
+    "city": "Hoogstraten, BE",
+    "venue": "Hinneboomstraat",
+    "url": "https://stampoutdoorfestival.be/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo"
+    ],
+    "lineup": "Lineup är inte annonserad ännu. 20.00 till 03.00. 18 år.",
+    "arrangor": "Stamp Outdoor",
+    "prenumeration": false
+  },
+  {
+    "name": "Storm'Eure Festival",
+    "date": "2027-05-21",
+    "dateEnd": "2027-05-24",
+    "region": "europa",
+    "city": "Mesnil-en-Ouche, FR",
+    "venue": "Château de Beaumesnil",
+    "url": "https://stormeure.com/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Festival vid ett slott. Noisecontrollers, Rebelion, Phuture Noize, Dual Damage, Art of Fighters, BillX och Lekkerfaces.",
+    "arrangor": "Storm'Eure"
+  },
+  {
+    "name": "Harder Force Open Air",
+    "date": "2027-05-28",
+    "dateEnd": "2027-05-30",
+    "region": "europa",
+    "city": "Heide, DE",
+    "venue": "Festivalgelände Westcoast",
+    "url": "https://www.harderforce.de/hfoa",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "hardcore"
+    ],
+    "lineup": "Tre dagar. Warface och Mutilator är först ut.",
+    "arrangor": "Harder Force"
+  },
+  {
+    "name": "Mission Festival",
+    "date": "2027-05-29",
+    "region": "europa",
+    "city": "Riedholz, CH",
+    "venue": "Attisholz-Areal",
+    "url": "https://missionfestival.ch/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Hårda scener med Wildstylez, Ran-D, Rooler, Sound Rush, Partyraiser, Dimitri K och Yoshiko. Andra scener spelar trance och house.",
+    "arrangor": "Mission Festival",
+    "prenumeration": false
+  },
+  {
+    "name": "Hardclassics on the Beach",
+    "date": "2027-06-12",
+    "region": "europa",
+    "city": "Wijk aan Zee, NL",
+    "venue": "Sunsea",
+    "url": "https://hardclassicsfestival.com/on-the-beach-2027/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle"
+    ],
+    "lineup": "Hardstyleklassiker på stranden. DJ Isaac, Zany, Tatanka, Luna, Adaro, Pavo och The Pitcher. 13.00 till 01.00.",
+    "arrangor": "Hardclassics",
+    "prenumeration": false
+  },
+  {
+    "name": "Parkzicht Outdoor",
+    "date": "2027-07-03",
+    "region": "europa",
+    "city": "Vlaardingen, NL",
+    "venue": "Krabbepark",
+    "url": "https://parkzicht-outdoor.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Early hardcore utomhus. Lineup är inte annonserad ännu. 14.00 till 23.00.",
+    "arrangor": "Parkzicht",
+    "prenumeration": false
+  },
+  {
+    "name": "Dropzone Festival",
+    "date": "2027-07-03",
+    "dateEnd": "2027-07-08",
+    "region": "europa",
+    "city": "Novalja, HR",
+    "venue": "Zrće Beach",
+    "url": "https://dropzonefest.com/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Hardstyle på stranden i Kroatien. Frontliner, Code Black, Keltek, Sickmode, Krowdexx, AniMe och Lekkerfaces.",
+    "arrangor": "Dropzone"
+  },
+  {
+    "name": "Hardclassics Festival",
+    "date": "2027-07-24",
+    "region": "europa",
+    "city": "Velsen-Zuid, NL",
+    "venue": "Spaarnwoude",
+    "url": "https://hardclassicsfestival.com/festival-2027/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle"
+    ],
+    "lineup": "Hardstyleklassiker utomhus. Lineup är inte annonserad ännu. 13.00 till 23.00.",
+    "arrangor": "Hardclassics"
+  },
+  {
+    "name": "Shangri-La Festival",
+    "date": "2027-08-07",
+    "region": "europa",
+    "city": "Alphen aan den Rijn, NL",
+    "venue": "Zegerplas",
+    "url": "https://www.shangrilafestival.nl/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardcore"
+    ],
+    "lineup": "Hardcore utomhus. Lineup är inte annonserad ännu. 12.30 till 23.00.",
+    "arrangor": "Team Gabber"
+  },
+  {
+    "name": "Shutdown Festival",
+    "date": "2027-08-07",
+    "region": "europa",
+    "city": "Zwentendorf, AT",
+    "venue": "Kärnkraftverket Zwentendorf",
+    "url": "https://www.shutdownfestival.at/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo",
+      "hardcore"
+    ],
+    "lineup": "Festival vid ett kärnkraftverk som aldrig startades. Lineup är inte annonserad ännu. 12.00 till 00.00. 16 år.",
+    "arrangor": "Shutdown"
+  },
+  {
+    "name": "Into the Madness",
+    "date": "2027-09-04",
+    "region": "europa",
+    "city": "Zülpich, DE",
+    "venue": "Seepark",
+    "url": "https://www.musical-madness.de/events/into-the-madness-2027/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw",
+      "uptempo"
+    ],
+    "lineup": "Lineup är inte annonserad ännu.",
+    "arrangor": "Musical Madness"
+  },
+  {
+    "name": "Reignite Festival – Reawaken the Phoenix",
+    "date": "2027-09-11",
+    "region": "europa",
+    "city": "Vinkel, NL",
+    "venue": "De Hoop",
+    "url": "https://reignitefestival.com/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "hardstyle",
+      "raw"
+    ],
+    "lineup": "Hardstyle och raw utomhus. Lineup är inte annonserad ännu. 12.00 till 23.00. 18 år.",
+    "arrangor": "Fenix Events"
+  },
+  {
+    "name": "TITANIUM Festival",
+    "date": "2027-09-25",
+    "region": "europa",
+    "city": "Vianen, NL",
+    "venue": "Middelwaard",
+    "url": "https://www.titaniumfestival.com/",
+    "urlText": "Biljetter",
+    "genrer": [
+      "uptempo",
+      "hardcore",
+      "frenchcore"
+    ],
+    "lineup": "Uptempo, hardcore, frenchcore och terror utomhus. Lineup är inte annonserad ännu. 12.00 till 23.00.",
+    "arrangor": "BKJN och Dance 2 Eden"
+  },
+  {
+    "name": "The AR Gang Show",
+    "date": "2027-11-06",
+    "region": "europa",
+    "city": "Düsseldorf, DE",
+    "venue": "Mitsubishi Electric Halle",
+    "url": "https://www.musical-madness.de/events/the-ar-gang-show-2027/",
+    "urlText": "Väntelista",
+    "genrer": [
+      "raw"
+    ],
+    "lineup": "AR Gangs egen show. Från 14.00.",
+    "arrangor": "Musical Madness",
+    "prenumeration": false
+  },
+  {
+    "name": "Toxicator",
+    "season": "normalt i december",
+    "region": "europa",
+    "city": "Mannheim, DE",
+    "venue": "Maimarkthalle",
+    "url": "https://www.toxicator.de/",
+    "genrer": [
+      "hardstyle",
+      "hardcore"
+    ],
+    "lineup": ""
   }
 ]

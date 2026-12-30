@@ -464,6 +464,24 @@ Varje event i `data/events.json` har fältet `genrer`, en lista med något av
 Kalendern visar dem som färgprickar och filtrerar på dem. Ett event med tom
 lista syns bara när ingen genre är vald, så hellre tom än gissad.
 
+**Regionerna i kalendern.** Fältet `region` är `norden` eller `europa`. Knapparna
+Sverige och Nederländerna läser landskoden sist i `city` ("Gävle, SE",
+"Rotterdam, NL"), så skriv alltid orten så. Listan visar 24 event och sedan en
+knapp för resten.
+
+Fältet `"prenumeration": false` sätts på kvällar och mindre festivaler ute i
+Europa. De syns i kalendern på `/events/`, men hamnar inte i `kalender.ics` och
+inte i startsidans strukturerade data. Annars får den som prenumererar sextio
+holländska klubbkvällar i sin egen telefon. Startsidan visar bara Norden under
+"Nästa i Norden".
+
+**Vilka event i Europa som är med:** hård musik ska vara huvudsaken, datumet ska
+stå hos arrangören eller i två oberoende källor, och länken går till arrangören
+eller den officiella biljettsidan. Inte med: hard techno, blandade festivaler,
+kvällar för den som är under 16 och små gratiskvällar. Källor att jämföra:
+raveagenda.com och harderstylemap.com. Skiljer sig tiderna åt mellan källorna
+skrivs ingen tid ut.
+
 `data/kommande.json` går inte att bygga automatiskt. Spotify har ingen
 endpoint för osläppt material — allt skriptet kan hämta är redan utgivet.
 Försök inte ersätta filen med ett script eller en workflow; den är och

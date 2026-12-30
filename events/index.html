@@ -98,6 +98,7 @@ a.event .event-mitt{padding-right:24px}
 a.event .event-genrer{margin-right:-24px}
 .event-lank{grid-column:2;justify-self:start}
 .event-saknas{grid-column:2;font-size:15px;color:var(--text-3)}
+.event-fler{margin-top:22px}
 
 /* Nästa event ligger på mörkt över hela bredden. */
 .event.nasta-event{margin:0 calc(50% - 50vw) 10px;padding:34px var(--kant) 38px;grid-template-columns:minmax(0,1fr);gap:18px;background:var(--bg);color:var(--text)}
@@ -275,7 +276,9 @@ a.event .event-genrer{margin-right:-24px}
       <div class="filtergrupp">
       <p class="val-etikett" id="evRegionEtikett">Region</p>
       <div class="chipgrupp" role="group" aria-labelledby="evRegionEtikett">
+        <button class="chip" type="button" data-r="sverige" aria-pressed="false">Sverige</button>
         <button class="chip" type="button" data-r="norden" aria-pressed="true">Norden</button>
+        <button class="chip" type="button" data-r="nederlanderna" aria-pressed="false">Nederländerna</button>
         <button class="chip" type="button" data-r="europa" aria-pressed="false">Europa</button>
         <button class="chip" type="button" data-r="alla" aria-pressed="false">Alla</button>
       </div>
@@ -295,10 +298,11 @@ a.event .event-genrer{margin-right:-24px}
     <div class="event-lista" id="evLista">
       <p class="tom">Hämtar kalendern.</p>
     </div>
+    <button class="knapp event-fler" id="evFler" type="button" hidden>Visa alla</button>
 
     <div class="prenumerera falt-glod fullt">
       <h3>Kalendern i mobilen</h3>
-      <p class="ingress">Prenumerera så dyker nya event upp i din egen kalender när de bekräftas.</p>
+      <p class="ingress">Prenumerera så dyker nya rave i Norden och de stora festivalerna i Europa upp i din egen kalender när de bekräftas.</p>
       <div class="knapprad">
         <a class="knapp" href="webcal://hardlist.se/kalender.ics">Lägg till i kalendern</a>
         <button class="knapp knapp-sek" type="button" id="kopieraKal">Kopiera adressen</button>
@@ -769,11 +773,23 @@ function genrerFor(e){
    betyder alla, och bara då syns event som saknar genre. */
 let events = [], region = 'norden', genre = null;
 
+/* Sverige och Nederländerna är delar av Norden och Europa och har ingen egen
+   region i events.json. Landet står redan sist i orten ("Gävle, SE"), så det
+   behöver inte skrivas två gånger för varje event. */
+const LAND = { sverige: 'SE', nederlanderna: 'NL' };
+const iRegionen = e => region === 'alla' ||
+  (LAND[region] ? (e.city || '').endsWith(', ' + LAND[region]) : e.region === region);
+
+/* Europa har så många event att hela listan på en gång blir flera meter på
+   mobil. Norden får alltid plats utan knapp. */
+const VISA_FORST = 24;
+let visaAlla = false;
+
 function ritaEvents(){
   const lista = document.getElementById('evLista');
   const t = idag();
   const iRegion = events
-    .filter(e => region === 'alla' || e.region === region)
+    .filter(iRegionen)
     .filter(e => !genre || genrerFor(e).includes(genre));
 
   /* Ett event med flera dagar står kvar tills sista dagen passerat, så att
@@ -792,6 +808,11 @@ function ritaEvents(){
     (e.city ? '<span>' + esc(e.city) + '</span>' : '') +
     (e.season ? '<span>' + esc(e.season) + '</span>' : '') + '</li>').join('');
 
+  const visade = visaAlla || daterade.length <= VISA_FORST + 4 ? daterade : daterade.slice(0, VISA_FORST);
+  const fler = document.getElementById('evFler');
+  fler.hidden = visade.length === daterade.length;
+  fler.textContent = 'Visa alla ' + daterade.length;
+
   if (!daterade.length){
     lista.innerHTML = '<p class="tom tom-lage">' + (genre ? 'Inga bekräftade datum med ' + GENRE_NAMN[genre].toLowerCase() + ' här just nu.' : 'Inga bekräftade datum just nu.') +
       (utanDatum.length ? ' Se bevakningslistan nedanför.' : '') + '</p>';
@@ -799,7 +820,7 @@ function ritaEvents(){
   }
 
   const pil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-  lista.innerHTML = daterade.map((e, i) => {
+  lista.innerHTML = visade.map((e, i) => {
     const d = lasDatum(e.date);
     const ar = d.getFullYear() !== t.getFullYear() ? ' ' + d.getFullYear() : '';
     const plats = [e.venue, e.city].filter(Boolean).join(', ');
@@ -844,9 +865,20 @@ async function ladda(){
   ritaEvents();
 }
 
+/* Fokus flyttas till det första nya eventet, annars hamnar den som använder
+   tangentbord eller skärmläsare utanför listan när knappen försvinner. */
+document.getElementById('evFler').addEventListener('click', () => {
+  const lista = document.getElementById('evLista'), antal = lista.children.length;
+  visaAlla = true;
+  ritaEvents();
+  const forsta = lista.children[antal];
+  if (forsta) forsta.focus({ preventScroll: true });
+});
+
 document.getElementById('evFilter').addEventListener('click', e => {
   const b = e.target.closest('.chip');
   if (!b) return;
+  visaAlla = false;
   if (b.dataset.r){
     region = b.dataset.r;
     document.querySelectorAll('#evFilter [data-r]').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
