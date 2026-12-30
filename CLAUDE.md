@@ -359,11 +359,9 @@ längre. Det Jonte sagt, och som gäller:
   - Bounce, zaag och piep är byggda för att likna kickarna i ett köpt
     kickpaket, men är våra egna. Paketets filer får användas i Jontes egen
     musik, men aldrig läggas i repot eller på sajten, inte ens ändrade.
-  - Reverse bass, slowtempo, krach, PVC, mikro och speedcore byggdes om den 28
-    december efter mätning mot riktiga låtar. Jonte har inte sagt något om dem
-    än, och inte om terror, som stämde och är kvar. Det mätningen visade:
-    - *Speedcore* går runt 400 slag i minuten, och ovanpå kicken tjuter en ton.
-      Det är den enda kicken som ska tjuta.
+  - Reverse bass, slowtempo, krach och mikro byggdes om den 28 december efter
+    mätning mot riktiga låtar. Jonte har inte sagt något om dem än. Det
+    mätningen visade:
     - *Krach* har bounce-kickens tre delar men grusigare. Den är inte en mörk vägg
       av bas, som vi först trodde.
     - *Slowtempo* börjar med en lång ton utan bas, sedan kommer ren bas och sist
@@ -372,13 +370,14 @@ längre. Det Jonte sagt, och som gäller:
       växer inte.
     - *Mikron* har ett enda kickslag och sedan ett surr i flera slag, med basen
       kvar under. Därför visar vågen fyra slag (`over`).
-    - *PVC* är en enda ihålig ton utan bas som stängs tvärt, inte ett surr av
-      toner. Tonen ligger svagt kvar ovanpå basen.
   - *Hardcore* gjordes om den 30 december. Jonte skickade sex riktiga hardcorekickar
     och bad att den bästa skulle härmas. Nummer två låg närmast riktiga låtar. Hans
     filer får aldrig läggas i repot, licensen är okänd. Vår är byggd av formler.
-  - Han tycker att frenchcore, terror, speedcore och PVC låter fel. Nya är byggda men
-    byts först när han hört dem i en låt och sagt ja.
+  - PVC, frenchcore, terror och speedcore gjordes om samma dag och är godkända av Jonte.
+    Rör dem inte. PVC:n är byggd efter Blades av Dual Damage: smällen är en enda ren
+    ton fyra oktaver över basen i 0,13 sekunder, sedan ett tvärt byte till en nästan
+    fyrkantig bas. Två toner i smällen eller brus lät fel. Terror ligger på 215 slag i
+    minuten, för att det var så han hörde den, och speedcore tjuter inte längre.
   - **En riktig kick är hårt klippt sist i kedjan.** Vågen är nästan en fyrkant.
     Filtrera aldrig efter klippningen, då blir den mjuk. Härma en riktig kick i
     taget, aldrig snittet av många, det låter inte som någon av dem.
