@@ -635,6 +635,13 @@
       "spotify": "https://open.spotify.com/album/75n4e02kaI4G6yhfAcYoUU",
       "kollad": "2026-12-28",
       "dagar": 30
+    },
+    "366574112939": {
+      "titel": "Pigs World (hard edit)",
+      "datum": "2026-12-30",
+      "spotify": "https://open.spotify.com/album/4I98MVGk1lBusFyvZZs7Rx",
+      "kollad": "2026-12-30",
+      "dagar": 14
     }
   },
   "avvisade": {
@@ -1374,6 +1381,15 @@
       ],
       "datum": "2026-12-30",
       "skal": "UPC-träff med fel artist: Fênix (7sFpoHcCD4ahkqIPcizLFI)",
+      "kollad": "2026-12-30"
+    },
+    "759169414370": {
+      "titel": "Voce Pede",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-30",
+      "skal": "UPC-träff med fel artist: Mc Gw (0f1IECbrVV952unZkzrsg2), DJ FÊNIX (00vNTeG1u4rqCj7trYCQuG)",
       "kollad": "2026-12-30"
     }
   }
