@@ -1,15 +1,15 @@
 {
-  "uppdaterad": "2026-12-30T17:45:43.207Z",
+  "uppdaterad": "2026-12-31T03:48:33.862Z",
   "huvudkorning": "2026-12-30",
   "artister": 423,
   "cachade": 422,
-  "releaser": 49,
-  "medOmslag": 49,
+  "releaser": 48,
+  "medOmslag": 48,
   "anrop": 1,
   "kvot": {
     "sok": {
       "start": "2026-12-30T10:18:43.586Z",
-      "anrop": 308,
+      "anrop": 309,
       "oppnar": null,
       "grans": null,
       "gransDag": null
