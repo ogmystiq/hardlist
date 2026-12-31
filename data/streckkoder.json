@@ -636,6 +636,34 @@
       "spotify": "https://open.spotify.com/album/4I98MVGk1lBusFyvZZs7Rx",
       "kollad": "2026-12-30",
       "dagar": 14
+    },
+    "5064159951212": {
+      "titel": "Cap'tain",
+      "datum": "2026-12-31",
+      "spotify": "https://open.spotify.com/album/2iQv4ySVmAny2s6VCroTha",
+      "kollad": "2026-12-31",
+      "dagar": 14
+    },
+    "7316484335921": {
+      "titel": "Tingle Time",
+      "datum": "2026-12-31",
+      "spotify": "https://open.spotify.com/album/49nhtgjdHIAosBTU4xgNoc",
+      "kollad": "2026-12-31",
+      "dagar": 14
+    },
+    "722159338079": {
+      "titel": "Astral",
+      "datum": "2026-12-31",
+      "spotify": "https://open.spotify.com/album/2i63SIIbD4Bx4KpprrkjAO",
+      "kollad": "2026-12-31",
+      "dagar": 14
+    },
+    "722000601574": {
+      "titel": "ARCHIVES : 2020",
+      "datum": "2026-12-31",
+      "spotify": "https://open.spotify.com/album/68Vj32058iZQRnCkYx0hzU",
+      "kollad": "2026-12-31",
+      "dagar": 30
     }
   },
   "avvisade": {
@@ -1339,6 +1367,24 @@
       ],
       "datum": "2026-12-31",
       "skal": "UPC-träff med fel artist: Fênix (7sFpoHcCD4ahkqIPcizLFI)",
+      "kollad": "2026-12-31"
+    },
+    "759169433302": {
+      "titel": "Fdp Tu Tentou Me Foder",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2026-12-31",
+      "skal": "UPC-träff med fel artist: Mc Delux (3l4fsEzoeabsET7ddv0lZW), DJ FÊNIX (00vNTeG1u4rqCj7trYCQuG)",
+      "kollad": "2026-12-31"
+    },
+    "722200471533": {
+      "titel": "shoegayz",
+      "fran": [
+        "Ghost Stories"
+      ],
+      "datum": "2026-12-31",
+      "skal": "UPC-träff med fel artist: Ghost Stories (0f6IdRPXns48vq9xYvhUW1)",
       "kollad": "2026-12-31"
     }
   }
