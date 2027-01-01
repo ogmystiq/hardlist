@@ -1,31 +1,31 @@
 {
-  "uppdaterad": "2026-12-31T13:06:53.412Z",
+  "uppdaterad": "2027-01-01T03:53:31.305Z",
   "huvudkorning": "2026-12-31",
   "artister": 423,
   "cachade": 422,
-  "releaser": 52,
-  "medOmslag": 52,
-  "anrop": 199,
+  "releaser": 47,
+  "medOmslag": 47,
+  "anrop": 3,
   "kvot": {
     "sok": {
       "start": "2026-12-31T13:05:17.800Z",
-      "anrop": 198,
+      "anrop": 200,
       "oppnar": null,
       "grans": null,
       "gransDag": null
     },
     "diskografi": {
       "start": "2026-12-31T05:16:01.291Z",
-      "anrop": 95,
+      "anrop": 96,
       "oppnar": null,
       "grans": null,
       "gransDag": null
     }
   },
   "deezer": {
-    "hittade": 1,
+    "hittade": 2,
     "bekraftade": 0,
-    "avvisade": 0,
+    "avvisade": 1,
     "vantar": 1,
     "framtida": 0
   },

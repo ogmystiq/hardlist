@@ -1,11 +1,5 @@
 {
   "godkanda": {
-    "700077850941": {
-      "titel": "LIGHTS ON",
-      "datum": "2026-12-01",
-      "spotify": "https://open.spotify.com/album/4Vw8JHMAASPeupJyLn4Jkd",
-      "kollad": "2026-12-01"
-    },
     "5063879087492": {
       "titel": "ALIVE",
       "datum": "2026-12-04",
@@ -667,15 +661,6 @@
     }
   },
   "avvisade": {
-    "721687833292": {
-      "titel": "BLUNDERBUSS (feat. Elcoco)",
-      "fran": [
-        "Barber"
-      ],
-      "datum": "2026-12-01",
-      "skal": "UPC-träff med fel artist: Barber (5iWzk3d1ZHUnZ3r7fVuv4d)",
-      "kollad": "2026-12-01"
-    },
     "759169161243": {
       "titel": "Khiphi Mali",
       "fran": [
@@ -683,15 +668,6 @@
       ],
       "datum": "2026-12-02",
       "skal": "UPC-träff med fel artist: Shanty B (3oDrzKK1vXdiNSQF6kk7NY), DELETE (4jOrJgQlOcAFOSWoNj3LpQ), Willie Gates Africca (5VZXlLkQrE1d6M7HoaSPHs)",
-      "kollad": "2026-12-03"
-    },
-    "1963625220965": {
-      "titel": "BULLET FUNK (Remixes)",
-      "fran": [
-        "Fenix"
-      ],
-      "datum": "2026-12-01",
-      "skal": "UPC-träff med fel artist: MC Zudo Boladão (4kEtpjbEnSh4WNeLF1IeG7), Mc Gimenes (2EOtEHNNR9N1dP5J2I1cHo), MAGOTH TTK (5hitUmNxGGfW1T96phuWcp), Dj Fenix (2i1LrKFvlDNbvZi0wd5bhS)",
       "kollad": "2026-12-03"
     },
     "859725982944": {
@@ -1386,6 +1362,15 @@
       "datum": "2026-12-31",
       "skal": "UPC-träff med fel artist: Ghost Stories (0f6IdRPXns48vq9xYvhUW1)",
       "kollad": "2026-12-31"
+    },
+    "8721741376941": {
+      "titel": "Fênix-Natal com putaria e ousadia",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2027-01-01",
+      "skal": "UPC-träff med fel artist: Fênix (7sFpoHcCD4ahkqIPcizLFI)",
+      "kollad": "2027-01-01"
     }
   }
 }
