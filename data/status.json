@@ -1,46 +1,46 @@
 {
-  "uppdaterad": "2027-01-01T03:53:31.305Z",
-  "huvudkorning": "2026-12-31",
+  "uppdaterad": "2027-01-01T05:16:45.950Z",
+  "huvudkorning": "2027-01-01",
   "artister": 423,
   "cachade": 422,
-  "releaser": 47,
-  "medOmslag": 47,
-  "anrop": 3,
+  "releaser": 49,
+  "medOmslag": 49,
+  "anrop": 435,
   "kvot": {
     "sok": {
       "start": "2026-12-31T13:05:17.800Z",
-      "anrop": 200,
+      "anrop": 540,
       "oppnar": null,
       "grans": null,
       "gransDag": null
     },
     "diskografi": {
-      "start": "2026-12-31T05:16:01.291Z",
-      "anrop": 96,
+      "start": "2027-01-01T05:16:02.495Z",
+      "anrop": 94,
       "oppnar": null,
       "grans": null,
       "gransDag": null
     }
   },
   "deezer": {
-    "hittade": 2,
-    "bekraftade": 0,
-    "avvisade": 1,
+    "hittade": 6,
+    "bekraftade": 2,
+    "avvisade": 3,
     "vantar": 1,
     "framtida": 0
   },
   "sokvarv": {
-    "artister": 197,
-    "medSvar": 67,
+    "artister": 335,
+    "medSvar": 117,
     "nya": 0,
     "filter": "tag:new",
-    "stopp": null,
-    "kvar": 0
+    "stopp": "Dygnets anrop för sökningarna är slut (540).",
+    "kvar": 88
   },
   "rotation": {
     "singlar": 74,
     "album": 20,
     "nya": 0
   },
-  "avbrott": null
+  "avbrott": "Dygnets anrop för sökningarna är slut (540)."
 }

@@ -658,6 +658,20 @@
       "spotify": "https://open.spotify.com/album/68Vj32058iZQRnCkYx0hzU",
       "kollad": "2026-12-31",
       "dagar": 30
+    },
+    "700072251576": {
+      "titel": "locobringsthebass",
+      "datum": "2027-01-01",
+      "spotify": "https://open.spotify.com/album/5vANiu1obEmQIka0wVSH6A",
+      "kollad": "2027-01-01",
+      "dagar": 14
+    },
+    "5063857875295": {
+      "titel": "Dreams Ascend",
+      "datum": "2027-01-01",
+      "spotify": "https://open.spotify.com/album/2AE1VGKLuWYnSHxQ6VQUYg",
+      "kollad": "2027-01-01",
+      "dagar": 14
     }
   },
   "avvisade": {
@@ -1370,6 +1384,33 @@
       ],
       "datum": "2027-01-01",
       "skal": "UPC-träff med fel artist: Fênix (7sFpoHcCD4ahkqIPcizLFI)",
+      "kollad": "2027-01-01"
+    },
+    "7333613165235": {
+      "titel": "Utan Dig",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2027-01-01",
+      "skal": "UPC-träff med fel artist: FENIX (1Vx0MOsypRzutMxbG3E1tz)",
+      "kollad": "2027-01-01"
+    },
+    "8447845705196": {
+      "titel": "Despierto",
+      "fran": [
+        "Level One"
+      ],
+      "datum": "2027-01-01",
+      "skal": "UPC-träff med fel artist: Level One (5oblMmiVmQ8N52tRPtp3Lt)",
+      "kollad": "2027-01-01"
+    },
+    "722264704899": {
+      "titel": "Demonstration",
+      "fran": [
+        "Never Surrender"
+      ],
+      "datum": "2027-01-01",
+      "skal": "UPC-träff med fel artist: Never Surrender (4orBIoidD8RD1f6Kx8g808)",
       "kollad": "2027-01-01"
     }
   }
