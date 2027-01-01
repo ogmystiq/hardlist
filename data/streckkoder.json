@@ -1412,6 +1412,24 @@
       "datum": "2027-01-01",
       "skal": "UPC-träff med fel artist: Never Surrender (4orBIoidD8RD1f6Kx8g808)",
       "kollad": "2027-01-01"
+    },
+    "5064087445401": {
+      "titel": "REMANENTE",
+      "fran": [
+        "Fenix"
+      ],
+      "datum": "2027-01-01",
+      "skal": "UPC-träff med fel artist: Fenix (7Eml8sFprt7JSw63pLUgi0)",
+      "kollad": "2027-01-02"
+    },
+    "715778512647": {
+      "titel": "rogue",
+      "fran": [
+        "Odium"
+      ],
+      "datum": "2026-12-31",
+      "skal": "ingen UPC-träff, och titeln saknas bland Odiums senaste på Spotify",
+      "kollad": "2027-01-02"
     }
   }
 }
