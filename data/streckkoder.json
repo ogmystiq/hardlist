@@ -675,15 +675,6 @@
     }
   },
   "avvisade": {
-    "759169161243": {
-      "titel": "Khiphi Mali",
-      "fran": [
-        "Delete"
-      ],
-      "datum": "2026-12-02",
-      "skal": "UPC-träff med fel artist: Shanty B (3oDrzKK1vXdiNSQF6kk7NY), DELETE (4jOrJgQlOcAFOSWoNj3LpQ), Willie Gates Africca (5VZXlLkQrE1d6M7HoaSPHs)",
-      "kollad": "2026-12-03"
-    },
     "859725982944": {
       "titel": "Magnate",
       "fran": [
@@ -1429,6 +1420,15 @@
       ],
       "datum": "2026-12-31",
       "skal": "ingen UPC-träff, och titeln saknas bland Odiums senaste på Spotify",
+      "kollad": "2027-01-02"
+    },
+    "713400105762": {
+      "titel": "Jonas",
+      "fran": [
+        "D'Ort"
+      ],
+      "datum": "2027-01-02",
+      "skal": "UPC-träff med fel artist: Dort (55J6E4RG9NM379yUE7F9A0)",
       "kollad": "2027-01-02"
     }
   }
